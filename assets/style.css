@@ -2,6 +2,7 @@
 --bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e8eef1);--mute:light-dark(#56616a,#9fb0ba);
 --red:light-dark(#d6100a,#ff6a60);--redbg:light-dark(#fdecea,#3a1d1c);
 --slate:light-dark(#2e6f8e,#6fb3d3);--slatebg:light-dark(#e6f1f6,#18303c);
+--amber:light-dark(#b8650a,#f0a63a);--amberbg:light-dark(#fcf1e3,#33240f);--amber-ink:light-dark(#8a4b00,#f0a63a);
 --panel:light-dark(#f1f5f7,#16242c);--rule:light-dark(#dde4e8,#26363f);--path:light-dark(#7a909c,#6a8898);
 --deep:light-dark(#0e2433,#0a141a);--on-deep:#eef4f7;--on-deep-mute:#a9c0cc;--deep-rule:rgba(238,244,247,.16);
 --shadow:0 1px 2px rgba(14,36,51,.05),0 12px 32px -14px rgba(14,36,51,.22)}
@@ -92,7 +93,8 @@ svg text{font:13px Inter,"IBM Plex Sans Thai",sans-serif}
 .vdp{font-size:15px;line-height:1.55;color:var(--mute);margin:0 0 6px;min-height:3.1em}
 .legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mute);margin:6px 0 4px}
 .legend i{display:inline-block;width:18px;height:0;border-top:2px solid var(--ink);vertical-align:middle;margin-right:6px}
-.legend i.g{border-color:var(--path)}
+.legend i.g{border-color:var(--amber)}
+.legend i.f{border-color:var(--path)}
 .legend i.a{border-color:var(--slate)}
 .legend i.k{border-top-style:dashed;border-color:var(--red)}
 .btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
@@ -261,3 +263,22 @@ a.step:hover{border-color:var(--ink)}
   .lvls b{font-size:15px}
 }
 .hero-home h1 .nw{white-space:nowrap}
+
+/* two sides of the deal (#why) */
+#why .cols{gap:14px;margin-top:8px}
+#why .cols>div{padding:22px 24px 20px;border-radius:18px;background:var(--slatebg);border:1px solid color-mix(in oklab,var(--slate) 24%,transparent)}
+#why .cols>div+div{background:var(--amberbg);border-color:color-mix(in oklab,var(--amber) 30%,transparent)}
+#why .cols h3{font-size:20px;line-height:1.4;margin:0 0 10px;text-wrap:balance}
+#why .cols p{margin:0}
+.who{display:inline-block;font-size:13px;font-weight:700;line-height:1;padding:6px 11px;border-radius:99px;background:var(--slate);color:light-dark(#fff,#0d1a21);margin:0 8px 0 0;vertical-align:3px;letter-spacing:.01em}
+#why .cols>div+div .who{background:var(--amber-ink)}
+#why .cols h3.solo{margin-bottom:12px}
+#why .cols h3.solo .who{font-size:15px;padding:8px 14px;margin:0;vertical-align:0}
+#why>.wrap>h3{margin-top:36px!important}
+.eq{background:var(--panel);border-radius:18px;padding:8px;gap:8px;align-items:center}
+.eq div{background:var(--bg);box-shadow:0 1px 2px rgba(14,36,51,.06),0 6px 16px -10px rgba(14,36,51,.25)}
+.eq small{color:var(--ink);opacity:.78;font-variant-numeric:tabular-nums}
+.eq i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--rule);color:var(--slate);font-size:19px;line-height:1}
+#why .cols+.eq{margin-top:22px}
+@media (max-width:560px){.eq{flex-direction:column;align-items:stretch;gap:0}.eq div{flex:none}.eq i{align-self:center;margin:-9px 0;position:relative;z-index:1}#why .cols>div{padding:18px}}
+table.t caption{caption-side:top;text-align:left;font-size:14px;font-weight:600;color:var(--mute);padding:0 0 8px}

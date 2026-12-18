@@ -9,11 +9,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0e2433">
 </head>
 <body>
 <nav class="top" id="top" aria-label="ห้องสมุด"></nav>
 <nav class="secnav" id="secnav" aria-label="ในหน้านี้">
-  <a href="#overview">ภาพรวม</a><a href="#lab">ทดลอง</a><a href="#why">ทำไมถึงมี</a><a href="#views">สองฝั่ง</a><a href="#thai">ในไทย</a><a href="#check">ทบทวน</a>
+  <a href="#overview">ภาพรวม</a><a href="#lab">ลองคำนวณ</a><a href="#why">มีไว้ทำไม</a><a href="#views">ใครได้ ใครเสีย</a><a href="#thai">ในตลาดไทย</a><a href="#check">ทบทวน</a>
 </nav>
 
 <header class="band" id="overview">
@@ -111,9 +115,9 @@
       <form class="card" id="bf" style="margin-bottom:16px">
         <div class="grid2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));column-gap:24px">
           <div class="f" style="margin-top:0"><label for="dep">ดอกเบี้ยเงินฝากที่จ่าย <output id="depv"></output></label>
-            <input type="range" id="dep" min="0" max="5" step="0.25" value="1.5" data-unit="%"></div>
+            <input type="range" id="dep" min="0" max="5" step="0.25" value="0.75" data-unit="%"></div>
           <div class="f" style="margin-top:0"><label for="loan">ดอกเบี้ยเงินกู้ที่เก็บ <output id="loanv"></output></label>
-            <input type="range" id="loan" min="2" max="10" step="0.25" value="5.5" data-unit="%"></div>
+            <input type="range" id="loan" min="2" max="10" step="0.25" value="6.5" data-unit="%"></div>
           <div class="f"><label for="npl">หนี้เสียต่อปี <output id="nplv"></output></label>
             <input type="range" id="npl" min="0" max="5" step="0.25" value="1" data-unit="%"></div>
         </div>
@@ -135,6 +139,15 @@
           <li><b>THOR</b> ดอกเบี้ยอ้างอิงข้ามคืนของเงินบาท ใช้ในสัญญาเงินกู้และ swap</li>
           <li><b>MLR / MRR</b> ดอกเบี้ยเงินกู้อ้างอิงของแต่ละธนาคาร สินเชื่อบ้านมักคิดเป็น MRR ลบส่วนลด</li>
         </ul>
+        <table class="t" style="margin-top:14px">
+          <caption>ตัวเลขอ้างอิง ณ ธ.ค. 2569 (ใช้เป็นค่าตั้งต้นทั้งห้องสมุด)</caption>
+          <tr><th>ดอกเบี้ยนโยบาย</th><td>1.00%</td></tr>
+          <tr><th>THOR</th><td>ประมาณ 1.0%</td></tr>
+          <tr><th>เงินฝากประจำ 12 เดือน ธนาคารใหญ่</th><td>ประมาณ 0.75–0.85%</td></tr>
+          <tr><th>MRR ธนาคารใหญ่</th><td>ประมาณ 6.5–6.7%</td></tr>
+          <tr><th>พันธบัตรรัฐบาล 5 ปี / 10 ปี</th><td>ประมาณ 1.5% / 2.0%</td></tr>
+          <tr><th>เงินเฟ้อทั่วไป</th><td>3.13% (พ.ย. 69) เฉลี่ย 11 เดือน 1.88% กรอบเป้าหมาย 1–3%</td></tr>
+        </table>
       </div>
       <div>
         <h3>สิ่งที่ต้องรู้</h3>
@@ -208,7 +221,7 @@ function payment(L,r,years){const j=jm(r,12),n=years*12;return j?L*j/(1-Math.pow
 function draw(){
   if(!P)return;const p=P,g=grow(p),e=g[g.length-1],top=Math.max(e.fv,1)*1.08;
   chart($('chart'),{x:[0,p.y],y:[0,top],L:58,yfmt:v=>v>=1e6?fmt(v/1e6,1)+'ล.':fmt(v/1e3,0)+'k',xfmt:v=>'ปี '+fmt(v,0),
-    series:[{pts:g.map(a=>[a.t,a.put]),color:'var(--path)',w:2.5},{pts:g.map(a=>[a.t,a.real]),color:'var(--slate)',w:2},{pts:g.map(a=>[a.t,a.fv]),color:'var(--ink)',w:2.5}],
+    series:[{pts:g.map(a=>[a.t,a.put]),color:'var(--amber)',w:2.5},{pts:g.map(a=>[a.t,a.real]),color:'var(--slate)',w:2},{pts:g.map(a=>[a.t,a.fv]),color:'var(--ink)',w:2.5}],
     dots:[{x:p.y,y:e.fv}]});
   const eff=Math.pow(1+p.r/100/p.c,p.c)-1, dbl=p.r>0?Math.log(2)/Math.log(1+eff):Infinity;
   $('verdict').innerHTML=`<div class="vd"><span class="pill">อีก ${p.y} ปี</span><span class="amt">${baht(e.fv)}</span></div>

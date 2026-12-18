@@ -9,16 +9,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0e2433">
 </head>
 <body>
 
 <nav class="top" id="top" aria-label="ห้องสมุด"></nav>
 <nav class="secnav" id="secnav" aria-label="ในหน้านี้">
   <a href="#overview">ภาพรวม</a>
-  <a href="#lab">ทดลอง</a>
-  <a href="#why">ทำไมถึงมี</a>
-  <a href="#views">สองฝั่ง</a>
-  <a href="#thai">ในไทย</a>
+  <a href="#lab">ลองคำนวณ</a>
+  <a href="#why">มีไว้ทำไม</a>
+  <a href="#views">ใครได้ ใครเสีย</a>
+  <a href="#thai">ในตลาดไทย</a>
   <a href="#check">ทบทวน</a>
 </nav>
 
@@ -46,7 +50,7 @@
         <svg id="chart" role="img" aria-label="กราฟเส้นทางราคาหุ้นอ้างอิงจากการจำลอง พร้อมเส้น autocall และ knock-in"></svg>
       </div>
       <div class="extra">
-        <div class="legend"><span><i></i>เส้นทางที่กำลังดู</span><span><i class="g"></i>เส้นทางอื่นที่สุ่มได้</span><span><i class="a"></i>autocall</span><span><i class="k"></i>knock-in</span></div>
+        <div class="legend"><span><i></i>เส้นทางที่กำลังดู</span><span><i class="f"></i>เส้นทางอื่นที่สุ่มได้</span><span><i class="a"></i>autocall</span><span><i class="k"></i>knock-in</span></div>
         <div class="btns">
           <button class="pri" id="again">สุ่มเส้นทางใหม่</button>
           <span class="lbl">สถานการณ์ตัวอย่าง</span>
@@ -91,11 +95,11 @@
         <details class="math">
           <summary>ตัวแปรที่ผู้ออกใช้ตั้งราคา</summary>
           <div class="f"><label for="r">ดอกเบี้ยไร้ความเสี่ยง <output id="rv"></output></label>
-            <input type="range" id="r" min="0" max="6" step="0.25" value="2"></div>
+            <input type="range" id="r" min="0" max="6" step="0.25" value="1"></div>
           <div class="f"><label for="cs">Credit spread ของผู้ออก <output id="csv"></output></label>
             <input type="range" id="cs" min="0" max="4" step="0.25" value="1"></div>
           <div class="f"><label for="q">อัตราปันผล <output id="qv"></output></label>
-            <input type="range" id="q" min="0" max="6" step="0.5" value="2"></div>
+            <input type="range" id="q" min="0" max="6" step="0.5" value="3"></div>
         </details>
       </form>
     </div>

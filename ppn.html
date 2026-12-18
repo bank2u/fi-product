@@ -9,11 +9,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0e2433">
 </head>
 <body>
 <nav class="top" id="top" aria-label="ห้องสมุด"></nav>
 <nav class="secnav" id="secnav" aria-label="ในหน้านี้">
-  <a href="#overview">ภาพรวม</a><a href="#lab">ทดลอง</a><a href="#why">ทำไมถึงมี</a><a href="#views">สองฝั่ง</a><a href="#thai">ในไทย</a><a href="#check">ทบทวน</a>
+  <a href="#overview">ภาพรวม</a><a href="#lab">ลองคำนวณ</a><a href="#why">มีไว้ทำไม</a><a href="#views">ใครได้ ใครเสีย</a><a href="#thai">ในตลาดไทย</a><a href="#check">ทบทวน</a>
 </nav>
 
 <header class="band" id="overview">
@@ -60,7 +64,7 @@
         <h3>ตลาด</h3>
         <div class="grid2">
           <div class="f"><label for="r">ดอกเบี้ยของผู้ออก (ต่อปี) <output id="rv"></output></label>
-            <input type="range" id="r" min="0.5" max="6" step="0.25" value="2.5" data-d="2" data-unit="%"></div>
+            <input type="range" id="r" min="0.5" max="6" step="0.25" value="1.75" data-d="2" data-unit="%"></div>
           <div class="f"><label for="vol">ความผันผวนหุ้น <output id="volv"></output></label>
             <input type="range" id="vol" min="10" max="50" step="1" value="20" data-unit="%"></div>
           <div class="f"><label for="q">อัตราปันผลหุ้น <output id="qv"></output></label>
@@ -199,7 +203,7 @@ const pay=(p,b,R)=>(p.pr-100)/100+b.PR*(b.capped?Math.min(Math.max(R,0),p.cap/10
 function draw(){
   if(!P)return;const p=P,b=build(p),xs=[];for(let R=-.5;R<=.8+1e-9;R+=.01)xs.push(R);
   chart($('chart'),{x:[-50,80],y:[-50,80],xfmt:v=>'หุ้น '+sgn(v,0)+'%',yfmt:v=>fmt(v,0)+'%',zero:true,
-    series:[{pts:xs.map(R=>[R*100,R*100]),color:'var(--path)',w:2.5},{pts:[[-50,b.dep*100],[80,b.dep*100]],color:'var(--slate)',w:2,dash:'6 4'},{pts:xs.map(R=>[R*100,pay(p,b,R)*100]),color:'var(--ink)',w:2.8}]});
+    series:[{pts:xs.map(R=>[R*100,R*100]),color:'var(--amber)',w:2.5},{pts:[[-50,b.dep*100],[80,b.dep*100]],color:'var(--slate)',w:2,dash:'6 4'},{pts:xs.map(R=>[R*100,pay(p,b,R)*100]),color:'var(--ink)',w:2.8}]});
   $('verdict').innerHTML=`<div class="vd"><span class="pill ${b.PR<.5?'loss':''}">Participation rate</span><span class="amt">${fmt(b.PR*100,0)}%</span></div>
     <p class="vdp">หุ้นขึ้น 20% ได้ ${fmt(pay(p,b,.2)*100,1)}% หุ้นลงเท่าไหร่ก็ได้คืน ${p.pr}% ของเงินต้น ${b.be<10?`หุ้นต้องขึ้นมากกว่า <b>${fmt(b.be*100,1)}%</b> จึงชนะเงินฝาก`:'แทบไม่มีทางชนะเงินฝาก'}${b.capped&&b.be>p.cap/100?' (เกิน cap แล้ว จึงไม่มีทางชนะ)':''}</p>`;
   stats($('kv'),[['ราคา zero bond',fmt(b.bond,2)],['งบซื้อ option',fmt(b.budget,2),b.budget<=0?'hot':''],['ราคา '+(b.capped?'call spread':'call'),fmt(b.call,2)],['ผลตอบแทนสูงสุด',b.capped?fmt(pay(p,b,1)*100,1)+'%':'ไม่จำกัด']]);

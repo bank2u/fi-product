@@ -9,11 +9,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0e2433">
 </head>
 <body>
 <nav class="top" id="top" aria-label="ห้องสมุด"></nav>
 <nav class="secnav" id="secnav" aria-label="ในหน้านี้">
-  <a href="#overview">ภาพรวม</a><a href="#lab">ทดลอง</a><a href="#why">ทำไมถึงมี</a><a href="#views">สองฝั่ง</a><a href="#thai">ในไทย</a><a href="#check">ทบทวน</a>
+  <a href="#overview">ภาพรวม</a><a href="#lab">ลองคำนวณ</a><a href="#why">มีไว้ทำไม</a><a href="#views">ใครได้ ใครเสีย</a><a href="#thai">ในตลาดไทย</a><a href="#check">ทบทวน</a>
 </nav>
 
 <header class="band" id="overview">
@@ -183,7 +187,7 @@ Effective gearing = |delta| × S ÷ (ราคา DW × อัตราใช้
 <script>
 {
 const {$,fmt,pct,sgn,bs,chart,rows,stats}=Lib;
-const R=0.02, UNITS=1e7;
+const R=0.01, UNITS=1e7;
 let P=null;
 function dw(p,S=p.S,d=p.d,iv=p.iv){const g=bs(p.ty,S,p.K,d/365,R,0,iv/100);return{price:g.price/p.cr,delta:g.delta,theta:g.theta/p.cr,gear:Math.abs(g.delta)*S/(g.price||1e-9)};}
 function draw(){

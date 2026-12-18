@@ -9,11 +9,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0e2433">
 </head>
 <body>
 <nav class="top" id="top" aria-label="ห้องสมุด"></nav>
 <nav class="secnav" id="secnav" aria-label="ในหน้านี้">
-  <a href="#overview">ภาพรวม</a><a href="#lab">ทดลอง</a><a href="#why">ทำไมถึงมี</a><a href="#views">สองฝั่ง</a><a href="#thai">ในไทย</a><a href="#check">ทบทวน</a>
+  <a href="#overview">ภาพรวม</a><a href="#lab">ลองคำนวณ</a><a href="#why">มีไว้ทำไม</a><a href="#views">ใครได้ ใครเสีย</a><a href="#thai">ในตลาดไทย</a><a href="#check">ทบทวน</a>
 </nav>
 
 <header class="band" id="overview">
@@ -48,14 +52,14 @@
         <div class="hd"><h3>สัญญา</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
         <div class="grid2">
           <div class="f"><label for="k">ดอกเบี้ยคงที่ (swap rate) <output id="kv"></output></label>
-            <input type="range" id="k" min="0.5" max="6" step="0.05" value="2.5" data-d="2" data-unit="%"></div>
+            <input type="range" id="k" min="0.5" max="6" step="0.05" value="1.5" data-d="2" data-unit="%"></div>
           <div class="f"><label for="n">อายุสัญญา <output id="nv"></output></label>
             <input type="range" id="n" min="2" max="10" step="1" value="5" data-unit=" ปี"></div>
         </div>
         <h3>ดอกเบี้ยลอยตัวในอนาคต</h3>
         <div class="grid2">
           <div class="f"><label for="f0">ดอกเบี้ยลอยตัวปีแรก <output id="f0v"></output></label>
-            <input type="range" id="f0" min="0" max="6" step="0.05" value="1.75" data-d="2" data-unit="%"></div>
+            <input type="range" id="f0" min="0" max="6" step="0.05" value="1" data-d="2" data-unit="%"></div>
           <div class="f"><label for="sl">เปลี่ยนไปปีละ <output id="slv"></output></label>
             <input type="range" id="sl" min="-1" max="1" step="0.05" value="0.3" data-sign="1" data-d="2" data-unit="%"></div>
         </div>
@@ -96,11 +100,11 @@
     <form class="card" id="cf2" style="margin-bottom:16px">
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));column-gap:24px">
         <div class="f" style="margin-top:0"><label for="af">A (AAA) กู้คงที่ได้ <output id="afv"></output></label>
-          <input type="range" id="af" min="1" max="8" step="0.05" value="3" data-d="2" data-unit="%"></div>
+          <input type="range" id="af" min="1" max="8" step="0.05" value="2.3" data-d="2" data-unit="%"></div>
         <div class="f" style="margin-top:0"><label for="as">A กู้ลอยตัวได้ ลอยตัว + <output id="asv"></output></label>
           <input type="range" id="as" min="0" max="3" step="0.05" value="0.2" data-d="2" data-unit="%"></div>
         <div class="f"><label for="bf">B (BBB) กู้คงที่ได้ <output id="bfv"></output></label>
-          <input type="range" id="bf" min="1" max="10" step="0.05" value="4.5" data-d="2" data-unit="%"></div>
+          <input type="range" id="bf" min="1" max="10" step="0.05" value="4" data-d="2" data-unit="%"></div>
         <div class="f"><label for="bs">B กู้ลอยตัวได้ ลอยตัว + <output id="bsv"></output></label>
           <input type="range" id="bs" min="0" max="4" step="0.05" value="0.8" data-d="2" data-unit="%"></div>
         <div class="f"><label for="fee">ธนาคารตัวกลางเก็บ <output id="feev"></output></label>

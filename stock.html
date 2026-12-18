@@ -9,11 +9,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0e2433">
 </head>
 <body>
 <nav class="top" id="top" aria-label="ห้องสมุด"></nav>
 <nav class="secnav" id="secnav" aria-label="ในหน้านี้">
-  <a href="#overview">ภาพรวม</a><a href="#lab">ทดลอง</a><a href="#why">ทำไมถึงมี</a><a href="#views">สองฝั่ง</a><a href="#thai">ในไทย</a><a href="#check">ทบทวน</a>
+  <a href="#overview">ภาพรวม</a><a href="#lab">ลองคำนวณ</a><a href="#why">มีไว้ทำไม</a><a href="#views">ใครได้ ใครเสีย</a><a href="#thai">ในตลาดไทย</a><a href="#check">ทบทวน</a>
 </nav>
 
 <header class="band" id="overview">
@@ -56,7 +60,7 @@
           <div class="f"><label for="y">ระยะเวลาถือ <output id="yv"></output></label>
             <input type="range" id="y" min="1" max="30" step="1" value="10" data-unit=" ปี"></div>
           <div class="f"><label for="dep">ดอกเบี้ยเงินฝากเปรียบเทียบ <output id="depv"></output></label>
-            <input type="range" id="dep" min="0" max="5" step="0.25" value="1.5" data-unit="%"></div>
+            <input type="range" id="dep" min="0" max="5" step="0.25" value="1" data-unit="%"></div>
         </div>
       </form>
     </div>
@@ -202,7 +206,7 @@ function draw(){
   const svg=$('chart');
   // draw bands as polygons on top of the line chart
   chart(svg,{x:[0,p.y],y:[0,Math.max(top,dep[dep.length-1][1]*1.1)],xfmt:v=>'ปี '+fmt(v,0),
-    series:[{pts:dep,color:'var(--path)',w:2.5},{pts:ts.map(t=>[t,q(p,t,0)]),color:'var(--ink)',w:2.5}],dots:[{x:p.y,y:q(p,p.y,0)}]});
+    series:[{pts:dep,color:'var(--amber)',w:2.5},{pts:ts.map(t=>[t,q(p,t,0)]),color:'var(--ink)',w:2.5}],dots:[{x:p.y,y:q(p,p.y,0)}]});
   const W=svg.clientWidth||600,H=svg.clientHeight||300,L=46,R=10,T=10,B=26,y1=Math.max(top,dep[dep.length-1][1]*1.1);
   const X=t=>L+(W-L-R)*t/p.y,Y=v=>T+(H-T-B)*(1-v/y1);
   const poly=(lo,hi,op)=>`<path d="${ts.map((t,i)=>(i?'L':'M')+X(t)+' '+Y(q(p,t,hi))).join('')}${[...ts].reverse().map(t=>'L'+X(t)+' '+Y(q(p,t,lo))).join('')}Z" fill="var(--slate)" opacity="${op}"/>`;

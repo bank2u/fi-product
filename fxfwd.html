@@ -9,11 +9,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0e2433">
 </head>
 <body>
 <nav class="top" id="top" aria-label="ห้องสมุด"></nav>
 <nav class="secnav" id="secnav" aria-label="ในหน้านี้">
-  <a href="#overview">ภาพรวม</a><a href="#lab">ทดลอง</a><a href="#why">ทำไมถึงมี</a><a href="#views">สองฝั่ง</a><a href="#thai">ในไทย</a><a href="#check">ทบทวน</a>
+  <a href="#overview">ภาพรวม</a><a href="#lab">ลองคำนวณ</a><a href="#why">มีไว้ทำไม</a><a href="#views">ใครได้ ใครเสีย</a><a href="#thai">ในตลาดไทย</a><a href="#check">ทบทวน</a>
 </nav>
 
 <header class="band" id="overview">
@@ -60,7 +64,7 @@
           <div class="f"><label for="h">สัดส่วนที่ hedge <output id="hv"></output></label>
             <input type="range" id="h" min="0" max="100" step="10" value="100" data-unit="%"></div>
           <div class="f"><label for="rt">ดอกเบี้ยบาท (ต่อปี) <output id="rtv"></output></label>
-            <input type="range" id="rt" min="0" max="6" step="0.25" value="1.5" data-d="2" data-unit="%"></div>
+            <input type="range" id="rt" min="0" max="6" step="0.25" value="1" data-d="2" data-unit="%"></div>
           <div class="f"><label for="ru">ดอกเบี้ย USD (ต่อปี) <output id="ruv"></output></label>
             <input type="range" id="ru" min="0" max="6" step="0.25" value="4" data-d="2" data-unit="%"></div>
           <div class="f"><label for="sp">ส่วนต่างที่ธนาคารบวก <output id="spv"></output></label>
@@ -209,7 +213,7 @@ function draw(){
   const ex=p.sd==='ex';
   chart($('chart'),{x:[lo,hi],y:[p.amt*lo*.98,p.amt*hi*1.02],xfmt:v=>fmt(v,1),yfmt:v=>fmt(v,v<10?1:0),
     vl:[{x:p.S,label:'spot '+fmt(p.S,2)},{x:Fc,label:'forward '+fmt(Fc,2),color:'var(--slate)'}],
-    series:[{pts:xs.map(x=>[x,p.amt*x]),color:'var(--path)',w:2.5},{pts:xs.map(x=>[x,thb(p,x)]),color:'var(--ink)',w:2.5}],dots:[{x:p.S,y:thb(p,p.S)}]});
+    series:[{pts:xs.map(x=>[x,p.amt*x]),color:'var(--amber)',w:2.5},{pts:xs.map(x=>[x,thb(p,x)]),color:'var(--ink)',w:2.5}],dots:[{x:p.S,y:thb(p,p.S)}]});
   const pts=(F-p.S)*100;
   $('verdict').innerHTML=`<div class="vd"><span class="pill">${ex?'ขาย':'ซื้อ'} USD ล่วงหน้าที่</span><span class="amt">${fmt(Fc,3)} บาท</span></div>
     <p class="vdp">${p.h>0?`ล็อก ${p.h}% ของ ${fmt(p.amt,1)} ล้าน USD ${ex?'ได้':'จ่าย'}แน่นอน ${fmt(p.amt*p.h/100*Fc,2)} ล้านบาท`:'ไม่ได้ hedge เลย'} forward ${pts<0?'ต่ำกว่า':'สูงกว่า'} spot ${fmt(Math.abs(pts),1)} สตางค์เพราะดอกเบี้ย USD ${p.ru>p.rt?'สูงกว่า':'ต่ำกว่า'}บาท</p>`;

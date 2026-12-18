@@ -9,11 +9,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0e2433">
 </head>
 <body>
 <nav class="top" id="top" aria-label="ห้องสมุด"></nav>
 <nav class="secnav" id="secnav" aria-label="ในหน้านี้">
-  <a href="#overview">ภาพรวม</a><a href="#lab">ทดลอง</a><a href="#why">ทำไมถึงมี</a><a href="#views">สองฝั่ง</a><a href="#thai">ในไทย</a><a href="#check">ทบทวน</a>
+  <a href="#overview">ภาพรวม</a><a href="#lab">ลองคำนวณ</a><a href="#why">มีไว้ทำไม</a><a href="#views">ใครได้ ใครเสีย</a><a href="#thai">ในตลาดไทย</a><a href="#check">ทบทวน</a>
 </nav>
 
 <header class="band" id="overview">
@@ -70,7 +74,7 @@
             <input type="range" id="v" min="5" max="80" step="1" value="25" data-unit="%">
             <small>ยิ่งผันผวน option ยิ่งแพง</small></div>
           <div class="f"><label for="r">ดอกเบี้ยไร้ความเสี่ยง <output id="rv"></output></label>
-            <input type="range" id="r" min="0" max="8" step="0.25" value="2" data-unit="%"></div>
+            <input type="range" id="r" min="0" max="8" step="0.25" value="1" data-unit="%"></div>
         </div>
       </form>
     </div>
@@ -257,7 +261,7 @@ function protective(p){
   const xs=[];for(let x=50;x<=150;x+=1)xs.push(x);
   const stock=xs.map(x=>[x,x-100]), prot=xs.map(x=>[x,x+Math.max(p.K-x,0)-100-c]);
   chart($('pchart'),{x:[50,150],y:[-55,55],zero:true,vl:[{x:p.K,label:'strike '+p.K}],
-    series:[{pts:stock,color:'var(--path)',w:2.5},{pts:prot,color:'var(--ink)',w:2.5}],xfmt:v=>'หุ้น '+fmt(v,0)});
+    series:[{pts:stock,color:'var(--amber)',w:2.5},{pts:prot,color:'var(--ink)',w:2.5}],xfmt:v=>'หุ้น '+fmt(v,0)});
   stats($('pkv'),[['ค่าประกัน (premium)',fmt(prem,2)],['ขาดทุนสูงสุดของพอร์ต',fmt(100-p.K+c,2),'hot'],['ถ้าหุ้นตก 30%','เสีย '+fmt(100-(70+Math.max(p.K-70,0)-c),2)+' แทน 30']]);
 }
 

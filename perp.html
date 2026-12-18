@@ -9,11 +9,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0e2433">
 </head>
 <body>
 <nav class="top" id="top" aria-label="ห้องสมุด"></nav>
 <nav class="secnav" id="secnav" aria-label="ในหน้านี้">
-  <a href="#overview">ภาพรวม</a><a href="#lab">ทดลอง</a><a href="#why">ทำไมถึงมี</a><a href="#views">สองฝั่ง</a><a href="#thai">ในไทย</a><a href="#check">ทบทวน</a>
+  <a href="#overview">ภาพรวม</a><a href="#lab">ลองคำนวณ</a><a href="#why">มีไว้ทำไม</a><a href="#views">ใครได้ ใครเสีย</a><a href="#thai">ในตลาดไทย</a><a href="#check">ทบทวน</a>
 </nav>
 
 <header class="band" id="overview">
@@ -49,7 +53,7 @@
           <div class="f"><label for="px">ราคาที่ซื้อ <output id="pxv"></output></label>
             <input type="range" id="px" min="90" max="105" step="0.5" value="100" data-d="1"></div>
           <div class="f"><label for="g0">พันธบัตรรัฐบาล 5 ปีวันออก <output id="g0v"></output></label>
-            <input type="range" id="g0" min="0.5" max="5" step="0.25" value="2" data-d="2" data-unit="%"></div>
+            <input type="range" id="g0" min="0.5" max="5" step="0.25" value="1.5" data-d="2" data-unit="%"></div>
           <div class="f"><label for="s0">ส่วนต่างเครดิตเริ่มต้น <output id="s0v"></output></label>
             <input type="range" id="s0" min="1" max="6" step="0.25" value="3.5" data-d="2" data-unit="%"></div>
           <div class="f"><label for="N">ปีที่ call ได้ครั้งแรก <output id="Nv"></output></label>
@@ -58,7 +62,7 @@
         <h3>ถ้าไม่ call หรือเลื่อนจ่าย</h3>
         <div class="grid2">
           <div class="f"><label for="g1">พันธบัตรรัฐบาล 5 ปีวัน reset <output id="g1v"></output></label>
-            <input type="range" id="g1" min="0.5" max="6" step="0.25" value="2.5" data-d="2" data-unit="%"></div>
+            <input type="range" id="g1" min="0.5" max="6" step="0.25" value="2" data-d="2" data-unit="%"></div>
           <div class="f"><label for="up">Step-up <output id="upv"></output></label>
             <input type="range" id="up" min="0" max="100" step="25" value="25" data-unit=" bps"></div>
           <div class="f"><label for="d">เลื่อนจ่ายกี่ปี (เริ่มปีแรก) <output id="dv"></output></label>

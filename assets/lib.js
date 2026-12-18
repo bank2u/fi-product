@@ -341,6 +341,12 @@ window.Lib = (() => {
       if (end) new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { markRead(current); io.disconnect(); } }).observe(end);
     }
     const ft = document.querySelector('body > footer'); if (ft) ft.classList.add('deep');
+    document.querySelectorAll('#why .cols h3').forEach(h => {
+      if (h.querySelector('.who')) return;
+      const t = h.textContent, i = t.indexOf(': ');
+      if (i > 0 && i < 24) h.innerHTML = `<span class="who">${esc(t.slice(0, i))}</span>${esc(t.slice(i + 2))}`;
+      else if (t.length < 24) { h.classList.add('solo'); h.innerHTML = `<span class="who">${esc(t)}</span>`; }
+    });
     linkify(document); tipSetup();
     document.querySelectorAll('[role=tablist]').forEach(tl => {
       const tabs = [...tl.querySelectorAll('[role=tab]')];

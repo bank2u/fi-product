@@ -9,11 +9,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0e2433">
 </head>
 <body>
 <nav class="top" id="top" aria-label="ห้องสมุด"></nav>
 <nav class="secnav" id="secnav" aria-label="ในหน้านี้">
-  <a href="#overview">ภาพรวม</a><a href="#lab">ทดลอง</a><a href="#why">ทำไมถึงมี</a><a href="#views">สองฝั่ง</a><a href="#thai">ในไทย</a><a href="#check">ทบทวน</a>
+  <a href="#overview">ภาพรวม</a><a href="#lab">ลองคำนวณ</a><a href="#why">มีไว้ทำไม</a><a href="#views">ใครได้ ใครเสีย</a><a href="#thai">ในตลาดไทย</a><a href="#check">ทบทวน</a>
 </nav>
 
 <header class="band" id="overview">
@@ -53,7 +57,7 @@
           <div class="f"><label for="n">จำนวนสัญญา <output id="nv"></output></label>
             <input type="range" id="n" min="1" max="20" step="1" value="2" data-unit=" สัญญา"></div>
           <div class="f"><label for="I0">ดัชนีวันเปิด <output id="I0v"></output></label>
-            <input type="range" id="I0" min="600" max="1200" step="10" value="900"></div>
+            <input type="range" id="I0" min="700" max="1400" step="10" value="1050"></div>
           <div class="f"><label for="im">IM ต่อสัญญา (% ของมูลค่า) <output id="imv"></output></label>
             <input type="range" id="im" min="3" max="20" step="0.5" value="6" data-d="1" data-unit="%"></div>
           <div class="f"><label for="dep">เงินวางตอนเปิด (เท่าของ IM) <output id="depv"></output></label>
@@ -165,8 +169,8 @@
         <p>12 × 200 × 3 = 7,200 บาท เข้าบัญชีสิ้นวันนั้นเลย</p></details>
       <details><summary>เงินในบัญชีต่ำกว่า MM ต้องเติมถึงระดับไหน</summary>
         <p>ต้องเติมกลับไปถึงระดับ IM ไม่ใช่แค่ MM ห้องทดลองนี้ใช้กติกานี้</p></details>
-      <details><summary>พอร์ต 50 ล้าน beta 1.1 ดัชนี 900 ต้องขายกี่สัญญา</summary>
-        <p>50,000,000 × 1.1 ÷ (900 × 200) ≈ 305.6 ปัดเป็น 306 สัญญา</p></details>
+      <details><summary>พอร์ต 50 ล้าน beta 1.1 ดัชนี 1,050 ต้องขายกี่สัญญา</summary>
+        <p>50,000,000 × 1.1 ÷ (1,050 × 200) ≈ 261.9 ปัดเป็น 262 สัญญา</p></details>
     </div>
     <h3 style="margin-top:34px">คำศัพท์ในหน้านี้</h3>
     <dl class="gl">

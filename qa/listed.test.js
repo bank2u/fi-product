@@ -16,16 +16,16 @@ chk('DR pnl prem2 move+1',1.01/1.02-1,-0.0098039,1e-6);
 // ---- DW
 eval(grab('dw.html','const R=','function draw('));
 const p={ty:'call',S:40,K:44,cr:10,d:120,iv:38,fv:30};
-const w=dw(p),o=bs('call',40,44,120/365,0.02,0,.38);
+const w=dw(p),o=bs('call',40,44,120/365,0.01,0,.38);
 chk('DW price = BS/ratio',w.price,o.price/10,1e-12);
 // independent BS check: S=40 K=44 T=.3288 r=.02 v=.38
-{const T=120/365,v=.38,d1=(Math.log(40/44)+(0.02+v*v/2)*T)/(v*Math.sqrt(T)),d2=d1-v*Math.sqrt(T);chk('BS call independent',o.price,40*Lib.N(d1)-44*Math.exp(-.02*T)*Lib.N(d2),1e-10);}
+{const T=120/365,v=.38,d1=(Math.log(40/44)+(0.01+v*v/2)*T)/(v*Math.sqrt(T)),d2=d1-v*Math.sqrt(T);chk('BS call independent',o.price,40*Lib.N(d1)-44*Math.exp(-.01*T)*Lib.N(d2),1e-10);}
 chk('gearing = delta*S/(DW*ratio)',w.gear,o.delta*40/(w.price*10),1e-9);
 const h=1e-4,up=dw(p,40*(1+h)).price;chk('gearing ~ %dDW/%dS (FD)',(up/w.price-1)/h,w.gear,0.01);
 chk('expiry value OTM = 0',dw(p,40,0).price,0,0);
 chk('expiry value ITM = (S-K)/ratio',dw(p,50,0).price,0.6,1e-12);
 chk('issuer IV > fair IV -> higher price',dw(p).price>dw(p,40,120,30).price?1:0,1,0);
-const pp={...p,ty:'put'};chk('put-call parity per DW',dw(p).price-dw(pp).price,(40-44*Math.exp(-.02*120/365))/10,1e-9);
+const pp={...p,ty:'put'};chk('put-call parity per DW',dw(p).price-dw(pp).price,(40-44*Math.exp(-.01*120/365))/10,1e-9);
 // ---- TFEX
 eval(grab('tfex.html','const MULT=','function draw('));
 for(const sd of [1,-1])for(const s of [1,2,3]){

@@ -9,11 +9,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0e2433">
 </head>
 <body>
 <nav class="top" id="top" aria-label="ห้องสมุด"></nav>
 <nav class="secnav" id="secnav" aria-label="ในหน้านี้">
-  <a href="#overview">ภาพรวม</a><a href="#lab">ทดลอง</a><a href="#types">ประเภท</a><a href="#views">สองฝั่ง</a><a href="#thai">ในไทย</a><a href="#check">ทบทวน</a>
+  <a href="#overview">ภาพรวม</a><a href="#lab">ลองคำนวณ</a><a href="#types">ประเภท</a><a href="#views">ใครได้ ใครเสีย</a><a href="#thai">ในตลาดไทย</a><a href="#check">ทบทวน</a>
 </nav>
 
 <header class="band" id="overview">
@@ -206,7 +210,7 @@ function draw(){
   if(!P)return;const p=P,ts=[];for(let t=0;t<=p.y;t++)ts.push(t);
   const top=Math.max(valN(p,p.y),valB(p,p.y))*1.08;
   chart($('chart'),{x:[0,p.y],y:[0,top],L:58,xfmt:v=>'ปี '+fmt(v,0),yfmt:v=>v>=1e6?fmt(v/1e6,1)+'ล.':fmt(v/1e3,0)+'k',
-    series:[{pts:ts.map(t=>[t,valN(p,t)]),color:'var(--path)',w:2},{pts:ts.map(t=>[t,valB(p,t)]),color:'var(--red)',w:2.5},{pts:ts.map(t=>[t,valA(p,t)]),color:'var(--ink)',w:2.5}],
+    series:[{pts:ts.map(t=>[t,valN(p,t)]),color:'var(--amber)',w:2},{pts:ts.map(t=>[t,valB(p,t)]),color:'var(--red)',w:2.5},{pts:ts.map(t=>[t,valA(p,t)]),color:'var(--ink)',w:2.5}],
     dots:[{x:p.y,y:valA(p,p.y)},{x:p.y,y:valB(p,p.y),color:'var(--red)'}]});
   const a=valA(p,p.y),b=valB(p,p.y),d=a-b,win=d>=0;
   $('verdict').innerHTML=`<div class="vd"><span class="pill ${win?'':'loss'}">${win?'กองทุนดัชนีเหลือมากกว่า':'กองทุน active เหลือมากกว่า'}</span><span class="amt">ต่างกัน ${baht(Math.abs(d))}</span></div>

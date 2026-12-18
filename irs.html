@@ -9,11 +9,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0e2433">
 </head>
 <body>
 <nav class="top" id="top" aria-label="ห้องสมุด"></nav>
 <nav class="secnav" id="secnav" aria-label="ในหน้านี้">
-  <a href="#overview">ภาพรวม</a><a href="#lab">ทดลอง</a><a href="#why">ทำไมถึงมี</a><a href="#views">สองฝั่ง</a><a href="#thai">ในไทย</a><a href="#check">ทบทวน</a>
+  <a href="#overview">ภาพรวม</a><a href="#lab">ลองคำนวณ</a><a href="#why">มีไว้ทำไม</a><a href="#views">ใครได้ ใครเสีย</a><a href="#thai">ในตลาดไทย</a><a href="#check">ทบทวน</a>
 </nav>
 
 <header class="band" id="overview">
@@ -56,9 +60,9 @@
         <h3>Yield curve วันนี้</h3>
         <div class="grid2">
           <div class="f"><label for="r0">ดอกเบี้ยระยะสั้น (THOR) <output id="r0v"></output></label>
-            <input type="range" id="r0" min="0" max="5" step="0.05" value="1.5" data-d="2" data-unit="%"></div>
+            <input type="range" id="r0" min="0" max="5" step="0.05" value="1" data-d="2" data-unit="%"></div>
           <div class="f"><label for="rL">ดอกเบี้ยระยะยาว <output id="rLv"></output></label>
-            <input type="range" id="rL" min="0" max="6" step="0.05" value="2.5" data-d="2" data-unit="%"></div>
+            <input type="range" id="rL" min="0" max="6" step="0.05" value="1.6" data-d="2" data-unit="%"></div>
         </div>
         <h3>ต้นทุนและสถานการณ์</h3>
         <div class="grid2">
@@ -201,7 +205,7 @@ function draw(){
   const step=a=>a.flatMap((v,i)=>[[i,v*100],[i+1,v*100]]);
   const all=[...w.c0.f,...w.c1.f,w.K].map(v=>v*100),lo=Math.min(0,...all),hi=Math.max(...all)*1.15+.2;
   chart($('chart'),{x:[0,p.T],y:[lo,hi],xstep:1,xfmt:v=>'ปี '+fmt(v,0),yfmt:v=>fmt(v,1)+'%',zero:true,
-    series:[{pts:step(w.c0.f),color:'var(--slate)',w:2,dash:'6 4'},{pts:step(w.c1.f),color:'var(--path)',w:2.5},{pts:[[0,w.K*100],[p.T,w.K*100]],color:'var(--ink)',w:2.5}]});
+    series:[{pts:step(w.c0.f),color:'var(--slate)',w:2,dash:'6 4'},{pts:step(w.c1.f),color:'var(--amber)',w:2.5},{pts:[[0,w.K*100],[p.T,w.K*100]],color:'var(--ink)',w:2.5}]});
   $('verdict').innerHTML=`<div class="vd"><span class="pill">ต้นทุนรวมล็อกที่</span><span class="amt">${fmt((w.K+c)*100,2)}% ต่อปี</span></div>
     <p class="vdp">Par swap rate ${p.T} ปี ${fmt(w.c0.par*100,3)}% บวก margin ${p.mg} bps และ credit spread ${p.cs} bps ถ้าดอกเบี้ยขยับ ${sgn(p.sh,0)} bps หลังทำสัญญา swap มีมูลค่า <b>${sgn(w.mtm,1)} ล้านบาท</b> สำหรับบริษัท</p>`;
   stats($('kv'),[['Par swap rate',fmt(w.c0.par*100,3)+'%'],['มูลค่าวันแรก (หลัง margin)',sgn(w.mtm0,2)+' ล้าน',w.mtm0<0?'hot':''],['MTM หลังขยับ',sgn(w.mtm,1)+' ล้าน',w.mtm<0?'hot':'good'],['DV01',fmt(w.dv01*1e3,0)+'k บาท']]);
