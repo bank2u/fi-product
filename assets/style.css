@@ -282,3 +282,6 @@ a.step:hover{border-color:var(--ink)}
 #why .cols+.eq{margin-top:22px}
 @media (max-width:560px){.eq{flex-direction:column;align-items:stretch;gap:0}.eq div{flex:none}.eq i{align-self:center;margin:-9px 0;position:relative;z-index:1}#why .cols>div{padding:18px}}
 table.t caption{caption-side:top;text-align:left;font-size:14px;font-weight:600;color:var(--mute);padding:0 0 8px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px 24px;align-items:start}
+.fgrid .f{margin-top:0!important}
+@media (max-width:560px){.stats{grid-template-columns:1fr 1fr;gap:8px}.stats div{padding:12px 14px}.stats b{font-size:clamp(18px,5.6vw,24px)}}

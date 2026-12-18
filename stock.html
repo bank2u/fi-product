@@ -100,7 +100,7 @@
     </div>
     <div id="pb" role="tabpanel" aria-labelledby="tb">
       <form class="card" id="vf" style="margin-bottom:16px">
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));column-gap:24px">
+        <div class="fgrid">
           <div class="f" style="margin-top:0"><label for="eps">กำไรต่อหุ้น (EPS) <output id="epsv"></output></label>
             <input type="range" id="eps" min="0.5" max="10" step="0.1" value="2" data-unit=" บาท"></div>
           <div class="f" style="margin-top:0"><label for="pe">P/E ที่จ่าย <output id="pev"></output></label>
@@ -114,7 +114,7 @@
     </div>
     <div id="pi" role="tabpanel" aria-labelledby="ti" hidden>
       <form class="card" id="ipo" style="margin-bottom:16px">
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));column-gap:24px">
+        <div class="fgrid">
           <div class="f" style="margin-top:0"><label for="pre">มูลค่าบริษัทก่อน IPO <output id="prev"></output></label>
             <input type="range" id="pre" min="500" max="20000" step="100" value="4000" data-d="0" data-unit=" ล้านบาท"></div>
           <div class="f" style="margin-top:0"><label for="raise">เงินที่ต้องการระดมทุน <output id="raisev"></output></label>
