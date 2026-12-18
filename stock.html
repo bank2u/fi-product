@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stocks and dividends</title>
+<meta name="claude:search" content="A Thai interactive explainer of stocks: total return from dividends and price, and how volatility and holding period shape the range of outcomes in a fan chart. The issuer view shows an IPO raising money and diluting the founders' stake.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="top" id="top" aria-label="ห้องสมุด"></nav>
+<nav class="secnav" id="secnav" aria-label="ในหน้านี้">
+  <a href="#overview">ภาพรวม</a><a href="#lab">ทดลอง</a><a href="#why">ทำไมถึงมี</a><a href="#views">สองฝั่ง</a><a href="#thai">ในไทย</a><a href="#check">ทบทวน</a>
+</nav>
+
+<header class="band" id="overview">
+  <div class="wrap">
+    <h1>หุ้นและปันผล</h1>
+    <p class="lead">หุ้นคือการเป็นเจ้าของบริษัทบางส่วน ผลตอบแทนมาจาก <b>ปันผลกับราคาที่เปลี่ยน</b> ซึ่งไม่มีใครรับประกัน</p>
+    <div class="chips"><span>ระดับ <b>1 · พื้นฐาน</b></span><span>ควรรู้ก่อน <b>ดอกเบี้ย</b></span><span>อ่านประมาณ <b>8 นาที</b></span></div>
+    <h2 class="hsub">ผลตอบแทนรวมมาจาก 2 ทาง</h2>
+    <div class="ways" style="margin-top:10px">
+      <div class="way"><small>Dividend yield</small><b>ปันผล</b><span>ส่วนแบ่งกำไรที่บริษัทจ่ายเป็นเงินสด ไม่แน่นอนเพราะขึ้นกับกำไรและนโยบาย</span></div>
+      <div class="way par"><small>Capital gain</small><b>ราคาเปลี่ยน</b><span>ราคาขึ้นลงตามความคาดหวังต่อกำไรในอนาคต ผันผวนมากในระยะสั้น</span></div>
+      <div class="way loss"><small>สิ่งที่ต้องยอมรับ</small><b>ความผันผวน</b><span>ผลตอบแทนเฉลี่ยสูงกว่าเงินฝาก เป็นค่าตอบแทนของการรับความไม่แน่นอนนี้</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band panel lab" id="lab">
+  <div class="wrap">
+    <h2>ห้องทดลอง</h2>
+    <p class="kicker">ปรับผลตอบแทน ความผันผวน และระยะเวลาถือ แล้วดูช่วงของผลลัพธ์ที่เป็นไปได้</p>
+    <div class="hero">
+      <div class="stage">
+        <div id="verdict" aria-live="polite"></div>
+        <svg id="chart" role="img" aria-label="กราฟช่วงของมูลค่าพอร์ตหุ้นตามเวลา เทียบกับเงินฝาก"></svg>
+      </div>
+      <div class="extra">
+        <div class="legend"><span><i></i>ค่ากลาง</span><span><i style="border-top:8px solid var(--slatebg)"></i>ช่วง 50% กลาง และช่วง 90%</span><span><i class="g"></i>เงินฝาก</span></div>
+        <div class="kv" id="kv"></div>
+        <p class="note" style="margin:12px 0 0">สมมติราคาเป็น lognormal และนำปันผลไปลงทุนต่อ ใช้เพื่อการเรียนรู้</p>
+      </div>
+      <form class="ctl" id="ctl">
+        <div class="hd"><h3>หุ้น</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
+        <div class="grid2">
+          <div class="f"><label for="mu">ผลตอบแทนรวมที่คาดหวังต่อปี <output id="muv"></output></label>
+            <input type="range" id="mu" min="0" max="15" step="0.5" value="8" data-unit="%">
+            <small>รวมปันผลแล้ว</small></div>
+          <div class="f"><label for="s">ความผันผวนต่อปี <output id="sv"></output></label>
+            <input type="range" id="s" min="5" max="60" step="1" value="20" data-unit="%">
+            <small>ดัชนีกว้างประมาณ 15–20% หุ้นรายตัว 25–50%</small></div>
+          <div class="f"><label for="y">ระยะเวลาถือ <output id="yv"></output></label>
+            <input type="range" id="y" min="1" max="30" step="1" value="10" data-unit=" ปี"></div>
+          <div class="f"><label for="dep">ดอกเบี้ยเงินฝากเปรียบเทียบ <output id="depv"></output></label>
+            <input type="range" id="dep" min="0" max="5" step="0.25" value="1.5" data-unit="%"></div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="why">
+  <div class="wrap">
+    <h2>ตลาดหุ้นจับคู่คนมีเงินกับบริษัทที่ต้องการทุน</h2>
+    <div class="cols">
+      <div>
+        <h3>ผู้ลงทุน: อยากให้เงินโตเกินเงินเฟ้อ</h3>
+        <p>เงินฝากรักษามูลค่าได้ไม่ดีในระยะยาว การเป็นเจ้าของธุรกิจได้ส่วนแบ่งการเติบโตของเศรษฐกิจ แลกกับการที่มูลค่าขึ้นลงทุกวัน</p>
+      </div>
+      <div>
+        <h3>บริษัท: อยากได้ทุนโดยไม่ต้องกู้</h3>
+        <p>เงินจากการขายหุ้นไม่ต้องจ่ายคืนและไม่มีดอกเบี้ย แต่เจ้าของเดิมต้องแบ่งความเป็นเจ้าของและกำไรในอนาคตให้ผู้ถือหุ้นใหม่</p>
+      </div>
+    </div>
+    <h3 style="margin-top:14px">ราคาหุ้นตั้งจากกำไรในอนาคต</h3>
+    <div class="eq">
+      <div><b>ราคาหุ้น</b><small>PV ของปันผลและกำไรทั้งหมดในอนาคต</small></div>
+      <i aria-label="เท่ากับ">=</i>
+      <div><b>กำไรต่อหุ้น (EPS)</b><small>กำไรสุทธิหารจำนวนหุ้น</small></div>
+      <i aria-label="คูณ">×</i>
+      <div><b>P/E</b><small>ตลาดยอมจ่ายกี่เท่าของกำไร ขึ้นกับการเติบโตและความเสี่ยง</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="band panel" id="views">
+  <div class="wrap">
+    <h2>มองจากสองฝั่งของโต๊ะ</h2>
+    <div class="tabs seg" role="tablist">
+      <button role="tab" id="tb" aria-selected="true" aria-controls="pb">ผู้ลงทุน: ราคาที่จ่าย</button>
+      <button role="tab" id="ti" aria-selected="false" aria-controls="pi" tabindex="-1">บริษัท: IPO</button>
+    </div>
+    <div id="pb" role="tabpanel" aria-labelledby="tb">
+      <form class="card" id="vf" style="margin-bottom:16px">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));column-gap:24px">
+          <div class="f" style="margin-top:0"><label for="eps">กำไรต่อหุ้น (EPS) <output id="epsv"></output></label>
+            <input type="range" id="eps" min="0.5" max="10" step="0.1" value="2" data-unit=" บาท"></div>
+          <div class="f" style="margin-top:0"><label for="pe">P/E ที่จ่าย <output id="pev"></output></label>
+            <input type="range" id="pe" min="5" max="50" step="1" value="15" data-unit=" เท่า"></div>
+          <div class="f"><label for="po">สัดส่วนจ่ายปันผล <output id="pov"></output></label>
+            <input type="range" id="po" min="0" max="100" step="5" value="50" data-unit="%"></div>
+        </div>
+      </form>
+      <div class="stats" id="vstats"></div>
+      <p>P/E สูงแปลว่าจ่ายแพงต่อกำไร 1 บาท ซึ่งคุ้มก็ต่อเมื่อกำไรโตเร็วจริง Earnings yield (1 ÷ P/E) เทียบกับดอกเบี้ยพันธบัตรได้ ช่วยบอกว่าหุ้นแพงหรือถูกเมื่อเทียบกับทางเลือกอื่น</p>
+    </div>
+    <div id="pi" role="tabpanel" aria-labelledby="ti" hidden>
+      <form class="card" id="ipo" style="margin-bottom:16px">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));column-gap:24px">
+          <div class="f" style="margin-top:0"><label for="pre">มูลค่าบริษัทก่อน IPO <output id="prev"></output></label>
+            <input type="range" id="pre" min="500" max="20000" step="100" value="4000" data-d="0" data-unit=" ล้านบาท"></div>
+          <div class="f" style="margin-top:0"><label for="raise">เงินที่ต้องการระดมทุน <output id="raisev"></output></label>
+            <input type="range" id="raise" min="100" max="10000" step="100" value="1000" data-d="0" data-unit=" ล้านบาท"></div>
+        </div>
+      </form>
+      <div class="stats" id="istats"></div>
+      <div class="card"><h3>สัดส่วนความเป็นเจ้าของหลัง IPO</h3><div class="rows" id="irows"></div></div>
+      <p style="margin-top:14px">ยิ่งมูลค่าก่อน IPO สูง เจ้าของเดิมยิ่งเสียสัดส่วนน้อยเพื่อระดมเงินเท่าเดิม บริษัทและผู้จัดจำหน่ายจึงอยากตั้งราคาสูง ส่วนผู้ลงทุนอยากได้ราคาต่ำ</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="thai">
+  <div class="wrap">
+    <h2>ในตลาดไทย</h2>
+    <div class="cols">
+      <div>
+        <h3>กลไกที่ควรรู้</h3>
+        <ul class="steps">
+          <li>ซื้อขายบน <b>SET</b> และ <b>mai</b> ผ่านบัญชีบริษัทหลักทรัพย์ ซื้อขั้นต่ำปกติ 100 หุ้น (มีกระดานเศษหุ้น)</li>
+          <li>ราคาขยับในแต่ละวันได้ไม่เกินกรอบ ceiling และ floor ที่ตลาดกำหนด</li>
+          <li>ดัชนี SET50 และ SET100 ใช้เป็น underlying ของ ETF, futures และ options</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ภาษีโดยสรุป</h3>
+        <ul class="steps">
+          <li>บุคคลธรรมดาที่ได้กำไรจากการขายหุ้นในตลาดได้รับยกเว้นภาษี</li>
+          <li>ปันผลถูกหักภาษี ณ ที่จ่าย 10% และอาจขอเครดิตภาษีเงินปันผลได้ในบางกรณี</li>
+        </ul>
+        <p class="note" style="margin-top:12px">ตรวจสอบกฎตลาดและภาษีล่าสุดกับตลาดหลักทรัพย์และกรมสรรพากรก่อนใช้จริง</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band panel" id="check">
+  <div class="wrap">
+    <h2>ทบทวนความเข้าใจ</h2>
+    <div class="quiz">
+      <details><summary>ถือหุ้นนานขึ้นทำให้ความเสี่ยงลดลงจริงไหม</summary>
+        <p>ช่วงของผลตอบแทนต่อปีแคบลง และโอกาสขาดทุนลดลงเมื่อผลตอบแทนคาดหวังเป็นบวก แต่ช่วงของมูลค่าเป็นบาทกว้างขึ้น ลองเลื่อนระยะเวลาถือแล้วดู "โอกาสขาดทุน"</p></details>
+      <details><summary>หุ้นปันผลสูงดีกว่าหุ้นปันผลต่ำเสมอไหม</summary>
+        <p>ไม่เสมอไป ราคาหุ้นมักลดลงเท่ากับปันผลในวันขึ้นเครื่องหมาย XD ผลตอบแทนรวมจึงสำคัญกว่า และปันผลสูงอาจหมายถึงบริษัทมีโอกาสลงทุนต่อน้อย</p></details>
+      <details><summary>P/E 30 เท่า กับดอกเบี้ยพันธบัตร 3% อะไรให้ผลตอบแทนตั้งต้นสูงกว่า</summary>
+        <p>พันธบัตร earnings yield ของหุ้นคือ 1 ÷ 30 ≈ 3.3% ใกล้เคียงกัน แต่หุ้นมีความเสี่ยงสูงกว่า จึงต้องอาศัยการเติบโตของกำไรมาชดเชย</p></details>
+    </div>
+    <h3 style="margin-top:34px">คำศัพท์ในหน้านี้</h3>
+    <dl class="gl">
+      <div><dt>EPS</dt><dd>กำไรสุทธิต่อหุ้น 1 หุ้น</dd></div>
+      <div><dt>P/E</dt><dd>ราคาหุ้นหารกำไรต่อหุ้น บอกว่าจ่ายกี่เท่าของกำไร</dd></div>
+      <div><dt>Dividend yield</dt><dd>ปันผลต่อปีหารราคาหุ้น</dd></div>
+      <div><dt>XD</dt><dd>วันที่ผู้ซื้อหุ้นจะไม่ได้สิทธิรับปันผลรอบนั้นแล้ว</dd></div>
+      <div><dt>Volatility</dt><dd>ค่าเบี่ยงเบนมาตรฐานของผลตอบแทนต่อปี ใช้วัดความผันผวน</dd></div>
+      <div><dt>Dilution</dt><dd>สัดส่วนความเป็นเจ้าของของผู้ถือหุ้นเดิมลดลงเมื่อบริษัทออกหุ้นใหม่</dd></div>
+    </dl>
+    <details class="math"><summary>สูตรที่ใช้</summary>
+<pre>ln(มูลค่าปีที่ t) ~ Normal( ln(W0) + (g − σ²/2)·t ,  σ²·t ),  g = ln(1 + ผลตอบแทนคาดหวัง)
+เปอร์เซ็นไทล์ p ของมูลค่า = W0 · exp((g − σ²/2)·t + z_p·σ·√t)
+โอกาสขาดทุน = N( −(g − σ²/2)·√t / σ )
+ค่าเฉลี่ย = W0 · (1 + ผลตอบแทนคาดหวัง)^t   (สูงกว่าค่ากลางเสมอเมื่อมีความผันผวน)
+IPO: สัดส่วนผู้ถือหุ้นใหม่ = เงินระดมทุน / (มูลค่าก่อน IPO + เงินระดมทุน)</pre>
+    </details>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="pn" id="pn"></div>
+    <p class="note" style="margin-top:24px">ต้นแบบเพื่อการเรียนรู้ส่วนตัว ไม่ใช่คำแนะนำการลงทุน</p>
+  </div>
+</footer>
+
+<script src="assets/lib.js"></script>
+<script>
+{
+const {$,fmt,pct,chart,rows,stats,N}=Lib;
+let P=null;
+const Z={5:-1.6448536,25:-0.6744898,50:0,75:0.6744898,95:1.6448536};
+/* lognormal wealth quantile, start value 100 */
+function q(p,t,z){const g=Math.log(1+p.mu/100),s=p.s/100;return 100*Math.exp((g-s*s/2)*t+z*s*Math.sqrt(t));}
+function ploss(p,t){const g=Math.log(1+p.mu/100),s=p.s/100;return N(-(g-s*s/2)*Math.sqrt(t)/s);}
+
+function draw(){
+  if(!P)return;const p=P,ts=[];for(let t=0;t<=p.y;t+=p.y/60)ts.push(t);
+  const band=(a,b)=>({pts:null,a,b});
+  const top=q(p,p.y,Z[95])*1.05, dep=ts.map(t=>[t,100*Math.pow(1+p.dep/100,t)]);
+  const svg=$('chart');
+  // draw bands as polygons on top of the line chart
+  chart(svg,{x:[0,p.y],y:[0,Math.max(top,dep[dep.length-1][1]*1.1)],xfmt:v=>'ปี '+fmt(v,0),
+    series:[{pts:dep,color:'var(--path)',w:2.5},{pts:ts.map(t=>[t,q(p,t,0)]),color:'var(--ink)',w:2.5}],dots:[{x:p.y,y:q(p,p.y,0)}]});
+  const W=svg.clientWidth||600,H=svg.clientHeight||300,L=46,R=10,T=10,B=26,y1=Math.max(top,dep[dep.length-1][1]*1.1);
+  const X=t=>L+(W-L-R)*t/p.y,Y=v=>T+(H-T-B)*(1-v/y1);
+  const poly=(lo,hi,op)=>`<path d="${ts.map((t,i)=>(i?'L':'M')+X(t)+' '+Y(q(p,t,hi))).join('')}${[...ts].reverse().map(t=>'L'+X(t)+' '+Y(q(p,t,lo))).join('')}Z" fill="var(--slate)" opacity="${op}"/>`;
+  svg.insertAdjacentHTML('afterbegin',poly(Z[5],Z[95],.12)+poly(Z[25],Z[75],.18));
+  const pl=ploss(p,p.y), mean=100*Math.pow(1+p.mu/100,p.y);
+  $('verdict').innerHTML=`<div class="vd"><span class="pill ${pl>.2?'loss':''}">ถือ ${p.y} ปี</span><span class="amt">100 → ${fmt(q(p,p.y,0),0)}</span></div>
+    <p class="vdp">ค่ากลางของเงิน 100 บาทคือ ${fmt(q(p,p.y,0),0)} แต่ 1 ใน 20 กรณีอาจเหลือแค่ ${fmt(q(p,p.y,Z[5]),0)} หรือสูงถึง ${fmt(q(p,p.y,Z[95]),0)} โอกาสขาดทุนเงินต้น <b>${pct(pl,1)}</b></p>`;
+  stats($('kv'),[['โอกาสขาดทุนเงินต้น',pct(pl,1),'hot'],['โอกาสแพ้เงินฝาก',pct(N(-(Math.log(1+p.mu/100)-p.s*p.s/2e4-Math.log(1+p.dep/100))*Math.sqrt(p.y)/(p.s/100)),1)],
+    ['ค่าเฉลี่ย (สูงกว่าค่ากลาง)',fmt(mean,0)],['ผลตอบแทนต่อปีค่ากลาง',pct(Math.exp(Math.log(1+p.mu/100)-p.s*p.s/2e4)-1,2)]]);
+}
+function value(v){const price=v.eps*v.pe,div=v.eps*v.po/100;
+  stats($('vstats'),[['ราคาหุ้น',fmt(price,2)+' บาท'],['ปันผลต่อหุ้น',fmt(div,2)+' บาท'],['Dividend yield',pct(div/price,2)],['Earnings yield (1/PE)',pct(1/v.pe,2)]]);}
+function ipo(v){const post=v.pre+v.raise,newS=v.raise/post;
+  stats($('istats'),[['มูลค่าหลัง IPO',fmt(post,0)+' ล้านบาท'],['ผู้ถือหุ้นใหม่ได้',pct(newS,1)],['เจ้าของเดิมเหลือ',pct(1-newS,1),'hot']]);
+  rows($('irows'),[{l:'เจ้าของเดิม',v:1-newS,t:pct(1-newS,0),cls:'ink'},{l:'ผู้ถือหุ้นใหม่',v:newS,t:pct(newS,0)}],1);}
+const F=Lib.form('ctl',p=>{P=p;draw();});
+const V=Lib.form('vf',value), I=Lib.form('ipo',ipo);
+Lib.chrome('stock');
+const ro=new ResizeObserver(()=>draw());ro.observe($('chart'));
+F.now();V.now();I.now();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

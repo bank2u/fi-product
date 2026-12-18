@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bonds and debentures</title>
+<meta name="claude:search" content="A Thai interactive explainer of government bonds and corporate debentures: move coupon, years and market yield to see the price-yield curve, duration and convexity. The issuer view shows how a credit rating changes the coupon a company must pay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="top" id="top" aria-label="ห้องสมุด"></nav>
+<nav class="secnav" id="secnav" aria-label="ในหน้านี้">
+  <a href="#overview">ภาพรวม</a><a href="#lab">ทดลอง</a><a href="#why">ทำไมถึงมี</a><a href="#views">สองฝั่ง</a><a href="#thai">ในไทย</a><a href="#check">ทบทวน</a>
+</nav>
+
+<header class="band" id="overview">
+  <div class="wrap">
+    <h1>พันธบัตรและหุ้นกู้</h1>
+    <p class="lead">การให้รัฐบาลหรือบริษัทกู้เงิน แลกกับดอกเบี้ยงวดละเท่ากันและเงินต้นคืนตอนครบกำหนด <b>ราคาจะลดลงเมื่อดอกเบี้ยตลาดขึ้น</b></p>
+    <div class="chips"><span>ระดับ <b>1 · พื้นฐาน</b></span><span>ควรรู้ก่อน <b>ดอกเบี้ยและมูลค่าเงินตามเวลา</b></span><span>อ่านประมาณ <b>10 นาที</b></span></div>
+    <h2 class="hsub">ความเสี่ยงหลัก 3 อย่าง</h2>
+    <div class="ways" style="margin-top:10px">
+      <div class="way"><small>Interest rate risk</small><b>ดอกเบี้ยตลาดเปลี่ยน</b><span>ถ้าต้องขายก่อนครบกำหนด ราคาอาจต่ำกว่าที่ซื้อ ยิ่งอายุยาวยิ่งแกว่งมาก</span></div>
+      <div class="way loss"><small>Credit risk</small><b>ผู้ออกผิดนัด</b><span>หุ้นกู้บริษัทให้ดอกเบี้ยสูงกว่ารัฐบาลเพราะมีโอกาสไม่ได้เงินคืน</span></div>
+      <div class="way par"><small>Liquidity risk</small><b>ขายไม่ได้ราคา</b><span>หุ้นกู้หลายรุ่นแทบไม่มีคนซื้อขายในตลาดรอง</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band panel lab" id="lab">
+  <div class="wrap">
+    <h2>ห้องทดลอง</h2>
+    <p class="kicker">เลื่อน yield ของตลาด แล้วดูว่าราคาพันธบัตรเปลี่ยนอย่างไร</p>
+    <div class="hero">
+      <div class="stage">
+        <div id="verdict" aria-live="polite"></div>
+        <svg id="chart" role="img" aria-label="กราฟราคาพันธบัตรเทียบกับ yield"></svg>
+      </div>
+      <div class="extra">
+        <div class="legend"><span><i></i>ราคาจริงตาม yield</span><span><i class="a" style="border-top-style:dashed"></i>ประมาณด้วย duration (เส้นตรง)</span><span><i class="g"></i>yield = coupon (ราคา 100)</span></div>
+        <div class="kv" id="kv"></div>
+        <h3 style="margin:18px 0 4px;font-size:17px">กระแสเงินสดที่จะได้รับ (ต่อหน้าตั๋ว 100)</h3>
+        <div class="rows" id="cf"></div>
+      </div>
+      <form class="ctl" id="ctl">
+        <div class="hd"><h3>พันธบัตร</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
+        <div class="grid2">
+          <div class="f"><label for="c">Coupon ต่อปี <output id="cv"></output></label>
+            <input type="range" id="c" min="0" max="10" step="0.25" value="4" data-unit="%"></div>
+          <div class="f"><label for="n">อายุคงเหลือ <output id="nv"></output></label>
+            <input type="range" id="n" min="1" max="30" step="1" value="10" data-unit=" ปี"></div>
+        </div>
+        <div class="f"><label id="fl">จ่าย coupon</label>
+          <select id="f" hidden><option value="1">1</option><option value="2">2</option></select>
+          <div class="seg" data-for="f" role="group" aria-labelledby="fl"><button type="button" data-v="1">ปีละครั้ง</button><button type="button" data-v="2">ปีละ 2 ครั้ง</button></div></div>
+        <h3>ตลาด</h3>
+        <div class="f"><label for="y">Yield ของตลาด <output id="yv"></output></label>
+          <input type="range" id="y" min="0.5" max="12" step="0.05" value="5" data-d="2" data-unit="%">
+          <small>ผลตอบแทนที่ตลาดต้องการสำหรับพันธบัตรแบบนี้วันนี้</small></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="why">
+  <div class="wrap">
+    <h2>เครื่องมือกู้เงินจากคนจำนวนมาก</h2>
+    <div class="cols">
+      <div>
+        <h3>ผู้ลงทุน: อยากได้รายได้ที่คาดการณ์ได้</h3>
+        <p>รู้ล่วงหน้าว่าจะได้ดอกเบี้ยเท่าไหร่ เมื่อไหร่ และได้เงินต้นคืนวันไหน เหมาะกับกองทุนบำนาญ ประกันชีวิต และคนที่ต้องการกระแสเงินสดสม่ำเสมอ</p>
+      </div>
+      <div>
+        <h3>ผู้ออก: กู้ก้อนใหญ่ ระยะยาว</h3>
+        <p>รัฐบาลและบริษัทใหญ่กู้ตรงจากผู้ลงทุนได้ถูกกว่าหรือยาวกว่าการกู้ธนาคาร และล็อกดอกเบี้ยคงที่ได้หลายปี</p>
+      </div>
+    </div>
+    <h3 style="margin-top:14px">ราคาคือผลรวมของ PV</h3>
+    <div class="eq">
+      <div><b>ราคาพันธบัตร</b><small>สิ่งที่จ่ายวันนี้</small></div>
+      <i aria-label="เท่ากับ">=</i>
+      <div><b>PV ของ coupon ทุกงวด</b><small>discount ด้วย yield ของตลาด</small></div>
+      <i aria-label="บวก">+</i>
+      <div><b>PV ของเงินต้น</b><small>100 ที่ได้คืนตอนครบกำหนด</small></div>
+    </div>
+    <p class="note">พันธบัตรคือขาคงที่ของ interest rate swap และเป็นแกนของ principal protected note กับ autocallable</p>
+  </div>
+</section>
+
+<section class="band panel" id="views">
+  <div class="wrap">
+    <h2>มองจากสองฝั่งของโต๊ะ</h2>
+    <div class="tabs seg" role="tablist">
+      <button role="tab" id="tb" aria-selected="true" aria-controls="pb">ผู้ลงทุน: ถือจนครบหรือขายก่อน</button>
+      <button role="tab" id="ti" aria-selected="false" aria-controls="pi" tabindex="-1">ผู้ออก: ต้นทุนตาม rating</button>
+    </div>
+    <div id="pb" role="tabpanel" aria-labelledby="tb">
+      <p>ซื้อพันธบัตรจากห้องทดลองที่ yield ปัจจุบัน แล้วผ่านไป 1 ปี ดอกเบี้ยตลาดเปลี่ยน ผลตอบแทนปีแรกถ้าขายทิ้งจะเป็นเท่าไหร่</p>
+      <div class="card"><h3>ผลตอบแทน 1 ปี ตามการเปลี่ยนของ yield</h3><div class="rows" id="hrows"></div></div>
+      <p class="callout" style="background:var(--slatebg)">ถ้าถือจนครบกำหนดและผู้ออกไม่ผิดนัด ผลตอบแทนต่อปีจะใกล้กับ yield ตอนซื้อ ไม่ว่าราคาระหว่างทางจะขึ้นลงอย่างไร</p>
+    </div>
+    <div id="pi" role="tabpanel" aria-labelledby="ti" hidden>
+      <p>บริษัทจะออกหุ้นกู้ 1,000 ล้านบาท อายุเท่ากับในห้องทดลอง ต้นทุนดอกเบี้ยขึ้นกับ credit rating เพราะผู้ลงทุนต้องการ credit spread ชดเชยความเสี่ยงผิดนัด</p>
+      <div class="card"><h3>ดอกเบี้ยที่ต้องจ่ายต่อปี (ตัวอย่าง spread ประกอบการเรียน)</h3><div class="rows" id="rrows"></div></div>
+      <p class="note" style="margin-top:12px">Spread ในตัวอย่างนี้ตั้งขึ้นเพื่อการเรียนรู้ ของจริงเปลี่ยนตามภาวะตลาด ดูค่าอ้างอิงจาก ThaiBMA</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="thai">
+  <div class="wrap">
+    <h2>ในตลาดไทย</h2>
+    <div class="cols">
+      <div>
+        <h3>หน้าตาที่พบบ่อย</h3>
+        <ul class="steps">
+          <li><b>พันธบัตรรัฐบาลและพันธบัตรออมทรัพย์</b> ขายผ่านธนาคาร บางรุ่นเปิดขายรายย่อยผ่านแอป</li>
+          <li><b>หุ้นกู้บริษัท</b> ขายผ่านธนาคารและบริษัทหลักทรัพย์ อายุ 2–10 ปี จ่ายดอกเบี้ยทุก 3 หรือ 6 เดือน</li>
+          <li><b>ThaiBMA</b> สมาคมตลาดตราสารหนี้ไทย เผยแพร่ราคาและ yield curve อ้างอิง</li>
+        </ul>
+      </div>
+      <div>
+        <h3>สิ่งที่ต้องรู้</h3>
+        <ul class="steps">
+          <li class="warn">หุ้นกู้ต่ำกว่า investment grade (ต่ำกว่า BBB−) หรือไม่มี rating มีความเสี่ยงสูง และมักจำกัดผู้ซื้อ</li>
+          <li class="warn">หุ้นกู้ไม่ได้รับความคุ้มครองแบบเงินฝาก</li>
+          <li>ดอกเบี้ยพันธบัตรและหุ้นกู้ของบุคคลธรรมดาโดยทั่วไปถูกหักภาษี ณ ที่จ่าย 15%</li>
+        </ul>
+        <p class="note" style="margin-top:12px">ตรวจสอบเกณฑ์ผู้ลงทุนและภาษีล่าสุดกับ ก.ล.ต. และกรมสรรพากรก่อนใช้จริง</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band panel" id="check">
+  <div class="wrap">
+    <h2>ทบทวนความเข้าใจ</h2>
+    <div class="quiz">
+      <details><summary>พันธบัตร coupon 4% แต่ตลาดต้องการ yield 5% ราคาจะสูงหรือต่ำกว่า 100</summary>
+        <p>ต่ำกว่า 100 ผู้ซื้อต้องได้ส่วนลดเพื่อชดเชย coupon ที่น้อยกว่าตลาด ส่วนลดนี้ค่อยๆ หายไปจนราคาเป็น 100 ตอนครบกำหนด</p></details>
+      <details><summary>Modified duration 8 หมายความว่าอะไร</summary>
+        <p>ถ้า yield ขึ้น 1% ราคาจะลดประมาณ 8% ยิ่งอายุยาวและ coupon ต่ำ duration ยิ่งสูง</p></details>
+      <details><summary>ทำไมเส้นราคาจริงอยู่สูงกว่าเส้นประมาณด้วย duration เสมอ</summary>
+        <p>เพราะ convexity ราคาลดช้าลงเมื่อ yield ขึ้น และขึ้นเร็วขึ้นเมื่อ yield ลง ซึ่งเป็นประโยชน์กับผู้ถือ</p></details>
+    </div>
+    <h3 style="margin-top:34px">คำศัพท์ในหน้านี้</h3>
+    <dl class="gl">
+      <div><dt>Coupon</dt><dd>ดอกเบี้ยที่ระบุไว้บนตราสาร คิดจากหน้าตั๋ว</dd></div>
+      <div><dt>Yield to maturity</dt><dd>ผลตอบแทนต่อปีถ้าซื้อวันนี้และถือจนครบกำหนด</dd></div>
+      <div><dt>Duration</dt><dd>อายุเฉลี่ยถ่วงน้ำหนักของกระแสเงินสด และความไวของราคาต่อ yield</dd></div>
+      <div><dt>Convexity</dt><dd>ความโค้งของเส้นราคาและ yield</dd></div>
+      <div><dt>Credit spread</dt><dd>yield ส่วนที่เกินพันธบัตรรัฐบาลอายุเท่ากัน</dd></div>
+      <div><dt>Investment grade</dt><dd>rating ตั้งแต่ BBB− ขึ้นไป</dd></div>
+    </dl>
+    <details class="math"><summary>สูตรที่ใช้</summary>
+<pre>f = งวดต่อปี, y = yield ต่อปี, c = coupon ต่อปี, n = ปี
+ราคา = Σ (100·c/f) / (1 + y/f)^k  +  100 / (1 + y/f)^(n·f),   k = 1..n·f
+Macaulay duration = Σ t_k · PV_k / ราคา    (t_k เป็นปี)
+Modified duration = Macaulay / (1 + y/f)
+ราคาประมาณ ≈ ราคา · (1 − ModD·Δy)
+Convexity = Σ PV_k · t_k·(t_k + 1/f) / (ราคา · (1 + y/f)²)
+ผลตอบแทน 1 ปี = (ราคาปีหน้าที่ yield ใหม่ + coupon ที่ได้) / ราคาวันนี้ − 1</pre>
+    </details>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="pn" id="pn"></div>
+    <p class="note" style="margin-top:24px">ต้นแบบเพื่อการเรียนรู้ส่วนตัว ไม่ใช่คำแนะนำการลงทุน</p>
+  </div>
+</footer>
+
+<script src="assets/lib.js"></script>
+<script>
+{
+const {$,fmt,pct,sgn,chart,rows,stats}=Lib;
+let P=null;
+/* price, durations, convexity of a plain bond; c,y in decimals, n years, f payments per year */
+function bond(c,y,n,f){
+  const m=Math.round(n*f),cp=100*c/f,yf=y/f;let price=0,dur=0,cx=0;const cfs=[];
+  for(let k=1;k<=m;k++){const cf=cp+(k===m?100:0),pv=cf/Math.pow(1+yf,k),t=k/f;price+=pv;dur+=t*pv;cx+=pv*t*(t+1/f);cfs.push({t,cf,pv});}
+  dur/=price;return{price,mac:dur,mod:dur/(1+yf),conv:cx/(price*Math.pow(1+yf,2)),cfs};
+}
+const RATINGS=[['รัฐบาล',0],['AAA',0.4],['AA',0.7],['A',1.2],['BBB',2.2],['ต่ำกว่า BBB−',4.5]];
+
+function draw(){
+  if(!P)return;const p=P,c=p.c/100,y=p.y/100,b=bond(c,y,p.n,p.f);
+  const ys=[];for(let v=0.5;v<=12.001;v+=0.1)ys.push(v);
+  const curve=ys.map(v=>[v,bond(c,v/100,p.n,p.f).price]), lin=ys.map(v=>[v,b.price*(1-b.mod*(v-p.y)/100)]);
+  const hi=Math.max(...curve.map(a=>a[1]))*1.03, lo=Math.min(...curve.map(a=>a[1]))*.95;
+  chart($('chart'),{x:[0.5,12],y:[Math.max(0,lo),hi],xfmt:v=>fmt(v,0)+'%',
+    vl:[{x:p.c,color:'var(--mute)',label:'yield = coupon'}],hl:[{y:100,color:'var(--path)'}],
+    series:[{pts:lin,color:'var(--slate)',w:2,dash:'6 4'},{pts:curve,color:'var(--ink)',w:2.5}],dots:[{x:p.y,y:b.price}]});
+  const prem=b.price>=100;
+  $('verdict').innerHTML=`<div class="vd"><span class="pill ${prem?'':'loss'}">${prem?'ราคาสูงกว่าหน้าตั๋ว (premium)':'ราคาต่ำกว่าหน้าตั๋ว (discount)'}</span><span class="amt">ราคา ${fmt(b.price,2)}</span></div>
+    <p class="vdp">coupon ${p.c}% แต่ตลาดต้องการ ${fmt(p.y,2)}% ${prem?'ผู้ซื้อจึงยอมจ่ายเกิน 100':'ผู้ซื้อจึงต้องได้ส่วนลด'} ถ้า yield ขึ้นอีก 1% ราคาจะลดประมาณ <b>${fmt(b.mod,2)}%</b></p>`;
+  const up=bond(c,y+.01,p.n,p.f).price;
+  stats($('kv'),[['Macaulay duration',fmt(b.mac,2)+' ปี'],['Modified duration',fmt(b.mod,2)],['Convexity',fmt(b.conv,1)],['ถ้า yield +1%',sgn((up/b.price-1)*100,2)+'%','hot']]);
+  const show=b.cfs.length>8?[...b.cfs.slice(0,3),...b.cfs.slice(-3)]:b.cfs, mx=Math.max(...b.cfs.map(x=>x.cf));
+  rows($('cf'),show.map((x,i)=>({l:`ปีที่ ${fmt(x.t,1)} · PV ${fmt(x.pv,2)}`,v:x.cf,t:fmt(x.cf,2),cls:x.t===p.n?'ink':'',sep:b.cfs.length>8&&i===3})),mx);
+  // investor: one-year horizon return for yield shocks
+  const h=[-2,-1,-0.5,0,0.5,1,2].map(d=>{const yn=Math.max(0.0001,y+d/100),pn=p.n>1?bond(c,yn,p.n-1,p.f).price:100;
+    const r=(pn+100*c)/b.price-1;return{l:`yield ${d>0?'+':''}${d}%`,v:Math.abs(r),t:sgn(r*100,1)+'%',cls:r<0?'bad':''};});
+  rows($('hrows'),h,Math.max(...h.map(a=>a.v),.01));
+  rows($('rrows'),RATINGS.map(([r,s])=>({l:`${r} · ${fmt(p.y+s,2)}%`,v:(p.y+s)/100*1000,t:fmt((p.y+s)/100*1000,0)+' ล.',cls:s>3?'bad':s?'':'ink'})),(p.y+4.5)/100*1000);
+}
+const F=Lib.form('ctl',p=>{P=p;draw();});
+Lib.chrome('bond');
+const ro=new ResizeObserver(()=>draw());ro.observe($('chart'));
+F.now();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

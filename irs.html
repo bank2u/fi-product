@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interest Rate Swap</title>
+<meta name="claude:search" content="A Thai interactive explainer of THB interest rate swaps on THOR: a company with a floating-rate loan swaps to fixed. Build a yield curve, price the par swap rate from discount factors, see yearly net settlements when rates move, mark-to-market and DV01, and how the bank earns its margin and manages credit exposure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="top" id="top" aria-label="ห้องสมุด"></nav>
+<nav class="secnav" id="secnav" aria-label="ในหน้านี้">
+  <a href="#overview">ภาพรวม</a><a href="#lab">ทดลอง</a><a href="#why">ทำไมถึงมี</a><a href="#views">สองฝั่ง</a><a href="#thai">ในไทย</a><a href="#check">ทบทวน</a>
+</nav>
+
+<header class="band" id="overview">
+  <div class="wrap">
+    <h1>Interest Rate Swap (IRS)</h1>
+    <p class="lead">บริษัทกู้เงินดอกเบี้ยลอยตัว ทำสัญญากับธนาคารว่า <b>บริษัทจ่ายดอกเบี้ยคงที่ ธนาคารจ่ายดอกเบี้ยลอยตัว</b> บนเงินต้นสมมติ ผลคือต้นทุนกู้กลายเป็นคงที่ โดยไม่ต้องรีไฟแนนซ์</p>
+    <div class="chips"><span>ระดับ <b>4 · ธนาคารและ wealth</b></span><span>ควรรู้ก่อน <b>Swap, พันธบัตร</b></span><span>อ่านประมาณ <b>14 นาที</b></span></div>
+    <h2 class="hsub">3 ตัวเลขที่ต้องเข้าใจ</h2>
+    <div class="ways" style="margin-top:10px">
+      <div class="way"><small>Par swap rate</small><b>อัตราคงที่ที่ทำให้ swap มีค่าศูนย์วันแรก</b><span>คำนวณจาก yield curve ไม่ใช่ตัวเลขที่ธนาคารตั้งเอง</span></div>
+      <div class="way par"><small>Mark-to-market</small><b>มูลค่าเปลี่ยนเมื่อดอกเบี้ยเปลี่ยน</b><span>ฝั่งจ่ายคงที่ได้กำไรเมื่อดอกเบี้ยขึ้น</span></div>
+      <div class="way loss"><small>DV01</small><b>ดอกเบี้ยขยับ 0.01% มูลค่าเปลี่ยนเท่าไหร่</b><span>วัดขนาดความเสี่ยงของ swap</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band panel lab" id="lab">
+  <div class="wrap">
+    <h2>ห้องทดลอง: เปลี่ยนเงินกู้ลอยตัวเป็นคงที่</h2>
+    <p class="kicker">ตั้ง yield curve แล้วดูว่าล็อกได้ที่เท่าไหร่ และจะเกิดอะไรถ้าดอกเบี้ยขยับหลังทำสัญญา</p>
+    <div class="hero">
+      <div class="stage">
+        <div id="verdict" aria-live="polite"></div>
+        <svg id="chart" role="img" aria-label="กราฟอัตราดอกเบี้ยรายปี: ลอยตัวที่คาดการณ์ ลอยตัวที่เกิดจริงตามสถานการณ์ และอัตราคงที่ที่จ่าย"></svg>
+      </div>
+      <div class="extra">
+        <div class="legend"><span><i></i>อัตราคงที่ที่บริษัทจ่าย</span><span><i class="a" style="border-top-style:dashed"></i>ลอยตัวที่ตลาดคาดวันนี้ (forward)</span><span><i class="g"></i>ลอยตัวถ้าดอกเบี้ยขยับ</span></div>
+        <div class="kv" id="kv"></div>
+        <h3 style="margin:18px 0 4px;font-size:17px">เงินสุทธิแต่ละปี ล้านบาท (+ บริษัทได้รับ)</h3>
+        <div class="rows" id="net"></div>
+      </div>
+      <form class="ctl" id="ctl">
+        <div class="hd"><h3>Swap</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
+        <div class="grid2">
+          <div class="f"><label for="N">เงินต้นสมมติ <output id="Nv"></output></label>
+            <input type="range" id="N" min="100" max="2000" step="50" value="500" data-unit=" ล้านบาท"></div>
+          <div class="f"><label for="T">อายุ <output id="Tv"></output></label>
+            <input type="range" id="T" min="1" max="10" step="1" value="5" data-unit=" ปี"></div>
+        </div>
+        <h3>Yield curve วันนี้</h3>
+        <div class="grid2">
+          <div class="f"><label for="r0">ดอกเบี้ยระยะสั้น (THOR) <output id="r0v"></output></label>
+            <input type="range" id="r0" min="0" max="5" step="0.05" value="1.5" data-d="2" data-unit="%"></div>
+          <div class="f"><label for="rL">ดอกเบี้ยระยะยาว <output id="rLv"></output></label>
+            <input type="range" id="rL" min="0" max="6" step="0.05" value="2.5" data-d="2" data-unit="%"></div>
+        </div>
+        <h3>ต้นทุนและสถานการณ์</h3>
+        <div class="grid2">
+          <div class="f"><label for="cs">ส่วนต่างเงินกู้ (credit spread) <output id="csv"></output></label>
+            <input type="range" id="cs" min="0" max="400" step="10" value="150" data-unit=" bps"></div>
+          <div class="f"><label for="mg">margin ที่ธนาคารบวกบน swap <output id="mgv"></output></label>
+            <input type="range" id="mg" min="0" max="40" step="1" value="10" data-unit=" bps"></div>
+          <div class="f"><label for="sh">ดอกเบี้ยทั้งเส้นขยับหลังทำสัญญา <output id="shv"></output></label>
+            <input type="range" id="sh" min="-200" max="200" step="25" value="100" data-sign="1" data-unit=" bps"></div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="why">
+  <div class="wrap">
+    <h2>แยก "การหาเงินกู้" ออกจาก "การเลือกชนิดดอกเบี้ย"</h2>
+    <div class="cols">
+      <div>
+        <h3>ปัญหา</h3>
+        <p>ธนาคารให้กู้แบบลอยตัวง่ายกว่าแบบคงที่ระยะยาว แต่บริษัทที่มีรายได้คงที่ เช่น โรงไฟฟ้าหรืออสังหาให้เช่า ต้องการต้นทุนที่คาดการณ์ได้ และ covenant บางข้อกำหนดให้ hedge ดอกเบี้ย</p>
+      </div>
+      <div>
+        <h3>ทางออก</h3>
+        <p>กู้ลอยตัวตามปกติ แล้วทำ IRS แยกต่างหาก ดอกเบี้ยลอยตัวที่ได้จาก swap ไปจ่ายเงินกู้ เหลือภาระจริงเป็นอัตราคงที่บวก credit spread เดิม เปลี่ยนใจภายหลังก็ปิด swap ได้ที่มูลค่าตลาด</p>
+      </div>
+    </div>
+    <div class="eq">
+      <div><b>ต้นทุนรวม</b><small>ต่อปี</small></div>
+      <i aria-label="เท่ากับ">=</i>
+      <div><b>THOR + spread</b><small>จ่ายเงินกู้</small></div>
+      <i aria-label="บวก">+</i>
+      <div><b>อัตราคงที่ − THOR</b><small>สุทธิจาก swap</small></div>
+      <i aria-label="เท่ากับ">=</i>
+      <div><b>อัตราคงที่ + spread</b><small>ล็อกไว้แล้ว</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="band panel" id="views">
+  <div class="wrap">
+    <h2>มองจากสองฝั่งของโต๊ะ</h2>
+    <div class="tabs seg" role="tablist">
+      <button role="tab" id="tb" aria-selected="true" aria-controls="pb">บริษัท: ต้นทุนดอกเบี้ยรวม</button>
+      <button role="tab" id="ti" aria-selected="false" aria-controls="pi" tabindex="-1">ธนาคาร: margin และความเสี่ยง</button>
+    </div>
+    <div id="pb" role="tabpanel" aria-labelledby="tb">
+      <p>ดอกเบี้ยจ่ายรวมทั้งอายุสัญญา (ไม่คิดลด) ภายใต้ 3 สถานการณ์</p>
+      <div class="rows" id="cost"></div>
+      <p class="note">ทำ swap แล้วจ่ายเท่าเดิมทุกสถานการณ์ แลกกับการเสียโอกาสถ้าดอกเบี้ยลง ถ้าอยากเลิกก่อนกำหนดต้องจ่ายหรือรับมูลค่า MTM ณ วันนั้น</p>
+    </div>
+    <div id="pi" role="tabpanel" aria-labelledby="ti" hidden>
+      <div class="stats" id="bstats"></div>
+      <ul class="steps">
+        <li>ธนาคารทำ swap ฝั่งตรงข้ามในตลาดระหว่างธนาคาร (จ่ายลอยตัว รับคงที่ที่ par) เหลือ margin เป็นรายได้</li>
+        <li>ถ้าดอกเบี้ยลง swap ติดลบต่อบริษัท บริษัทจึงติดค้างมูลค่า MTM กับธนาคาร ถ้าบริษัทผิดนัดตอนนั้น ธนาคารเสียหายเท่ามูลค่านั้น</li>
+        <li class="warn">ความเสี่ยงที่ลูกค้าผิดนัดตอน swap ติดลบต่อลูกค้า (CVA) เป็นเหตุผลที่ธนาคารต้องมีวงเงินและ margin ต่างกันตามเครดิต</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="thai">
+  <div class="wrap">
+    <h2>ในตลาดไทย</h2>
+    <div class="cols">
+      <div>
+        <h3>THOR แทน THBFIX</h3>
+        <ul class="steps">
+          <li>THOR (Thai Overnight Repurchase Rate) คืออัตราอ้างอิงหลักของ swap เงินบาท ธปท. เป็นผู้บริหารและประกาศทุกวัน THBFIX หยุดเผยแพร่หลัง 30 มิ.ย. 2566</li>
+          <li>ขาลอยตัวคิดดอกเบี้ย THOR แบบทบต้นรายวันตลอดงวด (compounded in arrears) ทราบยอดเมื่อสิ้นงวด</li>
+          <li>Swap curve เงินบาทใช้เป็นราคาอ้างอิงของหุ้นกู้และสินเชื่อระยะยาว</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทำอย่างไร</h3>
+        <ul class="steps">
+          <li>ทำกับธนาคารพาณิชย์ ภายใต้สัญญา ISDA หรือสัญญามาตรฐานของธนาคาร ต้องมีวงเงิน derivatives</li>
+          <li>บริษัทจดทะเบียนอาจใช้ hedge accounting ตาม TFRS 9 เพื่อลดความผันผวนของกำไรจาก MTM</li>
+        </ul>
+        <p class="note" style="margin-top:12px">ตรวจกับ ธปท. เมื่อ ธ.ค. 2569 รายละเอียด day count, lookback และหลักบัญชี ให้ดูในสัญญาและกับสภาวิชาชีพบัญชี</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band panel" id="check">
+  <div class="wrap">
+    <h2>ทบทวนความเข้าใจ</h2>
+    <div class="quiz">
+      <details><summary>ทำไมวันแรก swap มีมูลค่าเป็นศูนย์ ถ้าใช้ par rate</summary>
+        <p>Par rate ถูกเลือกให้มูลค่าปัจจุบันของขาคงที่เท่ากับขาลอยตัวที่คาดการณ์จาก curve พอดี สองฝั่งไม่ได้เปรียบกัน ยกเว้น margin ที่ธนาคารบวก</p></details>
+      <details><summary>จ่ายคงที่ แล้วดอกเบี้ยขึ้น 1% ทั้งเส้น MTM เป็นบวกหรือลบ</summary>
+        <p>บวกต่อฝั่งจ่ายคงที่ เพราะจะได้รับลอยตัวมากขึ้นแต่จ่ายเท่าเดิม ขนาดประมาณ DV01 × 100</p></details>
+      <details><summary>Curve ชัน (ยาวสูงกว่าสั้น) par rate 5 ปีสูงกว่า THOR วันนี้ แปลว่าธนาคารเอาเปรียบไหม</summary>
+        <p>ไม่ใช่ ตลาดคาดว่าดอกเบี้ยลอยตัวจะสูงขึ้นในอนาคต par rate คือค่าเฉลี่ยถ่วงน้ำหนักของ forward rate เหล่านั้น</p></details>
+    </div>
+    <h3 style="margin-top:34px">คำศัพท์ในหน้านี้</h3>
+    <dl class="gl">
+      <div><dt>Notional</dt><dd>เงินต้นสมมติไว้คำนวณดอกเบี้ย ไม่มีการแลกจริง</dd></div>
+      <div><dt>Payer / Receiver</dt><dd>Payer จ่ายคงที่ รับลอยตัว Receiver ตรงกันข้าม</dd></div>
+      <div><dt>Discount factor</dt><dd>มูลค่าวันนี้ของเงิน 1 บาทที่ได้ในอนาคต</dd></div>
+      <div><dt>Annuity (PV01)</dt><dd>ผลรวม discount factor ของงวดจ่าย ใช้แปลงส่วนต่างอัตราเป็นมูลค่า</dd></div>
+    </dl>
+    <details class="math"><summary>สูตรที่ใช้</summary>
+<pre>Zero rate (ต่อเนื่อง): z(t) = r_L + (r_0 − r_L) × (1 − e^(−t/2)) ÷ (t/2)
+DF(t) = e^(−z(t)·t)        จ่ายปีละครั้ง i = 1..T
+Forward ปี i: f_i = DF(i−1) ÷ DF(i) − 1
+Par swap rate K* = (1 − DF(T)) ÷ Σ DF(i)
+บริษัทจ่ายคงที่ K = K* + margin
+เงินสุทธิปี i (บริษัทได้รับ) = N × (f'_i − K)    f' คือ forward หลัง curve ขยับ
+MTM (ฝั่งบริษัท) = N × Σ DF'(i) × (f'_i − K) = N × [(1 − DF'(T)) − K × Σ DF'(i)]
+DV01 = MTM เมื่อ curve ขยับ +1 bp − MTM เดิม
+รายได้ธนาคาร (มูลค่าปัจจุบัน) = N × margin × Σ DF(i)</pre>
+    </details>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="pn" id="pn"></div>
+    <p class="note" style="margin-top:24px">ต้นแบบเพื่อการเรียนรู้ส่วนตัว ไม่ใช่คำแนะนำการลงทุน</p>
+  </div>
+</footer>
+
+<script src="assets/lib.js"></script>
+<script>
+{
+const {$,fmt,pct,sgn,chart,rows,stats}=Lib;
+let P=null;
+const z=(p,t,s=0)=>t<=0?p.r0/100+s:(p.rL/100+(p.r0-p.rL)/100*(1-Math.exp(-t/2))/(t/2)+s);
+const DF=(p,t,s=0)=>Math.exp(-z(p,t,s)*t);
+function curve(p,s=0){const df=[1],f=[];for(let i=1;i<=p.T;i++){df.push(DF(p,i,s));f.push(df[i-1]/df[i]-1);}const ann=df.slice(1).reduce((a,b)=>a+b,0);return{df,f,ann,par:(1-df[p.T])/ann};}
+function swap(p){const c0=curve(p),K=c0.par+p.mg/1e4,s=p.sh/1e4,c1=curve(p,s),c2=curve(p,s+1e-4);
+  const mtm=cv=>p.N*((1-cv.df[p.T])-K*cv.ann);
+  return{c0,c1,K,mtm0:mtm(c0),mtm:mtm(c1),dv01:mtm(c2)-mtm(c1),net:c1.f.map(f=>p.N*(f-K)),bank:p.N*p.mg/1e4*c0.ann};}
+function draw(){
+  if(!P)return;const p=P,w=swap(p),c=p.cs/1e4;
+  const step=a=>a.flatMap((v,i)=>[[i,v*100],[i+1,v*100]]);
+  const all=[...w.c0.f,...w.c1.f,w.K].map(v=>v*100),lo=Math.min(0,...all),hi=Math.max(...all)*1.15+.2;
+  chart($('chart'),{x:[0,p.T],y:[lo,hi],xstep:1,xfmt:v=>'ปี '+fmt(v,0),yfmt:v=>fmt(v,1)+'%',zero:true,
+    series:[{pts:step(w.c0.f),color:'var(--slate)',w:2,dash:'6 4'},{pts:step(w.c1.f),color:'var(--path)',w:2.5},{pts:[[0,w.K*100],[p.T,w.K*100]],color:'var(--ink)',w:2.5}]});
+  $('verdict').innerHTML=`<div class="vd"><span class="pill">ต้นทุนรวมล็อกที่</span><span class="amt">${fmt((w.K+c)*100,2)}% ต่อปี</span></div>
+    <p class="vdp">Par swap rate ${p.T} ปี ${fmt(w.c0.par*100,3)}% บวก margin ${p.mg} bps และ credit spread ${p.cs} bps ถ้าดอกเบี้ยขยับ ${sgn(p.sh,0)} bps หลังทำสัญญา swap มีมูลค่า <b>${sgn(w.mtm,1)} ล้านบาท</b> สำหรับบริษัท</p>`;
+  stats($('kv'),[['Par swap rate',fmt(w.c0.par*100,3)+'%'],['มูลค่าวันแรก (หลัง margin)',sgn(w.mtm0,2)+' ล้าน',w.mtm0<0?'hot':''],['MTM หลังขยับ',sgn(w.mtm,1)+' ล้าน',w.mtm<0?'hot':'good'],['DV01',fmt(w.dv01*1e3,0)+'k บาท']]);
+  const m=Math.max(...w.net.map(Math.abs),1e-9);
+  rows($('net'),w.net.map((v,i)=>({l:'ปี '+(i+1),v:Math.abs(v),t:sgn(v,2),cls:v<0?'bad':''})),m);
+  const tot=sh=>{const cv=curve(p,sh/1e4);return{fl:p.N*cv.f.reduce((a,f)=>a+f+c,0),fx:p.N*p.T*(w.K+c)};};
+  const sc=[-100,0,100].map(s=>({s,...tot(s)})),mx=Math.max(...sc.flatMap(o=>[o.fl,o.fx]));
+  rows($('cost'),sc.flatMap(o=>[{l:`ดอกเบี้ย ${sgn(o.s,0)} bps: ลอยตัว`,v:o.fl,t:fmt(o.fl,1)+' ล้าน',cls:o.fl>o.fx?'bad':''},{l:'ทำ swap',v:o.fx,t:fmt(o.fx,1)+' ล้าน',cls:'ink'}]),mx);
+  stats($('bstats'),[['รายได้ margin (มูลค่าปัจจุบัน)',fmt(w.bank*1e3,0)+'k บาท','good'],['เท่ากับต่อปีประมาณ',fmt(p.N*p.mg/1e4*1e3,0)+'k บาท'],['ธนาคารเสี่ยงเครดิตลูกค้าเมื่อ',w.mtm<0?'ตอนนี้ (MTM ลูกค้าติดลบ)':'ดอกเบี้ยลง',w.mtm<0?'hot':'']]);
+}
+const F=Lib.form('ctl',p=>{P=p;draw();});
+Lib.chrome('irs');
+new ResizeObserver(()=>draw()).observe($('chart'));
+F.now();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time value of money</title>
+<meta name="claude:search" content="A Thai interactive explainer of interest and the time value of money: compound growth, inflation-adjusted value, present value and loan amortisation. Move the rate, years, compounding and monthly saving to watch the growth chart, then switch to the borrower's side to see how a loan payment splits into interest and principal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="top" id="top" aria-label="ห้องสมุด"></nav>
+<nav class="secnav" id="secnav" aria-label="ในหน้านี้">
+  <a href="#overview">ภาพรวม</a><a href="#lab">ทดลอง</a><a href="#why">ทำไมถึงมี</a><a href="#views">สองฝั่ง</a><a href="#thai">ในไทย</a><a href="#check">ทบทวน</a>
+</nav>
+
+<header class="band" id="overview">
+  <div class="wrap">
+    <h1>ดอกเบี้ยและมูลค่าเงินตามเวลา</h1>
+    <p class="lead">เงิน 100 บาทวันนี้มีค่ามากกว่า 100 บาทปีหน้า <b>เพราะวันนี้เอาไปหาดอกเบี้ยได้</b> ทุก product ในห้องสมุดนี้ตั้งราคาจากหลักข้อนี้</p>
+    <div class="chips"><span>ระดับ <b>1 · พื้นฐาน</b></span><span>ควรรู้ก่อน <b>ไม่มี</b></span><span>อ่านประมาณ <b>8 นาที</b></span></div>
+    <h2 class="hsub">3 คำถามที่ต้องตอบได้</h2>
+    <div class="ways" style="margin-top:10px">
+      <div class="way"><small>Future value (FV)</small><b>เงินวันนี้จะโตเป็นเท่าไหร่</b><span>ดอกเบี้ยทบต้นทำให้เงินโตแบบเร่งขึ้น ไม่ใช่เส้นตรง</span></div>
+      <div class="way par"><small>Present value (PV)</small><b>เงินวันหน้ามีค่าเท่าไหร่วันนี้</b><span>ย้อนกลับด้วยการ discount ใช้ตั้งราคาพันธบัตร หุ้น และ option</span></div>
+      <div class="way loss"><small>Real return</small><b>หักเงินเฟ้อแล้วเหลือเท่าไหร่</b><span>ตัวเลขในบัญชีเพิ่ม แต่ซื้อของได้น้อยลงก็ได้</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band panel lab" id="lab">
+  <div class="wrap">
+    <h2>ห้องทดลอง</h2>
+    <p class="kicker">ปรับดอกเบี้ย ระยะเวลา และเงินออมรายเดือน แล้วดูว่าเงินโตอย่างไร</p>
+    <div class="hero">
+      <div class="stage">
+        <div id="verdict" aria-live="polite"></div>
+        <svg id="chart" role="img" aria-label="กราฟมูลค่าเงินตามเวลา เทียบมูลค่าจริงหลังเงินเฟ้อและเงินที่ใส่เข้าไป"></svg>
+      </div>
+      <div class="extra">
+        <div class="legend"><span><i></i>มูลค่าในบัญชี</span><span><i class="a"></i>มูลค่าจริงหลังหักเงินเฟ้อ</span><span><i class="g"></i>เงินที่ใส่เข้าไปเอง</span></div>
+        <div class="kv" id="kv"></div>
+        <p class="note" style="margin:12px 0 0">ไม่รวมภาษีดอกเบี้ย สมมติว่าดอกเบี้ยคงที่ตลอดช่วง</p>
+      </div>
+      <form class="ctl" id="ctl">
+        <div class="hd"><h3>เงินและดอกเบี้ย</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
+        <div class="grid2">
+          <div class="f"><label for="P">เงินก้อนแรก <output id="Pv"></output></label>
+            <input type="range" id="P" min="0" max="1000000" step="10000" value="100000" data-d="0" data-unit=" บาท"></div>
+          <div class="f"><label for="m">ออมเพิ่มทุกเดือน <output id="mv"></output></label>
+            <input type="range" id="m" min="0" max="20000" step="500" value="2000" data-d="0" data-unit=" บาท"></div>
+          <div class="f"><label for="r">ผลตอบแทนต่อปี <output id="rv"></output></label>
+            <input type="range" id="r" min="0" max="15" step="0.25" value="5" data-unit="%"></div>
+          <div class="f"><label for="y">จำนวนปี <output id="yv"></output></label>
+            <input type="range" id="y" min="1" max="40" step="1" value="20" data-unit=" ปี"></div>
+        </div>
+        <div class="f"><label id="cl">ทบต้น</label>
+          <select id="c" hidden><option value="1">1</option><option value="12">12</option><option value="365">365</option></select>
+          <div class="seg" data-for="c" role="group" aria-labelledby="cl"><button type="button" data-v="1">ปีละครั้ง</button><button type="button" data-v="12">รายเดือน</button><button type="button" data-v="365">รายวัน</button></div></div>
+        <h3>เศรษฐกิจ</h3>
+        <div class="f"><label for="inf">เงินเฟ้อต่อปี <output id="infv"></output></label>
+          <input type="range" id="inf" min="0" max="8" step="0.25" value="2" data-unit="%">
+          <small>เป้าหมายเงินเฟ้อของไทยอยู่ในกรอบประมาณ 1–3%</small></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="why">
+  <div class="wrap">
+    <h2>ดอกเบี้ยคือค่าเช่าของเงิน</h2>
+    <div class="cols">
+      <div>
+        <h3>ผู้ให้ยืม: ต้องได้ค่าชดเชย</h3>
+        <p>คนที่ยอมให้คนอื่นใช้เงินของตัวเองก่อน เสียโอกาสใช้เงินนั้นและต้องรับความเสี่ยงที่จะไม่ได้คืน ดอกเบี้ยคือค่าชดเชยทั้งสองอย่าง</p>
+      </div>
+      <div>
+        <h3>ผู้ยืม: ได้ใช้เงินก่อน</h3>
+        <p>บริษัทที่มีโครงการกำไรดี หรือคนที่อยากมีบ้านตอนนี้ ยอมจ่ายดอกเบี้ยเพื่อได้ใช้เงินก่อนที่จะเก็บเองได้ครบ</p>
+      </div>
+    </div>
+    <h3 style="margin-top:14px">สูตรเดียวที่ใช้ตลอดห้องสมุด</h3>
+    <div class="eq">
+      <div><b>มูลค่าวันหน้า</b><small>FV = PV × (1 + r)<sup>n</sup></small></div>
+      <i aria-label="เทียบเท่า">⇄</i>
+      <div><b>มูลค่าวันนี้</b><small>PV = FV ÷ (1 + r)<sup>n</sup></small></div>
+    </div>
+    <p class="note">พันธบัตรคือการรวม PV ของ coupon ทุกงวด ราคา option คือ PV ของ payoff ที่คาดหวัง และ swap คือ PV ของกระแสเงินสดสองขามาหักกัน</p>
+  </div>
+</section>
+
+<section class="band panel" id="views">
+  <div class="wrap">
+    <h2>มองจากสองฝั่งของโต๊ะ</h2>
+    <p class="kicker">ใช้เงินก้อนแรก ดอกเบี้ย และจำนวนปีจากห้องทดลอง</p>
+    <div class="tabs seg" role="tablist">
+      <button role="tab" id="tb" aria-selected="true" aria-controls="pb">ผู้กู้: ผ่อนบ้าน</button>
+      <button role="tab" id="ti" aria-selected="false" aria-controls="pi" tabindex="-1">ธนาคาร: ส่วนต่างดอกเบี้ย</button>
+    </div>
+    <div id="pb" role="tabpanel" aria-labelledby="tb">
+      <div class="stats" id="lstats"></div>
+      <div class="card">
+        <h3>เงินผ่อนแต่ละปี จ่ายดอกเบี้ยกี่ % (กู้เท่ากับเงินก้อนแรก)</h3>
+        <div class="rows" id="lrows"></div>
+        <p class="callout" style="background:var(--slatebg)">ช่วงแรกของการผ่อน เงินส่วนใหญ่เป็นดอกเบี้ย เพราะดอกเบี้ยคิดจากเงินต้นคงเหลือ การโปะช่วงต้นจึงประหยัดดอกเบี้ยได้มากที่สุด</p>
+      </div>
+    </div>
+    <div id="pi" role="tabpanel" aria-labelledby="ti" hidden>
+      <form class="card" id="bf" style="margin-bottom:16px">
+        <div class="grid2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));column-gap:24px">
+          <div class="f" style="margin-top:0"><label for="dep">ดอกเบี้ยเงินฝากที่จ่าย <output id="depv"></output></label>
+            <input type="range" id="dep" min="0" max="5" step="0.25" value="1.5" data-unit="%"></div>
+          <div class="f" style="margin-top:0"><label for="loan">ดอกเบี้ยเงินกู้ที่เก็บ <output id="loanv"></output></label>
+            <input type="range" id="loan" min="2" max="10" step="0.25" value="5.5" data-unit="%"></div>
+          <div class="f"><label for="npl">หนี้เสียต่อปี <output id="nplv"></output></label>
+            <input type="range" id="npl" min="0" max="5" step="0.25" value="1" data-unit="%"></div>
+        </div>
+      </form>
+      <div class="stats" id="bstats"></div>
+      <p>ธนาคารรับเงินฝากดอกเบี้ยต่ำแล้วปล่อยกู้ดอกเบี้ยสูง ส่วนต่าง (net interest margin) ต้องพอจ่ายค่าดำเนินงานและหนี้เสีย ถ้าหนี้เสียเพิ่มขึ้น ธนาคารจะขึ้นดอกเบี้ยเงินกู้หรือปล่อยกู้น้อยลง</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="thai">
+  <div class="wrap">
+    <h2>ในตลาดไทย</h2>
+    <div class="cols">
+      <div>
+        <h3>ดอกเบี้ยที่เจอบ่อย</h3>
+        <ul class="steps">
+          <li><b>ดอกเบี้ยนโยบาย</b> กำหนดโดยคณะกรรมการนโยบายการเงิน (กนง.) เป็นต้นทางของดอกเบี้ยทั้งระบบ</li>
+          <li><b>THOR</b> ดอกเบี้ยอ้างอิงข้ามคืนของเงินบาท ใช้ในสัญญาเงินกู้และ swap</li>
+          <li><b>MLR / MRR</b> ดอกเบี้ยเงินกู้อ้างอิงของแต่ละธนาคาร สินเชื่อบ้านมักคิดเป็น MRR ลบส่วนลด</li>
+        </ul>
+      </div>
+      <div>
+        <h3>สิ่งที่ต้องรู้</h3>
+        <ul class="steps">
+          <li class="warn">ดอกเบี้ยเงินฝากถูกหักภาษี ณ ที่จ่าย 15% ยกเว้นดอกเบี้ยออมทรัพย์ที่รวมทุกบัญชีทุกธนาคารไม่เกิน 20,000 บาทต่อปี (ถ้าเกิน หักจากดอกเบี้ยทั้งหมด) ดอกเบี้ยฝากประจำหักทุกกรณี</li>
+          <li class="warn">โปรโมชันเงินกู้ "ดอกเบี้ยต่ำ 3 ปีแรก" ให้ดูอัตราเฉลี่ยตลอดสัญญา (effective rate)</li>
+          <li>สถาบันคุ้มครองเงินฝากคุ้มครองเงินฝากสกุลบาทสูงสุด 1 ล้านบาทต่อรายต่อสถาบันการเงิน (ใช้ตั้งแต่ ส.ค. 2564)</li>
+        </ul>
+        <p class="note" style="margin-top:12px">ตรวจเมื่อ ธ.ค. 2569 จาก ธปท. ธนาคาร และสื่อการเงิน ยังไม่ได้ตรวจกับประกาศกรมสรรพากรโดยตรง</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band panel" id="check">
+  <div class="wrap">
+    <h2>ทบทวนความเข้าใจ</h2>
+    <div class="quiz">
+      <details><summary>ดอกเบี้ย 6% ต่อปี เงินจะเพิ่มเป็น 2 เท่าในประมาณกี่ปี</summary>
+        <p>ประมาณ 12 ปี ตามกฎ 72 (72 ÷ 6) ค่าที่แม่นยำคือ ln 2 ÷ ln 1.06 ≈ 11.9 ปี</p></details>
+      <details><summary>ฝากได้ 2% แต่เงินเฟ้อ 3% เงินของคุณรวยขึ้นหรือจนลง</summary>
+        <p>จนลงประมาณ 1% ต่อปีในแง่กำลังซื้อ แม้ตัวเลขในบัญชีจะเพิ่มขึ้น ผลตอบแทนจริงคือ (1.02 ÷ 1.03) − 1 ≈ −0.97%</p></details>
+      <details><summary>ทำไมดอกเบี้ยตลาดขึ้นแล้วราคาพันธบัตรลง</summary>
+        <p>ราคาพันธบัตรคือ PV ของ coupon ในอนาคต เมื่ออัตรา discount สูงขึ้น PV ก็ลดลง ดูรายละเอียดในหน้าพันธบัตร</p></details>
+    </div>
+    <h3 style="margin-top:34px">คำศัพท์ในหน้านี้</h3>
+    <dl class="gl">
+      <div><dt>ดอกเบี้ยทบต้น</dt><dd>ดอกเบี้ยที่ได้ถูกนำไปคิดดอกเบี้ยต่อในงวดถัดไป</dd></div>
+      <div><dt>Discount</dt><dd>การย้อนเงินในอนาคตกลับมาเป็นมูลค่าวันนี้</dd></div>
+      <div><dt>Effective annual rate</dt><dd>ดอกเบี้ยต่อปีที่แท้จริงหลังรวมผลของการทบต้นถี่ๆ</dd></div>
+      <div><dt>Real return</dt><dd>ผลตอบแทนหลังหักเงินเฟ้อ วัดกำลังซื้อที่เพิ่มขึ้นจริง</dd></div>
+      <div><dt>Annuity</dt><dd>กระแสเงินสดงวดละเท่ากัน เช่น เงินออมหรือเงินผ่อนรายเดือน</dd></div>
+    </dl>
+    <details class="math"><summary>สูตรที่ใช้</summary>
+<pre>ดอกเบี้ยต่องวด i = r / k   (k = งวดทบต้นต่อปี)
+อัตราต่อเดือนที่เทียบเท่า j = (1 + i)^(k/12) − 1
+FV เงินก้อน    = P · (1 + j)^(12n)
+FV ออมรายเดือน = m · [(1 + j)^(12n) − 1] / j   (ฝากปลายเดือน)
+มูลค่าจริง      = FV / (1 + เงินเฟ้อ)^n
+ค่างวดเงินกู้   = L · j / [1 − (1 + j)^(−12n)]
+Effective rate = (1 + r/k)^k − 1</pre>
+    </details>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="pn" id="pn"></div>
+    <p class="note" style="margin-top:24px">ต้นแบบเพื่อการเรียนรู้ส่วนตัว ไม่ใช่คำแนะนำการลงทุน</p>
+  </div>
+</footer>
+
+<script src="assets/lib.js"></script>
+<script>
+{
+const {$,fmt,pct,chart,rows,stats}=Lib;
+let P=null;
+const baht=x=>fmt(x,0)+' บาท';
+/* monthly-equivalent rate for nominal annual r compounded k times a year */
+const jm=(r,k)=>Math.pow(1+r/k,k/12)-1;
+function grow(p){
+  const r=p.r/100,j=jm(r,p.c),inf=p.inf/100,pts=[];
+  for(let mo=0;mo<=p.y*12;mo++){
+    const fv=p.P*Math.pow(1+j,mo)+(j?p.m*(Math.pow(1+j,mo)-1)/j:p.m*mo);
+    pts.push({t:mo/12,fv,real:fv/Math.pow(1+inf,mo/12),put:p.P+p.m*mo});
+  }
+  return pts;
+}
+function payment(L,r,years){const j=jm(r,12),n=years*12;return j?L*j/(1-Math.pow(1+j,-n)):L/n;}
+
+function draw(){
+  if(!P)return;const p=P,g=grow(p),e=g[g.length-1],top=Math.max(e.fv,1)*1.08;
+  chart($('chart'),{x:[0,p.y],y:[0,top],L:58,yfmt:v=>v>=1e6?fmt(v/1e6,1)+'ล.':fmt(v/1e3,0)+'k',xfmt:v=>'ปี '+fmt(v,0),
+    series:[{pts:g.map(a=>[a.t,a.put]),color:'var(--path)',w:2.5},{pts:g.map(a=>[a.t,a.real]),color:'var(--slate)',w:2},{pts:g.map(a=>[a.t,a.fv]),color:'var(--ink)',w:2.5}],
+    dots:[{x:p.y,y:e.fv}]});
+  const eff=Math.pow(1+p.r/100/p.c,p.c)-1, dbl=p.r>0?Math.log(2)/Math.log(1+eff):Infinity;
+  $('verdict').innerHTML=`<div class="vd"><span class="pill">อีก ${p.y} ปี</span><span class="amt">${baht(e.fv)}</span></div>
+    <p class="vdp">ใส่เงินเอง ${baht(e.put)} ได้ดอกผล ${baht(e.fv-e.put)} แต่ถ้าวัดด้วยกำลังซื้อวันนี้ เงินก้อนนี้มีค่าเท่ากับ <b>${baht(e.real)}</b></p>`;
+  stats($('kv'),[['ดอกผลรวม',baht(e.fv-e.put),'good'],['มูลค่าจริงหลังเงินเฟ้อ',baht(e.real)],['ดอกเบี้ยที่แท้จริงต่อปี',pct(eff,2)],
+    ['เงินโต 2 เท่าใน',isFinite(dbl)?fmt(dbl,1)+' ปี':'ไม่โต'],['ผลตอบแทนจริงต่อปี',pct((1+eff)/(1+p.inf/100)-1,2),(1+eff)/(1+p.inf/100)<1?'hot':'']]);
+  loan(p);
+}
+function loan(p){
+  const L=Math.max(p.P,10000),r=p.r/100,j=jm(r,12),pay=payment(L,r,p.y),n=p.y*12;
+  let bal=L;const yrs=[];
+  for(let y=1;y<=p.y;y++){let int=0,pr=0;for(let k=0;k<12;k++){const i=bal*j,pp=pay-i;int+=i;pr+=pp;bal-=pp;}yrs.push({y,int,pr});}
+  const totI=pay*n-L;
+  stats($('lstats'),[['กู้',baht(L)],['ค่างวดต่อเดือน',baht(pay)],['ดอกเบี้ยรวมทั้งสัญญา',baht(totI),'hot'],['จ่ายรวม เป็นกี่เท่าของเงินกู้',fmt(pay*n/L,2)+' เท่า']]);
+  const pick=[...new Set([1,2,3,Math.ceil(p.y/2),p.y-1,p.y])].filter(y=>y>=1&&y<=p.y).sort((a,b)=>a-b);
+  rows($('lrows'),pick.map((y,i)=>{const a=yrs[y-1],s=a.int/(a.int+a.pr);return{l:`ปีที่ ${y} · ดอกเบี้ย`,v:s,t:pct(s,0),cls:'bad',sep:i&&pick[i-1]<y-1};}),1);
+}
+function bank(){
+  const b=Lib.form.lastBank;if(!b)return;
+  const nim=b.loan-b.dep, net=nim-b.npl;
+  stats($('bstats'),[['ส่วนต่างดอกเบี้ย (NIM โดยประมาณ)',fmt(nim,2)+'%'],['หลังหักหนี้เสีย',fmt(net,2)+'%',net<1?'hot':'good'],['กำไรต่อสินเชื่อ 1 ล้าน ต่อปี',baht(net/100*1e6)]]);
+}
+const F=Lib.form('ctl',p=>{P=p;draw();});
+Lib.form('bf',b=>{Lib.form.lastBank=b;bank();});
+Lib.form.lastBank={dep:1.5,loan:5.5,npl:1};
+Lib.chrome('tvm');
+const ro=new ResizeObserver(()=>draw());ro.observe($('chart'));
+F.now();bank();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

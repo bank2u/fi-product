@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Derivative warrants</title>
+<meta name="claude:search" content="A Thai interactive explainer of derivative warrants (DW), call and put options issued by Thai brokers. Move the share price, strike, ratio, days left and the issuer's implied volatility to see the DW price, effective gearing and time decay, and how much the buyer pays above fair value.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="top" id="top" aria-label="ห้องสมุด"></nav>
+<nav class="secnav" id="secnav" aria-label="ในหน้านี้">
+  <a href="#overview">ภาพรวม</a><a href="#lab">ทดลอง</a><a href="#why">ทำไมถึงมี</a><a href="#views">สองฝั่ง</a><a href="#thai">ในไทย</a><a href="#check">ทบทวน</a>
+</nav>
+
+<header class="band" id="overview">
+  <div class="wrap">
+    <h1>DW (Derivative Warrant)</h1>
+    <p class="lead">Call หรือ put option บนหุ้นและดัชนี ที่บริษัทหลักทรัพย์ออกเองและเป็น market maker เอง <b>ผู้ซื้อได้ leverage สูง ผู้ออกได้ส่วนต่าง implied vol</b></p>
+    <div class="chips"><span>ระดับ <b>3 · ซื้อขายในตลาด</b></span><span>ควรรู้ก่อน <b>Option</b></span><span>อ่านประมาณ <b>10 นาที</b></span></div>
+    <h2 class="hsub">3 อย่างที่ทำให้ DW ไม่เหมือนหุ้น</h2>
+    <div class="ways" style="margin-top:10px">
+      <div class="way"><small>Gearing</small><b>ขยับแรงกว่าหุ้นหลายเท่า</b><span>หุ้นขึ้น 1% DW อาจขึ้น 5–10%</span></div>
+      <div class="way loss"><small>Time decay</small><b>มูลค่าลดลงทุกวัน</b><span>ถ้าหุ้นไม่ขยับ DW ก็ลดลงเรื่อยๆ จนวันหมดอายุ</span></div>
+      <div class="way par"><small>Implied vol</small><b>ผู้ออกเป็นคนตั้งราคา</b><span>ราคาขึ้นกับ IV ที่ผู้ออกใช้ ซึ่งอาจลดลงได้แม้หุ้นไม่เปลี่ยน</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band panel lab" id="lab">
+  <div class="wrap">
+    <h2>ห้องทดลอง: ถือ DW ไว้แล้วรอ</h2>
+    <p class="kicker">ถ้าราคาหุ้นไม่เปลี่ยนเลย DW จะเหลือเท่าไหร่ในแต่ละวัน</p>
+    <div class="hero">
+      <div class="stage">
+        <div id="verdict" aria-live="polite"></div>
+        <svg id="chart" role="img" aria-label="กราฟราคา DW ตามจำนวนวันที่เหลือ เมื่อราคาหุ้นคงที่"></svg>
+      </div>
+      <div class="extra">
+        <div class="legend"><span><i></i>ราคา DW ที่ IV ของผู้ออก</span><span><i class="a" style="border-top-style:dashed"></i>ราคาที่ IV ยุติธรรม</span></div>
+        <div class="kv" id="kv"></div>
+        <h3 style="margin:18px 0 4px;font-size:17px">หุ้นขยับ DW ขยับเท่าไหร่ (วันนี้)</h3>
+        <div class="rows" id="sens"></div>
+      </div>
+      <form class="ctl" id="ctl">
+        <div class="hd"><h3>DW</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
+        <div class="f"><label id="tyl">ประเภท</label>
+          <select id="ty" hidden><option value="call">call</option><option value="put">put</option></select>
+          <div class="seg" data-for="ty" role="group" aria-labelledby="tyl"><button type="button" data-v="call">Call (C)</button><button type="button" data-v="put">Put (P)</button></div></div>
+        <div class="grid2">
+          <div class="f"><label for="S">ราคาหุ้น <output id="Sv"></output></label>
+            <input type="range" id="S" min="10" max="100" step="0.25" value="40" data-d="2" data-unit=" บาท"></div>
+          <div class="f"><label for="K">ราคาใช้สิทธิ <output id="Kv"></output></label>
+            <input type="range" id="K" min="10" max="100" step="0.25" value="44" data-d="2" data-unit=" บาท"></div>
+          <div class="f"><label for="cr">อัตราใช้สิทธิ (DW ต่อ 1 หุ้น) <output id="crv"></output></label>
+            <input type="range" id="cr" min="1" max="50" step="1" value="10"></div>
+          <div class="f"><label for="d">วันคงเหลือ <output id="dv"></output></label>
+            <input type="range" id="d" min="5" max="270" step="1" value="120" data-unit=" วัน"></div>
+        </div>
+        <h3>Implied volatility</h3>
+        <div class="grid2">
+          <div class="f"><label for="iv">IV ที่ผู้ออกใช้ตั้งราคาขาย <output id="ivv"></output></label>
+            <input type="range" id="iv" min="10" max="80" step="1" value="38" data-unit="%"></div>
+          <div class="f"><label for="fv">IV ยุติธรรม (เท่าตลาด option) <output id="fvv"></output></label>
+            <input type="range" id="fv" min="10" max="80" step="1" value="30" data-unit="%"></div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="why">
+  <div class="wrap">
+    <h2>Option สำหรับรายย่อย ในรูปแบบที่ซื้อขายเหมือนหุ้น</h2>
+    <div class="cols">
+      <div>
+        <h3>ผู้ซื้อ: อยากได้ leverage โดยเสียไม่เกินเงินที่ลง</h3>
+        <p>ใช้เงินน้อยกว่าซื้อหุ้นหลายเท่า ไม่ต้องวาง margin และไม่ต้องเปิดบัญชีอนุพันธ์ ขาดทุนสูงสุดคือราคาที่จ่ายซื้อ DW</p>
+      </div>
+      <div>
+        <h3>ผู้ออก: ขาย volatility ในราคาที่สูงกว่าทุน</h3>
+        <p>ผู้ออกขาย DW ที่ IV สูงกว่าที่ตัวเอง hedge ได้ แล้ว delta hedge ด้วยหุ้นอ้างอิง ส่วนต่าง IV คือกำไรหลัก เหมือน market maker ในหน้า Option</p>
+      </div>
+    </div>
+    <div class="eq">
+      <div><b>ราคา DW</b><small>บาทต่อหน่วย</small></div>
+      <i aria-label="เท่ากับ">=</i>
+      <div><b>ราคา option (Black-Scholes)</b><small>ด้วย IV ของผู้ออก</small></div>
+      <i aria-label="หาร">÷</i>
+      <div><b>อัตราใช้สิทธิ</b><small>จำนวน DW ที่ต้องใช้แทนหุ้น 1 หุ้น</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="band panel" id="views">
+  <div class="wrap">
+    <h2>มองจากสองฝั่งของโต๊ะ</h2>
+    <p class="kicker">สมมติขาย DW ได้ 10 ล้านหน่วยตามเงื่อนไขในห้องทดลอง</p>
+    <div class="tabs seg" role="tablist">
+      <button role="tab" id="tb" aria-selected="true" aria-controls="pb">ผู้ซื้อ: จ่ายแพงไปเท่าไหร่</button>
+      <button role="tab" id="ti" aria-selected="false" aria-controls="pi" tabindex="-1">ผู้ออก: รายได้และ hedge</button>
+    </div>
+    <div id="pb" role="tabpanel" aria-labelledby="tb">
+      <div class="stats" id="bstats"></div>
+      <p>ส่วนที่จ่ายเกินคือค่าบริการของผู้ออกที่ทำให้รายย่อยซื้อ option ได้ง่าย ควรเทียบ IV ของ DW หลายรุ่นในหุ้นตัวเดียวกันก่อนซื้อ และระวังผู้ออกปรับ IV ลงระหว่างทาง</p>
+    </div>
+    <div id="pi" role="tabpanel" aria-labelledby="ti" hidden>
+      <div class="stats" id="istats"></div>
+      <ul class="steps">
+        <li>ขาย DW แล้วซื้อหุ้นอ้างอิงจำนวน delta × หุ้นที่ DW เทียบเท่า เพื่อ hedge</li>
+        <li>ปรับจำนวนหุ้นทุกวันตามราคาที่เปลี่ยน กำไรขาดทุนจากทิศทางราคาจึงหักล้างกัน</li>
+        <li class="warn">ถ้าหุ้นผันผวนจริงสูงกว่า IV ที่ขาย ผู้ออกเสียค่า hedge มากกว่าที่คิด</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="thai">
+  <div class="wrap">
+    <h2>ในตลาดไทย</h2>
+    <div class="cols">
+      <div>
+        <h3>อ่านชื่อ DW</h3>
+        <ul class="steps">
+          <li>ชื่อหุ้นอ้างอิง + เลขผู้ออก + C หรือ P + ปีเดือนที่หมดอายุ + ลำดับรุ่น เช่น รูปแบบ XXX13C2606A</li>
+          <li>ใช้สิทธิอัตโนมัติถ้ามีมูลค่า ได้เงินสด = (ราคาชำระราคา − ราคาใช้สิทธิ) × จำนวนหุ้นต่อ 1 DW หักค่าใช้จ่ายใช้สิทธิ ไม่ต้องรับหุ้นจริง</li>
+          <li>หลังวันซื้อขายสุดท้ายจะขึ้นเครื่องหมาย SP ไม่กี่วันทำการจนถึงวันครบกำหนด ผู้ออกมักแนะนำให้ขายก่อนหรือในวันซื้อขายสุดท้าย</li>
+          <li>DW ที่อ้างอิงหลักทรัพย์ต่างประเทศเปิดซื้อขาย 08:00 ตั้งแต่ 16 พ.ย. 2569</li>
+        </ul>
+      </div>
+      <div>
+        <h3>สิ่งที่ต้องรู้</h3>
+        <ul class="steps">
+          <li class="warn">ช่วงใกล้หมดอายุ time decay เร็วมาก DW ที่ไกลจาก strike อาจเหลือศูนย์</li>
+          <li class="warn">Market maker ไม่จำเป็นต้องเสนอราคาในทุกสถานการณ์ เช่น ตอนหุ้นติด ceiling หรือ DW ราคาต่ำมาก</li>
+          <li>ดูข้อมูล IV, effective gearing และ sensitivity ได้จากเว็บไซต์ของผู้ออก</li>
+        </ul>
+        <p class="note" style="margin-top:12px">ตรวจกับประกาศของ SET และผู้ออกเมื่อ ธ.ค. 2569 อัตราใช้สิทธิบางที่เขียนเป็นจำนวนหุ้นต่อ 1 DW (เช่น 0.1) ซึ่งเท่ากับ 1 ÷ ค่าที่ใช้ในห้องทดลองนี้</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band panel" id="check">
+  <div class="wrap">
+    <h2>ทบทวนความเข้าใจ</h2>
+    <div class="quiz">
+      <details><summary>Effective gearing 6 เท่า หุ้นขึ้น 2% DW ขึ้นประมาณเท่าไหร่</summary>
+        <p>ประมาณ 12% เป็นค่าประมาณสำหรับการขยับเล็กๆ ถ้าหุ้นขยับมาก gearing ก็เปลี่ยน</p></details>
+      <details><summary>หุ้นไม่เปลี่ยน 1 เดือน ทำไม DW call ลดลง</summary>
+        <p>Time value หายไปตามเวลา (theta) ยิ่งใกล้หมดอายุยิ่งหายเร็ว ดูเส้นในห้องทดลอง</p></details>
+      <details><summary>ซื้อ DW ที่ IV 38% แต่ IV ยุติธรรมคือ 30% เสียเปรียบตรงไหน</summary>
+        <p>จ่ายแพงกว่ามูลค่าทฤษฎีตั้งแต่วันแรก และถ้าผู้ออกลด IV ลงมาที่ 30% ราคา DW จะลดลงทันทีแม้หุ้นไม่ขยับ</p></details>
+    </div>
+    <h3 style="margin-top:34px">คำศัพท์ในหน้านี้</h3>
+    <dl class="gl">
+      <div><dt>อัตราใช้สิทธิ</dt><dd>จำนวน DW ที่ใช้แทนหุ้นอ้างอิง 1 หุ้น</dd></div>
+      <div><dt>Effective gearing</dt><dd>DW ขยับกี่ % เมื่อหุ้นขยับ 1% เท่ากับ delta × ราคาหุ้น ÷ (ราคา DW × อัตราใช้สิทธิ)</dd></div>
+      <div><dt>Implied volatility (IV)</dt><dd>ความผันผวนที่ใส่ไว้ในราคา option ยิ่งสูง DW ยิ่งแพง</dd></div>
+      <div><dt>Moneyness</dt><dd>หุ้นอยู่ห่างจากราคาใช้สิทธิแค่ไหน ITM ATM หรือ OTM</dd></div>
+      <div><dt>Sensitivity</dt><dd>หุ้นต้องขยับกี่ช่องราคา DW จึงขยับ 1 ช่อง</dd></div>
+    </dl>
+    <details class="math"><summary>สูตรที่ใช้</summary>
+<pre>ราคา DW = BlackScholes(S, K, T, r, σ_issuer) ÷ อัตราใช้สิทธิ     (r = 2%, ไม่มีปันผล)
+Effective gearing = |delta| × S ÷ (ราคา DW × อัตราใช้สิทธิ)
+ส่วนที่จ่ายเกิน = ราคาที่ σ_issuer − ราคาที่ σ_fair
+หุ้นที่ผู้ออกต้องถือเพื่อ hedge = delta × จำนวน DW ÷ อัตราใช้สิทธิ</pre>
+    </details>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="pn" id="pn"></div>
+    <p class="note" style="margin-top:24px">ต้นแบบเพื่อการเรียนรู้ส่วนตัว ไม่ใช่คำแนะนำการลงทุน</p>
+  </div>
+</footer>
+
+<script src="assets/lib.js"></script>
+<script>
+{
+const {$,fmt,pct,sgn,bs,chart,rows,stats}=Lib;
+const R=0.02, UNITS=1e7;
+let P=null;
+function dw(p,S=p.S,d=p.d,iv=p.iv){const g=bs(p.ty,S,p.K,d/365,R,0,iv/100);return{price:g.price/p.cr,delta:g.delta,theta:g.theta/p.cr,gear:Math.abs(g.delta)*S/(g.price||1e-9)};}
+function draw(){
+  if(!P)return;const p=P,now=dw(p),fair=dw(p,p.S,p.d,p.fv),ds=[];for(let d=p.d;d>=0;d--)ds.push(p.d-d);
+  const issuer=ds.map(x=>[x,dw(p,p.S,p.d-x).price]),fl=ds.map(x=>[x,dw(p,p.S,p.d-x,p.fv).price]);
+  chart($('chart'),{x:[0,p.d],y:[0,Math.max(now.price,fair.price)*1.15+0.001],xfmt:v=>'วันที่ '+fmt(v,0),yfmt:v=>fmt(v,2),
+    series:[{pts:fl,color:'var(--slate)',w:2,dash:'6 4'},{pts:issuer,color:'var(--ink)',w:2.5}],dots:[{x:0,y:now.price}]});
+  const half=dw(p,p.S,Math.round(p.d/2)).price, lost=1-half/now.price;
+  $('verdict').innerHTML=`<div class="vd"><span class="pill ${lost>.3?'loss':''}">ราคา DW วันนี้</span><span class="amt">${fmt(now.price,3)} บาท</span></div>
+    <p class="vdp">ถ้าหุ้นอยู่ที่ ${fmt(p.S,2)} บาทไปเรื่อยๆ ผ่านไปครึ่งทาง DW จะเหลือ ${fmt(half,3)} (หายไป <b>${pct(lost,0)}</b>) และวันหมดอายุเหลือ ${fmt(dw(p,p.S,0).price,3)}</p>`;
+  stats($('kv'),[['Effective gearing',fmt(now.gear,1)+' เท่า'],['Delta',sgn(now.delta,2)],['ลดลงต่อวัน (theta)',fmt(Math.abs(now.theta),4)+' บาท','hot'],['จ่ายเกินมูลค่ายุติธรรม',pct(now.price/fair.price-1,1),'hot']]);
+  rows($('sens'),[-5,-2,2,5].map(m=>{const r=dw(p,p.S*(1+m/100)).price/now.price-1;return{l:`หุ้น ${sgn(m,0)}%`,v:Math.abs(r),t:sgn(r*100,1)+'%',cls:r<0?'bad':''};}),Math.max(...[-5,5].map(m=>Math.abs(dw(p,p.S*(1+m/100)).price/now.price-1)),.01));
+  const extra=(now.price-fair.price)*UNITS;
+  stats($('bstats'),[['ราคาที่ IV ผู้ออก',fmt(now.price,3)],['ราคาที่ IV ยุติธรรม',fmt(fair.price,3)],['ผู้ซื้อทั้งหมดจ่ายเกินรวม',fmt(extra/1e6,2)+' ล้านบาท','hot']]);
+  stats($('istats'),[['เงินที่ได้จากการขาย',fmt(now.price*UNITS/1e6,2)+' ล้านบาท'],['ส่วนต่าง IV (กำไรคาดหวัง)',fmt(extra/1e6,2)+' ล้านบาท','good'],['หุ้นที่ต้องถือ hedge',fmt(now.delta*UNITS/p.cr/1e3,0)+' พันหุ้น']]);
+}
+const F=Lib.form('ctl',p=>{P=p;draw();});
+Lib.chrome('dw');
+const ro=new ResizeObserver(()=>draw());ro.observe($('chart'));
+F.now();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

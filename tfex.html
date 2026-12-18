@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SET50 Index Futures</title>
+<meta name="claude:search" content="A Thai interactive explainer of SET50 index futures on TFEX: simulate a futures position with daily mark-to-market, initial and maintenance margin and margin calls; size a portfolio hedge with beta; see why the clearing house is zero-sum.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="top" id="top" aria-label="ห้องสมุด"></nav>
+<nav class="secnav" id="secnav" aria-label="ในหน้านี้">
+  <a href="#overview">ภาพรวม</a><a href="#lab">ทดลอง</a><a href="#why">ทำไมถึงมี</a><a href="#views">สองฝั่ง</a><a href="#thai">ในไทย</a><a href="#check">ทบทวน</a>
+</nav>
+
+<header class="band" id="overview">
+  <div class="wrap">
+    <h1>SET50 Futures (TFEX)</h1>
+    <p class="lead">Forward บนดัชนี SET50 ที่ซื้อขายในตลาด ใช้ <b>วางเงินประกันแค่บางส่วน</b> และ <b>คิดกำไรขาดทุนเข้าบัญชีทุกวัน</b> ถ้าเงินในบัญชีต่ำกว่าระดับที่กำหนดต้องเติมเงิน</p>
+    <div class="chips"><span>ระดับ <b>3 · ซื้อขายในตลาด</b></span><span>ควรรู้ก่อน <b>Forward</b></span><span>อ่านประมาณ <b>10 นาที</b></span></div>
+    <h2 class="hsub">ต่างจาก forward ทั่วไป 3 จุด</h2>
+    <div class="ways" style="margin-top:10px">
+      <div class="way"><small>มาตรฐาน</small><b>สัญญาเหมือนกันทุกฉบับ</b><span>ขนาด วันหมดอายุ และวิธีชำระราคากำหนดโดยตลาด จึงซื้อขายเปลี่ยนมือได้ง่าย</span></div>
+      <div class="way par"><small>Mark-to-market</small><b>กำไรขาดทุนเข้าบัญชีทุกวัน</b><span>ไม่ต้องรอวันหมดอายุ ไม่มีหนี้ค้างระหว่างกัน</span></div>
+      <div class="way loss"><small>Margin call</small><b>เงินต่ำกว่า MM ต้องเติม</b><span>ถ้าไม่เติม โบรกบังคับปิดสถานะได้</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band panel lab" id="lab">
+  <div class="wrap">
+    <h2>ห้องทดลอง: เปิดสถานะแล้วดูบัญชีทุกวัน</h2>
+    <p class="kicker">ดัชนีเดินแบบสุ่ม บัญชีรับหรือจ่ายกำไรขาดทุนทุกสิ้นวัน</p>
+    <div class="hero">
+      <div class="stage">
+        <div id="verdict" aria-live="polite"></div>
+        <svg id="chart" role="img" aria-label="กราฟเงินในบัญชี margin รายวัน เทียบกับระดับ IM และ MM"></svg>
+      </div>
+      <div class="extra">
+        <div class="legend"><span><i></i>เงินในบัญชี</span><span><i class="a" style="border-top-style:dashed"></i>IM และ MM</span><span><i style="border:0;background:var(--red);width:8px;height:8px;border-radius:50%"></i>margin call</span></div>
+        <div class="btns"><button class="pri" type="button" id="again">สุ่มเส้นทางใหม่</button></div>
+        <div class="kv" id="kv"></div>
+      </div>
+      <form class="ctl" id="ctl">
+        <div class="hd"><h3>สถานะ</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
+        <div class="f"><label id="sdl">ฝั่ง</label>
+          <select id="sd" hidden><option value="1">1</option><option value="-1">-1</option></select>
+          <div class="seg" data-for="sd" role="group" aria-labelledby="sdl"><button type="button" data-v="1">Long (ซื้อ)</button><button type="button" data-v="-1">Short (ขาย)</button></div></div>
+        <div class="grid2">
+          <div class="f"><label for="n">จำนวนสัญญา <output id="nv"></output></label>
+            <input type="range" id="n" min="1" max="20" step="1" value="2" data-unit=" สัญญา"></div>
+          <div class="f"><label for="I0">ดัชนีวันเปิด <output id="I0v"></output></label>
+            <input type="range" id="I0" min="600" max="1200" step="10" value="900"></div>
+          <div class="f"><label for="im">IM ต่อสัญญา (% ของมูลค่า) <output id="imv"></output></label>
+            <input type="range" id="im" min="3" max="20" step="0.5" value="6" data-d="1" data-unit="%"></div>
+          <div class="f"><label for="dep">เงินวางตอนเปิด (เท่าของ IM) <output id="depv"></output></label>
+            <input type="range" id="dep" min="1" max="3" step="0.1" value="1.2" data-d="1" data-unit=" เท่า"></div>
+          <div class="f"><label for="vol">ความผันผวนดัชนีต่อปี <output id="volv"></output></label>
+            <input type="range" id="vol" min="5" max="50" step="1" value="20" data-unit="%"></div>
+          <div class="f"><label for="days">จำนวนวันทำการ <output id="daysv"></output></label>
+            <input type="range" id="days" min="10" max="120" step="5" value="40" data-unit=" วัน"></div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="why">
+  <div class="wrap">
+    <h2>ทำให้ forward ซื้อขายได้ โดยไม่ต้องเชื่อใจคู่สัญญา</h2>
+    <div class="cols">
+      <div>
+        <h3>ปัญหาของ forward</h3>
+        <p>ตกลงกันสองคน ต้องรอถึงวันส่งมอบ ถ้าอีกฝั่งเบี้ยวก็เสียหาย และจะขายสัญญาต่อให้คนอื่นก็ยาก</p>
+      </div>
+      <div>
+        <h3>วิธีแก้ของ futures</h3>
+        <p>สำนักหักบัญชี (clearing house) เข้ามาเป็นคู่สัญญากลาง เก็บ margin จากทุกคน และชำระกำไรขาดทุนทุกวัน ความเสียหายสูงสุดจึงจำกัดอยู่ที่การขยับของดัชนีไม่กี่วัน</p>
+      </div>
+    </div>
+    <div class="eq">
+      <div><b>กำไรขาดทุนต่อวัน</b><small>บาท</small></div>
+      <i aria-label="เท่ากับ">=</i>
+      <div><b>ดัชนีที่เปลี่ยน</b><small>จุด</small></div>
+      <i aria-label="คูณ">×</i>
+      <div><b>200 บาท</b><small>ต่อจุดต่อสัญญา</small></div>
+      <i aria-label="คูณ">×</i>
+      <div><b>จำนวนสัญญา × ฝั่ง</b><small>long +1, short −1</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="band panel" id="views">
+  <div class="wrap">
+    <h2>มองจากสองฝั่งของโต๊ะ</h2>
+    <div class="tabs seg" role="tablist">
+      <button role="tab" id="tb" aria-selected="true" aria-controls="pb">ผู้ใช้: hedge พอร์ตหุ้น</button>
+      <button role="tab" id="ti" aria-selected="false" aria-controls="pi" tabindex="-1">ตลาด: clearing house</button>
+    </div>
+    <div id="pb" role="tabpanel" aria-labelledby="tb">
+      <p>กองทุนหรือนักลงทุนที่ถือหุ้นใหญ่ ไม่อยากขายหุ้นแต่กลัวตลาดลงช่วงสั้น ขาย SET50 futures แทน</p>
+      <form class="ctl" id="hf" style="margin:16px 0">
+        <div class="grid2">
+          <div class="f"><label for="pv">มูลค่าพอร์ต <output id="pvv"></output></label>
+            <input type="range" id="pv" min="5" max="200" step="5" value="50" data-unit=" ล้านบาท"></div>
+          <div class="f"><label for="beta">Beta ของพอร์ตเทียบ SET50 <output id="betav"></output></label>
+            <input type="range" id="beta" min="0.5" max="1.5" step="0.05" value="1.1" data-d="2"></div>
+          <div class="f"><label for="drop">ดัชนีตก <output id="dropv"></output></label>
+            <input type="range" id="drop" min="0" max="30" step="1" value="10" data-unit="%"></div>
+        </div>
+      </form>
+      <div class="stats" id="hstats"></div>
+      <div class="rows" id="hrows" style="margin-top:14px"></div>
+      <p class="note">พอร์ตขยับตาม beta ได้ไม่ตรงเป๊ะ (basis risk) และจำนวนสัญญาต้องปัดเป็นจำนวนเต็ม จึงยังมีส่วนต่างเล็กน้อย</p>
+    </div>
+    <div id="pi" role="tabpanel" aria-labelledby="ti" hidden>
+      <p>ทุกสัญญามีคนซื้อหนึ่งคนและคนขายหนึ่งคน สำนักหักบัญชีรับเงินจากฝั่งขาดทุนแล้วจ่ายฝั่งกำไรทุกวัน ผลรวมจึงเป็นศูนย์เสมอ</p>
+      <div class="stats" id="cstats"></div>
+      <ul class="steps">
+        <li>รายได้ของตลาดและโบรกมาจากค่าธรรมเนียมซื้อขาย ไม่ได้มาจากการชนะหรือแพ้ของลูกค้า</li>
+        <li>Margin ถูกตั้งให้ครอบคลุมการขยับของดัชนีที่รุนแรงในหนึ่งถึงสองวัน และปรับเพิ่มเมื่อตลาดผันผวน</li>
+        <li class="warn">ถ้าลูกค้าไม่เติมเงินและขาดทุนเกินเงินในบัญชี โบรกต้องรับส่วนเกินก่อน แล้วไปเรียกเก็บจากลูกค้า</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="thai">
+  <div class="wrap">
+    <h2>ในตลาดไทย</h2>
+    <div class="cols">
+      <div>
+        <h3>ข้อมูลสัญญา SET50 Index Futures</h3>
+        <table class="t">
+          <tbody>
+            <tr><th>ตัวคูณ</th><td>200 บาทต่อจุด</td></tr>
+            <tr><th>เดือนหมดอายุ</th><td>3 เดือนติดกันที่ใกล้ที่สุด และ 3 เดือนสิ้นไตรมาสถัดไป</td></tr>
+            <tr><th>วันซื้อขายสุดท้าย</th><td>วันทำการก่อนวันทำการสุดท้ายของเดือน ปิด 16:30</td></tr>
+            <tr><th>ชำระราคา</th><td>เงินสด ใช้ค่าเฉลี่ย SET50 ช่วง 15 นาทีสุดท้ายของวันซื้อขายสุดท้าย</td></tr>
+            <tr><th>Margin</th><td>TCH กำหนดเป็นบาทต่อสัญญา เช่น ตาราง พ.ย. 2568: IM 10,080 MM 7,084.80 (MM ≈ 70% ของ IM) หรือราว 6% ของมูลค่าสัญญา</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3>ผลิตภัณฑ์อื่นใน TFEX</h3>
+        <ul class="steps">
+          <li>SET50 Options สำหรับ option บนดัชนี</li>
+          <li>Single stock futures บนหุ้นรายตัว</li>
+          <li>Gold, USD futures และอื่นๆ</li>
+        </ul>
+        <p class="note" style="margin-top:12px">ตรวจกับข้อกำหนดสัญญาของ TFEX เมื่อ ธ.ค. 2569 ระดับ margin ปรับอย่างน้อยทุกไตรมาส ดูตัวเลขล่าสุดจาก TFEX หรือโบรกเกอร์</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band panel" id="check">
+  <div class="wrap">
+    <h2>ทบทวนความเข้าใจ</h2>
+    <div class="quiz">
+      <details><summary>Long 3 สัญญา ดัชนีขึ้น 12 จุด ได้เท่าไหร่</summary>
+        <p>12 × 200 × 3 = 7,200 บาท เข้าบัญชีสิ้นวันนั้นเลย</p></details>
+      <details><summary>เงินในบัญชีต่ำกว่า MM ต้องเติมถึงระดับไหน</summary>
+        <p>ต้องเติมกลับไปถึงระดับ IM ไม่ใช่แค่ MM ห้องทดลองนี้ใช้กติกานี้</p></details>
+      <details><summary>พอร์ต 50 ล้าน beta 1.1 ดัชนี 900 ต้องขายกี่สัญญา</summary>
+        <p>50,000,000 × 1.1 ÷ (900 × 200) ≈ 305.6 ปัดเป็น 306 สัญญา</p></details>
+    </div>
+    <h3 style="margin-top:34px">คำศัพท์ในหน้านี้</h3>
+    <dl class="gl">
+      <div><dt>IM (Initial margin)</dt><dd>เงินประกันขั้นต่ำที่ต้องมีตอนเปิดสถานะ</dd></div>
+      <div><dt>MM (Maintenance margin)</dt><dd>ระดับต่ำสุดที่เงินในบัญชีต้องไม่ต่ำกว่า</dd></div>
+      <div><dt>Mark-to-market</dt><dd>ปรับมูลค่าสถานะตามราคาปิดทุกวัน แล้วโอนกำไรขาดทุนจริง</dd></div>
+      <div><dt>Basis</dt><dd>ส่วนต่างระหว่างราคา futures กับดัชนี ลดลงเหลือศูนย์ในวันหมดอายุ</dd></div>
+    </dl>
+    <details class="math"><summary>สูตรที่ใช้</summary>
+<pre>มูลค่าสัญญา = ดัชนี × 200
+IM รวม = มูลค่าสัญญาวันเปิด × IM% × จำนวนสัญญา      MM = 70% ของ IM
+เงินในบัญชีวัน t = เงินวันก่อน + ฝั่ง × (I_t − I_t−1) × 200 × จำนวนสัญญา
+ถ้าเงิน &lt; MM: เติม = IM − เงิน
+เงินสุดท้าย = เงินวางตอนแรก + เงินเติมทั้งหมด + กำไรขาดทุนสะสม
+จำนวนสัญญา hedge = มูลค่าพอร์ต × beta ÷ (ดัชนี × 200)
+ดัชนีจำลอง: I_t = I_t−1 × exp(−σ²/2·dt + σ√dt·Z),  dt = 1/245</pre>
+    </details>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="pn" id="pn"></div>
+    <p class="note" style="margin-top:24px">ต้นแบบเพื่อการเรียนรู้ส่วนตัว ไม่ใช่คำแนะนำการลงทุน</p>
+  </div>
+</footer>
+
+<script src="assets/lib.js"></script>
+<script>
+{
+const {$,fmt,pct,sgn,rng,gauss,chart,rows,stats}=Lib;
+const MULT=200, MMR=0.7, DT=1/245;
+let P=null, seed=7, H=null;
+function run(p,s){
+  const g=gauss(rng(s)),sig=p.vol/100,im=p.I0*MULT*p.im/100*p.n,mm=im*MMR,dep=im*p.dep;
+  let I=p.I0,eq=dep,top=0;const idx=[[0,I]],eqs=[[0,eq]],calls=[];
+  for(let t=1;t<=p.days;t++){
+    const I2=I*Math.exp(-sig*sig/2*DT+sig*Math.sqrt(DT)*g());
+    eq+=p.sd*(I2-I)*MULT*p.n;I=I2;
+    if(eq<mm){calls.push({t,amt:im-eq});top+=im-eq;eqs.push([t,eq]);eq=im;}
+    eqs.push([t,eq]);idx.push([t,I]);
+  }
+  return{im,mm,dep,eq,top,calls,eqs,idx,I,pnl:p.sd*(I-p.I0)*MULT*p.n};
+}
+function hedge(h,I0){const c=h.pv*1e6*h.beta/(I0*MULT),k=Math.round(c),port=-h.pv*1e6*h.beta*h.drop/100,fut=k*h.drop/100*I0*MULT;return{c,k,port,fut,net:port+fut};}
+function draw(){
+  if(!P)return;const p=P,r=run(p,seed),ys=r.eqs.map(v=>v[1]),lo=Math.min(0,...ys),hi=Math.max(r.im*1.1,...ys);
+  chart($('chart'),{x:[0,p.days],y:[lo/1e3,hi/1e3*1.05],xfmt:v=>'วันที่ '+fmt(v,0),yfmt:v=>fmt(v,0)+'k',zero:true,
+    hl:[{y:r.im/1e3,color:'var(--slate)',dash:'6 4',label:'IM'},{y:r.mm/1e3,color:'var(--red)',dash:'6 4',label:'MM',below:true}],
+    series:[{pts:r.eqs.map(v=>[v[0],v[1]/1e3]),color:'var(--ink)',w:2.2}],
+    dots:r.calls.map(c=>({x:c.t,y:(r.im-c.amt)/1e3,color:'var(--red)',r:5}))});
+  const ret=(r.eq-r.dep-r.top)/r.dep, mv=r.I/p.I0-1;
+  $('verdict').innerHTML=`<div class="vd"><span class="pill ${r.pnl<0?'loss':''}">${r.pnl>=0?'กำไร':'ขาดทุน'}</span><span class="amt">${sgn(r.pnl/1e3,1)}k บาท</span></div>
+    <p class="vdp">ดัชนีไป ${fmt(r.I,1)} (${sgn(mv*100,1)}%) ทำให้เงินวางตอนแรกเปลี่ยน <b>${sgn(ret*100,0)}%</b> ${r.calls.length?`โดนเรียกเติมเงิน ${r.calls.length} ครั้ง`:'ไม่โดน margin call'}</p>`;
+  stats($('kv'),[['มูลค่าสัญญารวม',fmt(p.I0*MULT*p.n/1e3,0)+'k'],['IM / MM',fmt(r.im/1e3,1)+'k / '+fmt(r.mm/1e3,1)+'k'],['Leverage',fmt(p.I0*MULT*p.n/r.dep,1)+' เท่า'],['เงินที่เติมทั้งหมด',fmt(r.top/1e3,1)+'k',r.top>0?'hot':''],['เงินในบัญชีสุดท้าย',fmt(r.eq/1e3,1)+'k']]);
+  stats($('cstats'),[['ฝั่งคุณ',sgn(r.pnl/1e3,1)+'k'],['คู่สัญญาอีกฝั่ง',sgn(-r.pnl/1e3,1)+'k'],['ผลรวมที่ clearing house','0']]);
+  drawH();
+}
+function drawH(){
+  if(!P||!H)return;const h=hedge(H,P.I0),m=Math.max(Math.abs(h.port),Math.abs(h.fut),1);
+  stats($('hstats'),[['สัญญาที่ต้องขาย',fmt(h.c,1)+' → '+fmt(h.k,0)],['มูลค่า futures ที่ short',fmt(h.k*P.I0*MULT/1e6,1)+' ล้าน'],['ใช้ IM ประมาณ',fmt(h.k*P.I0*MULT*P.im/100/1e6,2)+' ล้าน']]);
+  rows($('hrows'),[{l:'พอร์ตหุ้น (ล้านบาท)',v:Math.abs(h.port),t:sgn(h.port/1e6,2),cls:h.port<0?'bad':''},{l:'Short futures (ล้านบาท)',v:Math.abs(h.fut),t:sgn(h.fut/1e6,2)},{l:'สุทธิ (ล้านบาท)',v:Math.abs(h.net),t:sgn(h.net/1e6,2),cls:'ink',sep:true}],m);
+}
+Lib.form('hf',h=>{H=h;drawH();}).now();
+const F=Lib.form('ctl',p=>{P=p;draw();});
+$('again').addEventListener('click',()=>{seed++;draw();});
+Lib.chrome('tfex');
+new ResizeObserver(()=>draw()).observe($('chart'));
+F.now();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

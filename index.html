@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ห้องสมุด Product การเงิน</title>
+<meta name="claude:search" content="A Thai learning library of financial products available in Thailand, from basics such as interest, bonds and unit trusts to building blocks like forwards, options and swaps, and on to ETFs, DRs, DWs, TFEX, FX hedging, interest rate swaps and structured notes. Each page has a simulator, buyer and issuer views and a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="top" id="top" aria-label="ห้องสมุด"></nav>
+
+<header class="band hero-home">
+  <div class="wrap">
+    <h1>ห้องสมุด Product <span class="nw">การเงิน</span></h1>
+    <p class="lead">เข้าใจ product การเงินที่มีในไทย <b>จากพื้นฐานไปจนถึง structured note</b> ทุกหน้ามีห้องทดลอง มุมผู้ซื้อกับมุมผู้ออก และแบบทบทวน อ่านเรียงตามลำดับ แต่ละ product จะต่อยอดจากหน้าก่อนหน้า</p>
+    <div class="prog" id="prog"></div>
+    <nav class="lvls" id="lvls" aria-label="ระดับ"></nav>
+  </div>
+</header>
+
+<section class="band panel">
+  <div class="wrap" id="list"></div>
+</section>
+
+<footer class="band deep">
+  <div class="wrap note">ต้นแบบเพื่อการเรียนรู้ส่วนตัว ไม่ใช่คำแนะนำการลงทุน และไม่ได้อ้างอิง product ของผู้ออกรายใด ความคืบหน้าการอ่านเก็บไว้ในเบราว์เซอร์นี้เท่านั้น</div>
+</footer>
+
+<script src="assets/lib.js"></script>
+<script>
+{
+const {PAGES,GROUPS,READY,$,esc,readSet,store,CHECK}=Lib;
+const read=readSet(), list=PAGES.filter(p=>READY.has(p.id)), byId=Object.fromEntries(PAGES.map(p=>[p.id,p]));
+const done=list.filter(p=>read.has(p.id)).length;
+// Next: the first unread page whose prerequisites are all read, else the first unread page.
+const next=list.find(p=>!read.has(p.id)&&p.pre.every(q=>read.has(q)))||list.find(p=>!read.has(p.id));
+const last=byId[store.get('last',null)];
+const resume=last&&!read.has(last.id)?last:next;
+const verb=done===0&&!last?'เริ่มที่':last&&resume===last?'อ่านต่อ':'แนะนำต่อไป';
+$('prog').innerHTML=`<div class="meter"><small>อ่านจบแล้ว <b>${done}</b> จาก ${list.length} หน้า</small><div class="track"><i style="width:${done/list.length*100}%"></i></div></div>`+
+  (resume?`<a class="go" href="${resume.file}"><small>${verb}</small>${esc(resume.name)}</a>`:`<a class="go" href="${list[0].file}"><small>อ่านครบแล้ว</small>ทบทวนตั้งแต่ต้น</a>`);
+$('lvls').innerHTML=GROUPS.map((g,i)=>{const ps=list.filter(p=>p.g===i),[lv,nm]=g[0].split(' · ');return `<a href="#lvl-${i}"><small>${lv}</small><b>${nm}</b><span>อ่านแล้ว ${ps.filter(p=>read.has(p.id)).length}/${ps.length}</span></a>`;}).join('');
+let n=0;
+$('list').innerHTML=GROUPS.map((g,i)=>`<div class="lvl" id="lvl-${i}"${i?'':' style="margin-top:0"'}><h2>${g[0]}</h2><p class="note" style="font-size:15px">${g[1]}</p><ol class="path">${
+  PAGES.filter(p=>p.g===i).map(p=>{n++;
+    if(!READY.has(p.id))return `<li><div class="step"><span class="no">${n}</span><span><b>${p.name}</b><span class="bl">${p.blurb}</span></span><span class="st">เร็วๆ นี้</span></div></li>`;
+    const isDone=read.has(p.id),isNext=p===next;
+    const pre=p.pre.length?`<span class="pre">ควรรู้ก่อน: ${p.pre.map(q=>(read.has(q)?CHECK:'')+byId[q].name).join(', ')}</span>`:'';
+    return `<li><a class="step${isDone?' done':''}${isNext?' next':''}" href="${p.file}"><span class="no">${isDone?CHECK:n}</span><span><b>${p.name}</b><span class="bl">${p.blurb}</span>${pre}</span><span class="st">${isDone?'อ่านแล้ว':isNext?'แนะนำต่อไป':''}</span></a></li>`;}).join('')
+}</ol></div>`).join('');
+Lib.chrome(null);
+}
+</script>
+</body>
+</html>

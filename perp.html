@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perpetual bond</title>
+<meta name="claude:search" content="A Thai interactive explainer of perpetual subordinated bonds: compare cash received and yield when the issuer calls at the first call date, does not call and resets the coupon, or defers coupons; see the claims waterfall in liquidation and why issuers count perps as equity.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="top" id="top" aria-label="ห้องสมุด"></nav>
+<nav class="secnav" id="secnav" aria-label="ในหน้านี้">
+  <a href="#overview">ภาพรวม</a><a href="#lab">ทดลอง</a><a href="#why">ทำไมถึงมี</a><a href="#views">สองฝั่ง</a><a href="#thai">ในไทย</a><a href="#check">ทบทวน</a>
+</nav>
+
+<header class="band" id="overview">
+  <div class="wrap">
+    <h1>Perpetual bond (หุ้นกู้ด้อยสิทธิไม่มีกำหนดไถ่ถอน)</h1>
+    <p class="lead">หุ้นกู้ที่ <b>ไม่มีวันครบกำหนด</b> ผู้ออกเลือกได้ว่าจะไถ่ถอนเมื่อไหร่ (call) และ <b>เลื่อนจ่ายดอกเบี้ยได้</b> ได้ดอกเบี้ยสูงกว่าหุ้นกู้ปกติ แลกกับการอยู่ลำดับท้ายเกือบเท่าผู้ถือหุ้น</p>
+    <div class="chips"><span>ระดับ <b>4 · ธนาคารและ wealth</b></span><span>ควรรู้ก่อน <b>พันธบัตรและหุ้นกู้</b></span><span>อ่านประมาณ <b>10 นาที</b></span></div>
+    <h2 class="hsub">3 สิทธิที่อยู่ในมือผู้ออก ไม่ใช่ผู้ถือ</h2>
+    <div class="ways" style="margin-top:10px">
+      <div class="way"><small>Call</small><b>ไถ่ถอนเมื่อไหร่ก็ได้ตามวันที่กำหนด</b><span>ส่วนใหญ่ปีที่ 5 แต่ไม่ใช่ภาระ ถ้าไม่คุ้มก็ไม่ call</span></div>
+      <div class="way loss"><small>Deferral</small><b>เลื่อนจ่ายดอกเบี้ย</b><span>ไม่ถือเป็นการผิดนัด แค่ต้องงดปันผลหุ้นสามัญด้วย</span></div>
+      <div class="way par"><small>Reset</small><b>ไม่ call ดอกเบี้ยปรับใหม่</b><span>อิงพันธบัตรรัฐบาลบวกส่วนต่างเดิม และอาจมี step-up</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band panel lab" id="lab">
+  <div class="wrap">
+    <h2>ห้องทดลอง: ซื้อ 100 บาท แล้วผู้ออกเลือกอะไร</h2>
+    <p class="kicker">เทียบเงินสดสะสมและผลตอบแทนต่อปีของ 3 สถานการณ์</p>
+    <div class="hero">
+      <div class="stage">
+        <div id="verdict" aria-live="polite"></div>
+        <svg id="chart" role="img" aria-label="กราฟเงินสดสะสมที่ได้รับต่อเงินลงทุน 100 บาท ใน 3 สถานการณ์"></svg>
+      </div>
+      <div class="extra">
+        <div class="legend"><span><i></i>Call ตามกำหนด</span><span><i class="a" style="border-top-style:dashed"></i>ไม่ call ดอกเบี้ย reset</span><span><i class="k"></i>เลื่อนจ่ายแล้วค่อย call</span></div>
+        <div class="kv" id="kv"></div>
+      </div>
+      <form class="ctl" id="ctl">
+        <div class="hd"><h3>หุ้นกู้</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
+        <div class="grid2">
+          <div class="f"><label for="px">ราคาที่ซื้อ <output id="pxv"></output></label>
+            <input type="range" id="px" min="90" max="105" step="0.5" value="100" data-d="1"></div>
+          <div class="f"><label for="g0">พันธบัตรรัฐบาล 5 ปีวันออก <output id="g0v"></output></label>
+            <input type="range" id="g0" min="0.5" max="5" step="0.25" value="2" data-d="2" data-unit="%"></div>
+          <div class="f"><label for="s0">ส่วนต่างเครดิตเริ่มต้น <output id="s0v"></output></label>
+            <input type="range" id="s0" min="1" max="6" step="0.25" value="3.5" data-d="2" data-unit="%"></div>
+          <div class="f"><label for="N">ปีที่ call ได้ครั้งแรก <output id="Nv"></output></label>
+            <input type="range" id="N" min="3" max="10" step="1" value="5" data-unit=" ปี"></div>
+        </div>
+        <h3>ถ้าไม่ call หรือเลื่อนจ่าย</h3>
+        <div class="grid2">
+          <div class="f"><label for="g1">พันธบัตรรัฐบาล 5 ปีวัน reset <output id="g1v"></output></label>
+            <input type="range" id="g1" min="0.5" max="6" step="0.25" value="2.5" data-d="2" data-unit="%"></div>
+          <div class="f"><label for="up">Step-up <output id="upv"></output></label>
+            <input type="range" id="up" min="0" max="100" step="25" value="25" data-unit=" bps"></div>
+          <div class="f"><label for="d">เลื่อนจ่ายกี่ปี (เริ่มปีแรก) <output id="dv"></output></label>
+            <input type="range" id="d" min="1" max="4" step="1" value="2" data-unit=" ปี"></div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="why">
+  <div class="wrap">
+    <h2>เงินทุนที่บัญชีนับเป็นส่วนของผู้ถือหุ้น แต่ไม่ต้องเพิ่มทุน</h2>
+    <div class="cols">
+      <div>
+        <h3>ผู้ออก</h3>
+        <p>บริษัทที่ D/E ใกล้เพดาน covenant หรือต้องรักษา rating อยากได้เงินโดยไม่เพิ่มหนี้ และไม่อยากเพิ่มทุนซึ่งลดสัดส่วนผู้ถือหุ้นเดิม เมื่อเงื่อนไขไม่มีวันครบกำหนดและเลื่อนจ่ายได้ มาตรฐานบัญชีจึงจัดเป็นส่วนของผู้ถือหุ้น</p>
+      </div>
+      <div>
+        <h3>ผู้ซื้อ</h3>
+        <p>ได้ดอกเบี้ยสูงกว่าหุ้นกู้ปกติของบริษัทเดียวกันหลายเปอร์เซ็นต์ และตลาดคาดว่าผู้ออกจะ call ตามกำหนด เพราะถ้าไม่ call ต้นทุนจะสูงขึ้นและเสียชื่อเสียงในตลาดทุน</p>
+      </div>
+    </div>
+    <div class="eq">
+      <div><b>คูปองหลัง reset</b><small>ต่อปี</small></div>
+      <i aria-label="เท่ากับ">=</i>
+      <div><b>พันธบัตรรัฐบาล ณ วัน reset</b><small>อายุตามรอบ reset</small></div>
+      <i aria-label="บวก">+</i>
+      <div><b>ส่วนต่างเริ่มต้น</b><small>คงเดิม</small></div>
+      <i aria-label="บวก">+</i>
+      <div><b>Step-up</b><small>ถ้ามี</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="band panel" id="views">
+  <div class="wrap">
+    <h2>มองจากสองฝั่งของโต๊ะ</h2>
+    <div class="tabs seg" role="tablist">
+      <button role="tab" id="tb" aria-selected="true" aria-controls="pb">ผู้ถือ: ถ้าบริษัทล้ม</button>
+      <button role="tab" id="ti" aria-selected="false" aria-controls="pi" tabindex="-1">ผู้ออก: งบดุลดีขึ้นแค่ไหน</button>
+    </div>
+    <div id="pb" role="tabpanel" aria-labelledby="tb">
+      <p>บริษัทมีหนี้มีหลักประกัน 30 หุ้นกู้ปกติ 40 หุ้นกู้ด้อยสิทธิ 10 และ perpetual 10 ถ้าชำระบัญชีแล้วขายทรัพย์สินได้เท่านี้ แต่ละลำดับได้คืนกี่ %</p>
+      <form class="ctl" id="wf" style="margin:16px 0">
+        <div class="f"><label for="A">มูลค่าทรัพย์สินที่ขายได้ <output id="Av"></output></label>
+          <input type="range" id="A" min="10" max="110" step="5" value="75"></div>
+      </form>
+      <div class="rows" id="wat"></div>
+      <p class="note">หนี้ที่มีหลักประกันได้จากทรัพย์ที่เป็นหลักประกันก่อน ตัวอย่างนี้ทำให้ง่ายโดยถือว่าทุกลำดับรับจากกองเดียวกันตามลำดับ</p>
+    </div>
+    <div id="pi" role="tabpanel" aria-labelledby="ti" hidden>
+      <p>บริษัทมีหนี้ 600 ล้าน ส่วนของผู้ถือหุ้น 300 ล้าน ต้องการเงินใหม่ 200 ล้าน</p>
+      <div class="stats" id="istats"></div>
+      <ul class="steps">
+        <li>บันทึกเป็นส่วนของผู้ถือหุ้น แต่ดอกเบี้ยจ่ายจากกำไรสะสม (เหมือนปันผล) ไม่ใช่ค่าใช้จ่ายดอกเบี้ย</li>
+        <li>บริษัทจัดอันดับเครดิตมักให้ equity credit แค่บางส่วน เช่น 0% หรือ 50% ขึ้นกับเงื่อนไข</li>
+        <li class="warn">ต้นทุนสูงกว่าหุ้นกู้ปกติมาก และตลาดคาดหวังให้ call เมื่อถึงกำหนด จึงต้องเตรียมเงินหรือออกรุ่นใหม่มาแทน</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="thai">
+  <div class="wrap">
+    <h2>ในตลาดไทย</h2>
+    <div class="cols">
+      <div>
+        <h3>ใครออก</h3>
+        <ul class="steps">
+          <li>บริษัทขนาดใหญ่ในกลุ่มพลังงาน อสังหา ค้าปลีก และโฮลดิ้ง ใช้ปรับโครงสร้างทุน</li>
+          <li>ธนาคารพาณิชย์ออก AT1 / Tier 2 ซึ่งมีเงื่อนไขตัดหนี้ (write-down) ได้เมื่อธนาคารมีปัญหา เสี่ยงกว่าแบบบริษัททั่วไป</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ข้อควรรู้</h3>
+        <ul class="steps">
+          <li>เสนอขายให้ผู้ลงทุนสถาบันหรือรายใหญ่เป็นหลัก และเป็นตราสารซับซ้อน</li>
+          <li>ดอกเบี้ยที่เลื่อนจ่ายบางรุ่นสะสมและคิดดอกเบี้ยทบ บางรุ่นไม่ทบ ต้องอ่านข้อกำหนดสิทธิ</li>
+          <li>ซื้อขายในตลาดรองน้อย ขายก่อนอาจได้ราคาต่ำ</li>
+        </ul>
+        <p class="note" style="margin-top:12px">ประเภทผู้ลงทุนที่ซื้อได้ step-up และรอบ reset ต่างกันแต่ละรุ่น ควรตรวจกับ ก.ล.ต. ThaiBMA และหนังสือชี้ชวน</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band panel" id="check">
+  <div class="wrap">
+    <h2>ทบทวนความเข้าใจ</h2>
+    <div class="quiz">
+      <details><summary>ทำไมผู้ออกถึงไม่ call</summary>
+        <p>เมื่อการออกรุ่นใหม่มาแทนแพงกว่าคูปองหลัง reset เช่นเครดิตบริษัทแย่ลงหรือดอกเบี้ยตลาดสูงขึ้น ซึ่งเป็นช่วงที่ผู้ถือก็ไม่อยากถือต่อพอดี</p></details>
+      <details><summary>เลื่อนจ่ายดอกเบี้ยแล้ว ผู้ถือฟ้องผิดนัดได้ไหม</summary>
+        <p>ไม่ได้ เป็นสิทธิตามข้อกำหนด ผู้ออกต้องงดจ่ายปันผลหุ้นสามัญในช่วงนั้น (dividend stopper)</p></details>
+      <details><summary>ถ้าไม่ call ราคาในตลาดเปลี่ยนแค่ไหน</summary>
+        <p>อายุกลายเป็นยาวมาก ราคาไวต่อดอกเบี้ยและ credit spread สูง ประมาณ คูปอง ÷ yield ที่ตลาดต้องการ</p></details>
+    </div>
+    <h3 style="margin-top:34px">คำศัพท์ในหน้านี้</h3>
+    <dl class="gl">
+      <div><dt>First call date</dt><dd>วันแรกที่ผู้ออกไถ่ถอนได้</dd></div>
+      <div><dt>Yield to call</dt><dd>ผลตอบแทนต่อปีถ้าผู้ออก call ตามกำหนด</dd></div>
+      <div><dt>Subordinated</dt><dd>ด้อยสิทธิ ได้รับชำระหลังเจ้าหนี้สามัญ</dd></div>
+      <div><dt>Dividend stopper</dt><dd>ข้อกำหนดห้ามจ่ายปันผลหุ้นสามัญระหว่างเลื่อนจ่ายดอกเบี้ย</dd></div>
+    </dl>
+    <details class="math"><summary>สูตรที่ใช้</summary>
+<pre>คูปองเริ่มต้น c = รัฐบาล 5 ปีวันออก + ส่วนต่างเริ่มต้น
+คูปองหลัง reset c' = รัฐบาล 5 ปีวัน reset + ส่วนต่างเริ่มต้น + step-up
+
+Call ตามกำหนด N: ราคา = Σ(t=1..N) c/(1+y)^t + 100/(1+y)^N
+ไม่ call (ถือว่าไม่ call ตลอดไป): ราคา = Σ(t=1..N) c/(1+y)^t + (c'/y)/(1+y)^N
+เลื่อนจ่าย d ปี: ไม่ได้คูปองปี 1..d ได้ค่าค้าง d×c รวมกับคูปองปี d+1 (ไม่คิดดอกเบี้ยทบ) แล้ว call ที่ N
+y หาโดย bisection</pre>
+    </details>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="pn" id="pn"></div>
+    <p class="note" style="margin-top:24px">ต้นแบบเพื่อการเรียนรู้ส่วนตัว ไม่ใช่คำแนะนำการลงทุน</p>
+  </div>
+</footer>
+
+<script src="assets/lib.js"></script>
+<script>
+{
+const {$,fmt,pct,sgn,chart,rows,stats}=Lib;
+let P=null,W=null;
+const H=15;
+function flows(p){const c=p.g0+p.s0,c2=p.g1+p.s0+p.up/100,d=Math.min(p.d,p.N-1),call=[],nc=[],df=[];
+  for(let t=1;t<=H;t++){call.push(t<p.N?c:t===p.N?c+100:0);nc.push(t<=p.N?c:c2);df.push(t>p.N?0:(t<=d?0:t===d+1?c*(d+1):c)+(t===p.N?100:0));}
+  return{c,c2,d,call,nc,df};}
+function pvAt(cf,y,tail){let v=0;cf.forEach((x,i)=>v+=x/(1+y)**(i+1));return v+(tail?tail(y):0);}
+function solve(f,px){let lo=-0.5,hi=1;for(let i=0;i<200;i++){const m=(lo+hi)/2;f(m)>px?lo=m:hi=m;}return(lo+hi)/2;}
+function yields(p){const f=flows(p),N=p.N;
+  const ytc=solve(y=>pvAt(f.call.slice(0,N),y),p.px);
+  const ync=solve(y=>y<=0?1e9:pvAt(f.nc.slice(0,N),y,y=>f.c2/y/(1+y)**N),p.px);
+  const ydf=solve(y=>pvAt(f.df.slice(0,N),y),p.px);
+  return{...f,ytc,ync,ydf};}
+function waterfall(A){const cl=[['หนี้มีหลักประกัน',30],['หุ้นกู้ปกติ',40],['หุ้นกู้ด้อยสิทธิ',10],['Perpetual',10]];let left=A;
+  const out=cl.map(([l,c])=>{const got=Math.min(left,c);left-=got;return{l,c,got};});out.push({l:'ผู้ถือหุ้นสามัญ',c:null,got:left});return out;}
+function draw(){
+  if(!P)return;const p=P,y=yields(p),cum=a=>{let s=-p.px;return[[0,s],...a.map((x,i)=>[i+1,s+=x])];};
+  const A=cum(y.call),B=cum(y.nc),C=cum(y.df),all=[...A,...B,...C].map(v=>v[1]);
+  chart($('chart'),{x:[0,H],y:[Math.min(...all)*1.1,Math.max(...all)*1.1],xstep:H>10?5:1,xfmt:v=>'ปี '+fmt(v,0),yfmt:v=>fmt(v,0),zero:true,
+    vl:[{x:p.N,label:'call ได้ปี '+p.N}],
+    series:[{pts:B,color:'var(--slate)',w:2,dash:'6 4'},{pts:C,color:'var(--red)',w:2},{pts:A,color:'var(--ink)',w:2.5}]});
+  $('verdict').innerHTML=`<div class="vd"><span class="pill">คูปอง</span><span class="amt">${fmt(y.c,2)}% ต่อปี</span></div>
+    <p class="vdp">ถ้า call ปีที่ ${p.N} ได้ผลตอบแทน ${fmt(y.ytc*100,2)}% ต่อปี ถ้าไม่ call คูปองเปลี่ยนเป็น ${fmt(y.c2,2)}% และเงินต้นไม่มีวันคืน ต้องขายในตลาดเอง เส้นสะสมจึงขึ้นช้าๆ แทนที่จะได้ 100 คืน</p>`;
+  stats($('kv'),[['Yield to call',fmt(y.ytc*100,2)+'%'],['ไม่ call (ถือตลอดไป)',fmt(y.ync*100,2)+'%',y.ync<y.ytc?'hot':'good'],[`เลื่อนจ่าย ${y.d} ปีแล้ว call`,fmt(y.ydf*100,2)+'%','hot'],['คืนทุน (ไม่ call)','ปีที่ '+(B.findIndex(v=>v[1]>=0)>0?B.findIndex(v=>v[1]>=0):'>'+H)]]);
+  const D=600,E=300,X=200;
+  stats($('istats'),[['D/E ก่อนออก',fmt(D/E,2)+' เท่า'],['ออกเป็นหุ้นกู้ปกติ',fmt((D+X)/E,2)+' เท่า','hot'],['ออกเป็น perpetual',fmt(D/(E+X),2)+' เท่า','good'],['ต้นทุนเพิ่มต่อปี',fmt(X*y.c/100,1)+' ล้าน']]);
+  drawW();
+}
+function drawW(){if(!W)return;const w=waterfall(W.A);
+  rows($('wat'),w.map(o=>({l:o.l+(o.c?` (${o.c})`:''),v:o.c?o.got/o.c*100:(o.got>0?100:0),t:o.c?fmt(o.got/o.c*100,0)+'%':fmt(o.got,0)+' ที่เหลือ',cls:o.c&&o.got<o.c?'bad':o.l==='Perpetual'?'ink':''})),100);}
+Lib.form('wf',w=>{W=w;drawW();}).now();
+const F=Lib.form('ctl',p=>{P=p;draw();});
+Lib.chrome('perp');
+new ResizeObserver(()=>draw()).observe($('chart'));
+F.now();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mutual funds</title>
+<meta name="claude:search" content="A Thai interactive explainer of mutual funds, also called unit trusts: NAV, front-end and management fees and how fees compound over decades, comparing a low-cost index fund with an active fund. It compares Thai funds, feeder funds, offshore unit trusts, ETFs and unit-linked insurance, and shows the fund manager's fee revenue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="top" id="top" aria-label="ห้องสมุด"></nav>
+<nav class="secnav" id="secnav" aria-label="ในหน้านี้">
+  <a href="#overview">ภาพรวม</a><a href="#lab">ทดลอง</a><a href="#types">ประเภท</a><a href="#views">สองฝั่ง</a><a href="#thai">ในไทย</a><a href="#check">ทบทวน</a>
+</nav>
+
+<header class="band" id="overview">
+  <div class="wrap">
+    <h1>กองทุนรวม</h1>
+    <p class="lead">เงินของคนจำนวนมากถูกรวมให้ผู้จัดการมืออาชีพลงทุน แต่ละคนถือ "หน่วยลงทุน" ตามสัดส่วน <b>ในไทย กองทุนรวมก็คือ unit trust</b> ต่างกันแค่ชื่อเรียก</p>
+    <div class="chips"><span>ระดับ <b>1 · พื้นฐาน</b></span><span>ควรรู้ก่อน <b>หุ้น, พันธบัตร</b></span><span>อ่านประมาณ <b>10 นาที</b></span></div>
+    <h2 class="hsub">สิ่งที่ได้ และสิ่งที่จ่าย</h2>
+    <div class="ways" style="margin-top:10px">
+      <div class="way"><small>ได้</small><b>กระจายความเสี่ยงด้วยเงินน้อย</b><span>เงิน 1,000 บาทก็ถือหุ้นหรือพันธบัตรได้หลายสิบตัว</span></div>
+      <div class="way par"><small>ได้</small><b>มีคนบริหารให้</b><span>ไม่ต้องเลือกหุ้นเอง ซื้อขายผ่านแอปหรือธนาคารที่ NAV ของวันนั้น</span></div>
+      <div class="way loss"><small>จ่าย</small><b>ค่าธรรมเนียมทุกปี</b><span>หักจาก NAV ทุกวันจนไม่รู้สึก แต่ทบต้นเป็นเงินก้อนใหญ่ในระยะยาว</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band panel lab" id="lab">
+  <div class="wrap">
+    <h2>ห้องทดลอง: ค่าธรรมเนียมกินผลตอบแทนเท่าไหร่</h2>
+    <p class="kicker">เทียบกองทุนดัชนีค่าธรรมเนียมต่ำกับกองทุน active ที่ลงทุนในตลาดเดียวกัน</p>
+    <div class="hero">
+      <div class="stage">
+        <div id="verdict" aria-live="polite"></div>
+        <svg id="chart" role="img" aria-label="กราฟมูลค่าเงินลงทุนในกองทุนดัชนีเทียบกองทุน active ตามเวลา"></svg>
+      </div>
+      <div class="extra">
+        <div class="legend"><span><i></i>กองทุนดัชนี</span><span><i class="k" style="border-top-style:solid"></i>กองทุน active</span><span><i class="g"></i>ถ้าไม่มีค่าธรรมเนียมเลย</span></div>
+        <div class="kv" id="kv"></div>
+        <p class="note" style="margin:12px 0 0">สมมติผลตอบแทนตลาดคงที่ทุกปี และค่าธรรมเนียมทั้งหมดรวมอยู่ในอัตราต่อปี (TER)</p>
+      </div>
+      <form class="ctl" id="ctl">
+        <div class="hd"><h3>การลงทุน</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
+        <div class="grid2">
+          <div class="f"><label for="P">ลงทุนครั้งเดียว <output id="Pv"></output></label>
+            <input type="range" id="P" min="10000" max="2000000" step="10000" value="500000" data-d="0" data-unit=" บาท"></div>
+          <div class="f"><label for="y">ระยะเวลา <output id="yv"></output></label>
+            <input type="range" id="y" min="1" max="40" step="1" value="20" data-unit=" ปี"></div>
+          <div class="f"><label for="g">ผลตอบแทนตลาดต่อปี <output id="gv"></output></label>
+            <input type="range" id="g" min="0" max="12" step="0.25" value="7" data-unit="%"></div>
+        </div>
+        <h3>กองทุนดัชนี</h3>
+        <div class="f"><label for="fa">ค่าธรรมเนียมรวมต่อปี <output id="fav"></output></label>
+          <input type="range" id="fa" min="0" max="1.5" step="0.05" value="0.3" data-d="2" data-unit="%"></div>
+        <h3>กองทุน active</h3>
+        <div class="grid2">
+          <div class="f"><label for="fb">ค่าธรรมเนียมรวมต่อปี <output id="fbv"></output></label>
+            <input type="range" id="fb" min="0" max="3" step="0.05" value="1.6" data-d="2" data-unit="%"></div>
+          <div class="f"><label for="front">ค่าธรรมเนียมขาย (front-end) <output id="frontv"></output></label>
+            <input type="range" id="front" min="0" max="3" step="0.25" value="1" data-unit="%"></div>
+          <div class="f"><label for="alpha">ผู้จัดการชนะตลาดปีละ <output id="alphav"></output></label>
+            <input type="range" id="alpha" min="-2" max="3" step="0.25" value="0" data-sign="1" data-unit="%">
+            <small>ก่อนหักค่าธรรมเนียม ส่วนใหญ่ในระยะยาวทำได้ใกล้ 0</small></div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="types">
+  <div class="wrap">
+    <h2>ได้ยินคำว่า unit trust อาจหมายถึง 5 อย่างนี้</h2>
+    <p>"Unit trust" เป็นชื่อเรียกกองทุนรวมแบบอังกฤษ ใช้ในสิงคโปร์ มาเลเซีย และฮ่องกง ถ้าได้ยินในไทย ให้ถามต่อว่าเป็นแบบไหน เพราะค่าธรรมเนียม ภาษี และความเสี่ยงต่างกัน</p>
+    <div class="scroll">
+      <table class="t stack">
+        <thead><tr><th>แบบ</th><th>คืออะไร</th><th>ซื้อที่ไหน</th><th>ต้องระวัง</th></tr></thead>
+        <tbody>
+          <tr><td><b>กองทุนรวมไทย</b></td><td>unit trust ภายใต้กฎหมายไทย บริหารโดย บลจ. ไทย</td><td>ธนาคาร บลจ. แอปลงทุน</td><td>ค่าธรรมเนียมรวมต่อปีและ front-end</td></tr>
+          <tr><td><b>Feeder fund</b></td><td>กองทุนไทยที่ส่งเงินเกือบทั้งหมดไปลงกองทุนต่างประเทศ 1 กอง</td><td>ที่เดียวกับกองทุนไทย</td><td>ค่าธรรมเนียม 2 ชั้น และนโยบาย hedge ค่าเงิน</td></tr>
+          <tr><td><b>Offshore unit trust</b></td><td>กองทุนที่จดทะเบียนต่างประเทศ เช่น ลักเซมเบิร์ก สิงคโปร์</td><td>private bank หรือบัญชีต่างประเทศ</td><td>ภาษีเงินได้จากต่างประเทศ และการคุ้มครองตามกฎหมายต่างประเทศ</td></tr>
+          <tr><td><b>ETF</b></td><td>กองทุนดัชนีที่ซื้อขายบนตลาดหุ้นแบบเรียลไทม์</td><td>บัญชีหุ้น</td><td>ราคาตลาดอาจห่างจาก NAV ช่วงสภาพคล่องต่ำ</td></tr>
+          <tr><td><b>Unit-linked</b></td><td>ประกันชีวิตที่นำเบี้ยส่วนหนึ่งไปซื้อกองทุนรวม</td><td>ตัวแทนประกันและธนาคาร</td><td>ค่าการประกันและค่าธรรมเนียมช่วงปีแรก ซึ่งอาจสูงกว่ากองทุนมาก</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="callout" style="margin-top:18px">ถ้าคนแนะนำบอกว่า "unit trust ผลตอบแทนดี" ให้ถาม 3 ข้อ: ลงทุนในอะไร ค่าธรรมเนียมรวมต่อปีเท่าไหร่ และถ้าขายคืนก่อนกำหนดเสียค่าอะไร</p>
+  </div>
+</section>
+
+<section class="band panel" id="views">
+  <div class="wrap">
+    <h2>มองจากสองฝั่งของโต๊ะ</h2>
+    <div class="tabs seg" role="tablist">
+      <button role="tab" id="tb" aria-selected="true" aria-controls="pb">ผู้ลงทุน: NAV และหน่วย</button>
+      <button role="tab" id="ti" aria-selected="false" aria-controls="pi" tabindex="-1">บลจ.: รายได้จากค่าธรรมเนียม</button>
+    </div>
+    <div id="pb" role="tabpanel" aria-labelledby="tb">
+      <form class="card" id="nf" style="margin-bottom:16px">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));column-gap:24px">
+          <div class="f" style="margin-top:0"><label for="nav">NAV ต่อหน่วยวันนี้ <output id="navv"></output></label>
+            <input type="range" id="nav" min="5" max="30" step="0.1" value="12.5" data-d="2" data-unit=" บาท"></div>
+          <div class="f" style="margin-top:0"><label for="buy">เงินที่ซื้อ <output id="buyv"></output></label>
+            <input type="range" id="buy" min="1000" max="1000000" step="1000" value="100000" data-d="0" data-unit=" บาท"></div>
+        </div>
+      </form>
+      <div class="stats" id="nstats"></div>
+      <p>NAV = (มูลค่าทรัพย์สิน − หนี้สิน) ÷ จำนวนหน่วย คำนวณสิ้นวัน ราคาที่ซื้อจึงรู้หลังส่งคำสั่งแล้ว ต่างจาก ETF และหุ้นที่เห็นราคาก่อนซื้อ</p>
+    </div>
+    <div id="pi" role="tabpanel" aria-labelledby="ti" hidden>
+      <form class="card" id="af" style="margin-bottom:16px">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));column-gap:24px">
+          <div class="f" style="margin-top:0"><label for="aum">ขนาดกองทุน (AUM) <output id="aumv"></output></label>
+            <input type="range" id="aum" min="100" max="100000" step="100" value="10000" data-d="0" data-unit=" ล้านบาท"></div>
+          <div class="f" style="margin-top:0"><label for="mf">ค่าธรรมเนียมจัดการต่อปี <output id="mfv"></output></label>
+            <input type="range" id="mf" min="0.1" max="2.5" step="0.05" value="1.2" data-d="2" data-unit="%"></div>
+          <div class="f"><label for="tr">แบ่งให้ผู้ขาย (trailer fee) <output id="trv"></output></label>
+            <input type="range" id="tr" min="0" max="70" step="5" value="40" data-unit="% ของค่าธรรมเนียม"></div>
+        </div>
+      </form>
+      <div class="stats" id="astats"></div>
+      <p>รายได้ของ บลจ. ขึ้นกับขนาดกองทุนมากกว่าผลตอบแทน และผู้ขายได้ส่วนแบ่งต่อเนื่องทุกปีที่ลูกค้ายังถือ จึงต้องเข้าใจแรงจูงใจเบื้องหลังคำแนะนำ</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="thai">
+  <div class="wrap">
+    <h2>ในตลาดไทย</h2>
+    <div class="cols">
+      <div>
+        <h3>กองทุนที่มีสิทธิประโยชน์ทางภาษี</h3>
+        <ul class="steps">
+          <li><b>RMF</b> กองทุนเพื่อการเลี้ยงชีพ ต้องถือตามเงื่อนไขอายุและระยะเวลา</li>
+          <li><b>Thai ESG</b> และกองทุนลดหย่อนภาษีรุ่นใหม่ เงื่อนไขเปลี่ยนตามนโยบายแต่ละปี</li>
+          <li>ขายผิดเงื่อนไขต้องคืนภาษีที่ลดหย่อนไปพร้อมเงินเพิ่ม</li>
+        </ul>
+      </div>
+      <div>
+        <h3>สิ่งที่ต้องรู้</h3>
+        <ul class="steps">
+          <li class="warn">ค่าธรรมเนียมทั้งหมดอยู่ใน fund fact sheet ให้ดู "ค่าธรรมเนียมรวม" (TER) ไม่ใช่แค่ค่าจัดการ</li>
+          <li class="warn">Feeder fund ต่างประเทศอาจ hedge ค่าเงินบางส่วนหรือไม่ hedge เลย ผลตอบแทนเป็นบาทจึงต่างจากกองหลัก</li>
+          <li>กำไรจากการขายหน่วยลงทุนของบุคคลธรรมดาโดยทั่วไปไม่ต้องเสียภาษี ส่วนกองที่จ่ายปันผลถูกหัก ณ ที่จ่าย</li>
+        </ul>
+        <p class="note" style="margin-top:12px">ตรวจสอบเงื่อนไขภาษีของปีล่าสุดกับกรมสรรพากรและ ก.ล.ต. ก่อนใช้จริง</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band panel" id="check">
+  <div class="wrap">
+    <h2>ทบทวนความเข้าใจ</h2>
+    <div class="quiz">
+      <details><summary>ค่าธรรมเนียมต่างกันปีละ 1.3% ดูน้อย ทำไมใน 20 ปีถึงต่างกันมาก</summary>
+        <p>เพราะค่าธรรมเนียมหักจากเงินทั้งก้อนทุกปีและทบต้นเหมือนดอกเบี้ย แต่ทำงานกลับทาง ลองดูตัวเลข "ส่วนต่างตอนจบ" ในห้องทดลอง</p></details>
+      <details><summary>ซื้อกองทุนตอนบ่ายสอง ได้ราคาเท่าไหร่</summary>
+        <p>ได้ NAV ของสิ้นวันนั้น (ถ้าส่งคำสั่งก่อนเวลาตัดรอบ) ไม่ใช่ราคาตอนกดซื้อ</p></details>
+      <details><summary>Unit-linked กับซื้อประกันแยกแล้วลงทุนกองทุนเอง ต่างกันอย่างไร</summary>
+        <p>Unit-linked รวมสองอย่างในสัญญาเดียว สะดวกแต่มีค่าธรรมเนียมและค่าการประกันซ้อนกัน ต้องเทียบค่าใช้จ่ายรวมทั้งสองทางก่อนตัดสินใจ</p></details>
+    </div>
+    <h3 style="margin-top:34px">คำศัพท์ในหน้านี้</h3>
+    <dl class="gl">
+      <div><dt>NAV</dt><dd>มูลค่าทรัพย์สินสุทธิต่อหน่วยลงทุน</dd></div>
+      <div><dt>บลจ.</dt><dd>บริษัทหลักทรัพย์จัดการกองทุน ผู้ออกและบริหารกองทุน</dd></div>
+      <div><dt>TER</dt><dd>ค่าใช้จ่ายรวมต่อปีที่หักจากกองทุน</dd></div>
+      <div><dt>Front-end fee</dt><dd>ค่าธรรมเนียมที่หักตอนซื้อ</dd></div>
+      <div><dt>Trailer fee</dt><dd>ส่วนแบ่งค่าธรรมเนียมรายปีที่ บลจ. จ่ายให้ผู้ขาย</dd></div>
+      <div><dt>Alpha</dt><dd>ผลตอบแทนส่วนที่ผู้จัดการทำได้เกินตลาด</dd></div>
+    </dl>
+    <details class="math"><summary>สูตรที่ใช้</summary>
+<pre>กองทุนดัชนี:    มูลค่าปี t = P · [(1 + g)(1 − TER_a)]^t
+กองทุน active: มูลค่าปี t = P · (1 − front) · [(1 + g + α)(1 − TER_b)]^t
+alpha ที่ต้องทำได้เพื่อเสมอกัน: α* ที่ทำให้มูลค่าปีสุดท้ายเท่ากัน
+หน่วยที่ได้ = เงินซื้อ · (1 − front) / NAV
+รายได้ บลจ. ต่อปี = AUM · ค่าจัดการ ·  (1 − ส่วนแบ่งผู้ขาย)</pre>
+    </details>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="pn" id="pn"></div>
+    <p class="note" style="margin-top:24px">ต้นแบบเพื่อการเรียนรู้ส่วนตัว ไม่ใช่คำแนะนำการลงทุน</p>
+  </div>
+</footer>
+
+<script src="assets/lib.js"></script>
+<script>
+{
+const {$,fmt,pct,chart,stats}=Lib;
+let P=null;
+const baht=x=>fmt(x,0)+' บาท';
+const valA=(p,t)=>p.P*Math.pow((1+p.g/100)*(1-p.fa/100),t);
+const valB=(p,t,a=p.alpha)=>p.P*(1-p.front/100)*Math.pow((1+(p.g+a)/100)*(1-p.fb/100),t);
+const valN=(p,t)=>p.P*Math.pow(1+p.g/100,t);
+/* alpha that makes active = index at horizon y (closed form) */
+function breakeven(p){const r=Math.pow(valA(p,p.y)/(p.P*(1-p.front/100)),1/p.y)/(1-p.fb/100)-1;return r*100-p.g;}
+
+function draw(){
+  if(!P)return;const p=P,ts=[];for(let t=0;t<=p.y;t++)ts.push(t);
+  const top=Math.max(valN(p,p.y),valB(p,p.y))*1.08;
+  chart($('chart'),{x:[0,p.y],y:[0,top],L:58,xfmt:v=>'ปี '+fmt(v,0),yfmt:v=>v>=1e6?fmt(v/1e6,1)+'ล.':fmt(v/1e3,0)+'k',
+    series:[{pts:ts.map(t=>[t,valN(p,t)]),color:'var(--path)',w:2},{pts:ts.map(t=>[t,valB(p,t)]),color:'var(--red)',w:2.5},{pts:ts.map(t=>[t,valA(p,t)]),color:'var(--ink)',w:2.5}],
+    dots:[{x:p.y,y:valA(p,p.y)},{x:p.y,y:valB(p,p.y),color:'var(--red)'}]});
+  const a=valA(p,p.y),b=valB(p,p.y),d=a-b,win=d>=0;
+  $('verdict').innerHTML=`<div class="vd"><span class="pill ${win?'':'loss'}">${win?'กองทุนดัชนีเหลือมากกว่า':'กองทุน active เหลือมากกว่า'}</span><span class="amt">ต่างกัน ${baht(Math.abs(d))}</span></div>
+    <p class="vdp">หลัง ${p.y} ปี กองทุนดัชนีเหลือ ${baht(a)} กองทุน active เหลือ ${baht(b)} ผู้จัดการต้องชนะตลาดปีละ <b>${fmt(breakeven(p),2)}%</b> แค่เพื่อให้เสมอกัน</p>`;
+  stats($('kv'),[['ค่าธรรมเนียมที่จ่ายจริง (ดัชนี)',baht(valN(p,p.y)-a)],['ค่าธรรมเนียมที่จ่ายจริง (active)',baht(valN(p,p.y)-valB(p,p.y,0)),'hot'],['สัดส่วนผลตอบแทนที่ถูกกิน (active)',pct((valN(p,p.y)-valB(p,p.y,0))/(valN(p,p.y)-p.P||1),0),'hot'],['Alpha ที่ต้องทำเพื่อเสมอ',fmt(breakeven(p),2)+'% ต่อปี']]);
+}
+function navCalc(v){const front=P?P.front:1,units=v.buy*(1-front/100)/v.nav;
+  stats($('nstats'),[['หน่วยที่ได้',fmt(units,4)+' หน่วย'],['ค่าธรรมเนียมขาย',baht(v.buy*front/100),'hot'],['มูลค่าทันทีหลังซื้อ',baht(units*v.nav)]]);}
+function amc(v){const fee=v.aum*v.mf/100;stats($('astats'),[['ค่าธรรมเนียมรวมต่อปี',fmt(fee,1)+' ล้านบาท'],['ส่วนของผู้ขาย',fmt(fee*v.tr/100,1)+' ล้านบาท'],['เหลือให้ บลจ.',fmt(fee*(1-v.tr/100),1)+' ล้านบาท','good']]);}
+let N1=null;
+const F=Lib.form('ctl',p=>{P=p;draw();N1&&N1.now();});
+N1=Lib.form('nf',navCalc);const A=Lib.form('af',amc);
+Lib.chrome('fund');
+const ro=new ResizeObserver(()=>draw());ro.observe($('chart'));
+F.now();N1.now();A.now();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

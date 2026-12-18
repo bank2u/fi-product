@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FX Forward และ FX Swap</title>
+<meta name="claude:search" content="A Thai interactive explainer of FX forwards and FX swaps for Thai exporters and importers: lock a USD/THB rate, see forward points from the interest-rate gap, compare hedged and unhedged results across future spot rates, roll a late payment with an FX swap, and see how a bank replicates the forward.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="top" id="top" aria-label="ห้องสมุด"></nav>
+<nav class="secnav" id="secnav" aria-label="ในหน้านี้">
+  <a href="#overview">ภาพรวม</a><a href="#lab">ทดลอง</a><a href="#why">ทำไมถึงมี</a><a href="#views">สองฝั่ง</a><a href="#thai">ในไทย</a><a href="#check">ทบทวน</a>
+</nav>
+
+<header class="band" id="overview">
+  <div class="wrap">
+    <h1>FX Forward และ FX Swap</h1>
+    <p class="lead">สัญญากับธนาคารเพื่อ <b>ล็อกอัตราแลกเปลี่ยนวันนี้ สำหรับเงินที่จะรับหรือจ่ายในอนาคต</b> ส่วน FX swap คือการแลกเงินวันนี้แล้วแลกกลับวันหน้า ใช้เลื่อนวันหรือหาสภาพคล่องอีกสกุล</p>
+    <div class="chips"><span>ระดับ <b>4 · ธนาคารและ wealth</b></span><span>ควรรู้ก่อน <b>อัตราแลกเปลี่ยน, Forward</b></span><span>อ่านประมาณ <b>12 นาที</b></span></div>
+    <h2 class="hsub">ใครใช้</h2>
+    <div class="ways" style="margin-top:10px">
+      <div class="way"><small>ผู้ส่งออก</small><b>จะได้รับ USD</b><span>กลัวบาทแข็ง ได้เงินบาทน้อยลง จึงขาย USD ล่วงหน้า</span></div>
+      <div class="way loss"><small>ผู้นำเข้า</small><b>ต้องจ่าย USD</b><span>กลัวบาทอ่อน ต้นทุนเป็นบาทสูงขึ้น จึงซื้อ USD ล่วงหน้า</span></div>
+      <div class="way par"><small>ธนาคาร / กองทุน</small><b>ต้องการเงินอีกสกุลชั่วคราว</b><span>ใช้ FX swap แลกเงินแล้วแลกคืน แทนการกู้</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band panel lab" id="lab">
+  <div class="wrap">
+    <h2>ห้องทดลอง: ล็อกค่าเงินสำหรับเงินที่จะได้รับ</h2>
+    <p class="kicker">เทียบเงินบาทที่ได้จริงเมื่อค่าเงินวันครบกำหนดออกมาเป็นค่าต่างๆ</p>
+    <div class="hero">
+      <div class="stage">
+        <div id="verdict" aria-live="polite"></div>
+        <svg id="chart" role="img" aria-label="กราฟเงินบาทที่ได้หรือจ่าย ตามค่าเงินวันครบกำหนด เทียบระหว่าง hedge กับไม่ hedge"></svg>
+      </div>
+      <div class="extra">
+        <div class="legend"><span><i class="g"></i>ไม่ hedge</span><span><i></i>ตามสัดส่วน hedge ที่เลือก</span><span><i class="a" style="border-top-style:dashed"></i>เส้นตั้ง: spot และ forward</span></div>
+        <div class="kv" id="kv"></div>
+        <h3 style="margin:18px 0 4px;font-size:17px">ถ้าวันครบกำหนดค่าเงินเป็น</h3>
+        <div class="rows" id="sc"></div>
+      </div>
+      <form class="ctl" id="ctl">
+        <div class="hd"><h3>ธุรกรรม</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
+        <div class="f"><label id="sdl">ฝั่ง</label>
+          <select id="sd" hidden><option value="ex">ex</option><option value="im">im</option></select>
+          <div class="seg" data-for="sd" role="group" aria-labelledby="sdl"><button type="button" data-v="ex">ผู้ส่งออก (รับ USD)</button><button type="button" data-v="im">ผู้นำเข้า (จ่าย USD)</button></div></div>
+        <div class="grid2">
+          <div class="f"><label for="amt">จำนวนเงิน <output id="amtv"></output></label>
+            <input type="range" id="amt" min="0.1" max="10" step="0.1" value="1" data-d="1" data-unit=" ล้าน USD"></div>
+          <div class="f"><label for="m">อีกกี่เดือน <output id="mv"></output></label>
+            <input type="range" id="m" min="1" max="12" step="1" value="3" data-unit=" เดือน"></div>
+          <div class="f"><label for="S">Spot วันนี้ <output id="Sv"></output></label>
+            <input type="range" id="S" min="30" max="38" step="0.05" value="34" data-d="2" data-unit=" บาท"></div>
+          <div class="f"><label for="h">สัดส่วนที่ hedge <output id="hv"></output></label>
+            <input type="range" id="h" min="0" max="100" step="10" value="100" data-unit="%"></div>
+          <div class="f"><label for="rt">ดอกเบี้ยบาท (ต่อปี) <output id="rtv"></output></label>
+            <input type="range" id="rt" min="0" max="6" step="0.25" value="1.5" data-d="2" data-unit="%"></div>
+          <div class="f"><label for="ru">ดอกเบี้ย USD (ต่อปี) <output id="ruv"></output></label>
+            <input type="range" id="ru" min="0" max="6" step="0.25" value="4" data-d="2" data-unit="%"></div>
+          <div class="f"><label for="sp">ส่วนต่างที่ธนาคารบวก <output id="spv"></output></label>
+            <input type="range" id="sp" min="0" max="20" step="1" value="5" data-unit=" สตางค์"></div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="why">
+  <div class="wrap">
+    <h2>เปลี่ยนรายได้ที่ไม่แน่นอน ให้เป็นตัวเลขที่วางแผนได้</h2>
+    <div class="cols">
+      <div>
+        <h3>ปัญหา</h3>
+        <p>ธุรกิจส่งออกมีกำไรขั้นต้นไม่กี่เปอร์เซ็นต์ ค่าเงินขยับ 3% ในหนึ่งไตรมาสก็กินกำไรหมดได้ การตั้งราคาสินค้าและงบประมาณจึงทำได้ยาก</p>
+      </div>
+      <div>
+        <h3>ทางออก</h3>
+        <p>ตกลงอัตราไว้ก่อนกับธนาคาร ราคา forward ไม่ใช่การเดาค่าเงิน แต่คำนวณจาก spot และส่วนต่างดอกเบี้ยสองสกุล เหมือนต้นทุนการถือของในหน้า Forward</p>
+      </div>
+    </div>
+    <div class="eq">
+      <div><b>Forward</b><small>บาทต่อ USD</small></div>
+      <i aria-label="เท่ากับ">=</i>
+      <div><b>Spot</b><small>วันนี้</small></div>
+      <i aria-label="คูณ">×</i>
+      <div><b>(1 + ดอกเบี้ยบาท × t)</b><small>เงินบาทงอกเงย</small></div>
+      <i aria-label="หาร">÷</i>
+      <div><b>(1 + ดอกเบี้ย USD × t)</b><small>เงิน USD งอกเงย</small></div>
+    </div>
+    <p class="note">ดอกเบี้ย USD สูงกว่าบาท forward จึงต่ำกว่า spot (forward discount) ผู้ส่งออกขายได้ราคาต่ำกว่า spot ส่วนผู้นำเข้าซื้อได้ถูกกว่า spot นี่ไม่ใช่ค่าธรรมเนียม แต่เป็นส่วนต่างดอกเบี้ยที่ตลาดคืนให้อีกฝั่ง</p>
+  </div>
+</section>
+
+<section class="band panel" id="views">
+  <div class="wrap">
+    <h2>มองจากสองฝั่งของโต๊ะ</h2>
+    <div class="tabs seg" role="tablist">
+      <button role="tab" id="tb" aria-selected="true" aria-controls="pb">ลูกค้า: เงินเข้าช้า ใช้ FX swap</button>
+      <button role="tab" id="ti" aria-selected="false" aria-controls="pi" tabindex="-1">ธนาคาร: สร้าง forward อย่างไร</button>
+    </div>
+    <div id="pb" role="tabpanel" aria-labelledby="tb">
+      <p>ผู้ส่งออกทำ forward ขาย USD ไว้แล้ว แต่ลูกค้าต่างประเทศจ่ายช้า วันครบกำหนดยังไม่มี USD ส่งมอบ ธนาคารเสนอ FX swap เพื่อเลื่อนวัน</p>
+      <form class="ctl" id="rf" style="margin:16px 0">
+        <div class="grid2">
+          <div class="f"><label for="dl">เลื่อนออกไป <output id="dlv"></output></label>
+            <input type="range" id="dl" min="1" max="6" step="1" value="1" data-unit=" เดือน"></div>
+          <div class="f"><label for="S2">Spot ณ วันครบกำหนดเดิม <output id="S2v"></output></label>
+            <input type="range" id="S2" min="30" max="38" step="0.05" value="35" data-d="2" data-unit=" บาท"></div>
+        </div>
+      </form>
+      <ul class="steps" id="rsteps"></ul>
+      <div class="stats" id="rstats"></div>
+      <p class="note">ถ้าต้องการกรอบแทนการล็อกจุดเดียว ธนาคารมี FX option เช่น collar (ซื้อ put USD ขาย call USD) ให้ได้อัตราอยู่ในช่วง โดยไม่ต้องจ่าย premium ล่วงหน้า</p>
+    </div>
+    <div id="pi" role="tabpanel" aria-labelledby="ti" hidden>
+      <p>ธนาคารไม่ต้องเดาค่าเงิน เมื่อรับซื้อ USD ล่วงหน้าจากผู้ส่งออก ธนาคารทำ 3 อย่างวันนี้เพื่อปิดความเสี่ยง</p>
+      <div class="rows" id="rep"></div>
+      <div class="stats" id="bstats" style="margin-top:14px"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="thai">
+  <div class="wrap">
+    <h2>ในตลาดไทย</h2>
+    <div class="cols">
+      <div>
+        <h3>สิ่งที่ควรรู้</h3>
+        <ul class="steps">
+          <li>ทำกับธนาคารพาณิชย์ (OTC) ต้องมีวงเงินกับธนาคาร ไม่ต้องวาง margin ทุกวันเหมือน futures</li>
+          <li>ผู้มีถิ่นที่อยู่ในไทย hedge กับธนาคารได้สำหรับรายรับรายจ่ายในอนาคต การลงทุนต่างประเทศ หรือรายการในงบการเงิน ลูกค้าที่ธนาคารทำ KYB แล้วโดยทั่วไปไม่ต้องส่งเอกสารทุกรายการ</li>
+          <li>ธนาคารเสนอราคาเป็น swap points (สตางค์) บวกหรือลบจาก spot</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ทางเลือกอื่น</h3>
+        <ul class="steps">
+          <li>USD futures ใน TFEX สัญญาเล็ก วาง margin รายวัน</li>
+          <li>FX option และ collar จากธนาคาร</li>
+          <li>Natural hedge: ให้รายรับและรายจ่ายเป็นสกุลเดียวกัน</li>
+        </ul>
+        <p class="note" style="margin-top:12px">เกณฑ์เอกสารสำหรับลูกค้าที่ยังไม่ผ่าน KYB (เคยอยู่ที่ 200,000 USD ขึ้นไป) และการ hedge จากประมาณการ ปรับบ่อย ยังยืนยันตัวเลขล่าสุดไม่ได้ ควรถามธนาคาร</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band panel" id="check">
+  <div class="wrap">
+    <h2>ทบทวนความเข้าใจ</h2>
+    <div class="quiz">
+      <details><summary>ดอกเบี้ยบาท 1.5% USD 4% spot 34 forward 3 เดือนเท่าไหร่</summary>
+        <p>34 × 1.00375 ÷ 1.01 ≈ 33.79 ต่ำกว่า spot ประมาณ 21 สตางค์</p></details>
+      <details><summary>ผู้ส่งออก hedge 100% แล้วบาทอ่อนไป 36 เสียหายไหม</summary>
+        <p>ได้เงินบาทน้อยกว่าไม่ hedge แต่ได้ตามที่วางแผนไว้ ส่วนที่พลาดไปคือโอกาส ไม่ใช่ขาดทุนจากธุรกิจ จึงนิยม hedge บางส่วน เช่น 50–80%</p></details>
+      <details><summary>FX swap ต่างจาก currency swap (CCS) อย่างไร</summary>
+        <p>FX swap แลกต้นเงินสองครั้ง ไม่มีดอกเบี้ยจ่ายระหว่างทาง (อยู่ในอัตราขาไกลแล้ว) และอายุสั้น CCS อายุยาว มีการจ่ายดอกเบี้ยแต่ละสกุลเป็นงวด</p></details>
+    </div>
+    <h3 style="margin-top:34px">คำศัพท์ในหน้านี้</h3>
+    <dl class="gl">
+      <div><dt>Forward points</dt><dd>Forward ลบ spot มักเรียกเป็นสตางค์</dd></div>
+      <div><dt>Near leg / Far leg</dt><dd>การแลกเงินขาแรก (ใกล้) และขาแลกคืน (ไกล) ของ FX swap</dd></div>
+      <div><dt>Hedge ratio</dt><dd>สัดส่วนของเงินที่ล็อกอัตราไว้</dd></div>
+      <div><dt>Collar</dt><dd>ซื้อ option หนึ่งขา ขายอีกขาให้ค่า premium หักล้างกัน ได้อัตราในกรอบ</dd></div>
+    </dl>
+    <details class="math"><summary>สูตรที่ใช้</summary>
+<pre>t = เดือน ÷ 12  (ใช้ดอกเบี้ยแบบธรรมดา)
+F = S × (1 + r_THB × t) ÷ (1 + r_USD × t)
+อัตราที่ลูกค้าได้: ผู้ส่งออก F − spread,  ผู้นำเข้า F + spread
+บาทที่ได้ (ผู้ส่งออก) = จำนวน USD × [h × F_ลูกค้า + (1 − h) × S_T]
+บาทที่จ่าย (ผู้นำเข้า) = จำนวน USD × [h × F_ลูกค้า + (1 − h) × S_T]
+
+FX swap เลื่อนวัน d เดือน (ผู้ส่งออก):
+  near: ซื้อ USD ที่ S₂ ส่งมอบเข้า forward เดิมที่ F₁ → กระแสเงิน (F₁ − S₂) ต่อ USD
+  far:  ขาย USD ที่ F₂ = S₂ × (1 + r_THB × d/12) ÷ (1 + r_USD × d/12)
+  รวม = F₁ − S₂ + F₂
+
+ธนาคารสร้าง forward (รับซื้อ USD): กู้ USD = A ÷ (1 + r_USD t) ขายที่ spot
+  ฝากเงินบาท → ครบกำหนดได้ A × S × (1 + r_THB t) ÷ (1 + r_USD t) = A × F</pre>
+    </details>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="pn" id="pn"></div>
+    <p class="note" style="margin-top:24px">ต้นแบบเพื่อการเรียนรู้ส่วนตัว ไม่ใช่คำแนะนำการลงทุน</p>
+  </div>
+</footer>
+
+<script src="assets/lib.js"></script>
+<script>
+{
+const {$,fmt,pct,sgn,chart,rows,stats}=Lib;
+let P=null,Q=null;
+const fwd=(S,rt,ru,m)=>S*(1+rt/100*m/12)/(1+ru/100*m/12);
+const cust=p=>fwd(p.S,p.rt,p.ru,p.m)+(p.sd==='ex'?-1:1)*p.sp/100;
+const thb=(p,ST)=>p.amt*(p.h/100*cust(p)+(1-p.h/100)*ST);
+function roll(p,q){const F1=cust(p),F2=fwd(q.S2,p.rt,p.ru,q.dl),near=F1-q.S2;return{F1,F2,near,total:near+F2};}
+function rep(p){const t=p.m/12,usd=p.amt/(1+p.ru/100*t),thb0=usd*p.S,thbT=thb0*(1+p.rt/100*t);return{usd,thb0,thbT,F:thbT/p.amt};}
+function draw(){
+  if(!P)return;const p=P,F=fwd(p.S,p.rt,p.ru,p.m),Fc=cust(p),lo=p.S*.9,hi=p.S*1.1,xs=[];for(let x=lo;x<=hi+1e-9;x+=(hi-lo)/40)xs.push(x);
+  const ex=p.sd==='ex';
+  chart($('chart'),{x:[lo,hi],y:[p.amt*lo*.98,p.amt*hi*1.02],xfmt:v=>fmt(v,1),yfmt:v=>fmt(v,v<10?1:0),
+    vl:[{x:p.S,label:'spot '+fmt(p.S,2)},{x:Fc,label:'forward '+fmt(Fc,2),color:'var(--slate)'}],
+    series:[{pts:xs.map(x=>[x,p.amt*x]),color:'var(--path)',w:2.5},{pts:xs.map(x=>[x,thb(p,x)]),color:'var(--ink)',w:2.5}],dots:[{x:p.S,y:thb(p,p.S)}]});
+  const pts=(F-p.S)*100;
+  $('verdict').innerHTML=`<div class="vd"><span class="pill">${ex?'ขาย':'ซื้อ'} USD ล่วงหน้าที่</span><span class="amt">${fmt(Fc,3)} บาท</span></div>
+    <p class="vdp">${p.h>0?`ล็อก ${p.h}% ของ ${fmt(p.amt,1)} ล้าน USD ${ex?'ได้':'จ่าย'}แน่นอน ${fmt(p.amt*p.h/100*Fc,2)} ล้านบาท`:'ไม่ได้ hedge เลย'} forward ${pts<0?'ต่ำกว่า':'สูงกว่า'} spot ${fmt(Math.abs(pts),1)} สตางค์เพราะดอกเบี้ย USD ${p.ru>p.rt?'สูงกว่า':'ต่ำกว่า'}บาท</p>`;
+  stats($('kv'),[['Forward ยุติธรรม',fmt(F,3)],['Forward points',sgn(pts,1)+' สต.'],['ต่อปีเทียบ spot',sgn((F/p.S-1)*12/p.m*100,2)+'%',(ex?pts<0:pts>0)?'hot':'good'],['ส่วนต่างให้ธนาคาร',fmt(p.amt*p.h/100*p.sp/100*1e3,0)+'k บาท']]);
+  const base=thb(p,p.S);
+  rows($('sc'),[-5,-2,2,5].map(m=>{const ST=p.S*(1+m/100),u=p.amt*ST,hd=thb(p,ST),better=ex?hd-u:u-hd;return{l:`${fmt(ST,2)} (${sgn(m,0)}%)`,v:Math.abs(better),t:`hedge ${better>=0?'ดีกว่า':'แย่กว่า'} ${fmt(Math.abs(better)*1e3,0)}k`,cls:better<0?'bad':''};}),p.amt*p.S*.05+1e-9);
+  const r=rep(p);
+  rows($('rep'),[{l:'1. กู้ USD (มูลค่าปัจจุบัน)',v:r.usd,t:fmt(r.usd,4)+' ล้าน USD',cls:'ink'},{l:'2. ขาย USD ที่ spot ได้บาท',v:r.thb0/p.S,t:fmt(r.thb0,3)+' ล้านบาท'},{l:'3. ฝากบาทจนครบกำหนด',v:r.thbT/p.S,t:fmt(r.thbT,3)+' ล้านบาท'},{l:'ครบกำหนด: รับ USD จากลูกค้าไปคืนเงินกู้',v:p.amt,t:fmt(p.amt,2)+' ล้าน USD',sep:true}],Math.max(p.amt,r.thbT/p.S));
+  stats($('bstats'),[['ต้นทุนต่อ USD',fmt(r.F,3)+' = forward'],['ราคาที่ให้ผู้ส่งออก',fmt(F-p.sp/100,3)],['กำไรธนาคาร',fmt(p.amt*p.sp/100*1e3,0)+'k บาท','good']]);
+  drawR();
+}
+function drawR(){
+  if(!P||!Q)return;const p=P,q=Q,r=roll(p,q);
+  if(p.sd!=='ex'){$('rsteps').innerHTML='<li>ตัวอย่างนี้ใช้ฝั่งผู้ส่งออก เลือก "ผู้ส่งออก" ในห้องทดลองเพื่อดูตัวเลข</li>';$('rstats').innerHTML='';return;}
+  $('rsteps').innerHTML=`<li>Near leg: ซื้อ USD ที่ spot ${fmt(q.S2,2)} แล้วส่งมอบเข้า forward เดิมที่ ${fmt(r.F1,3)} ${r.near>=0?'ได้':'เสีย'}ส่วนต่าง ${fmt(Math.abs(r.near)*p.amt*1e3,0)}k บาทวันนี้</li>
+    <li>Far leg: ขาย USD คืนในอีก ${q.dl} เดือน ที่ ${fmt(r.F2,3)} ตอนที่เงินลูกค้าเข้ามาจริง</li>
+    <li class="${r.near<0?'warn':''}">${r.near<0?'บาทอ่อนลงจากตอนทำ forward ต้องหาเงินบาทมาจ่ายส่วนต่างก่อน เป็นภาระสภาพคล่อง':'บาทแข็งขึ้น ได้ส่วนต่างเป็นเงินสดก่อน'}</li>`;
+  stats($('rstats'),[['อัตรารวมต่อ USD',fmt(r.total,3)],['เทียบ forward เดิม',sgn((r.total-r.F1)*100,1)+' สต.'],['เงินบาทที่ได้ทั้งหมด',fmt(r.total*p.amt,3)+' ล้าน']]);
+}
+Lib.form('rf',q=>{Q=q;drawR();}).now();
+const F=Lib.form('ctl',p=>{P=p;draw();});
+Lib.chrome('fxfwd');
+new ResizeObserver(()=>draw()).observe($('chart'));
+F.now();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

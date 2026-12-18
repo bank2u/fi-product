@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DR and DRx</title>
+<meta name="claude:search" content="A Thai interactive explainer of depositary receipts (DR) on the Thai exchange: the fair DR price from the foreign share price, exchange rate and ratio, and what happens to a DR traded in Bangkok hours while the US market is closed. Shows the investor's view and the issuing broker's hedge and spread.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="top" id="top" aria-label="ห้องสมุด"></nav>
+<nav class="secnav" id="secnav" aria-label="ในหน้านี้">
+  <a href="#overview">ภาพรวม</a><a href="#lab">ทดลอง</a><a href="#why">ทำไมถึงมี</a><a href="#views">สองฝั่ง</a><a href="#thai">ในไทย</a><a href="#check">ทบทวน</a>
+</nav>
+
+<header class="band" id="overview">
+  <div class="wrap">
+    <h1>DR และ DRx</h1>
+    <p class="lead">ใบแสดงสิทธิในหุ้นต่างประเทศ ซื้อขายบน SET เป็นเงินบาท <b>ผู้ออก DR ถือหุ้นจริงไว้ให้</b> ราคา DR จึงต้องตามราคาหุ้นต่างประเทศคูณค่าเงิน</p>
+    <div class="chips"><span>ระดับ <b>3 · ซื้อขายในตลาด</b></span><span>ควรรู้ก่อน <b>หุ้น, อัตราแลกเปลี่ยน</b></span><span>อ่านประมาณ <b>8 นาที</b></span></div>
+    <h2 class="hsub">ราคา DR มาจาก 3 อย่าง</h2>
+    <div class="ways" style="margin-top:10px">
+      <div class="way"><small>1</small><b>ราคาหุ้นต่างประเทศ</b><span>เช่น หุ้นอเมริกาเป็นดอลลาร์ หรือหุ้นฮ่องกงเป็นดอลลาร์ฮ่องกง</span></div>
+      <div class="way par"><small>2</small><b>อัตราแลกเปลี่ยน</b><span>บาทแข็ง DR ลง บาทอ่อน DR ขึ้น แม้หุ้นต้นทางไม่เปลี่ยน</span></div>
+      <div class="way loss"><small>3</small><b>อัตราส่วน (ratio)</b><span>DR 1 หน่วยแทนหุ้นจริงเป็นสัดส่วนเล็กๆ เพื่อให้ราคาต่อหน่วยไม่แพง</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band panel lab" id="lab">
+  <div class="wrap">
+    <h2>ห้องทดลอง: ซื้อ DR ตอนตลาดต้นทางปิด</h2>
+    <p class="kicker">ช่วงกลางวันของไทย ตลาดอเมริกาปิด ราคา DR หุ้นอเมริกาช่วงนั้นจึงเป็นการคาดเดาว่าคืนนี้หุ้นจะไปทางไหน (รอบกลางคืนของ DR ซื้อขายพร้อมตลาดต้นทาง ปัญหานี้จึงน้อยกว่า)</p>
+    <div class="hero">
+      <div class="stage">
+        <div id="verdict" aria-live="polite"></div>
+        <svg id="chart" role="img" aria-label="กราฟมูลค่ายุติธรรมของ DR ตามการเปลี่ยนแปลงของหุ้นต้นทางคืนนี้"></svg>
+      </div>
+      <div class="extra">
+        <div class="legend"><span><i></i>มูลค่ายุติธรรมของ DR พรุ่งนี้เช้า</span><span><i class="k" style="border-top-style:solid"></i>ราคาที่คุณซื้อ</span></div>
+        <div class="kv" id="kv"></div>
+        <h3 style="margin:18px 0 4px;font-size:17px">เวลาซื้อขาย (เวลาไทย โดยประมาณ)</h3>
+        <table class="t"><tbody>
+          <tr><th>DR รอบกลางวัน</th><td>08:00–16:30</td></tr>
+          <tr><th>DR รอบกลางคืน<br><small>อ้างอิงอเมริกา/ยุโรป</small></th><td>ราว 19:00–03:00</td></tr>
+          <tr><th>ตลาดอเมริกา</th><td>21:30–04:00<br><small>ฤดูร้อน 20:30–03:00</small></td></tr>
+          <tr><th>ตลาดฮ่องกง</th><td>ราว 08:30–15:00</td></tr>
+        </tbody></table>
+      </div>
+      <form class="ctl" id="ctl">
+        <div class="hd"><h3>หุ้นต่างประเทศ</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
+        <div class="grid2">
+          <div class="f"><label for="px">ราคาปิดเมื่อคืน <output id="pxv"></output></label>
+            <input type="range" id="px" min="10" max="1000" step="1" value="200" data-unit=" ดอลลาร์"></div>
+          <div class="f"><label for="fx">USD/THB <output id="fxv"></output></label>
+            <input type="range" id="fx" min="30" max="40" step="0.05" value="34" data-d="2"></div>
+          <div class="f"><label for="ratio">DR 1 หน่วย = หุ้นจริง 1/ <output id="ratiov"></output></label>
+            <input type="range" id="ratio" min="10" max="1000" step="10" value="100"></div>
+        </div>
+        <h3>ราคา DR ที่คุณซื้อระหว่างวัน</h3>
+        <div class="f"><label for="prem">ราคา DR ห่างจากมูลค่ายุติธรรม <output id="premv"></output></label>
+          <input type="range" id="prem" min="-5" max="5" step="0.1" value="2" data-sign="1" data-d="1" data-unit="%">
+          <small>บวก = ตลาดไทยคาดว่าคืนนี้หุ้นจะขึ้น</small></div>
+        <div class="f"><label for="move">คืนนี้หุ้นจริงเปลี่ยนไป <output id="movev"></output></label>
+          <input type="range" id="move" min="-10" max="10" step="0.5" value="-1" data-sign="1" data-d="1" data-unit="%"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="why">
+  <div class="wrap">
+    <h2>เกิดมาเพื่อให้ลงทุนต่างประเทศได้จากบัญชีหุ้นไทย</h2>
+    <div class="cols">
+      <div>
+        <h3>ผู้ลงทุน: ไม่อยากเปิดบัญชีต่างประเทศ</h3>
+        <p>ไม่ต้องโอนเงินออก ไม่ต้องแลกเงินเอง ซื้อด้วยเงินบาทหลักร้อยถึงหลักพันบาท และใช้บัญชีหุ้นเดิม</p>
+      </div>
+      <div>
+        <h3>ผู้ออก: ได้รายได้จาก spread และค่าธรรมเนียม</h3>
+        <p>บริษัทหลักทรัพย์ซื้อหุ้นจริงในต่างประเทศมาเก็บไว้ ออก DR ตามจำนวนนั้น และทำหน้าที่ market maker เสนอซื้อขายตลอดเวลา</p>
+      </div>
+    </div>
+    <div class="eq">
+      <div><b>มูลค่ายุติธรรมของ DR</b><small>บาทต่อหน่วย</small></div>
+      <i aria-label="เท่ากับ">=</i>
+      <div><b>ราคาหุ้นต่างประเทศ × USD/THB</b><small>มูลค่าหุ้น 1 หุ้นเป็นบาท</small></div>
+      <i aria-label="หาร">÷</i>
+      <div><b>Ratio</b><small>จำนวน DR ต่อหุ้นจริง 1 หุ้น</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="band panel" id="views">
+  <div class="wrap">
+    <h2>มองจากสองฝั่งของโต๊ะ</h2>
+    <div class="tabs seg" role="tablist">
+      <button role="tab" id="tb" aria-selected="true" aria-controls="pb">ผู้ลงทุน: ได้อะไร เสียอะไร</button>
+      <button role="tab" id="ti" aria-selected="false" aria-controls="pi" tabindex="-1">ผู้ออก DR: hedge ยังไง</button>
+    </div>
+    <div id="pb" role="tabpanel" aria-labelledby="tb">
+      <div class="cols">
+        <ul class="steps">
+          <li>ได้ผลตอบแทนตามหุ้นจริงบวกผลของค่าเงิน</li>
+          <li>ได้ปันผลตามสัดส่วน หลังหักภาษีของประเทศต้นทางและค่าธรรมเนียม</li>
+        </ul>
+        <ul class="steps">
+          <li class="warn">ไม่มีสิทธิออกเสียงในบริษัทต่างประเทศโดยตรง</li>
+          <li class="warn">ช่วงตลาดต้นทางปิด ราคา DR อาจห่างจากมูลค่ายุติธรรม และ spread กว้างกว่าปกติ</li>
+        </ul>
+      </div>
+    </div>
+    <div id="pi" role="tabpanel" aria-labelledby="ti" hidden>
+      <p>ผู้ออกขาย DR ให้ลูกค้าในตอนกลางวันของไทย แต่ซื้อหุ้นจริงมา hedge ได้ตอนตลาดอเมริกาเปิดในคืนนั้น ระหว่างนั้นผู้ออกรับความเสี่ยงราคาเอง จึงตั้ง spread และราคาให้เผื่อไว้</p>
+      <div class="stats" id="istats"></div>
+      <ul class="steps">
+        <li>ช่วงกลางวัน hedge ด้วยเครื่องมือที่ยังซื้อขายได้ เช่น futures ดัชนีต่างประเทศช่วงต่อเวลา</li>
+        <li>คืนนั้นซื้อหุ้นจริงเท่ากับจำนวน DR ที่ขายสุทธิ แล้วเก็บไว้ที่ custodian</li>
+        <li class="warn">ถ้าหุ้นกระโดดแรงก่อนผู้ออก hedge ได้ ผู้ออกที่ขาย DR ไปแล้วจะขาดทุนเมื่อหุ้นขึ้น และกำไรเมื่อหุ้นลง</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="thai">
+  <div class="wrap">
+    <h2>ในตลาดไทย</h2>
+    <div class="cols">
+      <div>
+        <h3>หน้าตาที่พบบ่อย</h3>
+        <ul class="steps">
+          <li>ชื่อย่อ DR ประกอบด้วยชื่อหุ้นต้นทางและเลขรหัสผู้ออก เช่น ชื่อหุ้นตามด้วยตัวเลขสองหลัก</li>
+          <li>อ้างอิงหุ้นและ ETF ในอเมริกา ฮ่องกง จีน ญี่ปุ่น สิงคโปร์ เวียดนาม และยุโรป</li>
+          <li><b>DRx</b> คือ DR ที่ซื้อขายเป็นเศษส่วนได้ เดิมแยกกระดาน ตั้งแต่ 6 พ.ค. 2568 DRx หุ้นสหรัฐ 20 ตัวถูกรวมเข้ากับ DR ตัวเดียวกัน</li>
+          <li>ตั้งแต่ 6 พ.ค. 2568 DR ที่อ้างอิงหุ้นอเมริกาและยุโรปมีรอบกลางคืนประมาณ 19:00–03:00 และตั้งแต่ 16 พ.ย. 2569 รอบกลางวันเปิด 08:00 (เดิม 10:00) DR อ้างอิงเอเชียซื้อขายเฉพาะรอบกลางวัน</li>
+        </ul>
+      </div>
+      <div>
+        <h3>สิ่งที่ต้องรู้</h3>
+        <ul class="steps">
+          <li class="warn">ผู้ออกต่างรายอาจออก DR บนหุ้นตัวเดียวกัน ratio และสภาพคล่องต่างกัน</li>
+          <li class="warn">ถ้าผู้ออกเลิกทำ DR ผู้ถืออาจได้รับเงินตามราคาขายหุ้นจริง</li>
+          <li>ภาษี: ปันผลถูกหักภาษีของประเทศต้นทาง และตาม พ.ร.ฎ. ฉบับที่ 775 (มีผล 16 ส.ค. 2566) เงินได้จาก DR ของบุคคลที่ถูกหัก ณ ที่จ่ายไม่เกิน 10% เลือกไม่นำมารวมคำนวณภาษีสิ้นปีได้ ส่วนกำไรจากการขาย DR ควรยืนยันกับกรมสรรพากรหรือผู้ออก</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band panel" id="check">
+  <div class="wrap">
+    <h2>ทบทวนความเข้าใจ</h2>
+    <div class="quiz">
+      <details><summary>หุ้นอเมริกาไม่เปลี่ยน แต่บาทแข็งจาก 35 เป็น 33 DR เปลี่ยนเท่าไหร่</summary>
+        <p>ลดลงประมาณ 5.7% (33 ÷ 35 − 1) เพราะมูลค่าหุ้นเป็นบาทลดลง</p></details>
+      <details><summary>ซื้อ DR แพงกว่ามูลค่ายุติธรรม 2% แล้วคืนนั้นหุ้นขึ้น 1% กำไรไหม</summary>
+        <p>ขาดทุนประมาณ 1% ถ้าราคา DR พรุ่งนี้กลับมาเท่ามูลค่ายุติธรรม การจ่าย premium คือการจ่ายล่วงหน้าสำหรับข่าวดีที่อาจไม่เกิด</p></details>
+      <details><summary>DR กับ feeder fund ต่างกันอย่างไร</summary>
+        <p>DR อ้างอิงหุ้นตัวเดียวและซื้อขายระหว่างวัน feeder fund ลงทุนในกองทุนต่างประเทศทั้งกอง ซื้อขายที่ NAV สิ้นวัน และมีค่าธรรมเนียมรายปี</p></details>
+    </div>
+    <h3 style="margin-top:34px">คำศัพท์ในหน้านี้</h3>
+    <dl class="gl">
+      <div><dt>Depositary receipt</dt><dd>ใบแสดงสิทธิในหลักทรัพย์ที่ผู้ออกถือไว้แทน</dd></div>
+      <div><dt>Ratio</dt><dd>จำนวน DR ที่เทียบเท่าหุ้นจริง 1 หุ้น</dd></div>
+      <div><dt>Custodian</dt><dd>ผู้รับฝากหุ้นจริงในต่างประเทศ</dd></div>
+      <div><dt>Fair value</dt><dd>มูลค่าที่คำนวณจากราคาหุ้นจริง ค่าเงิน และ ratio</dd></div>
+    </dl>
+    <details class="math"><summary>สูตรที่ใช้</summary>
+<pre>มูลค่ายุติธรรม DR = ราคาหุ้น × USD/THB ÷ ratio
+ราคาที่ซื้อ = มูลค่ายุติธรรม × (1 + premium)
+มูลค่าพรุ่งนี้ = ราคาหุ้น × (1 + การเปลี่ยนแปลงคืนนี้) × USD/THB ÷ ratio   (สมมติค่าเงินคงที่)
+กำไรขาดทุน = มูลค่าพรุ่งนี้ ÷ ราคาที่ซื้อ − 1</pre>
+    </details>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="pn" id="pn"></div>
+    <p class="note" style="margin-top:24px">ต้นแบบเพื่อการเรียนรู้ส่วนตัว ไม่ใช่คำแนะนำการลงทุน</p>
+  </div>
+</footer>
+
+<script src="assets/lib.js"></script>
+<script>
+{
+const {$,fmt,sgn,chart,rows,stats}=Lib;
+let P=null;
+const fair=p=>p.px*p.fx/p.ratio;
+function draw(){
+  if(!P)return;const p=P,fv=fair(p),paid=fv*(1+p.prem/100),xs=[];for(let m=-10;m<=10;m+=0.5)xs.push(m);
+  const tomorrow=m=>fv*(1+m/100), pnl=tomorrow(p.move)/paid-1;
+  chart($('chart'),{x:[-10,10],y:[fv*.88,fv*1.12],xfmt:v=>sgn(v,0)+'%',yfmt:v=>fmt(v,v<10?2:1),
+    hl:[{y:paid,color:'var(--red)',label:'ราคาที่ซื้อ '+fmt(paid,2)}],vl:[{x:p.move,label:'คืนนี้ '+sgn(p.move,1)+'%'}],
+    series:[{pts:xs.map(m=>[m,tomorrow(m)]),color:'var(--ink)',w:2.5}],dots:[{x:p.move,y:tomorrow(p.move),color:pnl<0?'var(--red)':'var(--slate)'}]});
+  $('verdict').innerHTML=`<div class="vd"><span class="pill ${pnl<0?'loss':''}">พรุ่งนี้เช้า</span><span class="amt">${sgn(pnl*100,2)}%</span></div>
+    <p class="vdp">มูลค่ายุติธรรมวันนี้ ${fmt(fv,2)} บาท คุณซื้อที่ ${fmt(paid,2)} คืนนี้หุ้นจริง ${sgn(p.move,1)}% ถ้าราคา DR กลับไปที่มูลค่ายุติธรรม จะ${pnl<0?'ขาดทุน':'กำไร'} <b>${fmt(Math.abs(pnl*100),2)}%</b>${p.prem>0&&p.move>0&&pnl<0?' แม้หุ้นจะขึ้น':''}</p>`;
+  stats($('kv'),[['มูลค่ายุติธรรมต่อหน่วย',fmt(fv,2)+' บาท'],['หุ้นต้องขึ้นเท่าไหร่ถึงคุ้ม',sgn(p.prem,1)+'%',p.prem>0?'hot':''],['DR ที่เท่ากับหุ้นจริง 1 หุ้น',fmt(p.ratio,0)+' หน่วย']]);
+  stats($('istats'),[['ลูกค้าซื้อ DR 1,000 หน่วย ผู้ออกต้องซื้อหุ้นจริง',fmt(1000/p.ratio,2)+' หุ้น'],['ผู้ออกได้ premium ส่วนเกิน',fmt((paid-fv)*1000,0)+' บาท','good'],['ความเสี่ยงถ้าคืนนี้หุ้นขยับ '+sgn(p.move,1)+'%',sgn(-(tomorrow(p.move)-fv)*1000,0)+' บาท',p.move>0?'hot':'good']]);
+}
+const F=Lib.form('ctl',p=>{P=p;draw();});
+Lib.chrome('dr');
+const ro=new ResizeObserver(()=>draw());ro.observe($('chart'));
+F.now();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

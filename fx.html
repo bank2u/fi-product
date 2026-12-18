@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exchange rates</title>
+<meta name="claude:search" content="A Thai interactive explainer of exchange rates for a Thai investor holding US dollar assets: move the asset return, the baht's move and the hedge ratio to see the return in baht, and the cost of hedging from the interest rate gap. The bank view shows the buy-sell spread and covered interest parity.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="top" id="top" aria-label="ห้องสมุด"></nav>
+<nav class="secnav" id="secnav" aria-label="ในหน้านี้">
+  <a href="#overview">ภาพรวม</a><a href="#lab">ทดลอง</a><a href="#why">ทำไมถึงมี</a><a href="#views">สองฝั่ง</a><a href="#thai">ในไทย</a><a href="#check">ทบทวน</a>
+</nav>
+
+<header class="band" id="overview">
+  <div class="wrap">
+    <h1>อัตราแลกเปลี่ยน</h1>
+    <p class="lead">ลงทุนต่างประเทศเท่ากับถือ 2 อย่างพร้อมกัน คือตัวสินทรัพย์และค่าเงิน <b>หุ้นขึ้น 10% แต่บาทแข็ง 10% ผลตอบแทนเป็นบาทแทบเป็นศูนย์</b></p>
+    <div class="chips"><span>ระดับ <b>1 · พื้นฐาน</b></span><span>ควรรู้ก่อน <b>ดอกเบี้ย</b></span><span>อ่านประมาณ <b>8 นาที</b></span></div>
+    <h2 class="hsub">อ่าน USD/THB ให้ถูกทาง</h2>
+    <div class="ways" style="margin-top:10px">
+      <div class="way"><small>USD/THB = 35</small><b>1 ดอลลาร์ = 35 บาท</b><span>ตัวเลขนี้ขึ้น แปลว่าบาทอ่อน ตัวเลขลง แปลว่าบาทแข็ง</span></div>
+      <div class="way par"><small>บาทอ่อน (เช่น 35 → 38)</small><b>ดีกับผู้ถือดอลลาร์</b><span>ผู้ส่งออก และคนที่ลงทุนต่างประเทศแบบไม่ hedge ได้ประโยชน์</span></div>
+      <div class="way loss"><small>บาทแข็ง (เช่น 35 → 32)</small><b>ดีกับผู้ต้องจ่ายดอลลาร์</b><span>ผู้นำเข้าและคนเที่ยวต่างประเทศได้ประโยชน์ ผู้ลงทุนต่างประเทศเสียประโยชน์</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band panel lab" id="lab">
+  <div class="wrap">
+    <h2>ห้องทดลอง: ลงทุนหุ้นอเมริกา 1 ปี</h2>
+    <p class="kicker">แยกผลตอบแทนเป็น 2 ส่วน แล้วลอง hedge ค่าเงินดู</p>
+    <div class="hero">
+      <div class="stage">
+        <div id="verdict" aria-live="polite"></div>
+        <svg id="chart" role="img" aria-label="กราฟผลตอบแทนเป็นเงินบาทตามการเปลี่ยนแปลงของค่าเงิน ที่สัดส่วน hedge ต่างๆ"></svg>
+      </div>
+      <div class="extra">
+        <div class="legend"><span><i class="g"></i>ไม่ hedge</span><span><i></i>hedge ตามที่ตั้งไว้</span><span><i class="a"></i>hedge 100%</span></div>
+        <div class="kv" id="kv"></div>
+        <p class="note" style="margin:12px 0 0">แกนนอนคือ USD/THB เปลี่ยนไปกี่ % ใน 1 ปี (บวก = บาทอ่อน) hedge เฉพาะเงินต้นด้วย forward 1 ปี</p>
+      </div>
+      <form class="ctl" id="ctl">
+        <div class="hd"><h3>การลงทุน</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
+        <div class="grid2">
+          <div class="f"><label for="R">ผลตอบแทนหุ้นเป็นดอลลาร์ <output id="Rv"></output></label>
+            <input type="range" id="R" min="-30" max="40" step="1" value="10" data-sign="1" data-unit="%"></div>
+          <div class="f"><label for="fx">USD/THB เปลี่ยนไป <output id="fxv"></output></label>
+            <input type="range" id="fx" min="-20" max="20" step="0.5" value="-8" data-sign="1" data-unit="%">
+            <small>ติดลบ = บาทแข็ง</small></div>
+          <div class="f"><label for="h">สัดส่วน hedge <output id="hv"></output></label>
+            <input type="range" id="h" min="0" max="100" step="5" value="0" data-unit="%"></div>
+        </div>
+        <h3>ดอกเบี้ย</h3>
+        <div class="grid2">
+          <div class="f"><label for="rt">ดอกเบี้ยบาท <output id="rtv"></output></label>
+            <input type="range" id="rt" min="0" max="6" step="0.25" value="1.75" data-unit="%"></div>
+          <div class="f"><label for="ru">ดอกเบี้ยดอลลาร์ <output id="ruv"></output></label>
+            <input type="range" id="ru" min="0" max="6" step="0.25" value="4" data-unit="%">
+            <small>ส่วนต่างดอกเบี้ยคือต้นทุนหรือรายได้ของการ hedge</small></div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="why">
+  <div class="wrap">
+    <h2>ค่าเงินคือราคาของเงินสกุลหนึ่งเทียบอีกสกุล</h2>
+    <div class="cols">
+      <div>
+        <h3>คนต้องการดอลลาร์</h3>
+        <p>ผู้นำเข้าที่จ่ายค่าสินค้า คนไทยที่ลงทุนต่างประเทศ และบริษัทที่ชำระหนี้ต่างประเทศ ต้องขายบาทซื้อดอลลาร์ ทำให้บาทอ่อน</p>
+      </div>
+      <div>
+        <h3>คนต้องการบาท</h3>
+        <p>ผู้ส่งออกที่ได้เงินดอลลาร์ นักท่องเที่ยว และต่างชาติที่มาลงทุนในไทย ต้องขายดอลลาร์ซื้อบาท ทำให้บาทแข็ง</p>
+      </div>
+    </div>
+    <h3 style="margin-top:14px">ราคาล่วงหน้าไม่ใช่การเดา</h3>
+    <div class="eq">
+      <div><b>Forward rate</b><small>ราคาที่ล็อกไว้แลกในอนาคต</small></div>
+      <i aria-label="เท่ากับ">=</i>
+      <div><b>Spot</b><small>ราคาวันนี้</small></div>
+      <i aria-label="คูณ">×</i>
+      <div><b>(1 + ดอกเบี้ยบาท) ÷ (1 + ดอกเบี้ยดอลลาร์)</b><small>covered interest parity ถ้าไม่เป็นแบบนี้จะมีคนทำกำไรแบบไม่มีความเสี่ยง</small></div>
+    </div>
+    <p class="note">ดูรายละเอียดการใช้ forward ของผู้นำเข้าส่งออกในหน้า FX Forward และ FX Swap</p>
+  </div>
+</section>
+
+<section class="band panel" id="views">
+  <div class="wrap">
+    <h2>มองจากสองฝั่งของโต๊ะ</h2>
+    <div class="tabs seg" role="tablist">
+      <button role="tab" id="tb" aria-selected="true" aria-controls="pb">ผู้ลงทุน: ควร hedge ไหม</button>
+      <button role="tab" id="ti" aria-selected="false" aria-controls="pi" tabindex="-1">ธนาคาร: ส่วนต่างราคา</button>
+    </div>
+    <div id="pb" role="tabpanel" aria-labelledby="tb">
+      <div class="card"><h3>ผลตอบแทนเป็นบาท ภายใต้ค่าเงิน 5 แบบ</h3><div class="rows" id="srows"></div></div>
+      <p class="callout" style="background:var(--slatebg)">Hedge ไม่ได้ทำให้กำไรมากขึ้น แต่ทำให้ผลลัพธ์แคบลงและคาดเดาได้ แลกกับต้นทุนเท่าส่วนต่างดอกเบี้ย เมื่อดอกเบี้ยดอลลาร์สูงกว่าบาท</p>
+    </div>
+    <div id="pi" role="tabpanel" aria-labelledby="ti" hidden>
+      <form class="card" id="bf" style="margin-bottom:16px">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));column-gap:24px">
+          <div class="f" style="margin-top:0"><label for="mid">ราคากลาง USD/THB <output id="midv"></output></label>
+            <input type="range" id="mid" min="30" max="40" step="0.05" value="34" data-d="2"></div>
+          <div class="f" style="margin-top:0"><label for="sp">ส่วนต่างซื้อขายแต่ละฝั่ง <output id="spv"></output></label>
+            <input type="range" id="sp" min="0.02" max="1" step="0.01" value="0.25" data-d="2" data-unit=" บาท"></div>
+          <div class="f"><label for="amt">แลกเงิน <output id="amtv"></output></label>
+            <input type="range" id="amt" min="100" max="100000" step="100" value="10000" data-d="0" data-unit=" ดอลลาร์"></div>
+        </div>
+      </form>
+      <div class="stats" id="bstats"></div>
+      <p>ธนาคารไม่ต้องเดาทิศค่าเงิน รายได้มาจากส่วนต่างราคาซื้อกับราคาขาย ส่วน forward ธนาคารสร้างได้จากการกู้สกุลหนึ่งไปฝากอีกสกุล จึงตั้งราคาตามส่วนต่างดอกเบี้ยแล้วบวก spread</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="thai">
+  <div class="wrap">
+    <h2>ในตลาดไทย</h2>
+    <div class="cols">
+      <div>
+        <h3>กลไกที่ควรรู้</h3>
+        <ul class="steps">
+          <li>ค่าเงินบาทเป็นระบบลอยตัวแบบมีการจัดการ ธปท. อาจเข้าดูแลเมื่อผันผวนผิดปกติ</li>
+          <li>ธปท. ประกาศอัตราอ้างอิงทุกวัน ใช้เป็นมาตรฐานในสัญญาหลายประเภท</li>
+          <li>บัญชีเงินฝากเงินตราต่างประเทศ (FCD) ใช้พักเงินดอลลาร์โดยไม่ต้องแลกกลับทันที</li>
+        </ul>
+      </div>
+      <div>
+        <h3>สิ่งที่ต้องรู้</h3>
+        <ul class="steps">
+          <li class="warn">DR และ feeder fund ที่ไม่ hedge ได้รับผลจากค่าเงินเต็มที่ แม้ซื้อขายเป็นบาท</li>
+          <li class="warn">ราคาแลกเงินที่เคาน์เตอร์ห่างจากราคากลางมากกว่าราคาที่บริษัทใหญ่ได้</li>
+          <li>ปัจจัยหลักของค่าบาท: ดุลการค้า การท่องเที่ยว ส่วนต่างดอกเบี้ยกับสหรัฐ และเงินทุนไหลเข้าออก</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band panel" id="check">
+  <div class="wrap">
+    <h2>ทบทวนความเข้าใจ</h2>
+    <div class="quiz">
+      <details><summary>USD/THB จาก 34 ไป 36 บาทแข็งหรืออ่อน</summary>
+        <p>บาทอ่อน ต้องใช้บาทมากขึ้นเพื่อซื้อ 1 ดอลลาร์ ผู้ลงทุนต่างประเทศที่ไม่ hedge ได้กำไรค่าเงินประมาณ 5.9%</p></details>
+      <details><summary>ทำไม hedge 100% แล้วผลตอบแทนยังต่ำกว่าผลตอบแทนหุ้นเป็นดอลลาร์</summary>
+        <p>เพราะ forward ราคาต่ำกว่า spot เมื่อดอกเบี้ยบาทต่ำกว่าดอกเบี้ยดอลลาร์ ส่วนต่างนี้คือต้นทุน hedge ประมาณส่วนต่างดอกเบี้ยต่อปี</p></details>
+      <details><summary>Forward บอกว่าตลาดคาดว่าบาทจะแข็งใช่ไหม</summary>
+        <p>ไม่ใช่ forward สะท้อนส่วนต่างดอกเบี้ยตามสูตร ไม่ได้สะท้อนการคาดการณ์ทิศทาง</p></details>
+    </div>
+    <h3 style="margin-top:34px">คำศัพท์ในหน้านี้</h3>
+    <dl class="gl">
+      <div><dt>Spot</dt><dd>อัตราแลกเปลี่ยนสำหรับส่งมอบภายใน 2 วันทำการ</dd></div>
+      <div><dt>Forward</dt><dd>อัตราที่ล็อกไว้วันนี้สำหรับแลกจริงในอนาคต</dd></div>
+      <div><dt>Forward points</dt><dd>ส่วนต่างระหว่าง forward กับ spot มาจากส่วนต่างดอกเบี้ย</dd></div>
+      <div><dt>Hedge ratio</dt><dd>สัดส่วนของเงินลงทุนที่ป้องกันความเสี่ยงค่าเงินไว้</dd></div>
+      <div><dt>Bid / Ask</dt><dd>ราคาที่ธนาคารรับซื้อ และราคาที่ธนาคารขาย</dd></div>
+    </dl>
+    <details class="math"><summary>สูตรที่ใช้</summary>
+<pre>S0 = USD/THB วันนี้ (ตั้งไว้ 35), S1 = S0 · (1 + การเปลี่ยนแปลง)
+Forward 1 ปี  F = S0 · (1 + r_THB) / (1 + r_USD)
+เงินลงทุน 1,000,000 บาท = USD0 = 1,000,000 / S0
+บาทตอนจบ = USD0 · (1 + R) · S1  +  h · USD0 · (F − S1)
+ผลตอบแทนเป็นบาท = บาทตอนจบ / 1,000,000 − 1
+ไม่ hedge ≈ R + การเปลี่ยนค่าเงิน + R·การเปลี่ยนค่าเงิน</pre>
+    </details>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="pn" id="pn"></div>
+    <p class="note" style="margin-top:24px">ต้นแบบเพื่อการเรียนรู้ส่วนตัว ไม่ใช่คำแนะนำการลงทุน</p>
+  </div>
+</footer>
+
+<script src="assets/lib.js"></script>
+<script>
+{
+const {$,fmt,pct,sgn,chart,rows,stats}=Lib;
+const S0=35, THB0=1e6;
+let P=null;
+/* THB return for asset return R, fx move d (decimals), hedge ratio h */
+function ret(p,R,d,h){const usd0=THB0/S0,F=S0*(1+p.rt/100)/(1+p.ru/100),S1=S0*(1+d);
+  return (usd0*(1+R)*S1+h*usd0*(F-S1))/THB0-1;}
+function draw(){
+  if(!P)return;const p=P,R=p.R/100,h=p.h/100,xs=[];for(let d=-20;d<=20;d+=0.5)xs.push(d);
+  const line=hh=>xs.map(d=>[d,ret(p,R,d/100,hh)*100]);
+  const all=[...line(0),...line(1),...line(h)].map(a=>a[1]),lo=Math.min(...all),hi=Math.max(...all),pad=(hi-lo)*.1+2;
+  chart($('chart'),{x:[-20,20],y:[lo-pad,hi+pad],zero:true,xfmt:v=>sgn(v,0)+'%',yfmt:v=>fmt(v,0)+'%',
+    vl:[{x:p.fx,label:'ค่าเงินที่ตั้งไว้'}],
+    series:[{pts:line(0),color:'var(--path)',w:2.5},{pts:line(1),color:'var(--slate)',w:2},{pts:line(h),color:'var(--ink)',w:2.5}],
+    dots:[{x:p.fx,y:ret(p,R,p.fx/100,h)*100}]});
+  const r=ret(p,R,p.fx/100,h),F=S0*(1+p.rt/100)/(1+p.ru/100),usd0=THB0/S0,S1=S0*(1+p.fx/100);
+  const hedgePL=h*usd0*(F-S1)/THB0, fxPart=(1+R)*(1+p.fx/100)-(1+R);
+  $('verdict').innerHTML=`<div class="vd"><span class="pill ${r<0?'loss':''}">ได้เป็นบาท</span><span class="amt">${sgn(r*100,2)}%</span></div>
+    <p class="vdp">หุ้นให้ ${sgn(p.R,0)}% เป็นดอลลาร์ ค่าเงิน${p.fx<0?'บาทแข็ง':'บาทอ่อน'} ${fmt(Math.abs(p.fx),1)}% ${h>0?`hedge ${p.h}% ด้วย forward ที่ ${fmt(F,2)}`:'ไม่ได้ hedge'} เงิน 1 ล้านบาทกลายเป็น ${fmt(THB0*(1+r),0)} บาท</p>`;
+  stats($('kv'),[['จากตัวหุ้น',sgn(R*100,2)+'%'],['จากค่าเงิน',sgn(fxPart*100,2)+'%',fxPart<0?'hot':'good'],['กำไรขาดทุนของ hedge',sgn(hedgePL*100,2)+'%',hedgePL<0?'hot':'good'],['Forward 1 ปี',fmt(F,3)],['ต้นทุน hedge ต่อปี',sgn((F/S0-1)*100,2)+'%',F<S0?'hot':'good']]);
+  const sc=[-15,-8,0,8,15].map(d=>({d,u:ret(p,R,d/100,0),hh:ret(p,R,d/100,h)}));
+  rows($('srows'),sc.flatMap((s,i)=>[{l:`ค่าเงิน ${sgn(s.d,0)}% · ไม่ hedge`,v:Math.abs(s.u),t:sgn(s.u*100,1)+'%',cls:s.u<0?'bad':'ink',sep:i>0},{l:`hedge ${p.h}%`,v:Math.abs(s.hh),t:sgn(s.hh*100,1)+'%',cls:s.hh<0?'bad':''}]),Math.max(...sc.flatMap(s=>[Math.abs(s.u),Math.abs(s.hh)]),.01));
+}
+function bank(b){const bid=b.mid-b.sp,ask=b.mid+b.sp;
+  stats($('bstats'),[['ธนาคารรับซื้อดอลลาร์ (bid)',fmt(bid,2)],['ธนาคารขายดอลลาร์ (ask)',fmt(ask,2)],['คุณจ่ายเพิ่มจากราคากลาง',fmt(b.sp*b.amt,0)+' บาท','hot'],['คิดเป็น',pct(b.sp/b.mid,2)]]);}
+const F=Lib.form('ctl',p=>{P=p;draw();});const B=Lib.form('bf',bank);
+Lib.chrome('fx');
+const ro=new ResizeObserver(()=>draw());ro.observe($('chart'));
+F.now();B.now();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
