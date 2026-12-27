@@ -7,37 +7,64 @@
 <meta name="claude:search" content="A Thai learning library of financial products available in Thailand, from basics such as interest, bonds and unit trusts to building blocks like forwards, options and swaps, and on to ETFs, DRs, DWs, TFEX, FX hedging, interest rate swaps and structured notes. Each page has a simulator, buyer and issuer views and a quiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="theme-color" content="#0e2433">
+<meta name="theme-color" content="#fdfefe" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101416" media="(prefers-color-scheme: dark)">
 </head>
 <body>
 <nav class="top" id="top" aria-label="ห้องสมุด"></nav>
 
-<header class="band hero-home">
+<header class="band home-hero">
   <div class="wrap">
-    <h1>ห้องสมุด Product <span class="nw">การเงิน</span></h1>
-    <p class="lead">เข้าใจ product การเงินที่มีในไทย <b>จากพื้นฐานไปจนถึง structured note</b> ทุกหน้ามีห้องทดลอง มุมผู้ซื้อกับมุมผู้ออก และแบบทบทวน อ่านเรียงตามลำดับ แต่ละ product จะต่อยอดจากหน้าก่อนหน้า</p>
-    <div class="prog" id="prog"></div>
-    <nav class="lvls" id="lvls" aria-label="ระดับ"></nav>
+    <div>
+      <h1>ห้องสมุด Product <span class="nw" style="white-space:nowrap">การเงิน</span></h1>
+      <p class="lead">เข้าใจ product การเงินที่มีในไทย <b>จากพื้นฐานไปจนถึง Structured Note</b> ทุกหน้าเริ่มจากเรื่องราวปูพื้น ตัวอย่างตัวเลขจริง ห้องทดลอง มุมผู้ซื้อ–ผู้ออก และมุมระบบงาน บลจ.</p>
+      <div id="prog"></div>
+    </div>
+    <figure class="shape toy" id="toy"></figure>
   </div>
 </header>
 
-<section class="band panel">
-  <div class="wrap" id="list"></div>
-</section>
+<main class="band" style="padding-top:0">
+  <div class="wrap">
+    <section class="tracks">
+    <div class="ops-box">
+      <div class="ops-head">
+        <span class="ops-tag">สำหรับสาย IT &amp; Ops ใน บลจ.</span>
+        <h3>เส้นทางลัด: อ่านตามงานที่เจอบ่อยใน บลจ.</h3>
+      </div>
+      <div class="ops-grid">
+        <div>
+          <b>1. สายแกนหลัก บลจ. (Core Fund &amp; NAV)</b>
+          <p><a href="tvm.html">ดอกเบี้ย &amp; TVM</a> → <a href="bond.html">พันธบัตร &amp; หุ้นกู้</a> → <a href="fund.html">กองทุนรวม</a> → <a href="fx.html">อัตราแลกเปลี่ยน</a><br><em>เข้าใจ NAV, Fee Accrual, ThaiBMA MTM และ FX Hedge</em></p>
+        </div>
+        <div>
+          <b>2. สายกองทุน FIF &amp; ตลาดทุน (ETF / Hedge)</b>
+          <p><a href="etf.html">ETF</a> → <a href="dr.html">DR / DRx</a> → <a href="tfex.html">SET50 Futures</a> → <a href="fxfwd.html">FX Forward &amp; FX Swap</a><br><em>เข้าใจ PCF/iNAV, Margin Call และ FX Swap Rolling</em></p>
+        </div>
+        <div>
+          <b>3. สาย Wealth, Private Fund &amp; Complex</b>
+          <p><a href="option.html">Option</a> → <a href="irs.html">Interest Rate Swap</a> → <a href="autocallable.html">Autocallable Note</a> → <a href="ppn.html">PPN</a> → <a href="perp.html">Perpetual Bond</a><br><em>เข้าใจ Structured Note, Valuation, Suitability &amp; Counterparty Limit</em></p>
+        </div>
+      </div>
+    </div>
+    </section>
+    <div id="list"></div>
+  </div>
+</main>
 
-<footer class="band deep">
+<footer class="band">
   <div class="wrap note">ต้นแบบเพื่อการเรียนรู้ส่วนตัว ไม่ใช่คำแนะนำการลงทุน และไม่ได้อ้างอิง product ของผู้ออกรายใด ความคืบหน้าการอ่านเก็บไว้ในเบราว์เซอร์นี้เท่านั้น</div>
 </footer>
 
 <script src="assets/lib.js"></script>
 <script>
 {
-const {PAGES,GROUPS,READY,$,esc,readSet,store,CHECK}=Lib;
+const {PAGES,GROUPS,READY,$,esc,readSet,store,CHECK,mini}=Lib;
 const read=readSet(), list=PAGES.filter(p=>READY.has(p.id)), byId=Object.fromEntries(PAGES.map(p=>[p.id,p]));
 const done=list.filter(p=>read.has(p.id)).length;
 // Next: the first unread page whose prerequisites are all read, else the first unread page.
@@ -45,17 +72,34 @@ const next=list.find(p=>!read.has(p.id)&&p.pre.every(q=>read.has(q)))||list.find
 const last=byId[store.get('last',null)];
 const resume=last&&!read.has(last.id)?last:next;
 const verb=done===0&&!last?'เริ่มที่':last&&resume===last?'อ่านต่อ':'แนะนำต่อไป';
-$('prog').innerHTML=`<div class="meter"><small>อ่านจบแล้ว <b>${done}</b> จาก ${list.length} หน้า</small><div class="track"><i style="width:${done/list.length*100}%"></i></div></div>`+
-  (resume?`<a class="go" href="${resume.file}"><small>${verb}</small>${esc(resume.name)}</a>`:`<a class="go" href="${list[0].file}"><small>อ่านครบแล้ว</small>ทบทวนตั้งแต่ต้น</a>`);
-$('lvls').innerHTML=GROUPS.map((g,i)=>{const ps=list.filter(p=>p.g===i),[lv,nm]=g[0].split(' · ');return `<a href="#lvl-${i}"><small>${lv}</small><b>${nm}</b><span>อ่านแล้ว ${ps.filter(p=>read.has(p.id)).length}/${ps.length}</span></a>`;}).join('');
-let n=0;
-$('list').innerHTML=GROUPS.map((g,i)=>`<div class="lvl" id="lvl-${i}"${i?'':' style="margin-top:0"'}><h2>${g[0]}</h2><p class="note" style="font-size:15px">${g[1]}</p><ol class="path">${
-  PAGES.filter(p=>p.g===i).map(p=>{n++;
-    if(!READY.has(p.id))return `<li><div class="step"><span class="no">${n}</span><span><b>${p.name}</b><span class="bl">${p.blurb}</span></span><span class="st">เร็วๆ นี้</span></div></li>`;
-    const isDone=read.has(p.id),isNext=p===next;
+$('prog').innerHTML=(resume?`<a class="go" href="${resume.file}"><small>${verb}</small>${esc(resume.name)}</a>`:`<a class="go" href="${list[0].file}"><small>อ่านครบแล้ว</small>ทบทวนตั้งแต่ต้น</a>`)+
+  `<p class="done">อ่านจบแล้ว ${done} จาก ${list.length} หน้า</p>`;
+$('list').innerHTML=GROUPS.map((g,i)=>{const [lv,nm]=g[0].split(' · '),ps=PAGES.filter(p=>p.g===i);
+  return `<section class="lvl" id="lvl-${i}"><div class="side"><h2><small>${lv}</small>${nm}</h2><p>${g[1]}</p><p class="ct">อ่านแล้ว ${ps.filter(p=>read.has(p.id)).length}/${ps.length}</p></div><ol class="path">${
+  ps.map(p=>{const isDone=read.has(p.id),isNext=p===next;
     const pre=p.pre.length?`<span class="pre">ควรรู้ก่อน: ${p.pre.map(q=>(read.has(q)?CHECK:'')+byId[q].name).join(', ')}</span>`:'';
-    return `<li><a class="step${isDone?' done':''}${isNext?' next':''}" href="${p.file}"><span class="no">${isDone?CHECK:n}</span><span><b>${p.name}</b><span class="bl">${p.blurb}</span>${pre}</span><span class="st">${isDone?'อ่านแล้ว':isNext?'แนะนำต่อไป':''}</span></a></li>`;}).join('')
-}</ol></div>`).join('');
+    const tx=`${mini(p.id)}<span class="tx"><b>${p.name}</b><span class="bl">${p.blurb}</span>${pre}</span>`;
+    if(!READY.has(p.id))return `<li><div class="step">${tx}<span class="st">เร็วๆ นี้</span></div></li>`;
+    return `<li><a class="step${isNext?' next':''}" href="${p.file}">${tx}<span class="st">${isDone?CHECK+'อ่านแล้ว':isNext?'แนะนำต่อไป':''}</span></a></li>`;}).join('')
+}</ol></section>`;}).join('');
+// Hero toy: one curve that morphs through every product.
+{
+  const {SHAPES,sample,pathOf,refOf,sx,sy,SN,figure,followDot,calm}=Lib;
+  const el=$('toy'),start=Math.max(0,list.indexOf(resume||list[0]));
+  el.innerHTML=figure(list[start].id).replace(/<figcaption>.*<\/figcaption>/,'')+`<div class="nm"><a id="tn"></a></div><figcaption id="tc"></figcaption>
+    <label for="ts">ลากดูรูปร่างของทั้ง ${list.length} product</label><input type="range" id="ts" min="0" max="${list.length-1}" step="1" value="${start}">`;
+  const svg=el.querySelector('svg'),ln=svg.querySelector('.ln'),rf=svg.querySelector('.rf'),dt=svg.querySelector('.dt'),ax=el.querySelectorAll('.ax span');
+  let now=sample(list[start].id).slice(),raf=0;
+  const paint=()=>{ln.setAttribute('d',pathOf(now));dt.setAttribute('cx',sx(SN));dt.setAttribute('cy',sy(now[SN]));};
+  const show=i=>{const p=list[i],s=SHAPES[p.id],from=now.slice(),to=sample(p.id),t0=performance.now();
+    $('tn').textContent=p.name;$('tn').href=p.file;$('tc').textContent=s.cap;ax[0].textContent=s.y;ax[2].textContent=s.x;
+    rf.setAttribute('d',refOf(p.id));svg.setAttribute('aria-label',`${s.y} เทียบกับ ${s.x}: ${s.cap}`);$('ts').setAttribute('aria-valuetext',p.name);
+    cancelAnimationFrame(raf);
+    const tick=t=>{const k=calm()?1:Math.max(0,Math.min(1,(t-t0)/420)),e=1-(1-k)**3;now=to.map((v,j)=>from[j]+(v-from[j])*e);paint();if(k<1)raf=requestAnimationFrame(tick);};
+    raf=requestAnimationFrame(tick);};
+  $('ts').addEventListener('input',e=>show(+e.target.value));
+  followDot(svg,()=>now);show(start);
+}
 Lib.chrome(null);
 }
 </script>

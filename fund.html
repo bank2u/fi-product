@@ -3,73 +3,160 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mutual funds</title>
+<title>กองทุนรวม · Mutual Funds</title>
 <meta name="claude:search" content="A Thai interactive explainer of mutual funds: NAV, front-end and management fees and how fees compound over decades, comparing a low-cost index fund with an active fund. It compares Thai funds, feeder funds, offshore unit trusts, ETFs and unit-linked insurance, and shows the fund manager's fee revenue.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="theme-color" content="#0e2433">
+<meta name="theme-color" content="#fdfefe" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101416" media="(prefers-color-scheme: dark)">
 </head>
 <body>
 <nav class="top" id="top" aria-label="ห้องสมุด"></nav>
 <nav class="secnav" id="secnav" aria-label="ในหน้านี้">
-  <a href="#overview">ภาพรวม</a><a href="#lab">ลองคำนวณ</a><a href="#views">ใครได้ ใครเสีย</a><a href="#thai">ในตลาดไทย</a><a href="#check">ทบทวน</a>
+  <a href="#overview">ภาพรวม</a>
+  <a href="#why">กลไกและประเภทกองทุน</a>
+  <a href="#lab">ลองคำนวณ</a>
+  <a href="#views">ใครได้ ใครเสีย</a>
+  <a href="#thai">ตลาดไทย &amp; งาน บลจ.</a>
+  <a href="#check">ทบทวน</a>
 </nav>
 
 <header class="band" id="overview">
   <div class="wrap">
-    <h1>กองทุนรวม</h1>
-    <p class="lead">เงินของคนจำนวนมากถูกรวมให้ผู้จัดการมืออาชีพลงทุน แต่ละคนถือ "หน่วยลงทุน" ตามสัดส่วน</p>
+    <h1>กองทุนรวม <span class="en">Mutual Fund</span></h1>
+    <p class="lead">การลงขันเงินของนักลงทุนหลายคน ให้ <b>บลจ. (Asset Management Company)</b> นำไปลงทุนตามนโยบายที่กำหนด แต่ละคนถือ <b>หน่วยลงทุน (Unit)</b> ตามสัดส่วน และซื้อขายกันที่ราคา <b>NAV</b> สิ้นวัน</p>
     <div class="chips"><span>ระดับ <b>1 · พื้นฐาน</b></span><span>ควรรู้ก่อน <b>หุ้น, พันธบัตร</b></span><span>อ่านประมาณ <b>10 นาที</b></span></div>
-    <h2 class="hsub">สิ่งที่ได้ และสิ่งที่จ่าย</h2>
-    <div class="ways" style="margin-top:10px">
-      <div class="way"><small>ได้</small><b>กระจายความเสี่ยงด้วยเงินน้อย</b><span>เงิน 1,000 บาทก็ถือหุ้นหรือพันธบัตรได้หลายสิบตัว</span></div>
-      <div class="way par"><small>ได้</small><b>มีคนบริหารให้</b><span>ไม่ต้องเลือกหุ้นเอง ซื้อขายผ่านแอปหรือธนาคารที่ NAV ของวันนั้น</span></div>
-      <div class="way loss"><small>จ่าย</small><b>ค่าธรรมเนียมทุกปี</b><span>หักจาก NAV ทุกวันจนไม่รู้สึก แต่ทบต้นเป็นเงินก้อนใหญ่ในระยะยาว</span></div>
+
+    <div class="story">
+      <h2>ทำไมถึงมีกองทุนรวม และมันทำงานยังไง</h2>
+      <p>กองทุนรวมเกิดมาแก้ปัญหาคลาสสิกของคนทั่วไป: อยากกระจายลงทุนในหุ้นหรือตราสารหนี้หลายสิบตัวให้เหมือนสถาบัน แต่เงินตั้งต้นมีจำกัดและไม่มีเวลาวิเคราะห์เอง ระบบนี้จึงเปิดให้หลายคนลงขันเงินมารวมเป็นกองกลาง แล้วจ้าง <b>บลจ. (Asset Management Company)</b> บริหารตามนโยบายที่ระบุไว้ ทุกคนถือ <b>หน่วยลงทุน (Unit)</b> ตามสัดส่วน และวัดมูลค่าต่อหน่วยด้วย <b>NAV</b> (Net Asset Value — มูลค่าทรัพย์สินสุทธิต่อหน่วย) ที่ขยับตามราคาตลาดของสินทรัพย์ทั้งพอร์ตทุกวัน</p>
+      <p>จุดต่างสำคัญจากการซื้อหุ้นบนกระดานคือ คุณส่งคำสั่งซื้อขายตรงกับกองทุนด้วยระบบ <b>Forward pricing</b> — ตอนกดส่งคำสั่งจะยังไม่รู้ราคาเป๊ะ ต้องรอตลาดปิดก่อนเพื่อคำนวณ NAV สิ้นวันมาจัดสรรหน่วยให้ และตลอดช่วงที่ถือ บลจ. จะเก็บค่าใช้จ่ายรวมทั้งหมด (<b>TER</b> — Total Expense Ratio) ด้วยการทยอยหักออกจาก NAV ทุกวันทำการโดยที่คุณไม่ต้องโอนเงินจ่ายเพิ่ม</p>
+    </div>
+
+    <div class="example-box">
+      <span class="eyebrow">เห็นภาพใน 30 วิ · ตัวอย่างเงิน 100,000 บาท</span>
+      <p>สมมติคุณส่งคำสั่งซื้อกองทุนหุ้นไทย <b>100,000 บาท</b> ผ่านแอปธนาคาร เวลา 14:00 น.:</p>
+      <ol class="ex-steps">
+        <li><span class="n">1</span><span><b>ส่งคำสั่งก่อน Cut-off time (15:30 น.):</b> รายการถูกเข้าคิวรอดูราคาปิดตลาดเย็นวันนี้ เพื่อใช้ <b>NAV สิ้นวัน</b> คำนวณหน่วยลงทุน</span></li>
+        <li><span class="n">2</span><span><b>หัก Front-end fee 1% แล้วแปลงเป็นหน่วย:</b> สิ้นวัน NAV ปิดที่ <b>10.00 บาท/หน่วย</b> กองทุนหักค่าธรรมเนียมตอนซื้อออก <b>1,000 บาท</b> เหลือเงินลงทุนจริง <b>99,000 บาท</b> ได้ทั้งหมด <b>9,900 หน่วย</b></span></li>
+        <li><span class="n">3</span><span><b>TER 1.5%/ปี ทยอยหักทุกวันทำการ:</b> ตกวันละ ~0.004% จาก NAV จนแทบไม่รู้สึก แต่เมื่อทบต้นต่อเนื่อง 20 ปี ค่าธรรมเนียมส่วนนี้กินเงินหายไปหลายแสนบาท</span></li>
+      </ol>
     </div>
   </div>
 </header>
 
-<section class="band panel lab" id="lab">
+<section class="band panel" id="why">
+  <div class="wrap">
+    <h2>ผู้ซื้อได้อะไร บลจ. ได้อะไร และกองทุนมีกี่แบบ</h2>
+    <div class="cols">
+      <div>
+        <h3>ผู้ซื้อได้อะไร: กระจายพอร์ตง่าย เลือกสไตล์ได้</h3>
+        <p>ได้พอร์ตกระจายความเสี่ยงด้วยเงินน้อย ไม่ต้องเฝ้าตลาดเอง และเลือกสไตล์ได้ว่าจะซื้อ <b>Index fund</b> (ลงทุนตามดัชนี ค่าธรรมเนียมต่ำมาก) หรือ <b>Active fund</b> (ยอมจ่าย <b>Front-end fee</b> และ <b>TER</b> แพงขึ้น เพื่อลุ้นให้ผู้จัดการสร้าง <b>Alpha</b> ชนะตลาด)</p>
+      </div>
+      <div>
+        <h3>บลจ. และฝั่งขายได้อะไร: รายได้ค่าธรรมเนียมต่อเนื่องตาม AUM</h3>
+        <p>บลจ. ได้ <b>Management fee</b> รายปีที่โตตามขนาดกองทุน (<b>AUM</b>) โดยไม่ต้องเอาเงินตัวเองไปเสี่ยงขาดทุน ส่วน <b>Selling Agent</b> (ธนาคาร/โบรกเกอร์) ได้ <b>Trailer fee</b> แบ่งต่อเนื่องทุกปี — ทั้งนี้เพื่อความปลอดภัย ทรัพย์สินกองทุนถูกแยกไปฝากไว้ที่ <b>Trustee / Custodian</b> และมี <b>Registrar</b> คุมยอดหน่วย ถึง บลจ. มีปัญหา เงินลูกค้าก็ยังอยู่ครบ</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:14px">NAV คำนวณยังไง</h3>
+    <div class="eq">
+      <div><b>NAV ต่อหน่วย</b><small>ราคาอ้างอิงในการซื้อขายสิ้นวัน</small></div>
+      <i aria-label="เท่ากับ">=</i>
+      <div><b>มูลค่าตลาดสินทรัพย์ − หนี้สินและค่าใช้จ่ายค้างจ่าย</b><small>หัก Management fee / TER รายวันออกแล้ว</small></div>
+      <i aria-label="หาร">÷</i>
+      <div><b>จำนวนหน่วยลงทุนทั้งหมด</b><small>ทุกหน่วยที่ผู้ลงทุนถืออยู่ ณ สิ้นวัน</small></div>
+    </div>
+
+    <div class="scroll table-card" tabindex="0" role="region" aria-label="ตารางเปรียบเทียบโครงสร้างกองทุน 4 แบบ">
+      <table class="t">
+        <caption>เทียบ 4 โครงสร้างที่คนไทยเจอบ่อย (เลือกผิดแบบ ต้นทุนต่างกันหลายเท่า)</caption>
+        <thead>
+          <tr>
+            <th scope="col">ประเภท</th>
+            <th scope="col">โครงสร้างการลงทุน</th>
+            <th scope="col">ราคาซื้อขาย</th>
+            <th scope="col">จุดที่ต้องดูเรื่องค่าธรรมเนียม &amp; ความเสี่ยง</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Local Fund (กองทุนไทยตรง)</th>
+            <td>บลจ. ไทยนำเงินไปซื้อหุ้นหรือตราสารหนี้โดยตรง</td>
+            <td>NAV สิ้นวัน (รู้ราคาวัน T)</td>
+            <td>ดู <b>TER</b> รวม และ <b>Front-end fee</b> ตอนซื้อ</td>
+          </tr>
+          <tr>
+            <th scope="row">Feeder Fund (FIF)</th>
+            <td>บลจ. ไทยรวบรวมเงินไปซื้อ <b>Master fund</b> ต่างประเทศ (≥80%)</td>
+            <td>NAV สิ้นวัน (มักรู้ช้ากว่า 1–2 วันตาม Timezone)</td>
+            <td>มีค่าธรรมเนียม 2 ชั้น (กองไทย + กองแม่) และต้องดูนโยบาย <b>FX Hedge</b> (ป้องกันความเสี่ยงค่าเงิน)</td>
+          </tr>
+          <tr>
+            <th scope="row">ETF</th>
+            <td>กองทุนดัชนีที่จดทะเบียนซื้อขายบนกระดานตลาดหลักทรัพย์</td>
+            <td>ราคาตลาด Real-time (เทียบกับ <b>iNAV</b>)</td>
+            <td>TER ต่ำมาก ไม่มี Front-end fee แต่เสียค่าคอมมิชชันและ <b>Bid-ask spread</b> (ส่วนต่างราคาเสนอซื้อ-ขาย)</td>
+          </tr>
+          <tr>
+            <th scope="row">Unit-linked</th>
+            <td>ประกันชีวิตควบการลงทุน นำเบี้ยส่วนหนึ่งไปซื้อกองทุนรวม</td>
+            <td>NAV สิ้นวัน</td>
+            <td>มีค่าการประกันภัย (<b>COI</b>) และค่าบริหารกรมธรรม์ซ้อนทับบน TER ของกองทุนอีกชั้น</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band lab" id="lab">
   <div class="wrap">
     <h2>ห้องทดลอง: ค่าธรรมเนียมกินผลตอบแทนเท่าไหร่</h2>
-    <p class="kicker">เทียบกองทุนดัชนีค่าธรรมเนียมต่ำกับกองทุน active ที่ลงทุนในตลาดเดียวกัน</p>
+    <p class="kicker">เทียบ Index fund ค่าธรรมเนียมต่ำ กับ Active fund ที่ลงทุนในตลาดเดียวกันตลอดระยะเวลาถือครอง</p>
+    <div class="try-guide">
+      <div><b>1. ดูส่วนต่าง TER 0.30% vs 1.60%</b><span>ค่าเริ่มต้นห่างกันแค่ 1.3%/ปี แต่ใน 20 ปีค่าธรรมเนียมที่ทบต้นกินเงินหายไปหลายแสนบาท</span></div>
+      <div><b>2. ลองเลื่อน Alpha ขึ้นทีละนิด</b><span>หาจุดคุ้มทุน (Breakeven alpha) ที่ผู้จัดการ Active fund ต้องชนะตลาดให้ได้ทุกปี แค่เพื่อให้เสมอ Index fund</span></div>
+      <div><b>3. ลองลดระยะเวลาเหลือ 5 ปี</b><span>สังเกตผลของ <b>Front-end fee 1%</b> — ยิ่งถือสั้น ค่าธรรมเนียมตอนซื้อยิ่งกดผลตอบแทนหนักกว่า</span></div>
+    </div>
     <div class="hero">
       <div class="stage">
         <div id="verdict" aria-live="polite"></div>
         <svg id="chart" role="img" aria-label="กราฟมูลค่าเงินลงทุนในกองทุนดัชนีเทียบกองทุน active ตามเวลา"></svg>
       </div>
       <div class="extra">
-        <div class="legend"><span><i></i>กองทุนดัชนี</span><span><i class="k" style="border-top-style:solid"></i>กองทุน active</span><span><i class="g"></i>ถ้าไม่มีค่าธรรมเนียมเลย</span></div>
+        <div class="legend"><span><i></i>Index fund</span><span><i class="k" style="border-top-style:solid"></i>Active fund</span><span><i class="g"></i>ถ้าไม่มีค่าธรรมเนียมเลย</span></div>
         <div class="kv" id="kv"></div>
-        <p class="note" style="margin:12px 0 0">สมมติผลตอบแทนตลาดคงที่ทุกปี และค่าธรรมเนียมทั้งหมดรวมอยู่ในอัตราต่อปี (TER)</p>
+        <p class="note" style="margin:12px 0 0">สมมติผลตอบแทนตลาดคงที่ทุกปี และค่าใช้จ่ายทั้งหมดของกองทุนรวมอยู่ใน <b>TER</b> (Total Expense Ratio) ต่อปี</p>
       </div>
       <form class="ctl" id="ctl">
         <div class="hd"><h3>การลงทุน</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
         <div class="grid2">
-          <div class="f"><label for="P">ลงทุนครั้งเดียว <output id="Pv"></output></label>
+          <div class="f"><label for="P">เงินลงทุนตั้งต้น <output id="Pv"></output></label>
             <input type="range" id="P" min="10000" max="2000000" step="10000" value="500000" data-d="0" data-unit=" บาท"></div>
-          <div class="f"><label for="y">ระยะเวลา <output id="yv"></output></label>
+          <div class="f"><label for="y">ระยะเวลาถือครอง <output id="yv"></output></label>
             <input type="range" id="y" min="1" max="40" step="1" value="20" data-unit=" ปี"></div>
           <div class="f"><label for="g">ผลตอบแทนตลาดต่อปี <output id="gv"></output></label>
             <input type="range" id="g" min="0" max="12" step="0.25" value="7" data-unit="%"></div>
         </div>
-        <h3>กองทุนดัชนี</h3>
-        <div class="f"><label for="fa">ค่าธรรมเนียมรวมต่อปี <output id="fav"></output></label>
+        <h3>Index fund (กองทุนดัชนี)</h3>
+        <div class="f"><label for="fa">TER กองทุนดัชนี (ต่อปี) <output id="fav"></output></label>
           <input type="range" id="fa" min="0" max="1.5" step="0.05" value="0.3" data-d="2" data-unit="%"></div>
-        <h3>กองทุน active</h3>
+        <h3>Active fund (กองทุนบริหารเชิงรุก)</h3>
         <div class="grid2">
-          <div class="f"><label for="fb">ค่าธรรมเนียมรวมต่อปี <output id="fbv"></output></label>
+          <div class="f"><label for="fb">TER กองทุน Active (ต่อปี) <output id="fbv"></output></label>
             <input type="range" id="fb" min="0" max="3" step="0.05" value="1.6" data-d="2" data-unit="%"></div>
-          <div class="f"><label for="front">ค่าธรรมเนียมขาย (front-end) <output id="frontv"></output></label>
-            <input type="range" id="front" min="0" max="3" step="0.25" value="1" data-unit="%"></div>
-          <div class="f"><label for="alpha">ผู้จัดการชนะตลาดปีละ <output id="alphav"></output></label>
+          <div class="f"><label for="front">Front-end fee (ตอนซื้อ) <output id="frontv"></output></label>
+            <input type="range" id="front" min="0" max="3" step="0.25" value="1" data-unit="%">
+            <small>หักจากเงินลงทุนตั้งแต่วันแรกก่อนแปลงเป็นหน่วย</small></div>
+          <div class="f"><label for="alpha">Alpha เหนือตลาดต่อปี <output id="alphav"></output></label>
             <input type="range" id="alpha" min="-2" max="3" step="0.25" value="0" data-sign="1" data-unit="%">
-            <small>ก่อนหักค่าธรรมเนียม ส่วนใหญ่ในระยะยาวทำได้ใกล้ 0</small></div>
+            <small>ผลตอบแทนส่วนเกินก่อนหักค่าธรรมเนียม (ระยะยาวกองส่วนใหญ่ทำได้ใกล้ 0%)</small></div>
         </div>
       </form>
     </div>
@@ -80,58 +167,83 @@
   <div class="wrap">
     <h2>มองจากสองฝั่งของโต๊ะ</h2>
     <div class="tabs seg" role="tablist">
-      <button role="tab" id="tb" aria-selected="true" aria-controls="pb">ผู้ลงทุน: NAV และหน่วย</button>
+      <button role="tab" id="tb" aria-selected="true" aria-controls="pb">ผู้ลงทุน: NAV และจำนวนหน่วย</button>
       <button role="tab" id="ti" aria-selected="false" aria-controls="pi" tabindex="-1">บลจ.: รายได้จากค่าธรรมเนียม</button>
     </div>
     <div id="pb" role="tabpanel" aria-labelledby="tb">
       <form class="card" id="nf" style="margin-bottom:16px">
         <div class="fgrid">
-          <div class="f" style="margin-top:0"><label for="nav">NAV ต่อหน่วยวันนี้ <output id="navv"></output></label>
+          <div class="f" style="margin-top:0"><label for="nav">NAV ต่อหน่วยสิ้นวัน <output id="navv"></output></label>
             <input type="range" id="nav" min="5" max="30" step="0.1" value="12.5" data-d="2" data-unit=" บาท"></div>
-          <div class="f" style="margin-top:0"><label for="buy">เงินที่ซื้อ <output id="buyv"></output></label>
+          <div class="f" style="margin-top:0"><label for="buy">เงินที่สั่งซื้อ <output id="buyv"></output></label>
             <input type="range" id="buy" min="1000" max="1000000" step="1000" value="100000" data-d="0" data-unit=" บาท"></div>
         </div>
       </form>
       <div class="stats" id="nstats"></div>
-      <p>NAV = (มูลค่าทรัพย์สิน − หนี้สิน) ÷ จำนวนหน่วย คำนวณสิ้นวัน ราคาที่ซื้อจึงรู้หลังส่งคำสั่งแล้ว ต่างจาก ETF และหุ้นที่เห็นราคาก่อนซื้อ</p>
+      <p><b>สูตรจัดสรรหน่วย:</b> หน่วยที่ได้ = เงินซื้อหลังหัก <b>Front-end fee</b> (อ้างอิงค่าจากห้องทดลองด้านบน) ÷ <b>NAV</b> สิ้นวัน — จำไว้ว่า NAV แพงหรือถูก (เช่น 10 บาท vs 30 บาท) <b>ไม่ได้บอกว่ากองนั้นถูกหรือแพง</b> เพราะวัดกันที่ % การเติบโตของ NAV ไม่ใช่ราคาต่อหน่วย</p>
     </div>
     <div id="pi" role="tabpanel" aria-labelledby="ti" hidden>
       <form class="card" id="af" style="margin-bottom:16px">
         <div class="fgrid">
           <div class="f" style="margin-top:0"><label for="aum">ขนาดกองทุน (AUM) <output id="aumv"></output></label>
             <input type="range" id="aum" min="100" max="100000" step="100" value="10000" data-d="0" data-unit=" ล้านบาท"></div>
-          <div class="f" style="margin-top:0"><label for="mf">ค่าธรรมเนียมจัดการต่อปี <output id="mfv"></output></label>
+          <div class="f" style="margin-top:0"><label for="mf">Management fee ต่อปี <output id="mfv"></output></label>
             <input type="range" id="mf" min="0.1" max="2.5" step="0.05" value="1.2" data-d="2" data-unit="%"></div>
-          <div class="f"><label for="tr">แบ่งให้ผู้ขาย (trailer fee) <output id="trv"></output></label>
+          <div class="f"><label for="tr">Trailer fee (ส่วนแบ่งให้ผู้ขาย) <output id="trv"></output></label>
             <input type="range" id="tr" min="0" max="70" step="5" value="40" data-unit="% ของค่าธรรมเนียม"></div>
         </div>
       </form>
       <div class="stats" id="astats"></div>
-      <p>รายได้ของ บลจ. ขึ้นกับขนาดกองทุนมากกว่าผลตอบแทน และผู้ขายได้ส่วนแบ่งต่อเนื่องทุกปีที่ลูกค้ายังถือ จึงต้องเข้าใจแรงจูงใจเบื้องหลังคำแนะนำ</p>
+      <p>โมเดลธุรกิจของ บลจ. ผูกกับ <b>AUM</b> (Assets Under Management — มูลค่าสินทรัพย์ภายใต้การจัดการ) มากกว่ากำไรของลูกค้า และ <b>Selling Agent</b> (ธนาคาร/โบรกเกอร์) จะได้ <b>Trailer fee</b> ต่อเนื่องทุกปีตราบที่ลูกค้ายังถือหน่วยอยู่ จึงควรเข้าใจแรงจูงใจเบื้องหลังคำแนะนำกองทุนเสมอ</p>
     </div>
   </div>
 </section>
 
 <section class="band" id="thai">
   <div class="wrap">
-    <h2>ในตลาดไทย</h2>
+    <h2>ในตลาดไทย &amp; มุมงาน บลจ.</h2>
     <div class="cols">
       <div>
-        <h3>กองทุนที่มีสิทธิประโยชน์ทางภาษี</h3>
+        <h3>กองทุนลดหย่อนภาษีที่พบบ่อย</h3>
         <ul class="steps">
-          <li><b>RMF</b> กองทุนเพื่อการเลี้ยงชีพ ต้องถือตามเงื่อนไขอายุและระยะเวลา</li>
-          <li><b>Thai ESG</b> และกองทุนลดหย่อนภาษีรุ่นใหม่ เงื่อนไขเปลี่ยนตามนโยบายแต่ละปี</li>
-          <li>ขายผิดเงื่อนไขต้องคืนภาษีที่ลดหย่อนไปพร้อมเงินเพิ่ม</li>
+          <li><b>RMF</b> (Retirement Mutual Fund) กองทุนเพื่อการเลี้ยงชีพ ต้องซื้อต่อเนื่องและถือตามเกณฑ์อายุ (≥55 ปี) และระยะเวลาลงทุน</li>
+          <li><b>Thai ESG</b> และกองทุนลดหย่อนภาษีรุ่นใหม่ เน้นลงทุนสินทรัพย์ยั่งยืนในไทย เงื่อนไขวงเงินและระยะเวลาถือครองปรับตามนโยบายรัฐ</li>
+          <li class="warn">ขายผิดเงื่อนไขต้องคืนภาษีที่เคยลดหย่อนไปพร้อมเงินเพิ่ม และกำไรส่วนต่าง (Capital gain) ต้องนำมารวมคำนวณภาษี</li>
         </ul>
       </div>
       <div>
-        <h3>สิ่งที่ต้องรู้</h3>
+        <h3>เช็กลิสต์ก่อนซื้อในตลาดไทย</h3>
         <ul class="steps">
-          <li class="warn">ค่าธรรมเนียมทั้งหมดอยู่ใน fund fact sheet ให้ดู "ค่าธรรมเนียมรวม" (TER) ไม่ใช่แค่ค่าจัดการ</li>
-          <li class="warn">Feeder fund ต่างประเทศอาจ hedge ค่าเงินบางส่วนหรือไม่ hedge เลย ผลตอบแทนเป็นบาทจึงต่างจากกองหลัก</li>
-          <li>กำไรจากการขายหน่วยลงทุนของบุคคลธรรมดาโดยทั่วไปไม่ต้องเสียภาษี ส่วนกองที่จ่ายปันผลถูกหัก ณ ที่จ่าย</li>
+          <li class="warn">เปิด <b>Fund Fact Sheet</b> แล้วดูบรรทัด <b>ค่าใช้จ่ายรวม (TER)</b> ไม่ใช่ดูแค่ Management fee เพราะยังมีค่า Trustee, Registrar และค่าใช้จ่ายอื่นรวมอยู่</li>
+          <li class="warn"><b>Feeder fund</b> ต่างประเทศแต่ละกองมีนโยบาย <b>FX Hedge</b> ต่างกัน (ป้องกันทั้งหมด / ตามดุลยพินิจ / ไม่ป้องกัน) ทำให้ผลตอบแทนเป็นเงินบาทต่างจากกองแม่ได้มาก</li>
+          <li>บุคคลธรรมดาได้รับยกเว้นภาษีจากกำไรขายคืนหน่วยลงทุน (Capital gain) แต่หากรับเงินปันผลจะถูกหักภาษี ณ ที่จ่าย 10%</li>
         </ul>
-        <p class="note" style="margin-top:12px">ตรวจสอบเงื่อนไขภาษีของปีล่าสุดกับกรมสรรพากรและ ก.ล.ต. ก่อนใช้จริง</p>
+        <p class="note" style="margin-top:12px">ตรวจสอบเกณฑ์ลดหย่อนภาษีปีล่าสุดกับกรมสรรพากรและ ก.ล.ต. ก่อนใช้งานจริง</p>
+      </div>
+    </div>
+
+    <div class="ops-box">
+      <div class="ops-head">
+        <span class="ops-tag">AMC / Operations &amp; IT</span>
+        <h3>เบื้องหลังระบบงาน บลจ. ที่ต้องรู้</h3>
+      </div>
+      <div class="ops-grid">
+        <div>
+          <b>Forward Pricing &amp; Cut-off Time</b>
+          <p>คำสั่งซื้อ/ขาย/สับเปลี่ยนต้องตัดรอบตามเวลาที่ระบุในหนังสือชี้ชวน (เช่น 15:30 น.) เพื่อใช้ NAV สิ้นวัน T (หรือ T+1 สำหรับบางกอง FIF) ระบบ Order Routing ห้ามปล่อยรายการหลัง Cut-off ไหลเข้า Batch วันเดิมเด็ดขาด</p>
+        </div>
+        <div>
+          <b>Daily Fee Accrual</b>
+          <p>ค่าธรรมเนียมรายปีทั้งหมด (Management, Trustee, Registrar) ถูกตั้งค้างจ่ายทุกวันทำการตามสูตร <b>NAV × Rate ÷ 365</b> และหักออกจากสินทรัพย์สุทธิก่อนประกาศ NAV ไม่ได้รอตัดทีเดียวตอนสิ้นปี</p>
+        </div>
+        <div>
+          <b>Settlement Cycle (T+1 ถึง T+5)</b>
+          <p>ระยะเวลารับเงินขายคืนต่างกันตามสินทรัพย์: กองทุนตราสารหนี้มักเป็น <b>T+1</b>, หุ้นไทย <b>T+2 ถึง T+3</b>, ส่วน Feeder Fund ต่างประเทศมักเป็น <b>T+4 ถึง T+5</b> เพราะต้องรอขาย Master fund, แลก FX และโอนเงินข้ามประเทศ</p>
+        </div>
+        <div>
+          <b>Trustee Reconciliation &amp; Registrar</b>
+          <p>ทุกสิ้นวันฝ่าย Fund Accounting ของ บลจ. ต้องกระทบยอด (Reconcile) ราคาหลักทรัพย์ ยอดเงินสด และ NAV กับ <b>Trustee / Custodian</b> ให้ตรงกันทุกสตางค์ ก่อนส่ง NAV ให้ <b>Registrar</b> อัปเดตยอดหน่วยลงทุนของลูกค้าทุกคน</p>
+        </div>
       </div>
     </div>
   </div>
@@ -141,21 +253,24 @@
   <div class="wrap">
     <h2>ทบทวนความเข้าใจ</h2>
     <div class="quiz">
-      <details><summary>ค่าธรรมเนียมต่างกันปีละ 1.3% ดูน้อย ทำไมใน 20 ปีถึงต่างกันมาก</summary>
-        <p>เพราะค่าธรรมเนียมหักจากเงินทั้งก้อนทุกปีและทบต้นเหมือนดอกเบี้ย แต่ทำงานกลับทาง ลองดูตัวเลข "ส่วนต่างตอนจบ" ในห้องทดลอง</p></details>
-      <details><summary>ซื้อกองทุนตอนบ่ายสอง ได้ราคาเท่าไหร่</summary>
-        <p>ได้ NAV ของสิ้นวันนั้น (ถ้าส่งคำสั่งก่อนเวลาตัดรอบ) ไม่ใช่ราคาตอนกดซื้อ</p></details>
-      <details><summary>Unit-linked กับซื้อประกันแยกแล้วลงทุนกองทุนเอง ต่างกันอย่างไร</summary>
-        <p>Unit-linked รวมสองอย่างในสัญญาเดียว สะดวกแต่มีค่าธรรมเนียมและค่าการประกันซ้อนกัน ต้องเทียบค่าใช้จ่ายรวมทั้งสองทางก่อนตัดสินใจ</p></details>
+      <details><summary>TER ต่างกันปีละ 1.3% ดูนิดเดียว ทำไมผ่านไป 20 ปีเงินถึงต่างกันหลายแสน</summary>
+        <p>เพราะ TER ถูกหักจากเงินทั้งก้อนทุกปีและทบต้นเหมือนดอกเบี้ยแต่ทำงานกลับทาง (ลดฐานเงินต้นที่เอาไปสร้างผลตอบแทนปีถัดๆ ไป) ลองดูช่อง "สัดส่วนผลตอบแทนที่ถูกกิน" ในห้องทดลองด้านบน</p></details>
+      <details><summary>ส่งคำสั่งซื้อกองทุนหุ้นไทยตอน 14:00 น. (ก่อน Cut-off 15:30 น.) จะได้ราคาไหน</summary>
+        <p>ได้ราคา <b>NAV สิ้นวันนั้น</b> (ระบบ Forward pricing) ไม่ใช่ราคาตลาดตอน 14:00 น. แต่ถ้าส่งหลัง 15:30 น. รายการจะถูกเลื่อนไปใช้ NAV ของวันทำการถัดไป</p></details>
+      <details><summary>Unit-linked กับซื้อประกันชีวิตแยกแล้วลงทุนกองทุนเอง ต่างกันอย่างไร</summary>
+        <p>Unit-linked รวมความคุ้มครองและการลงทุนไว้ในกรมธรรม์เดียว สะดวกและปรับสัดส่วนได้ แต่มีค่าการประกันภัย (COI) และค่าบริหารกรมธรรม์ซ้อนอยู่บน TER ของกองทุนอีกชั้น จึงควรเทียบค่าใช้จ่ายรวมทั้งสองทางก่อนตัดสินใจ</p></details>
     </div>
     <h3 style="margin-top:34px">คำศัพท์ในหน้านี้</h3>
     <dl class="gl">
-      <div><dt>NAV</dt><dd>มูลค่าทรัพย์สินสุทธิต่อหน่วยลงทุน</dd></div>
-      <div><dt>บลจ.</dt><dd>บริษัทหลักทรัพย์จัดการกองทุน ผู้ออกและบริหารกองทุน</dd></div>
-      <div><dt>TER</dt><dd>ค่าใช้จ่ายรวมต่อปีที่หักจากกองทุน</dd></div>
-      <div><dt>Front-end fee</dt><dd>ค่าธรรมเนียมที่หักตอนซื้อ</dd></div>
-      <div><dt>Trailer fee</dt><dd>ส่วนแบ่งค่าธรรมเนียมรายปีที่ บลจ. จ่ายให้ผู้ขาย</dd></div>
-      <div><dt>Alpha</dt><dd>ผลตอบแทนส่วนที่ผู้จัดการทำได้เกินตลาด</dd></div>
+      <div><dt>NAV</dt><dd>Net Asset Value — มูลค่าทรัพย์สินสุทธิต่อหน่วยลงทุน ใช้เป็นราคาอ้างอิงในการซื้อขายสิ้นวัน</dd></div>
+      <div><dt>AUM</dt><dd>Assets Under Management — ขนาดมูลค่าสินทรัพย์รวมภายใต้การบริหารของกองทุนหรือ บลจ.</dd></div>
+      <div><dt>TER</dt><dd>Total Expense Ratio — อัตราส่วนค่าใช้จ่ายรวมทั้งหมดต่อปีที่หักออกจาก NAV กองทุนทุกวันทำการ</dd></div>
+      <div><dt>Front-end fee</dt><dd>ค่าธรรมเนียมที่หักตอนลูกค้าซื้อหน่วยลงทุน ก่อนนำเงินที่เหลือไปแปลงเป็นจำนวนหน่วย</dd></div>
+      <div><dt>Trailer fee</dt><dd>ส่วนแบ่งค่าธรรมเนียมจัดการรายปีที่ บลจ. จ่ายให้ตัวแทนขาย (Selling Agent) ตราบที่ลูกค้ายังถือกองทุนอยู่</dd></div>
+      <div><dt>Alpha</dt><dd>ผลตอบแทนส่วนเกินที่ผู้จัดการกองทุนทำได้เหนือกว่าดัชนีอ้างอิง (Benchmark)</dd></div>
+      <div><dt>Forward pricing</dt><dd>ระบบตั้งราคาซื้อขายกองทุนที่ใช้ NAV สิ้นวันหลังปิดตลาด ไม่ใช่ราคา ณ เวลาที่ลูกค้ากดส่งคำสั่ง</dd></div>
+      <div><dt>Feeder fund</dt><dd>กองทุนไทยที่นำเงินลงทุนอย่างน้อย 80% ไปลงทุนในกองทุนหลักต่างประเทศ (Master fund) เพียงกองเดียว</dd></div>
+      <div><dt>Trustee / Custodian</dt><dd>ผู้ดูแลผลประโยชน์และผู้รับฝากทรัพย์สิน (มักเป็นธนาคารพาณิชย์) ที่แยกถือทรัพย์สินของกองทุนออกจาก บลจ. และตรวจสอบ NAV</dd></div>
     </dl>
     <details class="math"><summary>สูตรที่ใช้</summary>
 <pre>กองทุนดัชนี:    มูลค่าปี t = P · [(1 + g)(1 − TER_a)]^t
@@ -198,7 +313,7 @@ function draw(){
   stats($('kv'),[['ค่าธรรมเนียมที่จ่ายจริง (ดัชนี)',baht(valN(p,p.y)-a)],['ค่าธรรมเนียมที่จ่ายจริง (active)',baht(valN(p,p.y)-valB(p,p.y,0)),'hot'],['สัดส่วนผลตอบแทนที่ถูกกิน (active)',pct((valN(p,p.y)-valB(p,p.y,0))/(valN(p,p.y)-p.P||1),0),'hot'],['Alpha ที่ต้องทำเพื่อเสมอ',fmt(breakeven(p),2)+'% ต่อปี']]);
 }
 function navCalc(v){const front=P?P.front:1,units=v.buy*(1-front/100)/v.nav;
-  stats($('nstats'),[['หน่วยที่ได้',fmt(units,4)+' หน่วย'],['ค่าธรรมเนียมขาย',baht(v.buy*front/100),'hot'],['มูลค่าทันทีหลังซื้อ',baht(units*v.nav)]]);}
+  stats($('nstats'),[['หน่วยที่ได้',fmt(units,4)+' หน่วย'],['Front-end fee (ตอนซื้อ)',baht(v.buy*front/100),'hot'],['มูลค่าทันทีหลังซื้อ',baht(units*v.nav)]]);}
 function amc(v){const fee=v.aum*v.mf/100;stats($('astats'),[['ค่าธรรมเนียมรวมต่อปี',fmt(fee,1)+' ล้านบาท'],['ส่วนของผู้ขาย',fmt(fee*v.tr/100,1)+' ล้านบาท'],['เหลือให้ บลจ.',fmt(fee*(1-v.tr/100),1)+' ล้านบาท','good']]);}
 let N1=null;
 const F=Lib.form('ctl',p=>{P=p;draw();N1&&N1.now();});

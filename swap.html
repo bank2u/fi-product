@@ -3,64 +3,144 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Swaps</title>
+<title>Swap · สัญญาแลกเปลี่ยนกระแสเงินสด</title>
 <meta name="claude:search" content="A Thai interactive explainer of swaps as an exchange of two cash-flow streams. Move the fixed rate and a floating-rate path to see who pays whom each year, then split the classic comparative-advantage gain between two borrowers with different credit and see the bank's cut in the middle.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="theme-color" content="#0e2433">
+<meta name="theme-color" content="#fdfefe" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101416" media="(prefers-color-scheme: dark)">
 </head>
 <body>
 <nav class="top" id="top" aria-label="ห้องสมุด"></nav>
 <nav class="secnav" id="secnav" aria-label="ในหน้านี้">
-  <a href="#overview">ภาพรวม</a><a href="#lab">ลองคำนวณ</a><a href="#why">มีไว้ทำไม</a><a href="#views">ใครได้ ใครเสีย</a><a href="#thai">ในตลาดไทย</a><a href="#check">ทบทวน</a>
+  <a href="#overview">ภาพรวม</a>
+  <a href="#why">กลไกการทำงาน</a>
+  <a href="#lab">ลองคำนวณ</a>
+  <a href="#views">ใครได้ ใครเสีย</a>
+  <a href="#thai">ตลาดไทย &amp; งาน บลจ.</a>
+  <a href="#check">ทบทวน</a>
 </nav>
 
 <header class="band" id="overview">
   <div class="wrap">
-    <h1>Swap</h1>
-    <p class="lead">สัญญาแลกกระแสเงินสดสองชุดกันเป็นงวดๆ <b>ไม่ได้แลกเงินต้น แค่จ่ายส่วนต่างของดอกเบี้ย</b> หนึ่ง swap เท่ากับ forward หลายสัญญาเรียงต่อกัน</p>
+    <h1>Swap <span class="en">สวอป</span></h1>
+    <p class="lead">สัญญาแลกกระแสเงินสดสองชุดต่อเนื่องเป็นงวดๆ — <b>ใน Interest Rate Swap ไม่ได้แลกเงินต้น แค่โอนส่วนต่างดอกเบี้ยสุทธิ</b> เสมือนเอา Forward หลายสัญญามาเรียงต่อกัน</p>
     <div class="chips"><span>ระดับ <b>2 · Building blocks</b></span><span>ควรรู้ก่อน <b>พันธบัตร, Forward</b></span><span>อ่านประมาณ <b>10 นาที</b></span></div>
-    <h2 class="hsub">Swap ที่พบบ่อย</h2>
-    <div class="ways" style="margin-top:10px">
-      <div class="way"><small>Interest rate swap</small><b>คงที่ ⇄ ลอยตัว</b><span>เปลี่ยนเงินกู้ดอกเบี้ยลอยตัวให้เป็นดอกเบี้ยคงที่ หรือกลับกัน</span></div>
-      <div class="way par"><small>Cross currency swap</small><b>บาท ⇄ ดอลลาร์</b><span>แลกทั้งเงินต้นและดอกเบี้ยคนละสกุล ใช้กับเงินกู้ต่างประเทศ</span></div>
-      <div class="way loss"><small>Equity / commodity swap</small><b>ผลตอบแทนสินทรัพย์ ⇄ ดอกเบี้ย</b><span>ได้ผลตอบแทนหุ้นหรือสินค้าโดยไม่ต้องถือจริง</span></div>
+
+    <div class="story">
+      <h2>ทำไมถึงมี Swap — และทำไมถึงแลกกันแค่ "ส่วนต่าง"</h2>
+      <p>บริษัทและกองทุนมักมีปัญหาโครงสร้างหนี้หรือสินทรัพย์ไม่ตรงใจ เช่น กู้เงินธนาคารมาแบบดอกเบี้ยลอยตัวแต่รายได้ของบริษัทเป็นค่าเช่าคงที่ หรืออยากเปลี่ยนความเสี่ยงดอกเบี้ยในพอร์ตโดยไม่ต้องไปรื้อสัญญาเงินกู้เดิม <b>Swap</b> จึงเกิดมาให้สองฝ่ายตกลง <b>แลกกระแสเงินสดกันต่อเนื่องหลายงวด</b> ตลอดอายุสัญญา (เช่น ทุก 6 เดือนหรือทุกปีเป็นเวลา 5 ปี) แบบที่พบบ่อยที่สุดคือ <b>Interest Rate Swap (IRS)</b> ที่ฝั่งหนึ่งจ่ายดอกเบี้ยคงที่ (<b>Fixed</b>) เพื่อแลกกับดอกเบี้ยลอยตัว (<b>Floating</b>) ของอีกฝั่ง</p>
+      <p>จุดที่มือใหม่มักเข้าใจผิดคือคิดว่าต้องโอนเงินต้น 100 ล้านบาทสลับกันไปมา — ความจริงใน IRS <b>ไม่มีการแลกเงินต้นจริง</b> เงินต้นเป็นเพียงตัวเลขสมมติไว้คูณดอกเบี้ยที่เรียกว่า <b>Notional</b> ทุกงวดทั้งสองฝ่ายจะนำดอกเบี้ยสองขามาหักลบกันแล้วโอนจ่ายเฉพาะ <b>"ส่วนต่างสุทธิ" (Net settlement)</b> เท่านั้น และเหมือน Forward คือวันแรกที่ทำสัญญาที่ราคายุติธรรม (<b>Swap rate</b>) มูลค่าสัญญาจะเท่ากับ 0</p>
+    </div>
+
+    <div class="example-box">
+      <span class="eyebrow">เห็นภาพใน 30 วิ · Notional 100 ล้านบาท จ่ายคงที่รับลอยตัว</span>
+      <ol class="ex-steps">
+        <li><span class="n">1</span><span><b>วันเริ่มสัญญา:</b> บริษัทกู้ธนาคาร 100 ล้านบาทแบบดอกเบี้ยลอยตัว แต่กลัวดอกเบี้ยขาขึ้น จึงทำ <b>Swap</b> บน <b>Notional 100 ล้านบาท</b> โดยตกลง <b>จ่าย Fixed 1.50%</b> และ <b>รับ Floating (THOR)</b> จากธนาคาร</span></li>
+        <li><span class="n">2</span><span><b>ปีที่ดอกเบี้ยพุ่งเป็น 2.20%:</b> ธนาคารโอนส่วนต่างให้บริษัท <b>+0.70 ล้านบาท</b> (100 ล. × (2.20% − 1.50%)) เอาไปช่วยโปะดอกเบี้ยเงินกู้ที่แพงขึ้น</span></li>
+        <li><span class="n">3</span><span><b>ปีที่ดอกเบี้ยลดเหลือ 1.00%:</b> บริษัทโอนส่วนต่างให้ธนาคาร <b>−0.50 ล้านบาท</b> — ไม่ว่าดอกเบี้ยตลาดจะขึ้นหรือลง ต้นทุนดอกเบี้ยสุทธิของบริษัทจะนิ่งอยู่ที่ <b>1.50%</b> (+ spread เงินกู้เดิม) เสมอ</span></li>
+      </ol>
     </div>
   </div>
 </header>
 
-<section class="band panel lab" id="lab">
+<section class="band panel" id="why">
+  <div class="wrap">
+    <h2>ผู้ซื้อ Swap ได้อะไร ธนาคารได้อะไร และ 3 ตระกูล Swap</h2>
+    <div class="cols">
+      <div>
+        <h3>ผู้ซื้อ Swap ได้อะไร: เปลี่ยนหน้าตาดอกเบี้ยโดยไม่ต้องรื้อสัญญาเดิม</h3>
+        <p>บริษัทหรือกองทุนสามารถเปลี่ยนหนี้ดอกเบี้ยลอยตัวเป็นคงที่ (หรือเปลี่ยนสกุลเงิน / ปรับ Duration ของพอร์ต) ได้ทันทีโดยไม่ต้องไถ่ถอนหรือขอกู้ใหม่ และใช้ความได้เปรียบด้านเครดิตต่างกัน (<b>Comparative advantage</b>) มาลดต้นทุนร่วมกันได้</p>
+      </div>
+      <div>
+        <h3>ธนาคารตัวกลางได้อะไร: จับคู่ 2 ฝั่งและเก็บ Spread ตรงกลาง</h3>
+        <p><b>Swap Dealer</b> จับคู่ลูกค้าที่อยากจ่ายคงที่กับลูกค้าที่อยากรับคงที่ (หรือ Hedge ต่อในตลาด Interbank) แล้วเก็บส่วนต่างเล็กน้อย (Bid-Ask spread) จากทั้งสองฝั่งโดยแทบไม่ต้องรับความเสี่ยงทิศทางดอกเบี้ยเอง</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:14px">ถอดร่าง Swap จะเห็นพันธบัตร 2 ตัว</h3>
+    <div class="eq">
+      <div><b>จ่าย Fixed รับ Floating</b><small>มุมของบริษัท Payer ในห้องทดลอง</small></div>
+      <i aria-label="เท่ากับ">=</i>
+      <div><b>ถือ Floating-rate bond</b><small>รับดอกเบี้ยตามตลาด ราคาใกล้ Par 100 เสมอ</small></div>
+      <i aria-label="ลบ">−</i>
+      <div><b>ออก Fixed-rate bond</b><small>จ่าย Coupon คงที่เท่า Swap rate</small></div>
+    </div>
+
+    <div class="scroll table-card" tabindex="0" role="region" aria-label="ตารางเปรียบเทียบ Swap 3 ตระกูลหลักในตลาดการเงิน">
+      <table class="t">
+        <caption>เทียบ Swap 3 ตระกูลใหญ่ที่ใช้จริงในตลาดการเงิน</caption>
+        <thead>
+          <tr>
+            <th scope="col">ประเภท Swap</th>
+            <th scope="col">สิ่งที่แลกกัน</th>
+            <th scope="col">แลกเงินต้น (Notional) จริงไหม</th>
+            <th scope="col">ใช้ทำอะไรบ่อยสุด</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Interest Rate Swap (IRS)</th>
+            <td>ดอกเบี้ย Fixed ⇄ Floating (สกุลเงินเดียวกัน)</td>
+            <td>ไม่แลก (โอนเฉพาะส่วนต่างดอกเบี้ย)</td>
+            <td>ล็อกต้นทุนเงินกู้ หรือปรับ Duration พอร์ตตราสารหนี้</td>
+          </tr>
+          <tr>
+            <th scope="row">Cross-Currency Swap (CCS)</th>
+            <td>ดอกเบี้ย + เงินต้นคนละสกุล (เช่น USD ⇄ THB)</td>
+            <td><b>แลกจริงตอนเริ่มและตอนจบสัญญา</b></td>
+            <td>เปลี่ยนหนี้หรือหุ้นกู้ต่างประเทศกลับมาเป็นเงินบาท</td>
+          </tr>
+          <tr>
+            <th scope="row">Equity / Total Return Swap</th>
+            <td>ผลตอบแทนหุ้นหรือดัชนี ⇄ ดอกเบี้ย</td>
+            <td>ไม่แลก</td>
+            <td>รับ Exposure สินทรัพย์โดยไม่ต้องเข้าไปถือหุ้นจริง</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:14px">Swap rate ที่ยุติธรรมคืออัตราที่ทำให้มูลค่าทั้งสองขาเท่ากันในวันแรก ดูการคำนวณจาก Zero curve และ DV01 แบบละเอียดในหน้า Interest Rate Swap</p>
+  </div>
+</section>
+
+<section class="band lab" id="lab">
   <div class="wrap">
     <h2>ห้องทดลอง: ใครจ่ายใครในแต่ละปี</h2>
-    <p class="kicker">บริษัทจ่ายดอกเบี้ยคงที่ และรับดอกเบี้ยลอยตัว เงินต้นอ้างอิง 100 ล้านบาท</p>
+    <p class="kicker">จำลองบริษัทจ่าย Fixed และรับ Floating บน Notional 100 ล้านบาท แล้วปรับเส้นทางดอกเบี้ยลอยตัว</p>
+    <div class="try-guide">
+      <div><b>1. เลื่อน "Floating rate เปลี่ยนปีละ" เป็น +0.50%</b><span>ดูแท่งเงินสุทธิพลิกจากสีแดง (จ่ายออก) เป็นสีฟ้า (รับเข้า) เมื่อลอยตัวแซงเส้น Fixed</span></div>
+      <div><b>2. เลื่อนเป็น −0.30% (ดอกเบี้ยขาลง)</b><span>เห็นภาพฝั่ง Payer ที่ต้องจ่ายส่วนต่างให้ธนาคารทุกปี แต่ต้นทุนรวมกับเงินกู้ยังนิ่งคงที่</span></div>
+      <div><b>3. ปรับ Swap rate ให้ใกล้ค่าเฉลี่ยลอยตัว</b><span>สังเกตยอดเงินสุทธิตลอดอายุสัญญาจะวิ่งเข้าใกล้ศูนย์ (จุดสมดุลของ Fair swap rate)</span></div>
+    </div>
     <div class="hero">
       <div class="stage">
         <div id="verdict" aria-live="polite"></div>
         <svg id="chart" role="img" aria-label="กราฟดอกเบี้ยคงที่เทียบดอกเบี้ยลอยตัวตามเวลา"></svg>
       </div>
       <div class="extra">
-        <div class="legend"><span><i class="a"></i>ดอกเบี้ยคงที่ที่จ่าย</span><span><i></i>ดอกเบี้ยลอยตัวที่รับ</span><span><i style="border-top:8px solid var(--slatebg)"></i>ได้สุทธิ</span><span><i style="border-top:8px solid var(--redbg)"></i>จ่ายสุทธิ</span></div>
-        <h3 style="margin:14px 0 4px;font-size:17px">เงินสุทธิแต่ละปี (ล้านบาท)</h3>
+        <div class="legend"><span><i class="a"></i>Fixed rate ที่จ่าย</span><span><i></i>Floating rate ที่รับ</span><span><i style="border-top:8px solid var(--slatebg)"></i>รับสุทธิ</span><span><i style="border-top:8px solid var(--redbg)"></i>จ่ายสุทธิ</span></div>
+        <h3 style="margin:14px 0 4px;font-size:17px">Net settlement แต่ละปี (ล้านบาท)</h3>
         <div class="rows" id="cf"></div>
       </div>
       <form class="ctl" id="ctl">
-        <div class="hd"><h3>สัญญา</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
+        <div class="hd"><h3>สเปกสัญญา</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
         <div class="grid2">
-          <div class="f"><label for="k">ดอกเบี้ยคงที่ (swap rate) <output id="kv"></output></label>
+          <div class="f"><label for="k">Swap rate (อัตราดอกเบี้ยคงที่) <output id="kv"></output></label>
             <input type="range" id="k" min="0.5" max="6" step="0.05" value="1.5" data-d="2" data-unit="%"></div>
-          <div class="f"><label for="n">อายุสัญญา <output id="nv"></output></label>
+          <div class="f"><label for="n">Tenor (อายุสัญญา) <output id="nv"></output></label>
             <input type="range" id="n" min="2" max="10" step="1" value="5" data-unit=" ปี"></div>
         </div>
-        <h3>ดอกเบี้ยลอยตัวในอนาคต</h3>
+        <h3>เส้นทางดอกเบี้ยลอยตัว</h3>
         <div class="grid2">
-          <div class="f"><label for="f0">ดอกเบี้ยลอยตัวปีแรก <output id="f0v"></output></label>
+          <div class="f"><label for="f0">Floating rate ปีแรก <output id="f0v"></output></label>
             <input type="range" id="f0" min="0" max="6" step="0.05" value="1" data-d="2" data-unit="%"></div>
-          <div class="f"><label for="sl">เปลี่ยนไปปีละ <output id="slv"></output></label>
+          <div class="f"><label for="sl">Floating rate เปลี่ยนปีละ <output id="slv"></output></label>
             <input type="range" id="sl" min="-1" max="1" step="0.05" value="0.3" data-sign="1" data-d="2" data-unit="%"></div>
         </div>
       </form>
@@ -68,46 +148,21 @@
   </div>
 </section>
 
-<section class="band" id="why">
-  <div class="wrap">
-    <h2>เกิดมาเพราะแต่ละคนกู้ได้ถูกคนละแบบ</h2>
-    <div class="cols">
-      <div>
-        <h3>ผู้กู้: อยากได้ดอกเบี้ยแบบที่เหมาะกับธุรกิจ</h3>
-        <p>บริษัทที่มีรายได้คงที่อยากจ่ายดอกเบี้ยคงที่ แต่ธนาคารให้เงินกู้แบบลอยตัว swap เปลี่ยนรูปแบบดอกเบี้ยได้โดยไม่ต้องกู้ใหม่</p>
-      </div>
-      <div>
-        <h3>ธนาคาร: เป็นตัวกลางและเก็บส่วนต่าง</h3>
-        <p>ธนาคารจับคู่ลูกค้าที่อยากจ่ายคงที่กับลูกค้าที่อยากจ่ายลอยตัว หรือ hedge ในตลาด interbank แล้วเก็บ spread เล็กน้อยจากทั้งสองฝั่ง</p>
-      </div>
-    </div>
-    <h3 style="margin-top:14px">Swap ถอดได้เป็นพันธบัตร 2 ตัว</h3>
-    <div class="eq">
-      <div><b>จ่ายคงที่ รับลอยตัว</b><small>มุมของบริษัทในห้องทดลอง</small></div>
-      <i aria-label="เท่ากับ">=</i>
-      <div><b>ถือพันธบัตรลอยตัว</b><small>ได้ดอกเบี้ยตามตลาด ราคาใกล้ 100 เสมอ</small></div>
-      <i aria-label="ลบ">−</i>
-      <div><b>ออกพันธบัตรคงที่</b><small>จ่าย coupon เท่า swap rate</small></div>
-    </div>
-    <p class="note">Swap rate ที่ยุติธรรมคืออัตราที่ทำให้มูลค่าสองขาเท่ากันวันแรก ดูการคำนวณแบบละเอียดในหน้า Interest Rate Swap</p>
-  </div>
-</section>
-
 <section class="band panel" id="views">
   <div class="wrap">
-    <h2>มองจากสองฝั่งของโต๊ะ: comparative advantage</h2>
-    <p class="kicker">ตัวอย่างคลาสสิก บริษัท A กับ B กู้ได้ดอกเบี้ยต่างกัน ถ้าแต่ละคนกู้แบบที่ตัวเองได้เปรียบแล้ว swap กัน ทั้งคู่ประหยัดได้</p>
+    <h2>มองจากสองฝั่งของโต๊ะ: Comparative Advantage</h2>
+    <p class="kicker">ทำไมบริษัท AAA ที่กู้ได้ถูกกว่าทั้งสองตลาดถึงยังได้ประโยชน์จากการแลก Swap กับบริษัท BBB? ลองปรับอัตราดอกเบี้ยของทั้งสองบริษัทดู</p>
     <form class="card" id="cf2" style="margin-bottom:16px">
       <div class="fgrid">
-        <div class="f" style="margin-top:0"><label for="af">A (AAA) กู้คงที่ได้ <output id="afv"></output></label>
+        <div class="f" style="margin-top:0"><label for="af">A (AAA) กู้ Fixed ได้ <output id="afv"></output></label>
           <input type="range" id="af" min="1" max="8" step="0.05" value="2.3" data-d="2" data-unit="%"></div>
-        <div class="f" style="margin-top:0"><label for="as">A กู้ลอยตัวได้ ลอยตัว + <output id="asv"></output></label>
+        <div class="f" style="margin-top:0"><label for="as">A กู้ Floating ได้ ลอยตัว + <output id="asv"></output></label>
           <input type="range" id="as" min="0" max="3" step="0.05" value="0.2" data-d="2" data-unit="%"></div>
-        <div class="f"><label for="bf">B (BBB) กู้คงที่ได้ <output id="bfv"></output></label>
+        <div class="f"><label for="bf">B (BBB) กู้ Fixed ได้ <output id="bfv"></output></label>
           <input type="range" id="bf" min="1" max="10" step="0.05" value="4" data-d="2" data-unit="%"></div>
-        <div class="f"><label for="bs">B กู้ลอยตัวได้ ลอยตัว + <output id="bsv"></output></label>
+        <div class="f"><label for="bs">B กู้ Floating ได้ ลอยตัว + <output id="bsv"></output></label>
           <input type="range" id="bs" min="0" max="4" step="0.05" value="0.8" data-d="2" data-unit="%"></div>
-        <div class="f"><label for="fee">ธนาคารตัวกลางเก็บ <output id="feev"></output></label>
+        <div class="f"><label for="fee">Spread ที่ธนาคารตัวกลางเก็บ <output id="feev"></output></label>
           <input type="range" id="fee" min="0" max="0.5" step="0.05" value="0.1" data-d="2" data-unit="%"></div>
       </div>
     </form>
@@ -117,7 +172,7 @@
     </div>
     <div id="pb" role="tabpanel" aria-labelledby="tb">
       <div class="stats" id="cstats"></div>
-      <div class="card"><h3>ต้นทุนดอกเบี้ยต่อปี ก่อนและหลัง swap</h3><p class="note" style="margin-top:-6px">คิดดอกเบี้ยลอยตัวเท่ากับปีแรกในห้องทดลอง</p><div class="rows" id="crows"></div></div>
+      <div class="card"><h3>ต้นทุนดอกเบี้ยต่อปี ก่อนและหลังทำ Swap</h3><p class="note" style="margin-top:-6px">คำนวณโดยใช้ Floating rate ปีแรกจากห้องทดลองด้านบน</p><div class="rows" id="crows"></div></div>
     </div>
     <div id="pi" role="tabpanel" aria-labelledby="ti" hidden>
       <div class="stats" id="bkstats"></div>
@@ -128,22 +183,47 @@
 
 <section class="band" id="thai">
   <div class="wrap">
-    <h2>ในตลาดไทย</h2>
+    <h2>ในตลาดไทย &amp; มุมงาน บลจ.</h2>
     <div class="cols">
       <div>
-        <h3>ที่ใช้กันจริง</h3>
+        <h3>ที่ใช้กันจริงในไทย</h3>
         <ul class="steps">
-          <li>Interest rate swap เงินบาทอ้างอิง <b>THOR</b> ซึ่งแทนที่ THBFIX ที่เลิกใช้แล้ว</li>
-          <li>บริษัทที่กู้เงินดอลลาร์ใช้ <b>cross currency swap</b> เปลี่ยนภาระหนี้กลับเป็นบาท</li>
-          <li>ธนาคารพาณิชย์ขนาดใหญ่เป็นผู้ให้บริการหลัก ภายใต้สัญญามาตรฐาน ISDA</li>
+          <li>Interest Rate Swap เงินบาทอ้างอิงอัตราดอกเบี้ย <b>THOR</b> (ซึ่งนำมาแทนที่ THBFIX ที่ยุติไปแล้ว)</li>
+          <li>บริษัทและกองทุนที่ออกหรือถือตราสารหนี้ดอลลาร์นิยมใช้ <b>Cross-currency swap (CCS)</b> เปลี่ยนกระแสเงินสดกลับเป็นบาท</li>
+          <li>ทำธุรกรรมแบบ OTC กับธนาคารพาณิชย์ขนาดใหญ่ภายใต้กรอบสัญญามาตรฐานสากล <b>ISDA</b></li>
         </ul>
       </div>
       <div>
-        <h3>สิ่งที่ต้องรู้</h3>
+        <h3>สิ่งที่ต้องระวัง</h3>
         <ul class="steps">
-          <li class="warn">ยกเลิกก่อนกำหนดต้องจ่ายหรือรับมูลค่าตลาดของ swap ซึ่งอาจเป็นเงินก้อนใหญ่</li>
-          <li class="warn">มีความเสี่ยงคู่สัญญา ธนาคารจึงกำหนดวงเงินและอาจเรียกหลักประกัน</li>
+          <li class="warn">การยกเลิกสัญญา (Unwind) ก่อนครบกำหนดต้องชำระหรือรับมูลค่าตลาด (MTM) ณ วันนั้น ซึ่งอาจเป็นเงินก้อนใหญ่</li>
+          <li class="warn">มีความเสี่ยงคู่สัญญา (Counterparty risk) ธนาคารจึงต้องกำหนดวงเงินเครดิตและอาจเรียกวางหลักประกัน (CSA)</li>
         </ul>
+      </div>
+    </div>
+
+    <div class="ops-box">
+      <div class="ops-head">
+        <span class="ops-tag">AMC / Operations &amp; IT</span>
+        <h3>เบื้องหลังระบบงาน บลจ. ที่ต้องรู้</h3>
+      </div>
+      <div class="ops-grid">
+        <div>
+          <b>Notional vs MTM Exposure</b>
+          <p>ในระบบ Portfolio และ Risk ของ บลจ. ห้ามสับสนระหว่าง <b>Notional</b> (เช่น 500 ล้านบาท) กับมูลค่าตลาด (<b>MTM</b> ซึ่งวันแรกเป็น 0 และขยับเป็นหลักล้านตามดอกเบี้ย) ระบบต้องรายงานทั้งสองตัวเลขแยกกันชัดเจน</p>
+        </div>
+        <div>
+          <b>Cross-Currency Swap (CCS) ในกองทุนตราสารหนี้</b>
+          <p>กองทุนที่ซื้อหุ้นกู้ USD อายุ 3–5 ปีมักใช้ <b>CCS</b> แปลงทั้งคูปองและเงินต้นกลับมาเป็นเงินบาท ฝ่าย Operations ต้องคอยกระทบยอดและจับคู่กระแสเงินสดสองสกุลในวันจ่ายดอกเบี้ยทุกงวด</p>
+        </div>
+        <div>
+          <b>ISDA &amp; CSA Collateral Management</b>
+          <p>การทำ Swap ระยะยาวภายใต้สัญญา <b>ISDA + CSA</b> มีการเรียกวางหรือรับหลักประกัน (<b>Variation margin</b>) ตามมูลค่า MTM ที่เปลี่ยนแปลง เพื่อปิดความเสี่ยงหากคู่สัญญาผิดนัด</p>
+        </div>
+        <div>
+          <b>Unwind / Early Termination Cost</b>
+          <p>หากกองทุนต้องปิดสัญญา Swap ก่อนครบกำหนด (เช่น ลูกค้าไถ่ถอนหน่วยลงทุนก้อนใหญ่) ระบบ Fund Accounting ต้องคำนวณและบันทึกกำไร/ขาดทุนจากการ <b>Unwind</b> ตามมูลค่า MTM ณ วันนั้นทันที</p>
+        </div>
       </div>
     </div>
   </div>
@@ -153,20 +233,22 @@
   <div class="wrap">
     <h2>ทบทวนความเข้าใจ</h2>
     <div class="quiz">
-      <details><summary>บริษัทจ่ายคงที่ 2.5% รับลอยตัว ถ้าดอกเบี้ยลอยตัวขึ้นไป 4% บริษัทได้หรือเสีย</summary>
-        <p>ได้สุทธิ 1.5% ของเงินต้นอ้างอิงในปีนั้น ซึ่งไปชดเชยดอกเบี้ยเงินกู้ลอยตัวที่แพงขึ้น ทำให้ต้นทุนรวมคงที่</p></details>
-      <details><summary>ในตัวอย่าง comparative advantage ทำไม A ซึ่งกู้ได้ถูกกว่าทุกแบบยังได้ประโยชน์</summary>
-        <p>A ได้เปรียบในตลาดคงที่มากกว่าตลาดลอยตัว เมื่อแต่ละฝ่ายกู้ในตลาดที่ตัวเองได้เปรียบเชิงเปรียบเทียบแล้วแลกกัน ส่วนต่างรวมถูกแบ่งให้ทุกฝ่าย</p></details>
-      <details><summary>วันแรกที่ทำ swap ที่ราคายุติธรรม มูลค่าเท่าไหร่</summary>
-        <p>เป็นศูนย์ เหมือน forward มูลค่าจะเกิดขึ้นเมื่อดอกเบี้ยตลาดเปลี่ยนหลังทำสัญญา</p></details>
+      <details><summary>บริษัทจ่าย Fixed 2.5% รับ Floating ถ้าดอกเบี้ยลอยตัวพุ่งเป็น 4% บริษัทได้หรือเสียจาก Swap</summary>
+        <p><b>รับสุทธิ +1.5%</b> ของ Notional ในปีนั้น ซึ่งนำมาชดเชยดอกเบี้ยเงินกู้ลอยตัวที่จ่ายแพงขึ้น ทำให้ต้นทุนดอกเบี้ยรวมของบริษัทยังคงที่ตามแผน</p></details>
+      <details><summary>ในตัวอย่าง Comparative Advantage ทำไมบริษัท A (AAA) ที่กู้ถูกกว่าทุกตลาดถึงยังได้ประโยชน์</summary>
+        <p>เพราะ A ได้เปรียบในตลาด Fixed <em>มากกว่า</em>ตลาด Floating เมื่อ A กู้ Fixed และ B กู้ Floating แล้วนำมาแลกกันผ่าน Swap ส่วนต่างรวมที่ประหยัดได้จะถูกแบ่งให้ทั้งสองบริษัทและธนาคาร</p></details>
+      <details><summary>วันแรกที่ทำ Swap ที่ Swap rate ยุติธรรม มูลค่าสัญญาเท่าไหร่</summary>
+        <p><b>เท่ากับ 0</b> เหมือน Forward — มูลค่า MTM จะเริ่มเกิดขึ้นเป็นบวกหรือลบก็ต่อเมื่ออัตราดอกเบี้ยตลาดเปลี่ยนไปหลังจากทำสัญญาแล้ว</p></details>
     </div>
     <h3 style="margin-top:34px">คำศัพท์ในหน้านี้</h3>
     <dl class="gl">
-      <div><dt>Notional</dt><dd>เงินต้นอ้างอิงที่ใช้คำนวณดอกเบี้ย ไม่มีการแลกกันจริงใน IRS</dd></div>
-      <div><dt>Swap rate</dt><dd>อัตราคงที่ในสัญญา swap</dd></div>
-      <div><dt>Payer / Receiver</dt><dd>ฝ่ายจ่ายคงที่ และฝ่ายรับคงที่</dd></div>
-      <div><dt>Comparative advantage</dt><dd>ความได้เปรียบเชิงเปรียบเทียบ ใช้อธิบายว่าทำไมการแลกกันทำให้ทุกฝ่ายดีขึ้น</dd></div>
-      <div><dt>ISDA</dt><dd>สัญญามาตรฐานระหว่างประเทศสำหรับอนุพันธ์ OTC</dd></div>
+      <div><dt>Notional</dt><dd>เงินต้นอ้างอิงที่ใช้เป็นฐานคูณคำนวณดอกเบี้ย โดยไม่มีการแลกเงินต้นจริงในสัญญา IRS</dd></div>
+      <div><dt>Swap rate</dt><dd>อัตราดอกเบี้ยคงที่ (Fixed rate) ในสัญญา Swap ที่ทำให้มูลค่าสองขาเท่ากันในวันเริ่มต้น</dd></div>
+      <div><dt>Net settlement</dt><dd>การหักลบกระแสเงินสดสองขาแล้วโอนจ่ายกันเฉพาะส่วนต่างสุทธิในแต่ละงวด</dd></div>
+      <div><dt>Payer / Receiver</dt><dd>Payer คือฝ่ายจ่ายดอกเบี้ยคงที่ (รับลอยตัว) ส่วน Receiver คือฝ่ายรับดอกเบี้ยคงที่ (จ่ายลอยตัว)</dd></div>
+      <div><dt>Cross-currency swap (CCS)</dt><dd>สัญญาแลกเปลี่ยนทั้งดอกเบี้ยและเงินต้นจริงระหว่างสองสกุลเงิน (เช่น USD ⇄ THB)</dd></div>
+      <div><dt>Comparative advantage</dt><dd>ความได้เปรียบเชิงเปรียบเทียบในตลาดกู้ยืมที่ทำให้สองบริษัทต่างอันดับเครดิตประหยัดต้นทุนร่วมกันผ่าน Swap ได้</dd></div>
+      <div><dt>ISDA</dt><dd>กรอบสัญญามาตรฐานสากลสำหรับธุรกรรมอนุพันธ์ OTC ที่กำหนดกฎการชำระราคา หลักประกัน และการผิดนัด</dd></div>
     </dl>
     <details class="math"><summary>สูตรที่ใช้</summary>
 <pre>ดอกเบี้ยลอยตัวปี t (สมมติ) = max(0, f0 + slope · (t − 1))

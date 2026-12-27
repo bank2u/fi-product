@@ -3,71 +3,154 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FX Forward และ FX Swap</title>
+<title>FX Forward และ FX Swap · ประกันความเสี่ยงค่าเงิน</title>
 <meta name="claude:search" content="A Thai interactive explainer of FX forwards and FX swaps for Thai exporters and importers: lock a USD/THB rate, see forward points from the interest-rate gap, compare hedged and unhedged results across future spot rates, roll a late payment with an FX swap, and see how a bank replicates the forward.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="theme-color" content="#0e2433">
+<meta name="theme-color" content="#fdfefe" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101416" media="(prefers-color-scheme: dark)">
 </head>
 <body>
 <nav class="top" id="top" aria-label="ห้องสมุด"></nav>
 <nav class="secnav" id="secnav" aria-label="ในหน้านี้">
-  <a href="#overview">ภาพรวม</a><a href="#lab">ลองคำนวณ</a><a href="#why">มีไว้ทำไม</a><a href="#views">ใครได้ ใครเสีย</a><a href="#thai">ในตลาดไทย</a><a href="#check">ทบทวน</a>
+  <a href="#overview">ภาพรวม</a>
+  <a href="#why">กลไกและ FX Swap</a>
+  <a href="#lab">ลองคำนวณ</a>
+  <a href="#views">ใครได้ ใครเสีย</a>
+  <a href="#thai">ตลาดไทย &amp; งาน บลจ.</a>
+  <a href="#check">ทบทวน</a>
 </nav>
 
 <header class="band" id="overview">
   <div class="wrap">
     <h1>FX Forward และ FX Swap</h1>
-    <p class="lead">สัญญากับธนาคารเพื่อ <b>ล็อกอัตราแลกเปลี่ยนวันนี้ สำหรับเงินที่จะรับหรือจ่ายในอนาคต</b> ส่วน FX swap คือการแลกเงินวันนี้แล้วแลกกลับวันหน้า ใช้เลื่อนวันหรือหาสภาพคล่องอีกสกุล</p>
+    <p class="lead"><b>FX Forward</b> คือสัญญากับธนาคารเพื่อล็อกอัตราแลกเปลี่ยนล่วงหน้า ส่วน <b>FX Swap</b> คือการแลกเงินวันนี้แล้วแลกคืนวันหน้าเพื่อเลื่อนวันส่งมอบ (Roll) หรือบริหารสภาพคล่อง</p>
     <div class="chips"><span>ระดับ <b>4 · ธนาคารและ wealth</b></span><span>ควรรู้ก่อน <b>อัตราแลกเปลี่ยน, Forward</b></span><span>อ่านประมาณ <b>12 นาที</b></span></div>
-    <h2 class="hsub">ใครใช้</h2>
-    <div class="ways" style="margin-top:10px">
-      <div class="way"><small>ผู้ส่งออก</small><b>จะได้รับ USD</b><span>กลัวบาทแข็ง ได้เงินบาทน้อยลง จึงขาย USD ล่วงหน้า</span></div>
-      <div class="way loss"><small>ผู้นำเข้า</small><b>ต้องจ่าย USD</b><span>กลัวบาทอ่อน ต้นทุนเป็นบาทสูงขึ้น จึงซื้อ USD ล่วงหน้า</span></div>
-      <div class="way par"><small>ธนาคาร / กองทุน</small><b>ต้องการเงินอีกสกุลชั่วคราว</b><span>ใช้ FX swap แลกเงินแล้วแลกคืน แทนการกู้</span></div>
+
+    <div class="story">
+      <h2>ทำไมถึงมี FX Forward กับ FX Swap — และต่างกันยังไง</h2>
+      <p>ธุรกิจส่งออก-นำเข้าที่มีรายรับหรือรายจ่ายเป็นดอลลาร์ในอีก 3–6 เดือนข้างหน้ามักมีกำไรขั้นต้นแค่ไม่กี่เปอร์เซ็นต์ ถ้าค่าเงินบาทขยับ 3–5% กำไรทั้งไตรมาสอาจหายวับทันที เช่นเดียวกับกองทุนไทยที่ไปลงทุนต่างประเทศ (FIF) แล้วไม่อยากให้ค่าเงินมากลบผลตอบแทนของสินทรัพย์</p>
+      <p><b>FX Forward</b> จึงเกิดมาให้ล็อกอัตราแลกเปลี่ยนกับธนาคารแบบ OTC ตั้งแต่วันนี้เพื่อส่งมอบจริงในอนาคต โดยส่วนต่างระหว่าง Forward กับ Spot เรียกว่า <b>Forward points</b> ซึ่งคำนวณจาก <b>ส่วนต่างอัตราดอกเบี้ยของสองสกุลเงิน</b> ไม่ใช่จากการเดาว่าบาทจะแข็งหรืออ่อน — เมื่อดอกเบี้ย USD สูงกว่าบาท Forward จึงต่ำกว่า Spot (<b>Forward discount</b>)</p>
+      <p>แต่ในโลกจริง บางครั้งเงินลูกค้าเข้าช้ากว่ากำหนด หรือกองทุน FIF ต้องการต่ออายุสัญญา Hedge ออกไปอีก 3 เดือนโดยไม่ต้องแลกเงินต้นกลับเป็นบาทจริงๆ นี่คือบทบาทของ <b>FX Swap</b> — การทำธุรกรรม 2 ขาพร้อมกันคือแลกเงินขาใกล้ (<b>Near leg</b>) แล้วตกลงแลกคืนขาไกล (<b>Far leg</b>) ในวันข้างหน้าเพื่อ <b>Roll</b> วันส่งมอบหรือยืมสภาพคล่องสกุลเงินชั่วคราว</p>
+    </div>
+
+    <div class="example-box">
+      <span class="eyebrow">เห็นภาพใน 30 วิ · ผู้ส่งออกรับ 1 ล้าน USD อีก 3 เดือน</span>
+      <ol class="ex-steps">
+        <li><span class="n">1</span><span><b>คำนวณ Forward rate:</b> Spot วันนี้ = <b>34.00 บาท</b>, ดอกเบี้ยบาท 1% vs USD 4% → <b>Forward points 3 เดือน</b> ≈ <b>−25 สตางค์</b> (รวม Bank spread 5 สตางค์ ได้ Forward rate = <b>33.70 บาท</b>)</span></li>
+        <li><span class="n">2</span><span><b>ล็อกด้วย FX Forward 100%:</b> ผู้ส่งออกล็อกรายรับไว้แน่นอนที่ <b>33.70 ล้านบาท</b> — ถ้าวันครบกำหนดบาทแข็งไป 32.30 บาท จะรอดตัวได้เงินมากกว่าไม่ Hedge ถึง <b>+1.40 ล้านบาท</b></span></li>
+        <li><span class="n">3</span><span><b>ลูกค้าจ่ายช้า 1 เดือน (ใช้ FX Swap Roll):</b> ทำ FX Swap ซื้อ USD ที่ Spot มาส่งมอบสัญญาเดิม แล้วขาย USD ล่วงหน้าออกไปอีก 1 เดือน — จุดต้องระวังคือถ้าวันนั้นบาทอ่อนลง คุณต้องหาเงินสดมาจ่ายส่วนต่างขาใกล้ก่อน (<b>Liquidity impact</b>)</span></li>
+      </ol>
     </div>
   </div>
 </header>
 
-<section class="band panel lab" id="lab">
+<section class="band panel" id="why">
   <div class="wrap">
-    <h2>ห้องทดลอง: ล็อกค่าเงินสำหรับเงินที่จะได้รับ</h2>
-    <p class="kicker">เทียบเงินบาทที่ได้จริงเมื่อค่าเงินวันครบกำหนดออกมาเป็นค่าต่างๆ</p>
+    <h2>ลูกค้าได้อะไร ธนาคารได้อะไร และ FX Forward vs FX Swap vs CCS</h2>
+    <div class="cols">
+      <div>
+        <h3>ลูกค้า / กองทุนได้อะไร: ล็อกงบประมาณและคุมความผันผวนค่าเงิน</h3>
+        <p>เปลี่ยนรายรับ-รายจ่ายสกุลต่างประเทศที่ไม่แน่นอนให้เป็นตัวเลขเงินบาทที่วางแผนธุรกิจและคุม NAV ได้ แลกกับการรับ <b>Forward points</b> ตามส่วนต่างอัตราดอกเบี้ย (และเสียโอกาสถ้าค่าเงินวิ่งเข้าทาง)</p>
+      </div>
+      <div>
+        <h3>ธนาคารได้อะไร: สร้าง Forward จากตลาดเงินสองสกุลแล้วเก็บ Spread</h3>
+        <p>ธนาคารไม่ต้องเดาทิศค่าเงิน เมื่อรับซื้อ USD ล่วงหน้าจากผู้ส่งออก ธนาคารแค่กู้ USD มาขายที่ Spot แล้วนำเงินบาทไปฝากรอส่งมอบ ครบกำหนดรับ USD จากลูกค้าไปคืนเงินกู้ จึงได้กำไรจาก <b>Bank spread</b> แบบปิดความเสี่ยงราคา</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:14px">สูตร Forward rate (ตามส่วนต่างดอกเบี้ย)</h3>
+    <div class="eq">
+      <div><b>Forward rate</b><small>บาทต่อ 1 USD</small></div>
+      <i aria-label="เท่ากับ">=</i>
+      <div><b>Spot</b><small>อัตราวันนี้</small></div>
+      <i aria-label="คูณ">×</i>
+      <div><b>(1 + r<sub>THB</sub> × t)</b><small>เงินบาทงอกเงย</small></div>
+      <i aria-label="หาร">÷</i>
+      <div><b>(1 + r<sub>USD</sub> × t)</b><small>เงิน USD งอกเงย</small></div>
+    </div>
+
+    <div class="scroll table-card" tabindex="0" role="region" aria-label="ตารางเปรียบเทียบ FX Forward, FX Swap และ Cross-Currency Swap">
+      <table class="t">
+        <caption>เทียบ FX Forward vs FX Swap vs Cross-Currency Swap (CCS)</caption>
+        <thead>
+          <tr>
+            <th scope="col">เครื่องมือ</th>
+            <th scope="col">จำนวนขาแลกเงิน</th>
+            <th scope="col">มีจ่ายดอกเบี้ยระหว่างทางไหม</th>
+            <th scope="col">ใช้ทำอะไรบ่อยสุด</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">FX Forward</th>
+            <td>1 ขาในอนาคต</td>
+            <td>ไม่มี</td>
+            <td>ล็อกอัตราแลกเปลี่ยนครั้งเดียวสำหรับรายรับ/รายจ่ายในอนาคต</td>
+          </tr>
+          <tr>
+            <th scope="row">FX Swap</th>
+            <td>2 ขา (Near leg + Far leg)</td>
+            <td>ไม่มี (รวมอยู่ใน Forward points)</td>
+            <td><b>Roll สัญญา Hedge ของกองทุน FIF</b> หรือเลื่อนวันส่งมอบ</td>
+          </tr>
+          <tr>
+            <th scope="row">Cross-Currency Swap (CCS)</th>
+            <td>2 ขา ระยะยาว (1–10 ปี)</td>
+            <td><b>มี</b> (จ่ายดอกเบี้ยสองสกุลเป็นงวด)</td>
+            <td>เปลี่ยนหนี้หรือหุ้นกู้ต่างประเทศระยะยาวกลับมาเป็นเงินบาท</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:14px">เมื่อดอกเบี้ย USD สูงกว่าบาท Forward จะต่ำกว่า Spot (Forward discount) ผู้ส่งออกจึงขายได้ต่ำกว่า Spot ส่วนผู้นำเข้าซื้อได้ถูกกว่า Spot — นี่ไม่ใช่ค่าธรรมเนียม แต่คือส่วนต่างดอกเบี้ยตามกลไกตลาด</p>
+  </div>
+</section>
+
+<section class="band lab" id="lab">
+  <div class="wrap">
+    <h2>ห้องทดลอง: ล็อกอัตราแลกเปลี่ยนด้วย FX Forward</h2>
+    <p class="kicker">เลือกฝั่งผู้ส่งออกหรือผู้นำเข้า ปรับ Hedge ratio และดอกเบี้ย แล้วเทียบเงินบาทจริงในแต่ละสถานการณ์</p>
+    <div class="try-guide">
+      <div><b>1. สลับ "ผู้ส่งออก" vs "ผู้นำเข้า"</b><span>ดูว่าเมื่อดอกเบี้ย USD สูงกว่าบาท (Forward discount) ผู้นำเข้ากลับได้อัตราซื้อ USD ถูกกว่า Spot วันนี้!</span></div>
+      <div><b>2. ลด Hedge ratio เหลือ 50%</b><span>ดูเส้นสีดำเอียงครึ่งทางระหว่างไม่ Hedge (ส้ม) กับ Hedge 100% — เป็นจุดสมดุลที่ธุรกิจและกองทุนนิยมใช้</span></div>
+      <div><b>3. ลงไปเล่นแท็บ "FX Swap Roll" ด้านล่าง</b><span>ลองปรับ Spot วันครบกำหนดเป็น 36 บาท ดูภาระเงินสดขาใกล้ (Near leg) ที่ต้องจ่ายก่อน</span></div>
+    </div>
     <div class="hero">
       <div class="stage">
         <div id="verdict" aria-live="polite"></div>
         <svg id="chart" role="img" aria-label="กราฟเงินบาทที่ได้หรือจ่าย ตามค่าเงินวันครบกำหนด เทียบระหว่าง hedge กับไม่ hedge"></svg>
       </div>
       <div class="extra">
-        <div class="legend"><span><i class="g"></i>ไม่ hedge</span><span><i></i>ตามสัดส่วน hedge ที่เลือก</span><span><i class="a" style="border-top-style:dashed"></i>เส้นตั้ง: spot และ forward</span></div>
+        <div class="legend"><span><i class="g"></i>Unhedged (0%)</span><span><i></i>ตาม Hedge ratio ที่ตั้ง</span><span><i class="a" style="border-top-style:dashed"></i>เส้นตั้ง: Spot และ Forward</span></div>
         <div class="kv" id="kv"></div>
-        <h3 style="margin:18px 0 4px;font-size:17px">ถ้าวันครบกำหนดค่าเงินเป็น</h3>
+        <h3 style="margin:18px 0 4px;font-size:17px">เทียบผลลัพธ์ถ้าวันครบกำหนด USD/THB เป็น</h3>
         <div class="rows" id="sc"></div>
       </div>
       <form class="ctl" id="ctl">
         <div class="hd"><h3>ธุรกรรม</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
-        <div class="f"><label id="sdl">ฝั่ง</label>
+        <div class="f"><label id="sdl">ฝั่งธุรกรรม</label>
           <select id="sd" hidden><option value="ex">ex</option><option value="im">im</option></select>
           <div class="seg" data-for="sd" role="group" aria-labelledby="sdl"><button type="button" data-v="ex">ผู้ส่งออก (รับ USD)</button><button type="button" data-v="im">ผู้นำเข้า (จ่าย USD)</button></div></div>
         <div class="grid2">
           <div class="f"><label for="amt">จำนวนเงิน <output id="amtv"></output></label>
             <input type="range" id="amt" min="0.1" max="10" step="0.1" value="1" data-d="1" data-unit=" ล้าน USD"></div>
-          <div class="f"><label for="m">อีกกี่เดือน <output id="mv"></output></label>
+          <div class="f"><label for="m">อายุสัญญา (Tenor) <output id="mv"></output></label>
             <input type="range" id="m" min="1" max="12" step="1" value="3" data-unit=" เดือน"></div>
-          <div class="f"><label for="S">Spot วันนี้ <output id="Sv"></output></label>
+          <div class="f"><label for="S">Spot rate วันนี้ <output id="Sv"></output></label>
             <input type="range" id="S" min="30" max="38" step="0.05" value="34" data-d="2" data-unit=" บาท"></div>
-          <div class="f"><label for="h">สัดส่วนที่ hedge <output id="hv"></output></label>
+          <div class="f"><label for="h">Hedge ratio <output id="hv"></output></label>
             <input type="range" id="h" min="0" max="100" step="10" value="100" data-unit="%"></div>
-          <div class="f"><label for="rt">ดอกเบี้ยบาท (ต่อปี) <output id="rtv"></output></label>
+          <div class="f"><label for="rt">ดอกเบี้ย THB (ต่อปี) <output id="rtv"></output></label>
             <input type="range" id="rt" min="0" max="6" step="0.25" value="1" data-d="2" data-unit="%"></div>
           <div class="f"><label for="ru">ดอกเบี้ย USD (ต่อปี) <output id="ruv"></output></label>
             <input type="range" id="ru" min="0" max="6" step="0.25" value="4" data-d="2" data-unit="%"></div>
-          <div class="f"><label for="sp">ส่วนต่างที่ธนาคารบวก <output id="spv"></output></label>
+          <div class="f"><label for="sp">Bank spread (สตางค์) <output id="spv"></output></label>
             <input type="range" id="sp" min="0" max="20" step="1" value="5" data-unit=" สตางค์"></div>
         </div>
       </form>
@@ -75,44 +158,18 @@
   </div>
 </section>
 
-<section class="band" id="why">
-  <div class="wrap">
-    <h2>เปลี่ยนรายได้ที่ไม่แน่นอน ให้เป็นตัวเลขที่วางแผนได้</h2>
-    <div class="cols">
-      <div>
-        <h3>ปัญหา</h3>
-        <p>ธุรกิจส่งออกมีกำไรขั้นต้นไม่กี่เปอร์เซ็นต์ ค่าเงินขยับ 3% ในหนึ่งไตรมาสก็กินกำไรหมดได้ การตั้งราคาสินค้าและงบประมาณจึงทำได้ยาก</p>
-      </div>
-      <div>
-        <h3>ทางออก</h3>
-        <p>ตกลงอัตราไว้ก่อนกับธนาคาร ราคา forward ไม่ใช่การเดาค่าเงิน แต่คำนวณจาก spot และส่วนต่างดอกเบี้ยสองสกุล เหมือนต้นทุนการถือของในหน้า Forward</p>
-      </div>
-    </div>
-    <div class="eq">
-      <div><b>Forward</b><small>บาทต่อ USD</small></div>
-      <i aria-label="เท่ากับ">=</i>
-      <div><b>Spot</b><small>วันนี้</small></div>
-      <i aria-label="คูณ">×</i>
-      <div><b>(1 + ดอกเบี้ยบาท × t)</b><small>เงินบาทงอกเงย</small></div>
-      <i aria-label="หาร">÷</i>
-      <div><b>(1 + ดอกเบี้ย USD × t)</b><small>เงิน USD งอกเงย</small></div>
-    </div>
-    <p class="note">ดอกเบี้ย USD สูงกว่าบาท forward จึงต่ำกว่า spot (forward discount) ผู้ส่งออกขายได้ราคาต่ำกว่า spot ส่วนผู้นำเข้าซื้อได้ถูกกว่า spot นี่ไม่ใช่ค่าธรรมเนียม แต่เป็นส่วนต่างดอกเบี้ยที่ตลาดคืนให้อีกฝั่ง</p>
-  </div>
-</section>
-
 <section class="band panel" id="views">
   <div class="wrap">
     <h2>มองจากสองฝั่งของโต๊ะ</h2>
     <div class="tabs seg" role="tablist">
-      <button role="tab" id="tb" aria-selected="true" aria-controls="pb">ลูกค้า: เงินเข้าช้า ใช้ FX swap</button>
-      <button role="tab" id="ti" aria-selected="false" aria-controls="pi" tabindex="-1">ธนาคาร: สร้าง forward อย่างไร</button>
+      <button role="tab" id="tb" aria-selected="true" aria-controls="pb">ลูกค้า: เงินเข้าช้า ใช้ FX Swap Roll</button>
+      <button role="tab" id="ti" aria-selected="false" aria-controls="pi" tabindex="-1">ธนาคาร: สร้าง Forward ยังไง</button>
     </div>
     <div id="pb" role="tabpanel" aria-labelledby="tb">
-      <p>ผู้ส่งออกทำ forward ขาย USD ไว้แล้ว แต่ลูกค้าต่างประเทศจ่ายช้า วันครบกำหนดยังไม่มี USD ส่งมอบ ธนาคารเสนอ FX swap เพื่อเลื่อนวัน</p>
+      <p>ผู้ส่งออกทำ Forward ขาย USD ไว้แล้ว แต่ลูกค้าต่างประเทศจ่ายช้า วันครบกำหนดจึงยังไม่มี USD ส่งมอบ ธนาคารเสนอทำ <b>FX Swap</b> เพื่อเลื่อนวันส่งมอบออกไป</p>
       <form class="ctl" id="rf" style="margin:16px 0">
         <div class="grid2">
-          <div class="f"><label for="dl">เลื่อนออกไป <output id="dlv"></output></label>
+          <div class="f"><label for="dl">เลื่อนวันส่งมอบออกไป <output id="dlv"></output></label>
             <input type="range" id="dl" min="1" max="6" step="1" value="1" data-unit=" เดือน"></div>
           <div class="f"><label for="S2">Spot ณ วันครบกำหนดเดิม <output id="S2v"></output></label>
             <input type="range" id="S2" min="30" max="38" step="0.05" value="35" data-d="2" data-unit=" บาท"></div>
@@ -120,10 +177,10 @@
       </form>
       <ul class="steps" id="rsteps"></ul>
       <div class="stats" id="rstats"></div>
-      <p class="note">ถ้าต้องการกรอบแทนการล็อกจุดเดียว ธนาคารมี FX option เช่น collar (ซื้อ put USD ขาย call USD) ให้ได้อัตราอยู่ในช่วง โดยไม่ต้องจ่าย premium ล่วงหน้า</p>
+      <p class="note">หากอยากล็อกเป็น "กรอบราคา" แทนจุดเดียว ธนาคารมี FX Option เช่น <b>Collar</b> (ซื้อ Put USD ขาย Call USD ให้ค่า Premium หักล้างกัน) เพื่อคุมช่วงค่าเงินโดยไม่จ่ายเบี้ยล่วงหน้า</p>
     </div>
     <div id="pi" role="tabpanel" aria-labelledby="ti" hidden>
-      <p>ธนาคารไม่ต้องเดาค่าเงิน เมื่อรับซื้อ USD ล่วงหน้าจากผู้ส่งออก ธนาคารทำ 3 อย่างวันนี้เพื่อปิดความเสี่ยง</p>
+      <p>ธนาคารไม่ต้องเดาค่าเงิน เมื่อรับซื้อ USD ล่วงหน้าจากผู้ส่งออก ธนาคารทำ 3 ขั้นตอนนี้วันนี้เพื่อปิดความเสี่ยงทันที (Money Market Replication)</p>
       <div class="rows" id="rep"></div>
       <div class="stats" id="bstats" style="margin-top:14px"></div>
     </div>
@@ -132,24 +189,49 @@
 
 <section class="band" id="thai">
   <div class="wrap">
-    <h2>ในตลาดไทย</h2>
+    <h2>ในตลาดไทย &amp; มุมงาน บลจ.</h2>
     <div class="cols">
       <div>
-        <h3>สิ่งที่ควรรู้</h3>
+        <h3>สิ่งที่ควรรู้ในตลาดไทย</h3>
         <ul class="steps">
-          <li>ทำกับธนาคารพาณิชย์ (OTC) ต้องมีวงเงินกับธนาคาร ไม่ต้องวาง margin ทุกวันเหมือน futures</li>
-          <li>ผู้มีถิ่นที่อยู่ในไทย hedge กับธนาคารได้สำหรับรายรับรายจ่ายในอนาคต การลงทุนต่างประเทศ หรือรายการในงบการเงิน ลูกค้าที่ธนาคารทำ KYB แล้วโดยทั่วไปไม่ต้องส่งเอกสารทุกรายการ</li>
-          <li>ธนาคารเสนอราคาเป็น swap points (สตางค์) บวกหรือลบจาก spot</li>
+          <li>ทำกับธนาคารพาณิชย์แบบ OTC ต้องมีวงเงิน (FX Credit line) กับธนาคาร ไม่ต้องวาง Margin รายวันเหมือน Futures</li>
+          <li>ผู้มีถิ่นที่อยู่ในไทยทำ Hedge ได้สำหรับรายรับรายจ่ายในอนาคต การลงทุนต่างประเทศ หรือรายการในงบการเงิน (ลูกค้าที่ผ่าน KYB แล้วมักไม่ต้องแนบเอกสารทุกรายการ)</li>
+          <li>ธนาคารนิยมเสนอราคาเป็น <b>Swap points</b> (สตางค์) บวกหรือลบจากอัตรา Spot</li>
         </ul>
       </div>
       <div>
-        <h3>ทางเลือกอื่น</h3>
+        <h3>เครื่องมือทางเลือกอื่น</h3>
         <ul class="steps">
-          <li>USD futures ใน TFEX สัญญาเล็ก วาง margin รายวัน</li>
-          <li>FX option และ collar จากธนาคาร</li>
-          <li>Natural hedge: ให้รายรับและรายจ่ายเป็นสกุลเดียวกัน</li>
+          <li><b>USD Futures</b> บน TFEX สัญญาเล็กแต่ต้องวางและปรับ Margin รายวัน</li>
+          <li><b>FX Option</b> และ <b>Collar</b> จากธนาคารพาณิชย์</li>
+          <li><b>Natural hedge:</b> จับคู่รายรับและรายจ่ายให้อยู่ในสกุลเงินเดียวกันเพื่อลดยอดที่ต้อง Hedge</li>
         </ul>
-        <p class="note" style="margin-top:12px">เกณฑ์เอกสารสำหรับลูกค้าที่ยังไม่ผ่าน KYB (เคยอยู่ที่ 200,000 USD ขึ้นไป) และการ hedge จากประมาณการ ปรับบ่อย ยังยืนยันตัวเลขล่าสุดไม่ได้ ควรถามธนาคาร</p>
+        <p class="note" style="margin-top:12px">เกณฑ์เอกสาร ธปท. สำหรับลูกค้าที่ยังไม่ผ่าน KYB และเกณฑ์การ Hedge จากประมาณการมีการปรับปรุงเป็นระยะ ควรสอบถามธนาคารก่อนใช้งานจริง</p>
+      </div>
+    </div>
+
+    <div class="ops-box">
+      <div class="ops-head">
+        <span class="ops-tag">AMC / Operations &amp; IT</span>
+        <h3>เบื้องหลังระบบงาน บลจ. ที่ต้องรู้</h3>
+      </div>
+      <div class="ops-grid">
+        <div>
+          <b>FX Swap Rolling ของกองทุนเปิด (FIF)</b>
+          <p>กองทุน FIF เป็นกองทุนเปิดที่ไม่มีวันครบกำหนด แต่สัญญา FX Forward มีอายุสั้น 1–3 เดือน ฝ่าย Investment และ Ops จึงต้องทำ <b>FX Swap Roll</b> ต่ออายุสัญญาทุก 1–3 เดือนตลอดชีพกองทุน</p>
+        </div>
+        <div>
+          <b>Cash Flow Squeeze ตอน Roll เมื่อบาทอ่อน</b>
+          <p>เมื่อบาทอ่อนลงจากวันที่ทำ Forward กองทุนจะมี <b>Realized FX loss</b> ตอนปิดขาใกล้ (Near leg) ของ FX Swap และต้องจ่ายเงินสดให้ธนาคารจริงทันที — ระบบ Treasury ต้องเตรียมเงินสดในกองให้พอ ไม่ใช่ดูแค่ตัวเลข NAV รวม</p>
+        </div>
+        <div>
+          <b>FX Credit Line &amp; Counterparty Split</b>
+          <p>บลจ. ต้องกระจายทำสัญญา FX Forward กับหลายธนาคารเพื่อคุม <b>Counterparty credit limit</b> ไม่ให้กระจุกตัว และจัดการเอกสารรองรับตามเกณฑ์ <b>KYB / ธปท.</b></p>
+        </div>
+        <div>
+          <b>Daily MTM ด้วย Forward Curve</b>
+          <p>สัญญา FX Forward ที่ยังไม่ครบกำหนดต้องตีราคา MTM ทุกสิ้นวันด้วย <b>Interpolated Forward Points</b> ตามจำนวนวันที่เหลือจริง เพื่อบันทึก Unrealized FX P&amp;L ลง NAV</p>
+        </div>
       </div>
     </div>
   </div>
@@ -159,19 +241,21 @@
   <div class="wrap">
     <h2>ทบทวนความเข้าใจ</h2>
     <div class="quiz">
-      <details><summary>ดอกเบี้ยบาท 1.5% USD 4% spot 34 forward 3 เดือนเท่าไหร่</summary>
-        <p>34 × 1.00375 ÷ 1.01 ≈ 33.79 ต่ำกว่า spot ประมาณ 21 สตางค์</p></details>
-      <details><summary>ผู้ส่งออก hedge 100% แล้วบาทอ่อนไป 36 เสียหายไหม</summary>
-        <p>ได้เงินบาทน้อยกว่าไม่ hedge แต่ได้ตามที่วางแผนไว้ ส่วนที่พลาดไปคือโอกาส ไม่ใช่ขาดทุนจากธุรกิจ จึงนิยม hedge บางส่วน เช่น 50–80%</p></details>
-      <details><summary>FX swap ต่างจาก currency swap (CCS) อย่างไร</summary>
-        <p>FX swap แลกต้นเงินสองครั้ง ไม่มีดอกเบี้ยจ่ายระหว่างทาง (อยู่ในอัตราขาไกลแล้ว) และอายุสั้น CCS อายุยาว มีการจ่ายดอกเบี้ยแต่ละสกุลเป็นงวด</p></details>
+      <details><summary>ดอกเบี้ยบาท 1.5%, USD 4%, Spot 34.00 บาท Forward 3 เดือนจะอยู่ที่ประมาณเท่าไหร่</summary>
+        <p>ประมาณ <b>33.79 บาท</b> (34 × 1.00375 ÷ 1.01) ต่ำกว่า Spot ราว 21 สตางค์ (Forward discount)</p></details>
+      <details><summary>ผู้ส่งออกทำ Hedge 100% แล้วบาทอ่อนไป 36 บาท ถือว่าเสียหายไหม</summary>
+        <p>ได้เงินบาทน้อยกว่าคนไม่ Hedge แต่ได้รายได้ตรงตามงบประมาณที่วางแผนไว้ ส่วนที่พลาดไปคือค่าเสียโอกาส ไม่ใช่ขาดทุนจากธุรกิจ — หลายบริษัทจึงเลือก Hedge บางส่วน เช่น 50–80%</p></details>
+      <details><summary>FX Swap ต่างจาก Cross-Currency Swap (CCS) อย่างไร</summary>
+        <p><b>FX Swap</b> อายุมักสั้น (ไม่เกิน 1 ปี) แลกเงินต้นสองขา (Near/Far) โดยไม่มีการจ่ายดอกเบี้ยระหว่างทาง (รวมใน Forward points แล้ว) ส่วน <b>CCS</b> อายุยาวหลายปีและมีการจ่ายดอกเบี้ยสองสกุลเป็นงวดๆ ตลอดสัญญา</p></details>
     </div>
     <h3 style="margin-top:34px">คำศัพท์ในหน้านี้</h3>
     <dl class="gl">
-      <div><dt>Forward points</dt><dd>Forward ลบ spot มักเรียกเป็นสตางค์</dd></div>
-      <div><dt>Near leg / Far leg</dt><dd>การแลกเงินขาแรก (ใกล้) และขาแลกคืน (ไกล) ของ FX swap</dd></div>
-      <div><dt>Hedge ratio</dt><dd>สัดส่วนของเงินที่ล็อกอัตราไว้</dd></div>
-      <div><dt>Collar</dt><dd>ซื้อ option หนึ่งขา ขายอีกขาให้ค่า premium หักล้างกัน ได้อัตราในกรอบ</dd></div>
+      <div><dt>Forward points</dt><dd>ส่วนต่างระหว่าง Forward rate ลบ Spot rate มักเรียกเป็นสตางค์ ซึ่งเกิดจากส่วนต่างดอกเบี้ยสองสกุล</dd></div>
+      <div><dt>Forward discount / premium</dt><dd>Discount คือ Forward ต่ำกว่า Spot (ดอกเบี้ยสกุลบาทต่ำกว่า USD) ส่วน Premium คือ Forward สูงกว่า Spot</dd></div>
+      <div><dt>Near leg / Far leg</dt><dd>ขาแลกเงินครั้งแรก (ใกล้) และขาแลกเงินคืน (ไกล) ของสัญญา FX Swap</dd></div>
+      <div><dt>FX Swap</dt><dd>การทำธุรกรรมแลกเปลี่ยนสองขาพร้อมกัน (ซื้อแล้วขายคืน หรือขายแล้วซื้อคืน) เพื่อเลื่อนวันส่งมอบหรือยืมสภาพคล่องสกุลเงิน</dd></div>
+      <div><dt>Hedge ratio</dt><dd>สัดส่วนของมูลค่าเงินตราต่างประเทศที่ทำสัญญาล็อกอัตราแลกเปลี่ยนไว้</dd></div>
+      <div><dt>Collar</dt><dd>กลยุทธ์ FX Option ที่ซื้อ Option ขาหนึ่งและขายอีกขาหนึ่งให้ค่า Premium หักล้างกัน เพื่อล็อกอัตราแลกเปลี่ยนให้อยู่ในกรอบ</dd></div>
     </dl>
     <details class="math"><summary>สูตรที่ใช้</summary>
 <pre>t = เดือน ÷ 12  (ใช้ดอกเบี้ยแบบธรรมดา)

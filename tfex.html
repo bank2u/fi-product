@@ -3,66 +3,144 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SET50 Index Futures</title>
+<title>SET50 Futures (TFEX) · ฟิวเจอร์สและ Margin</title>
 <meta name="claude:search" content="A Thai interactive explainer of SET50 index futures on TFEX: simulate a futures position with daily mark-to-market, initial and maintenance margin and margin calls; size a portfolio hedge with beta; see why the clearing house is zero-sum.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="theme-color" content="#0e2433">
+<meta name="theme-color" content="#fdfefe" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101416" media="(prefers-color-scheme: dark)">
 </head>
 <body>
 <nav class="top" id="top" aria-label="ห้องสมุด"></nav>
 <nav class="secnav" id="secnav" aria-label="ในหน้านี้">
-  <a href="#overview">ภาพรวม</a><a href="#lab">ลองคำนวณ</a><a href="#why">มีไว้ทำไม</a><a href="#views">ใครได้ ใครเสีย</a><a href="#thai">ในตลาดไทย</a><a href="#check">ทบทวน</a>
+  <a href="#overview">ภาพรวม</a>
+  <a href="#why">กลไก Margin &amp; MTM</a>
+  <a href="#lab">ลองคำนวณ</a>
+  <a href="#views">ใครได้ ใครเสีย</a>
+  <a href="#thai">ตลาดไทย &amp; งาน บลจ.</a>
+  <a href="#check">ทบทวน</a>
 </nav>
 
 <header class="band" id="overview">
   <div class="wrap">
-    <h1>SET50 Futures (TFEX)</h1>
-    <p class="lead">Forward บนดัชนี SET50 ที่ซื้อขายในตลาด ใช้ <b>วางเงินประกันแค่บางส่วน</b> และ <b>คิดกำไรขาดทุนเข้าบัญชีทุกวัน</b> ถ้าเงินในบัญชีต่ำกว่าระดับที่กำหนดต้องเติมเงิน</p>
+    <h1>SET50 Futures <span class="en">TFEX</span></h1>
+    <p class="lead">Forward มาตรฐานบนดัชนี SET50 ที่เทรดบนตลาดกลาง — <b>วางเงินประกันแค่บางส่วน (Margin) และคิดกำไรขาดทุนเข้าออกบัญชีทุกสิ้นวัน (Mark-to-market)</b></p>
     <div class="chips"><span>ระดับ <b>3 · ซื้อขายในตลาด</b></span><span>ควรรู้ก่อน <b>Forward</b></span><span>อ่านประมาณ <b>10 นาที</b></span></div>
-    <h2 class="hsub">ต่างจาก forward ทั่วไป 3 จุด</h2>
-    <div class="ways" style="margin-top:10px">
-      <div class="way"><small>มาตรฐาน</small><b>สัญญาเหมือนกันทุกฉบับ</b><span>ขนาด วันหมดอายุ และวิธีชำระราคากำหนดโดยตลาด จึงซื้อขายเปลี่ยนมือได้ง่าย</span></div>
-      <div class="way par"><small>Mark-to-market</small><b>กำไรขาดทุนเข้าบัญชีทุกวัน</b><span>ไม่ต้องรอวันหมดอายุ ไม่มีหนี้ค้างระหว่างกัน</span></div>
-      <div class="way loss"><small>Margin call</small><b>เงินต่ำกว่า MM ต้องเติม</b><span>ถ้าไม่เติม โบรกบังคับปิดสถานะได้</span></div>
+
+    <div class="story">
+      <h2>ทำไมถึงมี SET50 Futures — และทำไมโดนเรียกเติมเงินได้ทุกวัน</h2>
+      <p>สัญญา Forward แบบ OTC ระหว่างคนสองคนมีปัญหาใหญ่สองอย่างคือเสี่ยงที่อีกฝั่งจะเบี้ยวหนี้ตอนครบกำหนดและเปลี่ยนมือยาก <b>SET50 Index Futures</b> บนตลาด <b>TFEX</b> จึงเกิดมาแก้ปัญหานี้ด้วยการทำสัญญาให้เป็นมาตรฐานเดียว (1 จุดดัชนี = <b>200 บาท</b>) โดยมีสำนักหักบัญชีกลาง (<b>TCH — Thailand Clearing House</b>) เข้ามาเป็นคู่สัญญาแทนทั้งสองฝั่ง</p>
+      <p>แทนที่จะต้องจ่ายเงินเต็มมูลค่าสัญญา (~200,000 บาทต่อสัญญา) ผู้ซื้อและผู้ขายวางแค่เงินประกันเริ่มต้นราว 5–8% เรียกว่า <b>Initial Margin (IM)</b> จึงได้ <b>Leverage</b> สูง 10–15 เท่า และเปิดฝั่งขาย (<b>Short</b>) เพื่อเก็งขาลงหรือ Hedge พอร์ตหุ้นได้ง่ายพอๆ กับฝั่งซื้อ (<b>Long</b>)</p>
+      <p>เพื่อไม่ให้ใครค้างหนี้ก้อนโต TCH จะคิดกำไรขาดทุนเข้า-ออกบัญชีเงินประกันของคุณทุกสิ้นวัน (<b>Mark-to-market</b>) หากดัชนีวิ่งสวนทางจนเงินในบัญชีลดต่ำกว่าเส้นขั้นต่ำ (<b>Maintenance Margin — MM</b> ≈ 70% ของ IM) โบรกเกอร์จะส่ง <b>Margin call</b> บังคับให้เติมเงินกลับไปที่ระดับ <b>IM</b> ภายในวันทำการถัดไป มิฉะนั้นจะถูกบังคับปิดสถานะ (<b>Force close</b>)</p>
+    </div>
+
+    <div class="example-box">
+      <span class="eyebrow">เห็นภาพใน 30 วิ · Long 2 สัญญา ดัชนี 1,050 จุด</span>
+      <ol class="ex-steps">
+        <li><span class="n">1</span><span><b>เปิดสถานะ:</b> มูลค่าสัญญาจริง = 1,050 × 200 × 2 = <b>420,000 บาท</b> แต่วาง <b>IM</b> (6%) แค่ <b>25,200 บาท</b> (เส้น <b>MM</b> ที่ 70% = <b>17,640 บาท</b>)</span></li>
+        <li><span class="n">2</span><span><b>ดัชนีร่วง −20 จุด (−1.9%):</b> สิ้นวันบัญชีโดนตัดเงินทันที 20 × 200 × 2 = <b>−8,000 บาท</b> เหลือเงินในบัญชี <b>17,200 บาท</b></span></li>
+        <li><span class="n">3</span><span><b>โดน Margin call:</b> เพราะ 17,200 ต่ำกว่าเส้น <b>MM (17,640)</b> คุณต้องโอนเงินเติมเพิ่มอีก <b>8,000 บาท</b> เพื่อดึงบัญชีกลับไปที่ระดับ <b>IM (25,200)</b> ไม่ใช่แค่เติมให้พ้น MM!</span></li>
+      </ol>
     </div>
   </div>
 </header>
 
-<section class="band panel lab" id="lab">
+<section class="band panel" id="why">
   <div class="wrap">
-    <h2>ห้องทดลอง: เปิดสถานะแล้วดูบัญชีทุกวัน</h2>
-    <p class="kicker">ดัชนีเดินแบบสุ่ม บัญชีรับหรือจ่ายกำไรขาดทุนทุกสิ้นวัน</p>
+    <h2>ผู้ใช้ได้อะไร ตลาดได้อะไร และ 3 เส้นระดับ Margin</h2>
+    <div class="cols">
+      <div>
+        <h3>ผู้ใช้ Futures ได้อะไร: ปรับ Exposure เร็วด้วยเงินน้อย</h3>
+        <p>กองทุนหรือนักลงทุนที่ถือพอร์ตหุ้นใหญ่สามารถเปิด <b>Short</b> เพื่อ Hedge ตลาดขาลงได้ทันทีโดยไม่ต้องเทขายหุ้นจริง ส่วนเทรดเดอร์ได้ Leverage สูงและเปลี่ยนมือปิดสถานะได้ตลอดวันทำการ</p>
+      </div>
+      <div>
+        <h3>ตลาดและ TCH ได้อะไร: ค่าธรรมเนียมซื้อขายโดยไม่รับความเสี่ยงทิศทาง</h3>
+        <p>ทุกสัญญามีฝั่ง Long 1 และฝั่ง Short 1 เสมอ <b>TCH</b> รับเงินจากฝั่งขาดทุนไปจ่ายฝั่งกำไรทุกวัน (Zero-sum) จึงไม่แบกความเสี่ยงตลาด — รายได้ของตลาดและโบรกเกอร์มาจากค่าธรรมเนียมซื้อขาย ส่วนระบบ Margin &amp; MTM ปิดความเสี่ยงผิดนัด</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:14px">สูตร P&amp;L รายวัน</h3>
+    <div class="eq">
+      <div><b>P&amp;L รายวัน (บาท)</b><small>โอนเข้า/ออกบัญชีสิ้นวัน</small></div>
+      <i aria-label="เท่ากับ">=</i>
+      <div><b>จุดดัชนีที่เปลี่ยน</b><small>ราคาปิดวันนี้ − เมื่อวาน</small></div>
+      <i aria-label="คูณ">×</i>
+      <div><b>200 บาท/จุด</b><small>ตัวคูณดัชนี SET50</small></div>
+      <i aria-label="คูณ">×</i>
+      <div><b>จำนวนสัญญา × ฝั่ง</b><small>Long +1, Short −1</small></div>
+    </div>
+
+    <div class="scroll table-card" tabindex="0" role="region" aria-label="ตารางเปรียบเทียบระดับเงินประกัน 3 เส้น IM, MM และ Force Close">
+      <table class="t">
+        <caption>ระดับเงินประกัน 3 เส้นที่ต้องจำ (IM vs MM vs Force Close)</caption>
+        <thead>
+          <tr>
+            <th scope="col">ระดับเงินประกัน</th>
+            <th scope="col">สัดส่วนโดยประมาณ</th>
+            <th scope="col">เกิดอะไรขึ้นเมื่อเงินในบัญชีแตะระดับนี้</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Initial Margin (IM)</th>
+            <td>100% (~6% ของมูลค่าสัญญา)</td>
+            <td>เงินขั้นต่ำตอนเปิดสถานะ และเป็นระดับที่ต้องเติมกลับไปให้ถึงเมื่อโดน Call</td>
+          </tr>
+          <tr>
+            <th scope="row">Maintenance Margin (MM)</th>
+            <td>~70% ของ IM</td>
+            <td>ต่ำกว่านี้โดน <b>Margin call</b> ต้องเติมเงินกลับไปที่ <b>IM</b> ภายในเวลาที่กำหนด</td>
+          </tr>
+          <tr>
+            <th scope="row">Force Close (FM)</th>
+            <td>~30% ของ IM</td>
+            <td>โบรกเกอร์มีสิทธิบังคับปิดสถานะทันทีเพื่อหยุดความเสียหายไม่ให้บัญชีติดลบ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band lab" id="lab">
+  <div class="wrap">
+    <h2>ห้องทดลอง: ดูเงินในบัญชี Margin และ Margin Call รายวัน</h2>
+    <p class="kicker">จำลองดัชนีเดินแบบสุ่ม แล้วดูบัญชีรับ-จ่าย Mark-to-market ทุกสิ้นวันเทียบกับเส้น IM และ MM</p>
+    <div class="try-guide">
+      <div><b>1. กด "สุ่มเส้นทางใหม่" 3–4 ครั้ง</b><span>สังเกตจุดสีแดง (<b>Margin call</b>) ที่บังคับให้ต้องโอนเงินเติมกลับขึ้นไปที่เส้น IM ทุกครั้งที่หลุด MM</span></div>
+      <div><b>2. เพิ่มเงินวางตอนเปิดเป็น 2.5 เท่าของ IM</b><span>ดู Leverage ลดลงและโอกาสโดน Margin call แทบหายไป เพราะมีเบาะรองรับ (Cash buffer) หนาขึ้น</span></div>
+      <div><b>3. ลงไปเล่นแท็บ "Hedge พอร์ตหุ้น" ด้านล่าง</b><span>ลองปรับมูลค่าพอร์ตและ <b>Beta</b> เพื่อดูสูตรคำนวณจำนวนสัญญา Short SET50 Futures</span></div>
+    </div>
     <div class="hero">
       <div class="stage">
         <div id="verdict" aria-live="polite"></div>
         <svg id="chart" role="img" aria-label="กราฟเงินในบัญชี margin รายวัน เทียบกับระดับ IM และ MM"></svg>
       </div>
       <div class="extra">
-        <div class="legend"><span><i></i>เงินในบัญชี</span><span><i class="a" style="border-top-style:dashed"></i>IM และ MM</span><span><i style="border:0;background:var(--red);width:8px;height:8px;border-radius:50%"></i>margin call</span></div>
+        <div class="legend"><span><i></i>เงินในบัญชี Margin</span><span><i class="a" style="border-top-style:dashed"></i>เส้น IM และ MM</span><span><i style="border:0;background:var(--red);width:8px;height:8px;border-radius:50%"></i>Margin call</span></div>
         <div class="btns"><button class="pri" type="button" id="again">สุ่มเส้นทางใหม่</button></div>
         <div class="kv" id="kv"></div>
       </div>
       <form class="ctl" id="ctl">
         <div class="hd"><h3>สถานะ</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
-        <div class="f"><label id="sdl">ฝั่ง</label>
+        <div class="f"><label id="sdl">ฝั่งสถานะ (Position)</label>
           <select id="sd" hidden><option value="1">1</option><option value="-1">-1</option></select>
           <div class="seg" data-for="sd" role="group" aria-labelledby="sdl"><button type="button" data-v="1">Long (ซื้อ)</button><button type="button" data-v="-1">Short (ขาย)</button></div></div>
         <div class="grid2">
           <div class="f"><label for="n">จำนวนสัญญา <output id="nv"></output></label>
             <input type="range" id="n" min="1" max="20" step="1" value="2" data-unit=" สัญญา"></div>
-          <div class="f"><label for="I0">ดัชนีวันเปิด <output id="I0v"></output></label>
+          <div class="f"><label for="I0">SET50 Index วันเปิด <output id="I0v"></output></label>
             <input type="range" id="I0" min="700" max="1400" step="10" value="1050"></div>
-          <div class="f"><label for="im">IM ต่อสัญญา (% ของมูลค่า) <output id="imv"></output></label>
+          <div class="f"><label for="im">IM (% ของมูลค่าสัญญา) <output id="imv"></output></label>
             <input type="range" id="im" min="3" max="20" step="0.5" value="6" data-d="1" data-unit="%"></div>
-          <div class="f"><label for="dep">เงินวางตอนเปิด (เท่าของ IM) <output id="depv"></output></label>
+          <div class="f"><label for="dep">เงินวางเริ่มต้น (เท่าของ IM) <output id="depv"></output></label>
             <input type="range" id="dep" min="1" max="3" step="0.1" value="1.2" data-d="1" data-unit=" เท่า"></div>
-          <div class="f"><label for="vol">ความผันผวนดัชนีต่อปี <output id="volv"></output></label>
+          <div class="f"><label for="vol">Volatility ดัชนีต่อปี <output id="volv"></output></label>
             <input type="range" id="vol" min="5" max="50" step="1" value="20" data-unit="%"></div>
           <div class="f"><label for="days">จำนวนวันทำการ <output id="daysv"></output></label>
             <input type="range" id="days" min="10" max="120" step="5" value="40" data-unit=" วัน"></div>
@@ -72,61 +150,36 @@
   </div>
 </section>
 
-<section class="band" id="why">
-  <div class="wrap">
-    <h2>ทำให้ forward ซื้อขายได้ โดยไม่ต้องเชื่อใจคู่สัญญา</h2>
-    <div class="cols">
-      <div>
-        <h3>ปัญหาของ forward</h3>
-        <p>ตกลงกันสองคน ต้องรอถึงวันส่งมอบ ถ้าอีกฝั่งเบี้ยวก็เสียหาย และจะขายสัญญาต่อให้คนอื่นก็ยาก</p>
-      </div>
-      <div>
-        <h3>วิธีแก้ของ futures</h3>
-        <p>สำนักหักบัญชี (clearing house) เข้ามาเป็นคู่สัญญากลาง เก็บ margin จากทุกคน และชำระกำไรขาดทุนทุกวัน ความเสียหายสูงสุดจึงจำกัดอยู่ที่การขยับของดัชนีไม่กี่วัน</p>
-      </div>
-    </div>
-    <div class="eq">
-      <div><b>กำไรขาดทุนต่อวัน</b><small>บาท</small></div>
-      <i aria-label="เท่ากับ">=</i>
-      <div><b>ดัชนีที่เปลี่ยน</b><small>จุด</small></div>
-      <i aria-label="คูณ">×</i>
-      <div><b>200 บาท</b><small>ต่อจุดต่อสัญญา</small></div>
-      <i aria-label="คูณ">×</i>
-      <div><b>จำนวนสัญญา × ฝั่ง</b><small>long +1, short −1</small></div>
-    </div>
-  </div>
-</section>
-
 <section class="band panel" id="views">
   <div class="wrap">
     <h2>มองจากสองฝั่งของโต๊ะ</h2>
     <div class="tabs seg" role="tablist">
-      <button role="tab" id="tb" aria-selected="true" aria-controls="pb">ผู้ใช้: hedge พอร์ตหุ้น</button>
-      <button role="tab" id="ti" aria-selected="false" aria-controls="pi" tabindex="-1">ตลาด: clearing house</button>
+      <button role="tab" id="tb" aria-selected="true" aria-controls="pb">ผู้ใช้: Hedge พอร์ตหุ้น (Beta)</button>
+      <button role="tab" id="ti" aria-selected="false" aria-controls="pi" tabindex="-1">ตลาด: Clearing House (TCH)</button>
     </div>
     <div id="pb" role="tabpanel" aria-labelledby="tb">
-      <p>กองทุนหรือนักลงทุนที่ถือหุ้นใหญ่ ไม่อยากขายหุ้นแต่กลัวตลาดลงช่วงสั้น ขาย SET50 futures แทน</p>
+      <p>กองทุนหรือนักลงทุนที่ถือพอร์ตหุ้นใหญ่ ไม่อยากขายหุ้นแต่กังวลตลาดปรับฐานช่วงสั้น สามารถ <b>Short SET50 Futures</b> เพื่อลดความเสี่ยงพอร์ตได้</p>
       <form class="ctl" id="hf" style="margin:16px 0">
         <div class="grid2">
-          <div class="f"><label for="pv">มูลค่าพอร์ต <output id="pvv"></output></label>
+          <div class="f"><label for="pv">มูลค่าพอร์ตหุ้น <output id="pvv"></output></label>
             <input type="range" id="pv" min="5" max="200" step="5" value="50" data-unit=" ล้านบาท"></div>
           <div class="f"><label for="beta">Beta ของพอร์ตเทียบ SET50 <output id="betav"></output></label>
             <input type="range" id="beta" min="0.5" max="1.5" step="0.05" value="1.1" data-d="2"></div>
-          <div class="f"><label for="drop">ดัชนีตก <output id="dropv"></output></label>
+          <div class="f"><label for="drop">ดัชนีปรับตัวลง <output id="dropv"></output></label>
             <input type="range" id="drop" min="0" max="30" step="1" value="10" data-unit="%"></div>
         </div>
       </form>
       <div class="stats" id="hstats"></div>
       <div class="rows" id="hrows" style="margin-top:14px"></div>
-      <p class="note">พอร์ตขยับตาม beta ได้ไม่ตรงเป๊ะ (basis risk) และจำนวนสัญญาต้องปัดเป็นจำนวนเต็ม จึงยังมีส่วนต่างเล็กน้อย</p>
+      <p class="note">พอร์ตหุ้นจริงอาจขยับไม่ตรงตาม Beta เป๊ะ (<b>Basis risk</b>) และจำนวนสัญญาต้องปัดเป็นจำนวนเต็ม จึงยังมีส่วนต่างสุทธิเหลืออยู่เล็กน้อย</p>
     </div>
     <div id="pi" role="tabpanel" aria-labelledby="ti" hidden>
-      <p>ทุกสัญญามีคนซื้อหนึ่งคนและคนขายหนึ่งคน สำนักหักบัญชีรับเงินจากฝั่งขาดทุนแล้วจ่ายฝั่งกำไรทุกวัน ผลรวมจึงเป็นศูนย์เสมอ</p>
+      <p>ทุกสัญญามีฝั่งซื้อและฝั่งขายคู่กันเสมอ สำนักหักบัญชี (TCH) เก็บเงินจากฝั่งขาดทุนไปจ่ายฝั่งกำไรทุกสิ้นวัน ผลรวมสุทธิจึงเป็นศูนย์</p>
       <div class="stats" id="cstats"></div>
       <ul class="steps">
-        <li>รายได้ของตลาดและโบรกมาจากค่าธรรมเนียมซื้อขาย ไม่ได้มาจากการชนะหรือแพ้ของลูกค้า</li>
-        <li>Margin ถูกตั้งให้ครอบคลุมการขยับของดัชนีที่รุนแรงในหนึ่งถึงสองวัน และปรับเพิ่มเมื่อตลาดผันผวน</li>
-        <li class="warn">ถ้าลูกค้าไม่เติมเงินและขาดทุนเกินเงินในบัญชี โบรกต้องรับส่วนเกินก่อน แล้วไปเรียกเก็บจากลูกค้า</li>
+        <li>รายได้ของตลาดและโบรกเกอร์มาจากค่าธรรมเนียมซื้อขาย ไม่ได้ขึ้นกับการชนะหรือแพ้ของลูกค้า</li>
+        <li>อัตรา Margin ถูกตั้งให้ครอบคลุมการเหวี่ยงรุนแรง 1–2 วัน และ TCH ปรับเพิ่มทันทีเมื่อตลาดผันผวนสูง</li>
+        <li class="warn">หากลูกค้าเบี้ยวไม่เติมเงินและบัญชีขาดทุนเกินหลักประกัน โบรกเกอร์ต้องรับผิดชอบส่วนเกินกับ TCH ก่อนแล้วค่อยไล่เบี้ยจากลูกค้า</li>
       </ul>
     </div>
   </div>
@@ -134,28 +187,56 @@
 
 <section class="band" id="thai">
   <div class="wrap">
-    <h2>ในตลาดไทย</h2>
+    <h2>ในตลาดไทย &amp; มุมงาน บลจ.</h2>
     <div class="cols">
       <div>
-        <h3>ข้อมูลสัญญา SET50 Index Futures</h3>
-        <table class="t">
-          <tbody>
-            <tr><th>ตัวคูณ</th><td>200 บาทต่อจุด</td></tr>
-            <tr><th>เดือนหมดอายุ</th><td>3 เดือนติดกันที่ใกล้ที่สุด และ 3 เดือนสิ้นไตรมาสถัดไป</td></tr>
-            <tr><th>วันซื้อขายสุดท้าย</th><td>วันทำการก่อนวันทำการสุดท้ายของเดือน ปิด 16:30</td></tr>
-            <tr><th>ชำระราคา</th><td>เงินสด ใช้ค่าเฉลี่ย SET50 ช่วง 15 นาทีสุดท้ายของวันซื้อขายสุดท้าย</td></tr>
-            <tr><th>Margin</th><td>TCH กำหนดเป็นบาทต่อสัญญา เช่น ตาราง พ.ย. 2568: IM 10,080 MM 7,084.80 (MM ≈ 70% ของ IM) หรือราว 6% ของมูลค่าสัญญา</td></tr>
-          </tbody>
-        </table>
+        <h3>สเปกสัญญา SET50 Index Futures</h3>
+        <div class="scroll table-card" tabindex="0" role="region" aria-label="ตารางสเปกสัญญา SET50 Index Futures บน TFEX">
+          <table class="t">
+            <thead><tr><th scope="col">หัวข้อ</th><th scope="col">รายละเอียด</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">ตัวคูณ (Multiplier)</th><td>200 บาทต่อ 1 จุดดัชนี</td></tr>
+              <tr><th scope="row">เดือนหมดอายุ</th><td>3 เดือนติดกันที่ใกล้ที่สุด + 3 เดือนสิ้นไตรมาสถัดไป (H/M/U/Z)</td></tr>
+              <tr><th scope="row">วันซื้อขายสุดท้าย</th><td>วันทำการก่อนวันทำการสุดท้ายของเดือน (ปิด 16:30 น.)</td></tr>
+              <tr><th scope="row">วิธีชำระราคา</th><td>Cash settlement อ้างอิงค่าเฉลี่ย SET50 ช่วง 15 นาทีสุดท้าย</td></tr>
+              <tr><th scope="row">อัตรา Margin</th><td>TCH กำหนดเป็นบาทต่อสัญญา (MM ≈ 70% ของ IM หรือราว 6% ของมูลค่าสัญญา)</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
       <div>
-        <h3>ผลิตภัณฑ์อื่นใน TFEX</h3>
+        <h3>ผลิตภัณฑ์อื่นบน TFEX</h3>
         <ul class="steps">
-          <li>SET50 Options สำหรับ option บนดัชนี</li>
-          <li>Single stock futures บนหุ้นรายตัว</li>
-          <li>Gold, USD futures และอื่นๆ</li>
+          <li><b>SET50 Index Options</b> สำหรับซื้อขาย Call/Put บนดัชนี</li>
+          <li><b>Single Stock Futures</b> บนหุ้นรายตัวขนาดใหญ่</li>
+          <li><b>Gold Online / Gold-D</b>, <b>USD / EUR / JPY Futures</b> และสินค้าโภคภัณฑ์อื่น</li>
         </ul>
-        <p class="note" style="margin-top:12px">ตรวจกับข้อกำหนดสัญญาของ TFEX เมื่อ ธ.ค. 2569 ระดับ margin ปรับอย่างน้อยทุกไตรมาส ดูตัวเลขล่าสุดจาก TFEX หรือโบรกเกอร์</p>
+        <p class="note" style="margin-top:12px">ระดับ Margin ปรับอย่างน้อยทุกไตรมาส ควรตรวจสอบตารางล่าสุดจาก TFEX หรือโบรกเกอร์ก่อนใช้งานจริง</p>
+      </div>
+    </div>
+
+    <div class="ops-box">
+      <div class="ops-head">
+        <span class="ops-tag">AMC / Operations &amp; IT</span>
+        <h3>เบื้องหลังระบบงาน บลจ. ที่ต้องรู้</h3>
+      </div>
+      <div class="ops-grid">
+        <div>
+          <b>Beta Hedging ในกองทุนหุ้น</b>
+          <p>ผู้จัดการกองทุนใช้ <b>Short SET50 Futures</b> เพื่อลดความเสี่ยงตลาดช่วงสั้น (Beta hedging) หรือใช้ <b>Long Futures</b> เพื่อปรับพอร์ตทันทีตอนเงินไหลเข้า (Cash equitization) โดยไม่ต้องไล่ซื้อขายหุ้นจริงที่กระทบราคาตลาด</p>
+        </div>
+        <div>
+          <b>Daily Variation Margin &amp; Cash Buffer</b>
+          <p>กองทุนที่เปิดสถานะ Futures ต้องกันเงินสดสภาพคล่อง (<b>Cash buffer</b>) ไว้ในบัญชี Margin เสมอ เผื่อวันไหนตลาดวิ่งสวนแล้วโดนเรียก Variation margin สิ้นวัน จะได้ไม่เกิด Settlement fail กับ TCH</p>
+        </div>
+        <div>
+          <b>Quarterly Roll-over Risk</b>
+          <p>SET50 Futures มีวันหมดอายุรายไตรมาส (H/M/U/Z) ต่างจากกองทุนเปิดที่ไม่มีวันหมดอายุ ฝ่าย Investment &amp; Ops จึงต้องทำ <b>Roll-over</b> ปิดซีรีส์ใกล้หมดแล้วเปิดซีรีส์ถัดไป พร้อมรับความเสี่ยง <b>Basis / Roll cost</b></p>
+        </div>
+        <div>
+          <b>Global Exposure Limit (ก.ล.ต.)</b>
+          <p>ระบบ Compliance ต้องคำนวณมูลค่าฐานสัญญา (<b>Index × 200 × Contracts</b>) รวมเข้าเกณฑ์เพดาน Derivatives ของกองทุนไม่ให้เกิน 100% ของ NAV (สำหรับกองทุนทั่วไปที่ไม่ใช้ Leverage)</p>
+        </div>
       </div>
     </div>
   </div>
@@ -165,19 +246,22 @@
   <div class="wrap">
     <h2>ทบทวนความเข้าใจ</h2>
     <div class="quiz">
-      <details><summary>Long 3 สัญญา ดัชนีขึ้น 12 จุด ได้เท่าไหร่</summary>
-        <p>12 × 200 × 3 = 7,200 บาท เข้าบัญชีสิ้นวันนั้นเลย</p></details>
-      <details><summary>เงินในบัญชีต่ำกว่า MM ต้องเติมถึงระดับไหน</summary>
-        <p>ต้องเติมกลับไปถึงระดับ IM ไม่ใช่แค่ MM ห้องทดลองนี้ใช้กติกานี้</p></details>
-      <details><summary>พอร์ต 50 ล้าน beta 1.1 ดัชนี 1,050 ต้องขายกี่สัญญา</summary>
-        <p>50,000,000 × 1.1 ÷ (1,050 × 200) ≈ 261.9 ปัดเป็น 262 สัญญา</p></details>
+      <details><summary>Long 3 สัญญา แล้วดัชนี SET50 ขึ้น 12 จุด ได้เงินเข้าบัญชีเท่าไหร่</summary>
+        <p><b>+7,200 บาท</b> (12 × 200 × 3) โอนเข้าบัญชี Margin สิ้นวันนั้นทันทีจากกลไก Mark-to-market</p></details>
+      <details><summary>เมื่อเงินในบัญชีลดต่ำกว่า MM ต้องเติมเงินกลับไปถึงระดับไหน</summary>
+        <p>ต้องเติมกลับไปให้ถึงระดับ <b>IM (Initial Margin)</b> ไม่ใช่แค่เติมให้พ้น MM ห้องทดลองด้านบนจำลองตามกติกานี้</p></details>
+      <details><summary>พอร์ตหุ้น 50 ล้านบาท Beta 1.1 ขณะดัชนี SET50 อยู่ที่ 1,050 ต้อง Short กี่สัญญา</summary>
+        <p><b>262 สัญญา</b> คำนวณจาก 50,000,000 × 1.1 ÷ (1,050 × 200) ≈ 261.9 ปัดเป็นจำนวนเต็ม</p></details>
     </div>
     <h3 style="margin-top:34px">คำศัพท์ในหน้านี้</h3>
     <dl class="gl">
-      <div><dt>IM (Initial margin)</dt><dd>เงินประกันขั้นต่ำที่ต้องมีตอนเปิดสถานะ</dd></div>
-      <div><dt>MM (Maintenance margin)</dt><dd>ระดับต่ำสุดที่เงินในบัญชีต้องไม่ต่ำกว่า</dd></div>
-      <div><dt>Mark-to-market</dt><dd>ปรับมูลค่าสถานะตามราคาปิดทุกวัน แล้วโอนกำไรขาดทุนจริง</dd></div>
-      <div><dt>Basis</dt><dd>ส่วนต่างระหว่างราคา futures กับดัชนี ลดลงเหลือศูนย์ในวันหมดอายุ</dd></div>
+      <div><dt>IM (Initial margin)</dt><dd>เงินประกันขั้นต่ำที่ต้องวางตอนเปิดสถานะ Futures และเป็นระดับที่ต้องเติมกลับไปให้ถึงเมื่อโดน Margin call</dd></div>
+      <div><dt>MM (Maintenance margin)</dt><dd>ระดับเงินประกันรักษาสภาพ (~70% ของ IM) หากบัญชีลดต่ำกว่านี้จะโดนเรียกเติมเงินทันที</dd></div>
+      <div><dt>Margin call</dt><dd>การแจ้งให้ผู้ลงทุนโอนเงินประกันเพิ่มกลับไปที่ระดับ IM ภายในเวลาที่กำหนด มิฉะนั้นจะถูกบังคับปิดสถานะ (Force close)</dd></div>
+      <div><dt>Mark-to-market</dt><dd>การคำนวณกำไรขาดทุนตามราคาชำระราคาสิ้นวันแล้วปรับยอดเงินสดในบัญชีทุกวันทำการ</dd></div>
+      <div><dt>Clearing house (TCH)</dt><dd>สำนักหักบัญชีกลาง (Thailand Clearing House) ที่เป็นคู่สัญญาแทนทั้งฝั่งซื้อและขายเพื่อรับประกันการชำระราคา</dd></div>
+      <div><dt>Basis</dt><dd>ส่วนต่างระหว่างราคา Futures กับดัชนี SET50 จริง ซึ่งจะวิ่งเข้าหา 0 ในวันหมดอายุ</dd></div>
+      <div><dt>Beta</dt><dd>ค่าความไวของพอร์ตหุ้นเมื่อเทียบกับการเคลื่อนไหวของดัชนีตลาด ใช้คำนวณจำนวนสัญญาสำหรับ Hedge พอร์ต</dd></div>
     </dl>
     <details class="math"><summary>สูตรที่ใช้</summary>
 <pre>มูลค่าสัญญา = ดัชนี × 200

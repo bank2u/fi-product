@@ -3,41 +3,123 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Principal Protected Note</title>
+<title>Principal Protected Note (PPN) · หุ้นกู้อนุพันธ์คุ้มครองเงินต้น</title>
 <meta name="claude:search" content="A Thai interactive explainer of principal protected notes: split the investor's money into a zero-coupon bond and a call option, see how rates, volatility, tenor, fees, protection level and a cap change the participation rate, compare the payoff with a deposit and the stock, and see how the issuer builds and earns from the note.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="theme-color" content="#0e2433">
+<meta name="theme-color" content="#fdfefe" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101416" media="(prefers-color-scheme: dark)">
 </head>
 <body>
 <nav class="top" id="top" aria-label="ห้องสมุด"></nav>
 <nav class="secnav" id="secnav" aria-label="ในหน้านี้">
-  <a href="#overview">ภาพรวม</a><a href="#lab">ลองคำนวณ</a><a href="#why">มีไว้ทำไม</a><a href="#views">ใครได้ ใครเสีย</a><a href="#thai">ในตลาดไทย</a><a href="#check">ทบทวน</a>
+  <a href="#overview">ภาพรวม</a>
+  <a href="#why">กลไกการประกอบ</a>
+  <a href="#lab">ลองคำนวณ</a>
+  <a href="#views">ใครได้ ใครเสีย</a>
+  <a href="#thai">ตลาดไทย &amp; งาน บลจ.</a>
+  <a href="#check">ทบทวน</a>
 </nav>
 
 <header class="band" id="overview">
   <div class="wrap">
-    <h1>Principal Protected Note (PPN)</h1>
-    <p class="lead">หุ้นกู้อนุพันธ์ที่ <b>คืนเงินต้นเต็มจำนวน (หรือเกือบเต็ม) เมื่อครบกำหนด</b> และให้ผลตอบแทนเพิ่มตามการขึ้นของหุ้นหรือดัชนี ข้างในคือพันธบัตรไม่มีคูปองหนึ่งตัว กับ call option หนึ่งตัว</p>
+    <h1>Principal Protected Note <span class="en">PPN</span></h1>
+    <p class="lead">หุ้นกู้อนุพันธ์ที่ <b>คืนเงินต้นครบ (หรือเกือบครบ) เมื่อถือจนครบกำหนด</b> พร้อมลุ้นกำไรตามขาขึ้นของหุ้น — ไส้ในคือ Zero-coupon bond บวก Call option</p>
     <div class="chips"><span>ระดับ <b>4 · ธนาคารและ wealth</b></span><span>ควรรู้ก่อน <b>พันธบัตร, Option</b></span><span>อ่านประมาณ <b>10 นาที</b></span></div>
-    <h2 class="hsub">เงิน 100 บาทของคุณถูกแบ่งเป็น</h2>
-    <div class="ways" style="margin-top:10px">
-      <div class="way"><small>ส่วนใหญ่</small><b>Zero-coupon bond</b><span>ซื้อในราคาที่ทบดอกเบี้ยแล้วโตกลับเป็น 100 พอดีเมื่อครบกำหนด</span></div>
-      <div class="way par"><small>ส่วนที่เหลือ</small><b>Call option</b><span>ใช้ซื้อ option ให้ได้ส่วนร่วมกับขาขึ้นของหุ้น</span></div>
-      <div class="way loss"><small>หักออก</small><b>ค่าธรรมเนียมผู้ออก</b><span>ฝังอยู่ในราคา ไม่ได้เรียกเก็บแยก</span></div>
+
+    <div class="story">
+      <h2>ทำไมถึงมี PPN — คุ้มครองเงินต้นแต่ได้กำไรตามหุ้น ทำได้ยังไง</h2>
+      <p>เงินฝากปลอดภัยแต่ดอกเบี้ยต่ำ ส่วนหุ้นมีโอกาสกำไรสูงแต่เสี่ยงขาดทุนเงินต้น <b>Principal Protected Note (PPN)</b> จึงเกิดมาอยู่ตรงกลาง — ออกแบบมาให้คืนเงินต้นเต็มจำนวน (หรือ 90–95%) เมื่อถือครบกำหนด และยังแบ่งผลตอบแทนขาขึ้นตามหุ้นหรือดัชนีอ้างอิงให้ด้วย</p>
+      <p>เบื้องหลังไม่มีเวทมนตร์ใดๆ ผู้ออกแค่แบ่งเงิน 100 บาทของคุณเป็น 2 ก้อน: ก้อนใหญ่เอาไปซื้อ <b>Zero-coupon bond</b> (พันธบัตรไม่มีดอกเบี้ยระหว่างทางที่ซื้อราคาส่วนลด แล้วทบดอกเบี้ยจนโตกลับมาเป็น 100 บาทพอดีวันครบกำหนด) ส่วนเงินทอนที่เหลือ (หลังหักค่าธรรมเนียมผู้ออก) เอาไปซื้อ <b>Call option</b> เพื่อลุ้นขาขึ้นของหุ้น</p>
+      <p>สัดส่วนกำไรหุ้นที่คุณจะได้รับเรียกว่า <b>Participation rate (PR)</b> ซึ่งขึ้นอยู่กับว่า "เหลืองบซื้อ Call option กี่บาท" — ช่วงที่ดอกเบี้ยต่ำ Zero-coupon bond จะแพงมากจนแทบไม่เหลืองบซื้อ Option ผู้ออกจึงมักแก้เกมด้วยการยืดอายุ Note, ลดระดับคุ้มครองเหลือ 90–95%, หรือใส่เพดานกำไร (<b>Cap</b> — เปลี่ยน Call เป็น <b>Call spread</b>) เพื่อให้ PR ดูสูงขึ้น</p>
+    </div>
+
+    <div class="example-box">
+      <span class="eyebrow">เห็นภาพใน 30 วิ · เงิน 100 บาทถูกแยกชิ้นยังไง (อายุ 2 ปี)</span>
+      <ol class="ex-steps">
+        <li><span class="n">1</span><span><b>กันเงินต้นด้วย Zero-coupon bond:</b> ลง <b>100 บาท</b> ใน PPN คุ้มครอง 100% อายุ 2 ปี ที่ดอกเบี้ยผู้ออก 1.75%/ปี → ผู้ออกใช้ <b>96.56 บาท</b> ซื้อ Zero bond เพื่อให้ครบ 2 ปีโตกลับมาเป็น <b>100 บาท</b> เป๊ะ</span></li>
+        <li><span class="n">2</span><span><b>หักค่าธรรมเนียมแล้วซื้อ Call:</b> หัก Issuer fee <b>1.50 บาท</b> → เหลืองบซื้อ Call option แค่ <b>1.94 บาท</b> (ถ้าราคา Call อยู่ที่ ~9.7 บาท จะได้ <b>Participation rate ~20%</b>)</span></li>
+        <li><span class="n">3</span><span><b>ผลลัพธ์วันครบกำหนด:</b> ถ้าหุ้นขึ้น <b>+20%</b> คุณได้ <b>+4%</b> (ได้คืน 104 บาท) แต่ถ้าหุ้นร่วง <b>−40%</b> คุณยังได้เงินต้นคืน <b>100 บาท</b> (เสียแค่ค่าเสียโอกาสดอกเบี้ยเงินฝากและปันผล — ตราบที่ผู้ออกไม่ผิดนัด!)</span></li>
+      </ol>
     </div>
   </div>
 </header>
 
-<section class="band panel lab" id="lab">
+<section class="band panel" id="why">
+  <div class="wrap">
+    <h2>ผู้ซื้อได้อะไร ผู้ออกได้อะไร และ PPN vs Autocallable</h2>
+    <div class="cols">
+      <div>
+        <h3>ผู้ซื้อได้อะไร: สบายใจเรื่องเงินต้น แลกกับดอกเบี้ยและปันผล</h3>
+        <p>ตัดความกังวลเรื่องขาดทุนเงินต้นเมื่อถือครบกำหนด แต่สิ่งที่จ่ายจริงคือดอกเบี้ยเงินฝากที่ควรได้ (ค่าเสียโอกาส), เงินปันผลของหุ้นที่ไม่ได้รับ และค่าธรรมเนียมผู้ออกที่ฝังอยู่ใน Participation rate</p>
+      </div>
+      <div>
+        <h3>ผู้ออกได้อะไร: Funding ระยะยาวผ่าน Zero Bond + ค่าธรรมเนียมแฝง</h3>
+        <p>ส่วน Zero-coupon bond คือการกู้เงินระยะยาวจากลูกค้า (หากต้นทุนกู้จริงของผู้ออกสูงกว่าดอกเบี้ยที่ใช้ตั้งราคา ผู้ออกได้แหล่งเงินถูก) บวกกับกำไรจาก <b>Issuer fee</b> ที่ฝังไว้ด้วยการตั้ง PR ต่ำกว่าระดับยุติธรรม</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:14px">สูตร Participation Rate (PR)</h3>
+    <div class="eq">
+      <div><b>Participation rate (PR)</b><small>ได้กี่ % ของขาขึ้นหุ้น</small></div>
+      <i aria-label="เท่ากับ">=</i>
+      <div><b>100 − (คุ้มครอง × DF) − Fee</b><small>งบคงเหลือสำหรับซื้อ Option</small></div>
+      <i aria-label="หาร">÷</i>
+      <div><b>ราคา Call (หรือ Call spread)</b><small>ต่อหุ้นมูลค่า 100</small></div>
+    </div>
+
+    <div class="scroll table-card" tabindex="0" role="region" aria-label="ตารางเปรียบเทียบ PPN กับ Autocallable Note">
+      <table class="t">
+        <caption>เทียบ PPN vs Autocallable Note — ต่างกันสุดขั้วเรื่อง Option</caption>
+        <thead>
+          <tr>
+            <th scope="col">มิติเปรียบเทียบ</th>
+            <th scope="col">Principal Protected Note (PPN)</th>
+            <th scope="col">Autocallable Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">สถานะ Option ของลูกค้า</th>
+            <td>ลูกค้าเป็นคน <b>ซื้อ</b> Call Option</td>
+            <td>ลูกค้าเป็นคน <b>ขาย</b> Down-and-in Put</td>
+          </tr>
+          <tr>
+            <th scope="row">แหล่งเงินที่มาซื้อ/จ่าย</th>
+            <td>เอาดอกเบี้ยพันธบัตรไปซื้อ Call Option</td>
+            <td>เอาค่าเบี้ย Put มาโปะจ่ายเป็น Coupon สูง</td>
+          </tr>
+          <tr>
+            <th scope="row">ขาลงเมื่อหุ้นร่วงหนัก</th>
+            <td>ได้เงินต้นคืนตามระดับคุ้มครอง (ถ้าผู้ออกไม่เบี้ยว)</td>
+            <td>หลุด Knock-in ขาดทุนลึกเท่าถือหุ้นเอง</td>
+          </tr>
+          <tr>
+            <th scope="row">ขาขึ้นเมื่อหุ้นพุ่งแรง</th>
+            <td>ได้ตาม <b>Participation rate</b> (ถึง Cap ถ้ามี)</td>
+            <td>ถูก Autocall จบเกมทันทีที่เพดาน Coupon</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:14px">ดอกเบี้ยสูงขึ้น → Zero bond ถูกลง งบซื้อ Option มากขึ้น PR สูงขึ้น · Volatility สูงขึ้น → Option แพงขึ้น PR ลดลง</p>
+  </div>
+</section>
+
+<section class="band lab" id="lab">
   <div class="wrap">
     <h2>ห้องทดลอง: ประกอบ PPN จากเงิน 100 บาท</h2>
-    <p class="kicker">ปรับดอกเบี้ย ความผันผวน และเงื่อนไข แล้วดูว่าได้ participation rate เท่าไหร่</p>
+    <p class="kicker">ปรับดอกเบี้ย ความผันผวน ระดับคุ้มครอง และ Cap แล้วดูเงิน 100 บาทถูกแบ่งเป็นกี่ชิ้นและได้ PR เท่าไหร่</p>
+    <div class="try-guide">
+      <div><b>1. เพิ่ม Funding rate จาก 1.75% → 4.5%</b><span>ดู Zero bond ถูกลงจนเหลืองบ Option เพิ่มมหาศาล ดัน <b>Participation rate</b> พุ่งทะลุ 60%+</span></div>
+      <div><b>2. ลด Principal protection จาก 100% → 95%</b><span>เงิน 5 บาทที่ยอมเสี่ยงเพิ่มขึ้นทำให้งบซื้อ Call โตขึ้นหลายเท่าตัว</span></div>
+      <div><b>3. ลองตั้ง Cap เหลือ 30%</b><span>Call เปลี่ยนเป็น <b>Call spread</b> ที่ถูกลงทำให้ PR สูงขึ้น แลกกับเส้นกราฟฝั่งขวาที่หักแบนราบตรงเพดาน</span></div>
+    </div>
     <div class="hero">
       <div class="stage">
         <div id="verdict" aria-live="polite"></div>
@@ -46,57 +128,33 @@
       <div class="extra">
         <div class="legend"><span><i></i>PPN</span><span><i class="g"></i>ถือหุ้นเอง (ไม่รวมปันผล)</span><span><i class="a" style="border-top-style:dashed"></i>เงินฝาก</span></div>
         <div class="kv" id="kv"></div>
-        <h3 style="margin:18px 0 4px;font-size:17px">เงิน 100 บาทไปอยู่ที่ไหน</h3>
+        <h3 style="margin:18px 0 4px;font-size:17px">เงิน 100 บาทถูกแยกเป็นกี่ชิ้น</h3>
         <div class="rows" id="split"></div>
       </div>
       <form class="ctl" id="ctl">
-        <div class="hd"><h3>เงื่อนไข</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
+        <div class="hd"><h3>เงื่อนไข Note</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
         <div class="grid2">
-          <div class="f"><label for="T">อายุ <output id="Tv"></output></label>
+          <div class="f"><label for="T">Tenor (อายุ Note) <output id="Tv"></output></label>
             <input type="range" id="T" min="0.5" max="5" step="0.5" value="2" data-d="1" data-unit=" ปี"></div>
-          <div class="f"><label for="pr">คุ้มครองเงินต้น <output id="prv"></output></label>
+          <div class="f"><label for="pr">Principal protection (คุ้มครองเงินต้น) <output id="prv"></output></label>
             <input type="range" id="pr" min="80" max="100" step="1" value="100" data-unit="%"></div>
-          <div class="f"><label for="fee">ค่าธรรมเนียมผู้ออก (รวมทั้งอายุ) <output id="feev"></output></label>
+          <div class="f"><label for="fee">Issuer fee (รวมทั้งอายุ) <output id="feev"></output></label>
             <input type="range" id="fee" min="0" max="4" step="0.25" value="1.5" data-d="2" data-unit="%"></div>
-          <div class="f"><label for="cap">เพดานผลตอบแทนหุ้น (cap) <output id="capv"></output></label>
+          <div class="f"><label for="cap">Cap (เพดานขาขึ้น) <output id="capv"></output></label>
             <input type="range" id="cap" min="10" max="100" step="5" value="100" data-unit="%"></div>
         </div>
         <h3>ตลาด</h3>
         <div class="grid2">
-          <div class="f"><label for="r">ดอกเบี้ยของผู้ออก (ต่อปี) <output id="rv"></output></label>
+          <div class="f"><label for="r">Issuer funding rate (ดอกเบี้ยต่อปี) <output id="rv"></output></label>
             <input type="range" id="r" min="0.5" max="6" step="0.25" value="1.75" data-d="2" data-unit="%"></div>
-          <div class="f"><label for="vol">ความผันผวนหุ้น <output id="volv"></output></label>
+          <div class="f"><label for="vol">Volatility หุ้นอ้างอิง <output id="volv"></output></label>
             <input type="range" id="vol" min="10" max="50" step="1" value="20" data-unit="%"></div>
-          <div class="f"><label for="q">อัตราปันผลหุ้น <output id="qv"></output></label>
+          <div class="f"><label for="q">Dividend yield <output id="qv"></output></label>
             <input type="range" id="q" min="0" max="6" step="0.5" value="3" data-d="1" data-unit="%"></div>
         </div>
-        <p class="note">cap 100% ถือว่าแทบไม่มีเพดาน</p>
+        <p class="note">Cap 100% ในที่นี้ถือว่าแทบไม่มีเพดานขาขึ้น</p>
       </form>
     </div>
-  </div>
-</section>
-
-<section class="band" id="why">
-  <div class="wrap">
-    <h2>สำหรับคนที่อยากได้ขาขึ้น แต่รับขาดทุนเงินต้นไม่ได้</h2>
-    <div class="cols">
-      <div>
-        <h3>ผู้ซื้อ</h3>
-        <p>เงินฝากให้ผลตอบแทนต่ำ หุ้นเสี่ยงเกินไป PPN อยู่ตรงกลาง สิ่งที่จ่ายจริงคือดอกเบี้ยที่ควรได้ (ค่าเสียโอกาส) ปันผลที่ไม่ได้รับ และค่าธรรมเนียมที่ฝังอยู่</p>
-      </div>
-      <div>
-        <h3>ผู้ออก</h3>
-        <p>ได้แหล่งระดมทุน (ส่วน zero bond คือการกู้จากผู้ซื้อ) และได้ส่วนต่างราคา option เทียบกับต้นทุน hedge</p>
-      </div>
-    </div>
-    <div class="eq">
-      <div><b>Participation rate</b><small>ได้กี่ % ของขาขึ้น</small></div>
-      <i aria-label="เท่ากับ">=</i>
-      <div><b>100 − คุ้มครอง × DF − ค่าธรรมเนียม</b><small>งบซื้อ option</small></div>
-      <i aria-label="หาร">÷</i>
-      <div><b>ราคา call</b><small>ต่อ 100 ของมูลค่าหุ้น</small></div>
-    </div>
-    <p class="note">ดอกเบี้ยสูงขึ้น zero bond ถูกลง งบ option มากขึ้น ความผันผวนสูงขึ้น option แพงขึ้น participation ต่ำลง ปันผลสูงทำให้ call ถูกลง</p>
   </div>
 </section>
 
@@ -104,23 +162,23 @@
   <div class="wrap">
     <h2>มองจากสองฝั่งของโต๊ะ</h2>
     <div class="tabs seg" role="tablist">
-      <button role="tab" id="tb" aria-selected="true" aria-controls="pb">ผู้ซื้อ: คุ้มไหม</button>
-      <button role="tab" id="ti" aria-selected="false" aria-controls="pi" tabindex="-1">ผู้ออก: ประกอบและได้อะไร</button>
+      <button role="tab" id="tb" aria-selected="true" aria-controls="pb">ผู้ซื้อ: คุ้มกว่าเงินฝากไหม</button>
+      <button role="tab" id="ti" aria-selected="false" aria-controls="pi" tabindex="-1">ผู้ออก: ประกอบและทำกำไรยังไง</button>
     </div>
     <div id="pb" role="tabpanel" aria-labelledby="tb">
       <div class="stats" id="bstats"></div>
       <ul class="steps">
-        <li>ถ้าหุ้นขึ้นน้อยหรือลง ได้แค่เงินต้น (หรือตามระดับคุ้มครอง) แพ้เงินฝาก</li>
-        <li>ต้องถือจนครบกำหนด ขายคืนก่อนกำหนดได้ราคาตามตลาด อาจต่ำกว่าเงินต้น</li>
-        <li class="warn">การคุ้มครองเงินต้นขึ้นกับเครดิตของผู้ออก ถ้าผู้ออกผิดนัด เงินต้นไม่ได้รับการคุ้มครอง ไม่มีประกันเงินฝาก</li>
+        <li>ถ้าหุ้นขึ้นน้อยหรือปรับลง คุณจะได้แค่เงินต้นตามระดับคุ้มครอง ซึ่งแพ้ดอกเบี้ยเงินฝาก</li>
+        <li>การคุ้มครองเงินต้นมีผลเฉพาะ <b>วันครบกำหนด</b> — หากขายคืนก่อนกำหนดจะได้ราคาตลาด (MTM) ซึ่งอาจต่ำกว่าทุน</li>
+        <li class="warn">การคุ้มครองเงินต้นขึ้นกับเครดิตของผู้ออก (<b>Issuer risk</b>) ไม่ใช่เงินฝากที่ได้รับความคุ้มครองจาก DPA</li>
       </ul>
     </div>
     <div id="pi" role="tabpanel" aria-labelledby="ti" hidden>
       <div class="stats" id="istats"></div>
       <ul class="steps">
-        <li>ส่วน zero bond ผู้ออกใช้เป็นเงินกู้ระยะ T ปี ถ้าต้นทุนกู้ปกติของผู้ออกสูงกว่าดอกเบี้ยที่ใช้ตั้งราคา ผู้ออกได้แหล่งเงินถูก</li>
-        <li>ส่วน option ผู้ออกซื้อจากตลาด หรือ delta hedge เองเหมือนผู้ออก DW</li>
-        <li>ค่าธรรมเนียมฝังอยู่ในการกำหนด participation rate ให้ต่ำกว่าระดับยุติธรรม</li>
+        <li>ส่วน Zero-coupon bond ผู้ออกนำเงินไปใช้เป็นแหล่ง Funding ระยะ T ปี</li>
+        <li>ส่วน Call Option ผู้ออกซื้อจากตลาด OTC หรือทำ Delta hedge เองเหมือนผู้ออก DW</li>
+        <li>ค่าธรรมเนียมผู้ออกถูกฝังอยู่ในการกำหนด <b>Participation rate</b> ให้ต่ำกว่าระดับยุติธรรม</li>
       </ul>
     </div>
   </div>
@@ -128,24 +186,49 @@
 
 <section class="band" id="thai">
   <div class="wrap">
-    <h2>ในตลาดไทย</h2>
+    <h2>ในตลาดไทย &amp; มุมงาน บลจ.</h2>
     <div class="cols">
       <div>
-        <h3>ขายผ่านใคร</h3>
+        <h3>หน้าตาที่พบบ่อยในไทย</h3>
         <ul class="steps">
-          <li>ออกเป็นหุ้นกู้อนุพันธ์ (structured note) โดยบริษัทหลักทรัพย์หรือธนาคาร</li>
-          <li>ส่วนใหญ่เสนอขายให้ผู้ลงทุนรายใหญ่หรือผู้ลงทุนสถาบัน อายุสั้น 3 เดือนถึง 2 ปี</li>
-          <li>หุ้นอ้างอิงมีทั้งหุ้นไทย ดัชนี หรือหุ้นต่างประเทศ (มีความเสี่ยงค่าเงินเพิ่ม)</li>
+          <li>ออกเป็นหุ้นกู้อนุพันธ์ (Structured note) โดย บล. หรือธนาคาร และมักมีในรูปแบบกองทุน <b>Complex Return Term Fund</b> ของ บลจ.</li>
+          <li>ส่วนใหญ่เสนอขายผู้ลงทุนรายใหญ่หรือสถาบัน (AI/UI) อายุสั้นประมาณ 3 เดือนถึง 2 ปี</li>
+          <li>อ้างอิงได้ทั้งหุ้นไทย ดัชนี หรือหุ้นต่างประเทศ (ซึ่งอาจมีความเสี่ยงค่าเงินเพิ่มหากไม่ได้ Quanto/Hedge)</li>
         </ul>
       </div>
       <div>
-        <h3>ก่อนซื้อ ถามให้ได้</h3>
+        <h3>เช็กลิสต์ก่อนซื้อ</h3>
         <ul class="steps">
-          <li>คุ้มครองกี่ % และคุ้มครองเฉพาะวันครบกำหนดใช่ไหม</li>
-          <li>Participation rate และ cap เท่าไหร่ วัดจากราคาวันไหน (ปิดวันสุดท้ายหรือเฉลี่ย)</li>
-          <li>ผู้ออกมี credit rating เท่าไหร่</li>
+          <li>คุ้มครองเงินต้นกี่ % และมีผลเฉพาะวันครบกำหนด (Maturity) ใช่ไหม</li>
+          <li><b>Participation rate</b> และ <b>Cap</b> เท่าไหร่ ใช้วัดราคาวันสุดท้ายหรือราคาเฉลี่ย (Asian option)</li>
+          <li>ผู้ออกมี <b>Credit rating</b> ระดับใด (Issuer risk)</li>
         </ul>
-        <p class="note" style="margin-top:12px">ประเภทผู้ลงทุนที่ซื้อได้และข้อกำหนดการเสนอขายตามเกณฑ์ ก.ล.ต. ควรตรวจล่าสุด</p>
+        <p class="note" style="margin-top:12px">ตรวจสอบเกณฑ์ผู้ลงทุนและลักษณะตราสารซับซ้อนล่าสุดกับ ก.ล.ต. ก่อนใช้งานจริง</p>
+      </div>
+    </div>
+
+    <div class="ops-box">
+      <div class="ops-head">
+        <span class="ops-tag">AMC / Operations &amp; IT</span>
+        <h3>เบื้องหลังระบบงาน บลจ. ที่ต้องรู้</h3>
+      </div>
+      <div class="ops-grid">
+        <div>
+          <b>Capital-Protected Term Fund ของ บลจ.</b>
+          <p>บลจ. ไทยนิยมออกกองทุน <b>Complex Return / Principal Protected Term Fund</b> ที่จำลองโครงสร้าง PPN เอง โดยลง 95–97% ในตราสารหนี้ Buy-and-Hold และแบ่ง 3–5% ไปซื้อ OTC Call Option หรือ Warrant จากธนาคารต่างประเทศ</p>
+        </div>
+        <div>
+          <b>Issuer &amp; Counterparty Risk ซ้อน 2 ชั้น</b>
+          <p>ในกองทุนโครงสร้างนี้ ฝ่าย Risk ต้องคุมวงเงินความเสี่ยงคู่สัญญาทั้ง <b>ผู้ออกตราสารหนี้</b> (ส่วนคุ้มครองเงินต้น) และ <b>ธนาคารคู่สัญญา Option</b> (ส่วนจ่ายผลตอบแทนขาขึ้น)</p>
+        </div>
+        <div>
+          <b>ห้ามไถ่ถอนก่อนกำหนด / Unwind Penalty</b>
+          <p>เพราะการคุ้มครองเงินต้นทำงานเฉพาะวันครบกำหนด กองทุนกลุ่มนี้จึงมักเป็นกองทุนปิด/Auto-redemption ไม่รับขายคืนรายวัน เนื่องจากหากต้องปิดก่อนครบจะโดน <b>Unwind</b> ทั้งพันธบัตรและ Option ที่ราคาตลาดซึ่งอาจต่ำกว่าทุน</p>
+        </div>
+        <div>
+          <b>Valuation 2 ขา (Bond + Option Quote)</b>
+          <p>ระบบ Fund Accounting ต้องตีราคาแยก 2 ส่วนคู่กันทุกวันทำการ (หรือตามรอบ NAV): ส่วนตราสารหนี้ตาม ThaiBMA/Amortized cost บวกกับ Indicative MTM ของ Option จากธนาคารคู่สัญญา</p>
+        </div>
       </div>
     </div>
   </div>
@@ -155,19 +238,21 @@
   <div class="wrap">
     <h2>ทบทวนความเข้าใจ</h2>
     <div class="quiz">
-      <details><summary>ทำไมช่วงดอกเบี้ยต่ำ PPN คุ้มครอง 100% มักมี participation ต่ำ</summary>
-        <p>Zero bond แพง (ใกล้ 100) เหลืองบซื้อ option น้อย ผู้ออกจึงมักลดการคุ้มครองเหลือ 90–95% ยืดอายุ หรือใส่ cap เพื่อเพิ่ม participation</p></details>
-      <details><summary>Cap ช่วยอะไร</summary>
-        <p>เปลี่ยน call เป็น call spread (ซื้อ call ขาย call ที่ราคาสูงกว่า) ราคาถูกลง จึงได้ participation สูงขึ้น แลกกับการไม่ได้ขาขึ้นเกินเพดาน</p></details>
-      <details><summary>PPN กับ Autocallable ต่างกันในเรื่อง option อย่างไร</summary>
-        <p>PPN ผู้ลงทุน <b>ซื้อ</b> option (จ่ายด้วยดอกเบี้ย) ส่วน autocallable ผู้ลงทุน <b>ขาย</b> put (ได้ premium มาเป็นคูปองสูง แลกกับความเสี่ยงเงินต้น)</p></details>
+      <details><summary>ทำไมช่วงดอกเบี้ยต่ำ PPN คุ้มครอง 100% มักให้ Participation rate ต่ำมาก</summary>
+        <p>เพราะ <b>Zero-coupon bond</b> แพงมาก (ราคาใกล้ 100) จึงแทบไม่เหลืองบไปซื้อ Call Option ผู้ออกจึงมักแก้ด้วยการลดคุ้มครองเหลือ 90–95%, ยืดอายุ Note, หรือใส่ <b>Cap</b></p></details>
+      <details><summary>การใส่ Cap ช่วยเพิ่ม Participation rate ได้ยังไง</summary>
+        <p>Cap เปลี่ยนจากการซื้อ Call เดี่ยว เป็น <b>Call spread</b> (ซื้อ Call ที่ Strike 100 และขาย Call ที่ระดับ Cap) ทำให้ต้นทุน Option ถูกลง งบเท่าเดิมจึงซื้อ Participation rate ได้สูงขึ้น แลกกับการไม่รับกำไรเกินเพดาน</p></details>
+      <details><summary>PPN กับ Autocallable Note ต่างกันตรงไหนเรื่อง Option</summary>
+        <p>PPN ผู้ซื้อเป็นฝ่าย <b>ซื้อ Call Option</b> (จ่ายด้วยดอกเบี้ยที่สละไป) ส่วน Autocallable ผู้ซื้อเป็นฝ่าย <b>ขาย Put Option</b> (รับค่าเบี้ยมาเป็น Coupon สูง แลกกับความเสี่ยงขาดทุนเงินต้น)</p></details>
     </div>
     <h3 style="margin-top:34px">คำศัพท์ในหน้านี้</h3>
     <dl class="gl">
-      <div><dt>Participation rate</dt><dd>สัดส่วนผลตอบแทนหุ้นที่ผู้ลงทุนได้</dd></div>
-      <div><dt>Zero-coupon bond</dt><dd>ไม่จ่ายดอกเบี้ยระหว่างทาง ซื้อต่ำกว่าราคาตราไว้ ได้คืนเต็มเมื่อครบกำหนด</dd></div>
-      <div><dt>Call spread</dt><dd>ซื้อ call strike ต่ำ ขาย call strike สูง จำกัดกำไรสูงสุด</dd></div>
-      <div><dt>Issuer risk</dt><dd>ความเสี่ยงที่ผู้ออกจ่ายคืนไม่ได้</dd></div>
+      <div><dt>Participation rate (PR)</dt><dd>สัดส่วนเป็น % ของผลตอบแทนขาขึ้นของหุ้นอ้างอิงที่ผู้ถือ PPN จะได้รับ</dd></div>
+      <div><dt>Zero-coupon bond</dt><dd>พันธบัตรที่ไม่จ่ายดอกเบี้ยระหว่างทาง ซื้อที่ราคาส่วนลด (Discount) แล้วรับเงินต้นเต็ม 100 ในวันครบกำหนด</dd></div>
+      <div><dt>Call spread</dt><dd>การซื้อ Call ที่ Strike ต่ำคู่กับขาย Call ที่ Strike สูง (ระดับ Cap) เพื่อลดต้นทุน Option แลกกับการจำกัดกำไรสูงสุด</dd></div>
+      <div><dt>Cap</dt><dd>เพดานผลตอบแทนขาขึ้นสูงสุดของสินทรัพย์อ้างอิงที่ผู้ถือ Note จะได้รับ</dd></div>
+      <div><dt>Issuer risk</dt><dd>ความเสี่ยงที่ผู้ออก Note จะผิดนัดชำระหนี้ ทำให้ไม่สามารถคืนเงินต้นตามที่สัญญาคุ้มครองไว้ได้</dd></div>
+      <div><dt>Principal protection</dt><dd>เงื่อนไขการคืนเงินต้นตามสัดส่วนที่กำหนด (เช่น 95% หรือ 100%) เมื่อถือครบกำหนดและผู้ออกไม่ผิดนัด</dd></div>
     </dl>
     <details class="math"><summary>สูตรที่ใช้</summary>
 <pre>DF = e^(−rT)

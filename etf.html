@@ -3,66 +3,146 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ETF explainer</title>
+<title>ETF · กองทุนดัชนีที่ซื้อขายบนตลาดหุ้น</title>
 <meta name="claude:search" content="A Thai interactive explainer of exchange-traded funds: watch a simulated trading day of an ETF's market price against its iNAV, with and without an authorised participant arbitraging the gap through creation and redemption. Shows the investor's all-in cost and the market maker's side.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="theme-color" content="#0e2433">
+<meta name="theme-color" content="#fdfefe" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101416" media="(prefers-color-scheme: dark)">
 </head>
 <body>
 <nav class="top" id="top" aria-label="ห้องสมุด"></nav>
 <nav class="secnav" id="secnav" aria-label="ในหน้านี้">
-  <a href="#overview">ภาพรวม</a><a href="#lab">ลองคำนวณ</a><a href="#why">มีไว้ทำไม</a><a href="#views">ใครได้ ใครเสีย</a><a href="#thai">ในตลาดไทย</a><a href="#check">ทบทวน</a>
+  <a href="#overview">ภาพรวม</a>
+  <a href="#why">กลไกและ AP</a>
+  <a href="#lab">ลองคำนวณ</a>
+  <a href="#views">ใครได้ ใครเสีย</a>
+  <a href="#thai">ตลาดไทย &amp; งาน บลจ.</a>
+  <a href="#check">ทบทวน</a>
 </nav>
 
 <header class="band" id="overview">
   <div class="wrap">
-    <h1>ETF</h1>
-    <p class="lead">กองทุนดัชนีที่ซื้อขายบนตลาดหุ้นแบบเห็นราคาทันที <b>ราคาตลาดอยู่ใกล้ NAV ได้เพราะมีคนคอยทำ arbitrage</b> ไม่ใช่เพราะกฎบังคับ</p>
+    <h1>ETF <span class="en">Exchange-Traded Fund</span></h1>
+    <p class="lead">กองทุนดัชนีที่ซื้อขายบนกระดานหุ้นแบบเห็นราคา Real-time — <b>ราคาตลาดเกาะติด NAV ได้เพราะมีผู้ทำ Arbitrage คอยดึงราคา</b> ไม่ใช่เพราะกฎบังคับ</p>
     <div class="chips"><span>ระดับ <b>3 · ซื้อขายในตลาด</b></span><span>ควรรู้ก่อน <b>กองทุนรวม, หุ้น</b></span><span>อ่านประมาณ <b>8 นาที</b></span></div>
-    <h2 class="hsub">ต่างจากกองทุนรวมทั่วไปตรงไหน</h2>
-    <div class="ways" style="margin-top:10px">
-      <div class="way"><small>ราคา</small><b>ซื้อขายระหว่างวัน</b><span>เห็นราคาก่อนส่งคำสั่ง ไม่ต้องรอ NAV สิ้นวัน</span></div>
-      <div class="way par"><small>ต้นทุน</small><b>ค่าธรรมเนียมต่ำ</b><span>ส่วนใหญ่เป็นกองทุนดัชนี ไม่มี front-end fee แต่มีค่าคอมมิชชันและ spread</span></div>
-      <div class="way loss"><small>ความเสี่ยงเฉพาะ</small><b>ราคาห่างจาก NAV</b><span>ตอนสภาพคล่องต่ำหรือตลาดต่างประเทศปิด ราคาอาจแพงหรือถูกกว่ามูลค่าจริง</span></div>
+
+    <div class="story">
+      <h2>ทำไมถึงมี ETF — และทำไมราคาตลาดถึงวิ่งเกาะ NAV ได้</h2>
+      <p>กองทุนรวมทั่วไปต้องส่งคำสั่งซื้อขายล่วงหน้าแล้วรอลุ้นราคา NAV สิ้นวัน (Forward pricing) แต่ <b>ETF (Exchange-Traded Fund)</b> เกิดมาแก้โจทย์นี้ด้วยการนำกองทุนดัชนีมาจดทะเบียนบนตลาดหลักทรัพย์ ทำให้นักลงทุนซื้อขายระหว่างวันได้เหมือนหุ้นผ่านบัญชีเดิม ไม่มี Front-end fee และมักมีค่าธรรมเนียมรายปี (TER) ต่ำมาก</p>
+      <p>แต่เมื่อ ETF ถูกซื้อขายกันเองบนกระดาน ราคาตลาดก็อาจลอยแพงหรือถูกกว่ามูลค่าตะกร้าหุ้นจริง (<b>iNAV</b> — Indicative NAV ระหว่างวัน) ได้ เหตุผลที่ราคา ETF วิ่งเกาะติด iNAV อยู่เสมอคือมีผู้เล่นสถาบันเรียกว่า <b>AP (Authorized Participant)</b> คอยทำ <b>Arbitrage</b> ผ่านการสร้างหน่วยใหม่ (<b>Creation</b>) และไถ่ถอนหน่วย (<b>Redemption</b>) กับ บลจ. ทันทีที่ราคาตลาดเพี้ยนเกินต้นทุน</p>
+    </div>
+
+    <div class="example-box">
+      <span class="eyebrow">เห็นภาพใน 30 วิ · ซื้อ ETF ตอนราคาห่าง iNAV</span>
+      <ol class="ex-steps">
+        <li><span class="n">1</span><span><b>เกิดส่วนต่างราคา (Premium):</b> ตะกร้าหุ้นอ้างอิงมีมูลค่าจริง (<b>iNAV</b>) = <b>10.00 บาท/หน่วย</b> แต่มีคนแห่ซื้อจนราคา ETF บนกระดานพุ่งไป <b>10.10 บาท</b> (+1.0% แพงกว่ามูลค่าจริง)</span></li>
+        <li><span class="n">2</span><span><b>AP เข้าทำ Arbitrage ทันที:</b> ต้นทุนของ AP อยู่ที่ 0.2% AP จึงซื้อหุ้นจริงทั้งตะกร้าส่งให้ บลจ. แลกหน่วย ETF ใหม่ (Creation) แล้วนำมาขายบนกระดานที่ 10.10 บาท รับกำไร ~0.8% แบบไร้ความเสี่ยง</span></li>
+        <li><span class="n">3</span><span><b>ราคาถูกดึงกลับเข้ากรอบ:</b> แรงขายจาก AP กดราคา ETF กลับลงมาแถว <b>9.98–10.02 บาท</b> — แต่ถ้าวันไหนไม่มี AP ดูแลหรือตลาดหุ้นต้นทางปิดอยู่ คนที่รีบเคาะซื้อที่ 10.10 บาทจะเสียส่วนต่าง +1% ฟรีๆ ทันที</span></li>
+      </ol>
     </div>
   </div>
 </header>
 
-<section class="band panel lab" id="lab">
+<section class="band panel" id="why">
   <div class="wrap">
-    <h2>ห้องทดลอง: หนึ่งวันซื้อขาย</h2>
-    <p class="kicker">เปิดปิดผู้ทำ arbitrage (AP) แล้วดูว่าราคา ETF ห่างจาก iNAV แค่ไหน</p>
+    <h2>ผู้ลงทุนได้อะไร ฝั่ง AP ได้อะไร และ ETF vs กองทุนดัชนี</h2>
+    <div class="cols">
+      <div>
+        <h3>ผู้ลงทุนได้อะไร: ราคา Real-time และ TER ต่ำ แต่ต้องดู iNAV</h3>
+        <p>ซื้อขายกระจายความเสี่ยงทั้งดัชนีได้ทันทีระหว่างวันโดยไม่มี Front-end fee และ TER ต่ำมาก — แต่ต้องเช็ก <b>Bid-ask spread</b> และเทียบราคาตลาดกับ <b>iNAV</b> ก่อนส่งคำสั่งเสมอ โดยเฉพาะ ETF ที่สภาพคล่องน้อย</p>
+      </div>
+      <div>
+        <h3>AP และฝั่งขายได้อะไร: ทำกำไรจาก Spread และ Arbitrage</h3>
+        <p><b>Market maker</b> ทำรายได้จาก Bid-ask spread แลกกับหน้าที่วางราคาซื้อขายบนกระดานตลอดวัน ส่วน <b>AP</b> ทำกำไรไร้ความเสี่ยงเมื่อราคาห่างจาก iNAV เกินต้นทุน — ถ้าแพงกว่าก็ส่งตะกร้าหุ้นแลก ETF มาขาย (Creation) ถ้าถูกกว่าก็ซื้อ ETF มาแลกตะกร้าหุ้นไปขาย (Redemption) ส่วน บลจ. ได้ค่าธรรมเนียมจัดการตาม AUM</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:14px">วงจร Creation / Redemption ที่เชื่อมกระดานกับตะกร้าหุ้น</h3>
+    <div class="eq">
+      <div><b>ตะกร้าหุ้นจริง</b><small>ตามองค์ประกอบดัชนี (ระบุใน PCF)</small></div>
+      <i aria-label="แลกได้">⇄</i>
+      <div><b>Creation unit (ล็อตใหญ่)</b><small>แลกเปลี่ยนเฉพาะ AP กับ บลจ.</small></div>
+      <i aria-label="ซื้อขาย">⇄</i>
+      <div><b>หน่วยย่อยบนกระดาน</b><small>นักลงทุนทั่วไปซื้อขายกันเอง Real-time</small></div>
+    </div>
+
+    <div class="scroll table-card" tabindex="0" role="region" aria-label="ตารางเปรียบเทียบ ETF กับกองทุนดัชนีทั่วไป">
+      <table class="t">
+        <caption>เทียบ ETF vs กองทุนดัชนีทั่วไป (Index Mutual Fund)</caption>
+        <thead>
+          <tr>
+            <th scope="col">มิติเปรียบเทียบ</th>
+            <th scope="col">ETF (บนกระดานหุ้น)</th>
+            <th scope="col">กองทุนดัชนี (Mutual Fund)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">วิธีตั้งราคา</th>
+            <td>ราคาตลาด Real-time ระหว่างวัน (เทียบกับ <b>iNAV</b>)</td>
+            <td><b>NAV</b> สิ้นวัน (Forward pricing หลังตลาดปิด)</td>
+          </tr>
+          <tr>
+            <th scope="row">ต้นทุนตอนซื้อขาย</th>
+            <td>ค่าคอมมิชชันโบรกเกอร์ + <b>Bid-ask spread</b></td>
+            <td>Front-end / Back-end / Switching fee (ถ้ามี)</td>
+          </tr>
+          <tr>
+            <th scope="row">แรงกระทบเมื่อคนแห่ขาย</th>
+            <td>ขายเปลี่ยนมือกันเองบนกระดาน กองทุนไม่ต้องเทขายหุ้น</td>
+            <td>บลจ. ต้องขายสินทรัพย์ในพอร์ตเพื่อเตรียมเงินสดจ่ายคืน</td>
+          </tr>
+          <tr>
+            <th scope="row">ความเสี่ยงเฉพาะที่ต้องดู</th>
+            <td>ราคาอาจห่างจาก iNAV (Premium/Discount) ตอนสภาพคล่องต่ำ</td>
+            <td>ไม่รู้ราคาซื้อขายเป๊ะจนกว่าตลาดจะปิดสิ้นวัน</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band lab" id="lab">
+  <div class="wrap">
+    <h2>ห้องทดลอง: จำลองหนึ่งวันซื้อขายของ ETF</h2>
+    <p class="kicker">เปิด-ปิด AP และปรับต้นทุน Arbitrage เพื่อดูว่าราคาตลาด ETF ลอยห่างจาก iNAV แค่ไหน</p>
+    <div class="try-guide">
+      <div><b>1. สลับ AP เป็น "ไม่มี AP" แล้วสุ่มวันใหม่</b><span>ดูเส้นราคาตลาดหลุดลอยห่างจากเส้น 0% (iNAV) ไปไกลโดยไม่มีใครคอยดึงกลับ</span></div>
+      <div><b>2. เปิด "มี AP" แล้วเพิ่มต้นทุน AP เป็น 0.6%</b><span>สังเกตแถบสีฟ้า (No-arbitrage band) กว้างขึ้น — ยิ่งต้นทุน AP สูง ราคายิ่งแกว่งห่าง iNAV ได้มาก</span></div>
+      <div><b>3. ลองเพิ่ม Bid-ask spread เป็น 0.5%</b><span>แล้วลงไปดูแท็บ "ผู้ลงทุน: ต้นทุนรวม" ด้านล่าง จะเห็นว่า Spread กว้างกินผลตอบแทนมากกว่าค่าธรรมเนียมรายปีเสียอีก</span></div>
+    </div>
     <div class="hero">
       <div class="stage">
         <div id="verdict" aria-live="polite"></div>
         <svg id="chart" role="img" aria-label="กราฟส่วนต่างราคาตลาดของ ETF จาก iNAV ระหว่างวัน"></svg>
       </div>
       <div class="extra">
-        <div class="legend"><span><i></i>ราคาตลาดห่างจาก iNAV (%)</span><span><i style="border-top:8px solid var(--slatebg)"></i>ช่วงที่ AP ยังไม่คุ้มทำ arbitrage</span></div>
+        <div class="legend"><span><i></i>ราคาตลาดห่างจาก iNAV (%)</span><span><i style="border-top:8px solid var(--slatebg)"></i>ช่วงที่ AP ยังไม่คุ้มทำ Arbitrage</span></div>
         <div class="btns"><button class="pri" type="button" id="again">สุ่มวันใหม่</button></div>
         <div class="kv" id="kv"></div>
       </div>
       <form class="ctl" id="ctl">
         <div class="hd"><h3>ตลาด</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
-        <div class="f"><label id="apl">ผู้ทำ arbitrage (AP)</label>
+        <div class="f"><label id="apl">AP (ผู้ทำ Arbitrage)</label>
           <select id="ap" hidden><option value="1">1</option><option value="0">0</option></select>
           <div class="seg" data-for="ap" role="group" aria-labelledby="apl"><button type="button" data-v="1">มี AP</button><button type="button" data-v="0">ไม่มี AP</button></div></div>
         <div class="grid2">
-          <div class="f"><label for="cost">ต้นทุนของ AP ต่อรอบ <output id="costv"></output></label>
+          <div class="f"><label for="cost">ต้นทุน Arbitrage ของ AP ต่อรอบ <output id="costv"></output></label>
             <input type="range" id="cost" min="0.05" max="1" step="0.05" value="0.2" data-d="2" data-unit="%">
             <small>ค่าซื้อขายหุ้นในตะกร้าและค่าสร้างหน่วย</small></div>
-          <div class="f"><label for="noise">แรงซื้อขายผิดราคา <output id="noisev"></output></label>
+          <div class="f"><label for="noise">Order imbalance (แรงซื้อขายผิดราคา) <output id="noisev"></output></label>
             <input type="range" id="noise" min="0.02" max="0.5" step="0.02" value="0.12" data-d="2" data-unit="%">
             <small>เช่น นักลงทุนแห่ซื้อตามข่าว</small></div>
         </div>
         <h3>คุณ</h3>
-        <div class="f"><label for="buy">ซื้อ ETF <output id="buyv"></output></label>
+        <div class="f"><label for="buy">เงินซื้อ ETF <output id="buyv"></output></label>
           <input type="range" id="buy" min="10000" max="5000000" step="10000" value="500000" data-d="0" data-unit=" บาท"></div>
         <div class="f"><label for="spread">Bid-ask spread <output id="spreadv"></output></label>
           <input type="range" id="spread" min="0.02" max="1" step="0.02" value="0.1" data-d="2" data-unit="%"></div>
@@ -71,46 +151,23 @@
   </div>
 </section>
 
-<section class="band" id="why">
-  <div class="wrap">
-    <h2>สร้างและไถ่ถอนหน่วยได้ทุกวัน</h2>
-    <div class="cols">
-      <div>
-        <h3>ถ้าราคา ETF แพงกว่า NAV</h3>
-        <p>AP ซื้อหุ้นทั้งตะกร้าตามดัชนี ส่งให้ บลจ. แลกเป็นหน่วย ETF ใหม่ (creation) แล้วขายหน่วยนั้นในตลาดที่ราคาแพง แรงขายทำให้ราคากลับมาใกล้ NAV</p>
-      </div>
-      <div>
-        <h3>ถ้าราคา ETF ถูกกว่า NAV</h3>
-        <p>AP ซื้อ ETF ราคาถูกในตลาด ส่งคืน บลจ. แลกเป็นหุ้นทั้งตะกร้า (redemption) แล้วขายหุ้นออก แรงซื้อ ETF ทำให้ราคาขึ้นกลับมาใกล้ NAV</p>
-      </div>
-    </div>
-    <div class="eq">
-      <div><b>ตะกร้าหุ้น</b><small>ตามดัชนี เช่น SET50</small></div>
-      <i aria-label="แลกได้">⇄</i>
-      <div><b>หน่วย ETF ล็อตใหญ่</b><small>creation unit แลกได้เฉพาะ AP</small></div>
-      <i aria-label="ซื้อขาย">⇄</i>
-      <div><b>นักลงทุนทั่วไป</b><small>ซื้อขายหน่วยย่อยบนตลาดหุ้น</small></div>
-    </div>
-  </div>
-</section>
-
 <section class="band panel" id="views">
   <div class="wrap">
     <h2>มองจากสองฝั่งของโต๊ะ</h2>
     <div class="tabs seg" role="tablist">
-      <button role="tab" id="tb" aria-selected="true" aria-controls="pb">ผู้ลงทุน: ต้นทุนรวม</button>
-      <button role="tab" id="ti" aria-selected="false" aria-controls="pi" tabindex="-1">Market maker และ AP</button>
+      <button role="tab" id="tb" aria-selected="true" aria-controls="pb">ผู้ลงทุน: ต้นทุนรวม (All-in Cost)</button>
+      <button role="tab" id="ti" aria-selected="false" aria-controls="pi" tabindex="-1">Market Maker &amp; AP</button>
     </div>
     <div id="pb" role="tabpanel" aria-labelledby="tb">
-      <p>ซื้อด้วยจำนวนเงินจากห้องทดลอง ถือ 1 ปีแล้วขาย ค่าธรรมเนียมจัดการ 0.3% ต่อปี ค่านายหน้า 0.1% ต่อครั้ง</p>
+      <p>ซื้อด้วยจำนวนเงินจากห้องทดลอง ถือ 1 ปีแล้วขาย (สมมติ TER 0.30%/ปี และค่าคอมมิชชัน 0.10% ต่อขา)</p>
       <div class="card"><h3>ต้นทุนที่จ่ายจริง (บาท)</h3><div class="rows" id="crows"></div></div>
     </div>
     <div id="pi" role="tabpanel" aria-labelledby="ti" hidden>
       <div class="stats" id="mstats"></div>
       <ul class="steps">
-        <li><b>Market maker</b> ถูกกำหนดให้วางราคาเสนอซื้อและเสนอขายตลอดเวลา ได้ spread เป็นรายได้</li>
-        <li><b>AP</b> ทำ creation และ redemption เมื่อส่วนต่างเกินต้นทุน กำไรต่อรอบเล็กแต่ไม่มีความเสี่ยงราคา</li>
-        <li class="warn">เมื่อตลาดหุ้นต้นทางปิด เช่น ETF หุ้นต่างประเทศช่วงกลางวันของไทย AP hedge ไม่ได้ spread จึงกว้างขึ้น</li>
+        <li><b>Market maker</b> มีพันธะวางราคาเสนอซื้อและเสนอขาย (Bid/Ask) บนกระดานตลอดเวลา เพื่อเก็บ Spread เป็นรายได้</li>
+        <li><b>AP</b> ทำ Creation และ Redemption เมื่อส่วนต่างราคาห่างจาก iNAV เกินต้นทุน กำไรต่อรอบเล็กแต่แทบไร้ความเสี่ยงราคา</li>
+        <li class="warn">เมื่อตลาดหุ้นต้นทางปิด (เช่น ETF หุ้นต่างประเทศช่วงกลางวันไทย) AP Hedge ตะกร้าหุ้นไม่ได้ Spread จึงกว้างขึ้น</li>
       </ul>
     </div>
   </div>
@@ -118,23 +175,48 @@
 
 <section class="band" id="thai">
   <div class="wrap">
-    <h2>ในตลาดไทย</h2>
+    <h2>ในตลาดไทย &amp; มุมงาน บลจ.</h2>
     <div class="cols">
       <div>
-        <h3>ที่มีให้ซื้อ</h3>
+        <h3>ETF ที่มีให้ซื้อในไทย</h3>
         <ul class="steps">
-          <li>ETF ดัชนีหุ้นไทย เช่น SET50 และ SET100</li>
-          <li>ETF ทองคำ และ ETF ที่ลงทุนดัชนีต่างประเทศผ่านโครงสร้าง feeder</li>
-          <li>ETF ต่างประเทศโดยตรงผ่านบัญชีหุ้นต่างประเทศ หรือ DR ที่อ้างอิง ETF ต่างประเทศ</li>
+          <li>ETF ดัชนีหุ้นไทย เช่น <b>SET50</b> และ <b>SET100</b></li>
+          <li>ETF ทองคำ และ ETF ที่ลงทุนดัชนีต่างประเทศผ่านโครงสร้าง Feeder</li>
+          <li>ETF ต่างประเทศโดยตรงผ่านบัญชีหุ้นนอก หรือผ่าน <b>DR</b> ที่อ้างอิง ETF ต่างประเทศบน SET</li>
         </ul>
       </div>
       <div>
-        <h3>สิ่งที่ต้องรู้</h3>
+        <h3>สิ่งที่ต้องระวัง</h3>
         <ul class="steps">
-          <li class="warn">ดูราคา iNAV ก่อนซื้อ ถ้าราคาห่างมากให้ใช้คำสั่งแบบกำหนดราคา</li>
-          <li class="warn">ETF ไทยหลายตัวมีสภาพคล่องต่ำ ราคาที่ซื้อขายได้มาจาก market maker เป็นหลัก</li>
-          <li>ภาษีกำไรจากการขายและปันผลของ ETF ไทยใช้หลักเดียวกับหน่วยลงทุนในตลาด ตรวจสอบรายละเอียดล่าสุดก่อนใช้จริง</li>
+          <li class="warn">เช็กราคา <b>iNAV</b> ก่อนส่งคำสั่งทุกครั้ง หากราคาตลาดห่างมากให้ใช้ Limit order แทน Market order</li>
+          <li class="warn">ETF ไทยหลายตัวมีสภาพคล่องรายย่อยต่ำ ราคาที่ซื้อขายได้มาจาก Market maker เป็นหลัก</li>
+          <li>ภาษีกำไรจากการขายและปันผลของ ETF ไทยใช้หลักเดียวกับหน่วยลงทุนในตลาดหลักทรัพย์ ควรตรวจเกณฑ์ล่าสุดก่อนใช้งานจริง</li>
         </ul>
+      </div>
+    </div>
+
+    <div class="ops-box">
+      <div class="ops-head">
+        <span class="ops-tag">AMC / Operations &amp; IT</span>
+        <h3>เบื้องหลังระบบงาน บลจ. ที่ต้องรู้</h3>
+      </div>
+      <div class="ops-grid">
+        <div>
+          <b>PCF (Portfolio Composition File)</b>
+          <p>ทุกเช้าก่อนตลาดเปิด บลจ. ผู้ออก ETF ต้องสร้างและส่งไฟล์ <b>PCF</b> (รายชื่อและจำนวนหุ้นต่อ 1 Creation unit พร้อม Cash component) ให้ AP และตลาดหลักทรัพย์ใช้ตั้งราคาและทำ Arbitrage</p>
+        </div>
+        <div>
+          <b>iNAV Feed &amp; Tracking Error</b>
+          <p>ระบบต้องคำนวณและส่งฟีด <b>iNAV</b> ระหว่างวันทุกไม่กี่วินาทีจากราคาหุ้นแบบ Real-time พร้อมตรวจสอบ <b>Tracking error</b> เทียบดัชนีอ้างอิงทุกสิ้นวัน</p>
+        </div>
+        <div>
+          <b>In-kind Creation / Redemption</b>
+          <p>ต่างจากกองทุนเปิดที่ใช้เงินสด ETF นิยมใช้วิธีส่งมอบตะกร้าหุ้นจริง (<b>In-kind</b>) ระหว่าง AP กับ Custodian เพื่อลดต้นทุนค่าคอมมิชชันและไม่ให้คำสั่งซื้อขายก้อนใหญ่กระทบผู้ถือหน่วยเดิม</p>
+        </div>
+        <div>
+          <b>Market Maker Obligation</b>
+          <p>บลจ. ต้องทำสัญญากับ <b>Market maker</b> ให้วาง Bid/Ask บนกระดานตามเงื่อนไข Spread สูงสุดและปริมาณขั้นต่ำ (Minimum quote size) โดยเฉพาะ ETF ไทยที่มูลค่าการซื้อขายยังน้อย</p>
+        </div>
       </div>
     </div>
   </div>
@@ -144,20 +226,22 @@
   <div class="wrap">
     <h2>ทบทวนความเข้าใจ</h2>
     <div class="quiz">
-      <details><summary>ราคา ETF สูงกว่า iNAV 1% แต่ต้นทุนของ AP 0.2% จะเกิดอะไรขึ้น</summary>
-        <p>AP สร้างหน่วยใหม่แล้วขาย ได้กำไรประมาณ 0.8% ต่อรอบ จนกว่าราคาจะกลับมาอยู่ในกรอบต้นทุนของ AP</p></details>
-      <details><summary>ทำไม ETF ไม่ต้องขายหุ้นเมื่อนักลงทุนขายหน่วยในตลาด</summary>
-        <p>นักลงทุนขายให้นักลงทุนอีกคนหรือ market maker ในตลาด กองทุนไม่ได้รับคำสั่งไถ่ถอน ต่างจากกองทุนรวมทั่วไปที่ต้องขายสินทรัพย์มาจ่ายคืน</p></details>
-      <details><summary>ETF ที่ไม่มี AP คอยดูแล มีความเสี่ยงอะไร</summary>
-        <p>ราคาอาจห่างจาก NAV มากและนาน ผู้ซื้อตอนแพงอาจขาดทุนแม้ดัชนีไม่เปลี่ยน ลองเลือก "ไม่มี AP" ในห้องทดลอง</p></details>
+      <details><summary>ราคา ETF สูงกว่า iNAV +1% แต่ต้นทุนของ AP อยู่ที่ 0.2% จะเกิดอะไรขึ้น</summary>
+        <p><b>AP จะทำ Creation</b> (ซื้อตะกร้าหุ้นมาแลกหน่วย ETF ใหม่แล้วขายบนกระดาน) เพื่อเก็บกำไร ~0.8% ต่อรอบ จนกว่าราคาจะถูกกดกลับมาอยู่ในกรอบ ±0.2% ของ iNAV</p></details>
+      <details><summary>ทำไม ETF ไม่ต้องเทขายหุ้นในพอร์ตเมื่อนักลงทุนแห่ขายหน่วยบนกระดาน</summary>
+        <p>เพราะนักลงทุนขายเปลี่ยนมือให้ผู้ซื้อรายอื่นหรือ Market maker บนกระดานตลาดหลักทรัพย์ กองทุนไม่ได้รับคำสั่งไถ่ถอนเงินสดโดยตรงเหมือนกองทุนรวมเปิดทั่วไป</p></details>
+      <details><summary>ETF ที่ไม่มี AP คอยดูแลมีความเสี่ยงอะไร</summary>
+        <p>ราคาตลาดอาจลอยห่างจาก <b>iNAV</b> ไปได้มากและนาน คนที่ซื้อตอน Premium แพงอาจขาดทุนแม้ดัชนีอ้างอิงไม่ตก ลองเลือก "ไม่มี AP" ในห้องทดลองด้านบน</p></details>
     </div>
     <h3 style="margin-top:34px">คำศัพท์ในหน้านี้</h3>
     <dl class="gl">
-      <div><dt>iNAV</dt><dd>NAV ระหว่างวัน คำนวณจากราคาหุ้นในตะกร้าล่าสุด</dd></div>
-      <div><dt>Premium / Discount</dt><dd>ราคาตลาดสูงหรือต่ำกว่า iNAV กี่ %</dd></div>
-      <div><dt>AP</dt><dd>Authorized participant ผู้ที่สร้างและไถ่ถอนหน่วยกับ บลจ. ได้</dd></div>
-      <div><dt>Creation unit</dt><dd>จำนวนหน่วยขั้นต่ำต่อการสร้างหรือไถ่ถอนหนึ่งครั้ง</dd></div>
-      <div><dt>Tracking error</dt><dd>ความต่างของผลตอบแทน ETF จากดัชนี</dd></div>
+      <div><dt>iNAV</dt><dd>Indicative NAV — มูลค่าทรัพย์สินสุทธิต่อหน่วยระหว่างวัน คำนวณ Real-time จากราคาหุ้นล่าสุดในตะกร้า</dd></div>
+      <div><dt>Premium / Discount</dt><dd>ส่วนต่างเป็น % ที่ราคาตลาดของ ETF ซื้อขายสูงกว่า (Premium) หรือต่ำกว่า (Discount) iNAV</dd></div>
+      <div><dt>AP (Authorized participant)</dt><dd>สถาบันการเงินที่ได้รับแต่งตั้งให้สามารถสร้าง (Creation) และไถ่ถอน (Redemption) หน่วย ETF ล็อตใหญ่กับ บลจ. ได้โดยตรง</dd></div>
+      <div><dt>Creation unit</dt><dd>ขนาดหน่วย ETF ขั้นต่ำต่อการสร้างหรือไถ่ถอนล็อตใหญ่หนึ่งครั้งระหว่าง AP กับ บลจ.</dd></div>
+      <div><dt>Bid-ask spread</dt><dd>ส่วนต่างระหว่างราคาเสนอซื้อสูงสุด (Bid) กับราคาเสนอขายต่ำสุด (Ask) บนกระดาน</dd></div>
+      <div><dt>Tracking error</dt><dd>ความคลาดเคลื่อนของผลตอบแทน ETF เมื่อเทียบกับดัชนีอ้างอิง</dd></div>
+      <div><dt>PCF</dt><dd>Portfolio Composition File — ไฟล์รายชื่อและสัดส่วนหลักทรัพย์ในตะกร้า 1 Creation unit ที่ บลจ. ประกาศทุกเช้า</dd></div>
     </dl>
     <details class="math"><summary>แบบจำลองที่ใช้</summary>
 <pre>ส่วนต่างราคา (premium) แต่ละนาที:

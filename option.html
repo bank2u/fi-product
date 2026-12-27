@@ -3,77 +3,176 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Option explainer</title>
+<title>Option · ออปชันและ Greeks</title>
 <meta name="claude:search" content="An interactive Thai explainer of call and put options. Pick long or short call or put, move strike, spot, days to expiry and volatility, and watch the payoff and today's value curve, the Greeks, a protective put example and a delta-hedging simulation from the seller's side.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="theme-color" content="#0e2433">
+<meta name="theme-color" content="#fdfefe" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101416" media="(prefers-color-scheme: dark)">
 </head>
 <body>
 <nav class="top" id="top" aria-label="ห้องสมุด"></nav>
 <nav class="secnav" id="secnav" aria-label="ในหน้านี้">
-  <a href="#overview">ภาพรวม</a><a href="#lab">ลองคำนวณ</a><a href="#why">มีไว้ทำไม</a><a href="#views">ใครได้ ใครเสีย</a><a href="#thai">ในตลาดไทย</a><a href="#check">ทบทวน</a>
+  <a href="#overview">ภาพรวม</a>
+  <a href="#why">กลไกและ Greeks</a>
+  <a href="#lab">ลองคำนวณ</a>
+  <a href="#views">ใครได้ ใครเสีย</a>
+  <a href="#thai">ตลาดไทย &amp; งาน บลจ.</a>
+  <a href="#check">ทบทวน</a>
 </nav>
 
 <header class="band" id="overview">
   <div class="wrap">
-    <h1>Option</h1>
-    <p class="lead">สัญญาที่ให้ <b>สิทธิ</b> ซื้อหรือขายในราคาที่ตกลงไว้ โดยไม่มีภาระ ผู้ซื้อจ่ายค่าสิทธิ (premium) ให้ผู้ขาย <b>ซึ่งเป็นฝ่ายรับความเสี่ยงแทน</b></p>
+    <h1>Option <span class="en">ออปชัน</span></h1>
+    <p class="lead">สัญญาที่ให้ <b>สิทธิ</b> ซื้อหรือขายสินทรัพย์ในราคาที่กำหนดโดยไม่มีภาระ — ผู้ซื้อจ่ายค่าเบี้ย (<b>Premium</b>) เพื่อโยกความเสี่ยงไปให้ผู้ขายรับแทน</p>
     <div class="chips"><span>ระดับ <b>2 · Building blocks</b></span><span>ควรรู้ก่อน <b>ดอกเบี้ย, หุ้น</b></span><span>อ่านประมาณ <b>12 นาที</b></span></div>
-    <h2 class="hsub">4 ตำแหน่งพื้นฐาน</h2>
-    <div class="ways" style="margin-top:10px">
-      <div class="way"><small>มองว่าราคาจะขึ้น</small><b>ซื้อ call (long call)</b><span>ได้กำไรเมื่อราคาสูงกว่า strike + premium เสียสูงสุดแค่ premium</span></div>
-      <div class="way"><small>มองว่าราคาจะลง หรือต้องการประกันพอร์ต</small><b>ซื้อ put (long put)</b><span>ได้กำไรเมื่อราคาต่ำกว่า strike − premium เสียสูงสุดแค่ premium</span></div>
-      <div class="way loss"><small>มองว่าราคาจะไม่ขึ้นแรง</small><b>ขาย call (short call)</b><span>ได้ premium ทันที แต่ถ้าราคาพุ่ง ขาดทุนไม่จำกัด</span></div>
-      <div class="way loss"><small>มองว่าราคาจะไม่ลงแรง</small><b>ขาย put (short put)</b><span>ได้ premium ทันที แต่ถ้าราคาร่วง ขาดทุนเกือบเท่าถือหุ้น</span></div>
+
+    <div class="story">
+      <h2>ทำไมถึงมี Option — และทำไม "สิทธิ" ถึงมีราคา</h2>
+      <p>ข้อจำกัดของ Forward คือล็อกราคาแล้วทั้งสองฝ่ายต้องทำตามไม่ว่าจะกำไรหรือขาดทุน แต่หลายคนอยากได้เครื่องมือที่ <b>"ถ้าถูกทางได้กำไร แต่ถ้าผิดทางขอขาดทุนจำกัด"</b> — <b>Option</b> จึงเกิดมาแยกบทบาทสองฝั่งให้ไม่เท่ากัน: <b>ผู้ซื้อ Option</b> จ่ายเงินก้อนหนึ่งเรียกว่า <b>Premium</b> เพื่อซื้อ <b>"สิทธิ"</b> ว่าจะซื้อ (<b>Call</b>) หรือขาย (<b>Put</b>) หุ้นที่ราคาใช้สิทธิ (<b>Strike</b>) ถ้าตลาดเข้าทางก็ใช้สิทธิรับกำไร แต่ถ้าตลาดสวนทางก็ปล่อยหมดอายุ เสียมากสุดแค่ค่า Premium เหมือนซื้อประกันภัย</p>
+      <p>ค่า Premium ที่ผู้ซื้อจ่ายประกอบจาก 2 ก้อน คือ <b>Intrinsic value</b> (กำไรทันทีถ้าใช้สิทธิวันนี้) บวกกับ <b>Time value</b> (ราคาของ "โอกาส" ที่หุ้นจะวิ่งเข้าทางก่อนหมดอายุ) ยิ่งเหลือเวลาเยอะและหุ้นเหวี่ยงแรง (<b>Implied volatility</b> สูง) โอกาสยิ่งมาก Option จึงยิ่งแพง — และเมื่อเวลาเดินผ่านไป Time value จะค่อยๆ ละลายหายไปทุกวัน (<b>Time decay</b>)</p>
+    </div>
+
+    <div class="example-box">
+      <span class="eyebrow">เห็นภาพใน 30 วิ · ซื้อ Call Option เหมือนวางมัดจำ</span>
+      <ol class="ex-steps">
+        <li><span class="n">1</span><span><b>วันซื้อ:</b> หุ้น A ราคาวันนี้ <b>100 บาท</b> คุณมองว่าหุ้นจะขึ้นแต่อยากจำกัดขาดทุน จึงจ่าย <b>Premium 5 บาท</b> ซื้อ <b>Call option</b> ที่ <b>Strike 100 บาท</b> อายุ 3 เดือน</span></li>
+        <li><span class="n">2</span><span><b>เคสถูกทาง:</b> วันหมดอายุหุ้นพุ่งไป <b>120 บาท</b> คุณใช้สิทธิซื้อที่ 100 แล้วขายตลาด 120 ได้กำไร 20 หัก Premium 5 = <b>กำไรสุทธิ +15 บาท</b> (จุดคุ้มทุนคือ 105 บาท)</span></li>
+        <li><span class="n">3</span><span><b>เคสผิดทาง:</b> แต่ถ้าหุ้นร่วงไป <b>70 บาท</b> คุณแค่ไม่ใช้สิทธิ ปล่อยหมดอายุไปเลย <b>ขาดทุนสูงสุดแค่ 5 บาท</b> — ในขณะที่ฝั่ง <b>คนขาย Call</b> รับ 5 บาทไปก่อน แต่ถ้าหุ้นพุ่งไป 150 ต้องรับขาดทุนไม่จำกัด!</span></li>
+      </ol>
     </div>
   </div>
 </header>
 
-<section class="band panel lab" id="lab">
+<section class="band panel" id="why">
   <div class="wrap">
-    <h2>ห้องทดลอง</h2>
-    <p class="kicker">เลือกตำแหน่ง แล้วเลื่อนราคาหุ้นกับจำนวนวัน เพื่อดูว่ากำไรขาดทุนเปลี่ยนอย่างไร</p>
+    <h2>ผู้ซื้อได้อะไร ผู้ขายได้อะไร และ 4 ตำแหน่งหลัก</h2>
+    <div class="cols">
+      <div>
+        <h3>ผู้ซื้อ Option ได้อะไร: ประกันพอร์ตหรือ Leverage จำกัดขาดทุน</h3>
+        <p>คนถือหุ้นที่กลัวตลาดตกซื้อ <b>Put</b> เป็นประกันได้โดยไม่ต้องขายหุ้นทิ้ง ส่วนคนมองขึ้นแต่อยากใช้เงินน้อยซื้อ <b>Call</b> เพื่อรับ Exposure เท่าหุ้นทั้งตัวด้วยเงินแค่ไม่กี่ % และรู้เพดานขาดทุนสูงสุดตั้งแต่วันแรก</p>
+      </div>
+      <div>
+        <h3>ผู้ขาย Option ได้อะไร: รับ Premium และทำกำไรจากส่วนต่าง Vol</h3>
+        <p>นักลงทุนที่ขาย Option ได้เงินสดค่า Premium ทันที ส่วน <b>Market maker</b> และผู้ออก DW ที่ขายแล้วทำ <b>Delta hedge</b> ต่อ จะทำกำไรจากส่วนต่างระหว่าง <b>Implied vol</b> ที่คิดในราคาขาย กับ <b>Realized vol</b> ที่เกิดขึ้นจริงในตลาด</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:14px">ความสัมพันธ์แกนหลัก: Put-Call Parity</h3>
+    <div class="eq">
+      <div><b>ซื้อ Call (Long Call)</b><small>ได้ Upside เหนือ Strike K</small></div>
+      <i aria-label="บวก">+</i>
+      <div><b>ขาย Put (Short Put)</b><small>รับ Downside ใต้ Strike K</small></div>
+      <i aria-label="เท่ากับ">=</i>
+      <div><b>Forward ที่ราคา Strike K</b><small>C − P = S − K · e<sup>−rT</sup> (ถ้าเพี้ยนจะเกิด Arbitrage)</small></div>
+    </div>
+
+    <div class="scroll table-card" tabindex="0" role="region" aria-label="ตารางสรุป 4 ตำแหน่งพื้นฐานของ Option">
+      <table class="t">
+        <caption>สรุป 4 ตำแหน่งพื้นฐานของ Option (เทียบมุมมอง กำไร และความเสี่ยง)</caption>
+        <thead>
+          <tr>
+            <th scope="col">ตำแหน่ง</th>
+            <th scope="col">มุมมองตลาด</th>
+            <th scope="col">กำไรสูงสุด</th>
+            <th scope="col">ขาดทุนสูงสุด</th>
+            <th scope="col">บทบาทหลัก</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Long Call (ซื้อ Call)</th>
+            <td>มองขึ้นแรง</td>
+            <td>ไม่จำกัด</td>
+            <td>จำกัดแค่ Premium</td>
+            <td>เก็งกำไรขาขึ้นแบบ Leverage จำกัดขาดทุน</td>
+          </tr>
+          <tr>
+            <th scope="row">Long Put (ซื้อ Put)</th>
+            <td>มองลง / กลัวพอร์ตตก</td>
+            <td>สูงมาก (Strike − Premium)</td>
+            <td>จำกัดแค่ Premium</td>
+            <td>ประกันพอร์ตหุ้น (Protective Put)</td>
+          </tr>
+          <tr>
+            <th scope="row">Short Call (ขาย Call)</th>
+            <td>มองไม่ขึ้นแรง / Sideway</td>
+            <td>จำกัดแค่ Premium</td>
+            <td><b>ไม่จำกัด</b></td>
+            <td>เก็บ Premium เสริมพอร์ต (เช่น Covered Call)</td>
+          </tr>
+          <tr>
+            <th scope="row">Short Put (ขาย Put)</th>
+            <td>มองไม่ลงแรง / ยินดีรับหุ้น</td>
+            <td>จำกัดแค่ Premium</td>
+            <td><b>เกือบเท่าถือหุ้นเอง</b></td>
+            <td>เก็บ Premium (ชิ้นส่วนหลักของ Autocallable Note)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout info">
+      <b>ปูพื้น 4 Greeks ก่อนเข้าห้องทดลอง:</b><br>
+      • <b>Delta (Δ)</b> — หุ้นขยับ +1 บาท ราคา Option ขยับกี่บาท (และบอกจำนวนหุ้นที่ Market maker ต้องถือเพื่อ Delta hedge)<br>
+      • <b>Gamma (Γ)</b> — ความเร็วที่ Delta เปลี่ยน (ผู้ซื้อได้ประโยชน์เพราะยิ่งถูกทางยิ่งเร่ง ผู้ขายเสียประโยชน์)<br>
+      • <b>Theta (Θ)</b> — มูลค่าที่ละลายหายไปต่อวัน (<b>Time decay</b>) ศัตรูของคนซื้อ แต่เป็นเพื่อนของคนขาย<br>
+      • <b>Vega (ν)</b> — ราคา Option เปลี่ยนกี่บาทเมื่อ <b>Implied volatility</b> ขยับ 1%
+    </div>
+    <p class="note" style="margin-top:14px">Option คือชิ้นส่วนประกอบสำคัญของ DW, Autocallable Note, Principal Protected Note และ FX Collar</p>
+  </div>
+</section>
+
+<section class="band lab" id="lab">
+  <div class="wrap">
+    <h2>ห้องทดลอง: Payoff, Time Value และ Greeks</h2>
+    <p class="kicker">เลือก 1 ใน 4 ตำแหน่ง แล้วขยับ Spot, Days to expiry และ Implied volatility เพื่อดูเส้นมูลค่าและ Greeks</p>
+    <div class="try-guide">
+      <div><b>1. สลับดูทั้ง 4 ตำแหน่ง (Call / Put)</b><span>สังเกตกราฟ Payoff พลิกด้านและความไม่สมมาตรระหว่างคนซื้อ (ขาดทุนจำกัด) กับคนขาย (กำไรจำกัด)</span></div>
+      <div><b>2. เลื่อน Days to expiry ลงสู่ 0</b><span>ดูเส้นประสีฟ้า (มูลค่าวันนี้) ค่อยๆ ยุบลงมาชนเส้นทึบ เพราะ <b>Time value</b> ละลายหายหมด</span></div>
+      <div><b>3. เพิ่ม Implied vol จาก 25% → 50%</b><span>เห็นทันทีว่า Premium แพงขึ้นเกือบเท่าตัว — ยิ่งตลาดเหวี่ยง ประกันยิ่งแพง</span></div>
+    </div>
     <div class="hero">
       <div class="stage">
         <div id="verdict" aria-live="polite"></div>
         <svg id="chart" role="img" aria-label="กราฟกำไรขาดทุนของ option ณ วันหมดอายุและวันนี้"></svg>
       </div>
       <div class="extra">
-        <div class="legend"><span><i></i>กำไรขาดทุน ณ วันหมดอายุ</span><span><i class="a" style="border-top-style:dashed"></i>มูลค่าวันนี้ (ยังมี time value)</span><span><i class="g"></i>strike</span></div>
+        <div class="legend"><span><i></i>P&amp;L ณ วันหมดอายุ</span><span><i class="a" style="border-top-style:dashed"></i>มูลค่าวันนี้ (ยังมี Time value)</span><span><i class="g"></i>Strike</span></div>
         <div class="kv" id="kv"></div>
-        <h3 style="margin:18px 0 4px;font-size:17px">Greeks: option ไวต่ออะไรแค่ไหน</h3>
+        <h3 style="margin:18px 0 4px;font-size:17px">Greeks: Option ไวต่อแต่ละปัจจัยแค่ไหน</h3>
+        <p class="note" style="margin:0 0 8px">เครื่องหมาย + / − ปรับตามฝั่งที่คุณเลือก (Long หรือ Short)</p>
         <div class="kv" id="greeks"></div>
-        <p class="note" style="margin:12px 0 0">ต่อหุ้นอ้างอิง 1 หน่วย คำนวณด้วย Black-Scholes เพื่อการเรียนรู้ ไม่มีปันผล</p>
+        <p class="note" style="margin:12px 0 0">ต่อหุ้นอ้างอิง 1 หน่วย คำนวณด้วย Black-Scholes เพื่อการเรียนรู้ (สมมติไม่มีปันผล)</p>
       </div>
 
       <form class="ctl" id="ctl">
-        <div class="hd"><h3>สัญญา</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
-        <div class="f"><label id="posl">ตำแหน่ง</label>
+        <div class="hd"><h3>สเปกสัญญา</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
+        <div class="f"><label id="posl">ตำแหน่ง (Position)</label>
           <select id="pos" hidden><option value="lc">lc</option><option value="lp">lp</option><option value="sc">sc</option><option value="sp">sp</option></select>
           <div class="seg" data-for="pos" role="group" aria-labelledby="posl" style="grid-auto-flow:row;grid-template-columns:1fr 1fr;border-radius:16px">
             <button type="button" data-v="lc">ซื้อ call</button><button type="button" data-v="lp">ซื้อ put</button>
             <button type="button" data-v="sc">ขาย call</button><button type="button" data-v="sp">ขาย put</button></div></div>
         <div class="grid2">
-          <div class="f"><label for="K">ราคาใช้สิทธิ (strike) <output id="Kv"></output></label>
+          <div class="f"><label for="K">Strike price (ราคาใช้สิทธิ) <output id="Kv"></output></label>
             <input type="range" id="K" min="70" max="130" step="1" value="100"></div>
-          <div class="f"><label for="d">จำนวนวันถึงวันหมดอายุ <output id="dv"></output></label>
+          <div class="f"><label for="d">Days to expiry (วันคงเหลือ) <output id="dv"></output></label>
             <input type="range" id="d" min="0" max="365" step="1" value="90" data-unit=" วัน">
-            <small>เลื่อนไปทางซ้ายเพื่อดู time value หายไป</small></div>
+            <small>เลื่อนไปทางซ้ายเพื่อดู Time value หายไป</small></div>
         </div>
         <h3>ตลาด</h3>
         <div class="grid2">
-          <div class="f"><label for="S">ราคาหุ้นตอนนี้ <output id="Sv"></output></label>
+          <div class="f"><label for="S">Spot price (ราคาหุ้นตอนนี้) <output id="Sv"></output></label>
             <input type="range" id="S" min="60" max="140" step="1" value="100"></div>
-          <div class="f"><label for="v">Implied volatility <output id="vv"></output></label>
+          <div class="f"><label for="v">Implied volatility (IV) <output id="vv"></output></label>
             <input type="range" id="v" min="5" max="80" step="1" value="25" data-unit="%">
-            <small>ยิ่งผันผวน option ยิ่งแพง</small></div>
-          <div class="f"><label for="r">ดอกเบี้ยไร้ความเสี่ยง <output id="rv"></output></label>
+            <small>ยิ่งผันผวน Option ยิ่งแพง</small></div>
+          <div class="f"><label for="r">Risk-free rate <output id="rv"></output></label>
             <input type="range" id="r" min="0" max="8" step="0.25" value="1" data-unit="%"></div>
         </div>
       </form>
@@ -81,63 +180,38 @@
   </div>
 </section>
 
-<section class="band" id="why">
-  <div class="wrap">
-    <h2>เกิดมาเพื่อโยกความเสี่ยงไปให้คนที่อยากรับ</h2>
-    <div class="cols">
-      <div>
-        <h3>ผู้ซื้อ: อยากได้ประกัน หรือ leverage</h3>
-        <p>ผู้ถือหุ้นที่กลัวตลาดตกแต่ยังไม่อยากขาย ซื้อ put เป็นประกันได้ ส่วนคนที่มองขึ้นแต่มีเงินน้อย ซื้อ call ได้ exposure เท่าหุ้นทั้งตัวด้วยเงินแค่ไม่กี่ % และรู้แน่นอนว่าเสียได้มากสุดเท่าไหร่</p>
-      </div>
-      <div>
-        <h3>ผู้ขาย: ได้ premium และหารายได้จากความผันผวน</h3>
-        <p>ผู้ขายเป็นนักลงทุนที่อยากได้รายได้เพิ่ม หรือ market maker และผู้ออก DW ที่ขายแล้ว hedge ต่อ กำไรของ market maker มาจากส่วนต่างระหว่างความผันผวนที่คิดในราคา (implied) กับความผันผวนที่เกิดขึ้นจริง (realized)</p>
-      </div>
-    </div>
-    <h3 style="margin-top:14px">ความสัมพันธ์ที่ต้องจำ: put-call parity</h3>
-    <div class="eq">
-      <div><b>ซื้อ call</b><small>ได้ upside เหนือ strike</small></div>
-      <i aria-label="บวก">+</i>
-      <div><b>ขาย put</b><small>รับ downside ใต้ strike</small></div>
-      <i aria-label="เท่ากับ">=</i>
-      <div><b>Forward ที่ราคา K</b><small>C − P = S − K·e<sup>−rT</sup> ถ้าไม่เป็นแบบนี้จะมีคนทำกำไรแบบไม่มีความเสี่ยง</small></div>
-    </div>
-    <p class="note">Option คือชิ้นส่วนของ DW, autocallable, principal protected note และ collar ของผู้นำเข้าส่งออก</p>
-  </div>
-</section>
-
 <section class="band panel" id="views">
   <div class="wrap">
     <h2>มองจากสองฝั่งของโต๊ะ</h2>
-    <p class="kicker">ใช้ strike, จำนวนวัน, vol และดอกเบี้ยจากห้องทดลอง</p>
+    <p class="kicker">ใช้ Strike, Days to expiry, Volatility และ Risk-free rate จากห้องทดลองด้านบน</p>
     <div class="tabs seg" role="tablist">
-      <button role="tab" id="tb" aria-selected="true" aria-controls="pb">ผู้ซื้อ: ประกันพอร์ต</button>
-      <button role="tab" id="ti" aria-selected="false" aria-controls="pi" tabindex="-1">ผู้ขาย: hedge</button>
+      <button role="tab" id="tb" aria-selected="true" aria-controls="pb">ผู้ซื้อ: Protective Put ประกันพอร์ต</button>
+      <button role="tab" id="ti" aria-selected="false" aria-controls="pi" tabindex="-1">ผู้ขาย: Delta Hedge Simulation</button>
     </div>
 
     <div id="pb" role="tabpanel" aria-labelledby="tb">
       <div class="card">
-        <h3>ถือหุ้น 1 หน่วย และซื้อ put 1 สัญญาเป็นประกัน (protective put)</h3>
-        <p class="note" style="margin-top:-6px">ใช้ strike จากห้องทดลอง ราคาเริ่มต้นของหุ้นคือ 100</p>
+        <h3>ถือหุ้น 1 หน่วย + ซื้อ Put 1 สัญญาเป็นประกัน (Protective Put)</h3>
+        <p class="note" style="margin-top:-6px">ใช้ Strike จากห้องทดลอง ราคาหุ้นเริ่มต้น = 100</p>
         <svg id="pchart" style="width:100%;height:280px;display:block" role="img" aria-label="กราฟเทียบมูลค่าพอร์ตหุ้นอย่างเดียวกับหุ้นที่มี put ประกัน"></svg>
-        <div class="legend"><span><i class="g"></i>ถือหุ้นอย่างเดียว</span><span><i></i>หุ้น + put</span></div>
+        <div class="legend"><span><i class="g"></i>ถือหุ้นอย่างเดียว</span><span><i></i>หุ้น + Put</span></div>
         <div class="kv" id="pkv"></div>
       </div>
-      <p class="callout" style="background:var(--slatebg)">ประกันมีราคา ถ้าหุ้นขึ้น พอร์ตที่มี put จะได้น้อยกว่าเท่ากับค่า premium ที่จ่ายไป เหมือนเบี้ยประกันรถที่จ่ายทุกปีแม้รถไม่ชน</p>
+      <p class="callout info"><b>ประกันมีต้นทุน:</b> ถ้าหุ้นวิ่งขึ้น พอร์ตที่ซื้อ Put ประกันไว้จะกำไรน้อยกว่าถือหุ้นล้วนเท่ากับค่า Premium ที่จ่ายไป เหมือนเบี้ยประกันรถที่จ่ายทุกปีแม้ไม่ได้ชน</p>
     </div>
 
     <div id="pi" role="tabpanel" aria-labelledby="ti" hidden>
-      <p>Market maker ขาย call แล้ว <b>delta hedge</b> ด้วยการถือหุ้นจำนวน Δ ปรับทุกวัน ความเสี่ยงทิศทางราคาจะหายไปเกือบหมด เหลือแค่คำถามเดียว: ความผันผวนที่เกิดขึ้นจริงมากหรือน้อยกว่าที่ขายไป</p>
+      <p>Market maker ขาย Call แล้วทำ <b>Delta hedge</b> ด้วยการถือหุ้นจำนวน Δ ปรับทุกวัน ความเสี่ยงทิศทางราคาจะหายไปเกือบหมด เหลือคำถามเดียวคือ <b>Realized volatility</b> (ความผันผวนจริง) สูงหรือต่ำกว่า <b>Implied volatility</b> ที่ขายไป</p>
       <form class="card" id="hf" style="margin-bottom:16px">
-        <div class="f" style="margin-top:0"><label for="rv2">ความผันผวนที่เกิดขึ้นจริง (realized) <output id="rv2v"></output></label>
+        <div class="f" style="margin-top:0"><label for="rv2">Realized volatility (ความผันผวนจริง) <output id="rv2v"></output></label>
           <input type="range" id="rv2" min="5" max="80" step="1" value="25" data-unit="%">
-          <small>ขายไปที่ implied vol <b id="ivshow"></b> ถ้า realized สูงกว่า ผู้ขายขาดทุนแม้ hedge แล้ว</small></div>
+          <small>ขายไปที่ Implied vol <b id="ivshow"></b> — ถ้า Realized สูงกว่า ผู้ขายขาดทุนแม้จะ Delta hedge ทุกวัน</small></div>
       </form>
       <div class="stats" id="hstats"></div>
       <div class="card">
-        <h3>กำไรขาดทุนของผู้ขาย call จาก 2,000 เส้นทาง (ต่อหุ้นอ้างอิง 1 หน่วย)</h3>
+        <h3>กำไรขาดทุนของผู้ขาย Call จาก 2,000 เส้นทาง (ต่อหุ้นอ้างอิง 1 หน่วย)</h3>
         <div class="rows" id="hrows"></div>
-        <p class="note" style="margin:12px 0 0">แท่งสีฟ้าคือแบบ hedge ทุกวัน แท่งดำคือแบบไม่ hedge จะเห็นว่าแบบไม่ hedge กระจายกว้างกว่ามาก</p>
+        <p class="note" style="margin:12px 0 0">แท่งสีฟ้าคือแบบ Delta hedge ทุกวัน แท่งสีดำคือไม่ Hedge — จะเห็นว่าแบบไม่ Hedge กระจายความเสี่ยงกว้างกว่ามาก</p>
       </div>
     </div>
   </div>
@@ -145,24 +219,49 @@
 
 <section class="band" id="thai">
   <div class="wrap">
-    <h2>ในตลาดไทย</h2>
+    <h2>ในตลาดไทย &amp; มุมงาน บลจ.</h2>
     <div class="cols">
       <div>
-        <h3>ซื้อขายได้ที่ไหน</h3>
+        <h3>ซื้อขายได้ที่ไหนในไทย</h3>
         <ul class="steps">
-          <li><b>SET50 Index Options</b> บน TFEX เป็นแบบ European ใช้สิทธิได้วันหมดอายุเท่านั้น ชำระเป็นเงินสด</li>
-          <li><b>DW</b> บน SET คือ call หรือ put ที่บริษัทหลักทรัพย์เป็นผู้ออกและเป็น market maker เอง</li>
-          <li><b>FX Options</b> กับธนาคาร สำหรับบริษัทที่ต้องการ hedge ค่าเงิน มักมาเป็น collar หรือ participating forward</li>
+          <li><b>SET50 Index Options</b> บน TFEX เป็นแบบ European (ใช้สิทธิวันหมดอายุเท่านั้น) ชำระราคาเป็นเงินสด (Cash settlement)</li>
+          <li><b>DW</b> บน SET คือ Call หรือ Put ที่บริษัทหลักทรัพย์เป็นผู้ออกและทำหน้าที่ Market maker เอง</li>
+          <li><b>FX Options</b> กับธนาคาร สำหรับธุรกิจที่ต้องการ Hedge ค่าเงิน มักมาในรูป Collar หรือ Participating Forward</li>
         </ul>
       </div>
       <div>
-        <h3>สิ่งที่ต้องรู้</h3>
+        <h3>สิ่งที่ต้องระวัง</h3>
         <ul class="steps">
-          <li class="warn">ผู้ขาย option บน TFEX ต้องวาง margin และอาจถูกเรียกเงินเพิ่มเมื่อราคาวิ่งสวน</li>
-          <li class="warn">Time value หายเร็วขึ้นเมื่อใกล้หมดอายุ ผู้ซื้อที่ถือรอนานอาจเสีย premium ทั้งหมดแม้มองทิศถูก</li>
-          <li>ขนาดสัญญา SET50 Index Options คิดเป็นเงินบาทต่อ 1 จุดดัชนี ดูตัวคูณล่าสุดจาก TFEX</li>
+          <li class="warn">ผู้ขาย (Short) Option บน TFEX ต้องวาง <b>Margin</b> และอาจถูก Margin call ทันทีเมื่อตลาดวิ่งสวนทาง</li>
+          <li class="warn"><b>Time decay</b> เร่งตัวเร็วมากในช่วงเดือนสุดท้าย ผู้ซื้อที่ถือรอนานอาจขาดทุนหมด Premium แม้มองทิศถูก</li>
+          <li>ขนาดสัญญา SET50 Index Options คิดเป็นบาทต่อ 1 จุดดัชนี (เช่น 200 บาท/จุด) ควรเช็กสเปกล่าสุดกับ TFEX</li>
         </ul>
-        <p class="note" style="margin-top:12px">ตรวจสอบรายละเอียดสัญญาและ margin ล่าสุดกับ TFEX และโบรกเกอร์ก่อนใช้จริง</p>
+        <p class="note" style="margin-top:12px">ตรวจสอบรายละเอียดสัญญาและอัตรา Margin ล่าสุดกับ TFEX และโบรกเกอร์ก่อนใช้งานจริง</p>
+      </div>
+    </div>
+
+    <div class="ops-box">
+      <div class="ops-head">
+        <span class="ops-tag">AMC / Operations &amp; IT</span>
+        <h3>เบื้องหลังระบบงาน บลจ. ที่ต้องรู้</h3>
+      </div>
+      <div class="ops-grid">
+        <div>
+          <b>กลยุทธ์ Option ในกองทุนรวม</b>
+          <p>กองทุนไทยใช้ Option เพื่อ <b>Hedging</b> (เช่น Protective Put กันตลาดตก) หรือ <b>Efficient Portfolio Management</b> (เช่น Covered Call สร้างกระแสเงินสดเพิ่ม) ภายใต้เพดานสัดส่วน Derivatives ของ ก.ล.ต.</p>
+        </div>
+        <div>
+          <b>Option Valuation (Model vs Broker Quote)</b>
+          <p>Option บน TFEX ใช้ Settlement price จากตลาดกลาง ส่วน OTC Option ฝ่าย Fund Accounting ต้องตีราคาด้วย <b>Black-Scholes / Valuation model</b> หรือรับ Indicative quote จากคู่สัญญาเพื่อบันทึกเข้า NAV</p>
+        </div>
+        <div>
+          <b>Margin &amp; Global Exposure (Commitment)</b>
+          <p>ฝั่ง Short Option ต้องวางหลักประกัน (Margin) และระบบ Risk ต้องคำนวณ <b>Delta-adjusted exposure</b> ตามวิธี Commitment Approach เพื่อคุมไม่ให้ Global Exposure ของกองทุนเกินเกณฑ์ ก.ล.ต.</p>
+        </div>
+        <div>
+          <b>Expiry &amp; Exercise Workflow</b>
+          <p>ฝ่าย Ops ต้องติดตามวันหมดอายุ (Expiry date) — Option ที่เป็น In-the-money (ITM) บน TFEX ชำระเป็นเงินสดอัตโนมัติ แต่ OTC Option อาจต้องส่งหนังสือแจ้งใช้สิทธิ (Exercise notice) ภายในเวลา Cut-off ที่กำหนด</p>
+        </div>
       </div>
     </div>
   </div>
@@ -172,24 +271,25 @@
   <div class="wrap">
     <h2>ทบทวนความเข้าใจ</h2>
     <div class="quiz">
-      <details><summary>ซื้อ call strike 100 ราคา premium 5 หุ้นหมดอายุที่ 103 กำไรหรือขาดทุน</summary>
-        <p>ขาดทุน 2 ต่อหุ้น ใช้สิทธิได้ 3 (103 − 100) แต่จ่าย premium ไป 5 จุดคุ้มทุนคือ 105</p></details>
-      <details><summary>ทำไม option ที่ at-the-money เสีย time value ต่อวันมากที่สุดช่วงใกล้หมดอายุ</summary>
-        <p>ยิ่งใกล้หมดอายุ ความไม่แน่นอนว่าจะจบเหนือหรือใต้ strike ถูกตัดสินในเวลาสั้นลง มูลค่าของ "โอกาส" จึงหายเร็ว ลองเลื่อนจำนวนวันจาก 30 ลงไปที่ 0 แล้วดู theta</p></details>
-      <details><summary>Market maker ขาย call แล้ว hedge ทุกวัน เมื่อไหร่จะขาดทุน</summary>
-        <p>เมื่อความผันผวนที่เกิดขึ้นจริงสูงกว่า implied vol ที่ขายไป ทิศทางราคาไม่สำคัญเพราะ hedge แล้ว ลองเลื่อน realized vol ในแท็บผู้ขาย</p></details>
+      <details><summary>ซื้อ Call Strike 100 จ่าย Premium 5 บาท วันหมดอายุหุ้นปิดที่ 103 บาท กำไรหรือขาดทุน</summary>
+        <p><b>ขาดทุน 2 บาทต่อหุ้น</b> เพราะใช้สิทธิได้ส่วนต่าง 3 บาท (103 − 100) แต่จ่ายค่า Premium ไปแล้ว 5 บาท จุดคุ้มทุน (Breakeven) คือ 105 บาท</p></details>
+      <details><summary>ทำไม Option ที่ At-the-money เสีย Time value ต่อวันเร็วที่สุดช่วงใกล้หมดอายุ</summary>
+        <p>ยิ่งใกล้หมดอายุ โอกาสที่ราคาจะวิ่งข้าม Strike เหลือน้อยลงและต้องตัดสินในเวลาอันสั้น มูลค่าของ "โอกาส" จึงละลายเร็วมาก ลองเลื่อน Days to expiry จาก 30 ลงไปที่ 0 แล้วสังเกตค่า <b>Theta</b></p></details>
+      <details><summary>Market maker ขาย Call แล้ว Delta hedge ทุกวัน เมื่อไหร่ถึงจะขาดทุน</summary>
+        <p>เมื่อ <b>Realized volatility</b> สูงกว่า <b>Implied volatility</b> ที่ขายไป — ทิศทางราคาขึ้นหรือลงไม่สำคัญเพราะ Delta hedge ไว้แล้ว ลองเลื่อน Realized vol ในแท็บผู้ขายดูผลลัพธ์</p></details>
     </div>
     <h3 style="margin-top:34px">คำศัพท์ในหน้านี้</h3>
     <dl class="gl">
-      <div><dt>Strike</dt><dd>ราคาที่ตกลงไว้ว่าจะซื้อหรือขายได้เมื่อใช้สิทธิ</dd></div>
-      <div><dt>Premium</dt><dd>ราคาของ option ที่ผู้ซื้อจ่ายให้ผู้ขาย</dd></div>
-      <div><dt>Intrinsic value</dt><dd>มูลค่าถ้าใช้สิทธิทันที เช่น call strike 100 หุ้นราคา 110 มีมูลค่าในตัว 10</dd></div>
-      <div><dt>Time value</dt><dd>premium ส่วนที่เกินมูลค่าในตัว คือราคาของโอกาสที่ราคาจะวิ่งไปทางที่ดีขึ้น</dd></div>
-      <div><dt>Implied volatility</dt><dd>ความผันผวนที่ตลาดใส่ไว้ในราคา option</dd></div>
-      <div><dt>Delta</dt><dd>ราคา option เปลี่ยนเท่าไหร่เมื่อหุ้นขยับ 1 บาท และเท่ากับจำนวนหุ้นที่ใช้ hedge</dd></div>
-      <div><dt>Gamma</dt><dd>delta เปลี่ยนเร็วแค่ไหน ผู้ซื้อ option ได้ประโยชน์จาก gamma ผู้ขายเสียประโยชน์</dd></div>
-      <div><dt>Theta</dt><dd>มูลค่าที่หายไปต่อวันเมื่อเวลาผ่านไป</dd></div>
-      <div><dt>Vega</dt><dd>ราคา option เปลี่ยนเท่าไหร่เมื่อ implied vol เปลี่ยน 1 จุด</dd></div>
+      <div><dt>Strike</dt><dd>ราคาใช้สิทธิที่ตกลงไว้ล่วงหน้าในสัญญา Option ว่าจะซื้อ (Call) หรือขาย (Put) ที่ราคานี้</dd></div>
+      <div><dt>Premium</dt><dd>ราคาค่าสิทธิของ Option ที่ผู้ซื้อจ่ายให้ผู้ขายตั้งแต่วันแรก</dd></div>
+      <div><dt>Intrinsic value</dt><dd>มูลค่าที่แท้จริงหากใช้สิทธิทันที เช่น Call Strike 100 ขณะหุ้นอยู่ 110 มี Intrinsic value = 10</dd></div>
+      <div><dt>Time value</dt><dd>ส่วนของ Premium ที่เกิน Intrinsic value สะท้อนมูลค่าของเวลาและโอกาสก่อนหมดอายุ</dd></div>
+      <div><dt>Implied volatility (IV)</dt><dd>ความผันผวนที่ตลาดคาดการณ์และสะท้อนอยู่ในราคา Option ณ ขณะนั้น</dd></div>
+      <div><dt>Delta</dt><dd>อัตราเปลี่ยนของราคา Option เมื่อหุ้นอ้างอิงขยับ 1 บาท และบอกจำนวนหุ้นที่ใช้ทำ Delta hedge</dd></div>
+      <div><dt>Gamma</dt><dd>อัตราเปลี่ยนของ Delta เมื่อราคาหุ้นขยับ ผู้ซื้อ Option ได้ประโยชน์จาก Gamma ผู้ขายเสียประโยชน์</dd></div>
+      <div><dt>Theta</dt><dd>มูลค่า Option ที่ลดลงต่อวันเมื่อเวลาผ่านไป (Time decay)</dd></div>
+      <div><dt>Vega</dt><dd>การเปลี่ยนของราคา Option เมื่อ Implied volatility เปลี่ยนไป 1 จุดเปอร์เซ็นต์</dd></div>
+      <div><dt>Put-call parity</dt><dd>สมการความสัมพันธ์ไร้ Arbitrage ระหว่าง Call, Put และ Forward ที่มี Strike และวันหมดอายุเดียวกัน</dd></div>
     </dl>
     <details class="math"><summary>สูตร Black-Scholes ที่ใช้</summary>
 <pre>d1 = [ln(S/K) + (r + σ²/2)·T] / (σ·√T)      d2 = d1 − σ·√T

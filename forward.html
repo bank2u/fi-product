@@ -3,104 +3,149 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Forwards and futures</title>
+<title>Forward และ Futures · Forwards &amp; Futures</title>
 <meta name="claude:search" content="A Thai interactive explainer of forwards and futures: the cost-of-carry fair price, the linear payoff, and what happens when a quoted forward price drifts from fair value, with the cash-and-carry arbitrage laid out step by step. Compares forwards with exchange-traded futures and shows the hedger's and the dealer's side.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="theme-color" content="#0e2433">
+<meta name="theme-color" content="#fdfefe" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101416" media="(prefers-color-scheme: dark)">
 </head>
 <body>
 <nav class="top" id="top" aria-label="ห้องสมุด"></nav>
 <nav class="secnav" id="secnav" aria-label="ในหน้านี้">
-  <a href="#overview">ภาพรวม</a><a href="#lab">ลองคำนวณ</a><a href="#why">มีไว้ทำไม</a><a href="#views">ใครได้ ใครเสีย</a><a href="#thai">ในตลาดไทย</a><a href="#check">ทบทวน</a>
+  <a href="#overview">ภาพรวม</a>
+  <a href="#why">กลไกการทำงาน</a>
+  <a href="#lab">ลองคำนวณ</a>
+  <a href="#views">ใครได้ ใครเสีย</a>
+  <a href="#thai">ตลาดไทย &amp; งาน บลจ.</a>
+  <a href="#check">ทบทวน</a>
 </nav>
 
 <header class="band" id="overview">
   <div class="wrap">
     <h1>Forward และ Futures</h1>
-    <p class="lead">สัญญาที่ตกลงราคาซื้อขายวันนี้ แต่ส่งมอบในอนาคต <b>ทั้งสองฝ่ายมีภาระต้องทำตาม</b> ต่างจาก option ที่ผู้ซื้อมีแค่สิทธิ</p>
+    <p class="lead">สัญญาล็อกราคาซื้อขายวันนี้เพื่อส่งมอบในอนาคต — <b>ทั้งสองฝ่ายมีภาระผูกพันต้องทำตาม</b> ต่างจาก Option ที่ผู้ซื้อมีแค่สิทธิ</p>
     <div class="chips"><span>ระดับ <b>2 · Building blocks</b></span><span>ควรรู้ก่อน <b>ดอกเบี้ย</b></span><span>อ่านประมาณ <b>10 นาที</b></span></div>
-    <h2 class="hsub">2 ฝั่งของสัญญา</h2>
-    <div class="ways" style="margin-top:10px">
-      <div class="way"><small>Long (ฝั่งซื้อ)</small><b>ได้เมื่อราคาขึ้น</b><span>ล็อกราคาซื้อไว้ ถ้าราคาจริงสูงกว่าราคาที่ล็อก ได้ส่วนต่าง</span></div>
-      <div class="way loss"><small>Short (ฝั่งขาย)</small><b>ได้เมื่อราคาลง</b><span>ล็อกราคาขายไว้ ถ้าราคาจริงต่ำกว่าราคาที่ล็อก ได้ส่วนต่าง</span></div>
-      <div class="way par"><small>ไม่มี premium</small><b>วันแรกมูลค่าเป็น 0</b><span>ราคาที่ยุติธรรมทำให้ไม่มีใครได้เปรียบตอนเริ่ม จึงไม่ต้องจ่ายค่าสัญญา</span></div>
+
+    <div class="story">
+      <h2>ทำไมถึงมี Forward &amp; Futures — และทำไมราคาถึงไม่ใช่การเดา</h2>
+      <p>ธุรกิจและกองทุนจำนวนมากรู้ล่วงหน้าว่าต้องซื้อหรือขายวัตถุดิบ หุ้น หรือสกุลเงินในอีกไม่กี่เดือนข้างหน้า แต่ไม่อยากเสี่ยงกับราคาที่เหวี่ยงจนกระทบกำไร <b>Forward</b> และ <b>Futures</b> จึงเกิดมาเพื่อ "ล็อกราคาซื้อขายล่วงหน้าตั้งแต่วันนี้" โดยมีหลักสำคัญคือ <b>ทั้งฝั่งซื้อ (Long) และฝั่งขาย (Short) มีภาระต้องทำตามสัญญา</b> และในวันแรกที่ตกลงกันที่ราคายุติธรรม จะไม่มีการจ่ายค่าเบี้ยสัญญา (มูลค่าเป็น 0)</p>
+      <p>เรื่องที่คนส่วนใหญ่เข้าใจผิดคือคิดว่าราคา Forward ที่สูงกว่า Spot แปลว่าตลาดทายว่าราคาจะขึ้น — ความจริงไม่ใช่เลย ราคายุติธรรม (<b>Fair forward</b>) คำนวณจากต้นทุนการกู้เงินมาซื้อของวันนี้แล้วถือรอส่งมอบ (<b>Cost of carry</b> = ดอกเบี้ยที่เสีย ลบ รายได้เช่นปันผลที่ได้ระหว่างถือ) ถ้าราคาตลาดเพี้ยนจากสูตรนี้ นักลงทุนจะทำกำไรแบบไร้ความเสี่ยง (<b>Arbitrage</b>) จนดึงราคากลับมาที่จุดสมดุลทันที</p>
+    </div>
+
+    <div class="example-box">
+      <span class="eyebrow">เห็นภาพใน 30 วิ · ล็อกซื้อสินทรัพย์ราคา 100 อีก 6 เดือน</span>
+      <ol class="ex-steps">
+        <li><span class="n">1</span><span><b>วันเริ่มสัญญา:</b> สินทรัพย์ราคาวันนี้ (<b>Spot</b>) = <b>100 บาท</b>, ดอกเบี้ย 2%/ปี, แต่สินทรัพย์นี้จ่ายปันผลสูง <b>4%/ปี</b></span></li>
+        <li><span class="n">2</span><span><b>Fair forward 6 เดือนอยู่ที่ ~99.00 บาท:</b> ต่ำกว่า Spot! เพราะคนถือ Forward ไม่ได้ปันผลระหว่างรอ 6 เดือน จึงต้องได้ราคาถูกลงมาชดเชย</span></li>
+        <li><span class="n">3</span><span><b>วันส่งมอบ:</b> ถ้าตลาดจริงพุ่งไป <b>110 บาท</b> ฝั่ง <b>Long</b> ซื้อได้ที่ 99 กำไร <b>+11 บาท</b> (ฝั่ง <b>Short</b> ขาดทุน −11 บาท) — และถ้าวันแรกตลาดเสนอขาย Forward แพงเกินจริงที่ 101 บาท คุณขาย Forward + กู้เงินซื้อของจริงมาถือรอส่งมอบ จะได้กำไร <b>Arbitrage</b> ทันทีโดยไม่ต้องเดาทิศราคา</span></li>
+      </ol>
     </div>
   </div>
 </header>
 
-<section class="band panel lab" id="lab">
+<section class="band panel" id="why">
   <div class="wrap">
-    <h2>ห้องทดลอง: ราคาที่ยุติธรรมและ arbitrage</h2>
-    <p class="kicker">เลื่อนราคาที่ตลาดเสนอให้ห่างจากราคายุติธรรม แล้วดูว่าใครทำกำไรได้แบบไม่มีความเสี่ยง</p>
+    <h2>ผู้ Hedge ได้อะไร ฝั่งตรงข้ามได้อะไร และ Forward vs Futures</h2>
+    <div class="cols">
+      <div>
+        <h3>ผู้ Hedge ได้อะไร: ล็อกต้นทุนล่วงหน้า วางแผนธุรกิจได้</h3>
+        <p>ร้านทองที่ต้องซื้อทองเดือนหน้า สายการบินที่ต้องซื้อน้ำมัน หรือกองทุนที่ต้องแลกเงินคืนใน 3 เดือน สามารถล็อกราคาไว้ตั้งแต่วันนี้ ทำให้คุมงบประมาณและกำไรได้แน่นอนโดยไม่ต้องเดาทิศตลาด</p>
+      </div>
+      <div>
+        <h3>ฝั่งตรงข้ามได้อะไร: Leverage สูง หรือ Spread ไร้ความเสี่ยง</h3>
+        <p>ฝั่ง <b>Speculator</b> บนตลาด Futures วาง Margin แค่ไม่กี่ % จึงได้ Leverage สูงและเปิด Short ได้ง่ายเท่า Long (ช่วยเติมสภาพคล่องให้ตลาด) ส่วน <b>ธนาคาร (Dealer)</b> ที่ขาย Forward จะกู้เงินซื้อของจริงมาถือคานไว้ แล้วเก็บ Spread โดยไม่รับความเสี่ยงราคา</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:14px">ราคายุติธรรมมาจาก Cost of carry</h3>
+    <div class="eq">
+      <div><b>Fair Forward (F*)</b><small>F* = S · e<sup>(r − q)T</sup></small></div>
+      <i aria-label="เท่ากับ">=</i>
+      <div><b>ซื้อ Spot วันนี้</b><small>จ่ายราคาตลาด S</small></div>
+      <i aria-label="บวก">+</i>
+      <div><b>ดอกเบี้ยที่เสีย − รายได้ที่ได้</b><small>ต้นทุนสุทธิจากการถือของไว้จนวันส่งมอบ</small></div>
+    </div>
+
+    <div class="scroll table-card" tabindex="0" role="region" aria-label="ตารางเปรียบเทียบ Forward แบบ OTC กับ Futures บนตลาดอนุพันธ์">
+      <table class="t">
+        <caption>เทียบ Forward (OTC) vs Futures (Exchange)</caption>
+        <thead>
+          <tr>
+            <th scope="col">ประเด็นเปรียบเทียบ</th>
+            <th scope="col">Forward (OTC)</th>
+            <th scope="col">Futures (Exchange)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">ซื้อขายที่ไหน</th>
+            <td>ตกลงแบบ OTC กับธนาคารหรือคู่สัญญาโดยตรง</td>
+            <td>ตลาดอนุพันธ์กลาง เช่น <b>TFEX</b></td>
+          </tr>
+          <tr>
+            <th scope="row">เงื่อนไขสัญญา</th>
+            <td>ปรับขนาดสัญญาและวันส่งมอบได้ตามใจ</td>
+            <td>มาตรฐานตายตัวตามสเปกที่ตลาดกำหนด</td>
+          </tr>
+          <tr>
+            <th scope="row">Counterparty risk</th>
+            <td>มี — เสี่ยงหากอีกฝ่ายผิดนัดชำระหนี้</td>
+            <td>ต่ำมาก — สำนักหักบัญชี (<b>Clearing house</b>) เป็นคู่สัญญากลาง</td>
+          </tr>
+          <tr>
+            <th scope="row">เงินสด &amp; Margin</th>
+            <td>ชำระเงินครั้งเดียววันครบกำหนด (หรือวาง CSA)</td>
+            <td>วาง <b>Margin</b> และปรับกำไรขาดทุนรายวัน (<b>Mark-to-market</b>)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band lab" id="lab">
+  <div class="wrap">
+    <h2>ห้องทดลอง: Fair Forward และ Arbitrage</h2>
+    <p class="kicker">เลื่อนราคาที่ตลาดเสนอให้เพี้ยนจากราคายุติธรรม แล้วดูขั้นตอนทำกำไรแบบไร้ความเสี่ยงทีละก้าว</p>
+    <div class="try-guide">
+      <div><b>1. เลื่อน Mispricing เป็น +2%</b><span>ดูขั้นตอน <b>Cash-and-carry arbitrage</b> ด้านล่างกราฟ: ขาย Forward แพง + กู้ซื้อ Spot มาถือรอส่งมอบ</span></div>
+      <div><b>2. เลื่อน Mispricing เป็น −2%</b><span>ดูทิศทางกลับกัน (<b>Reverse cash-and-carry</b>): ซื้อ Forward ถูก + ยืมของมาขาย Short เอาเงินไปฝาก</span></div>
+      <div><b>3. ตั้งรายได้จากการถือ (q) ให้สูงกว่าดอกเบี้ย (r)</b><span>สังเกต <b>Basis (F* − S)</b> พลิกติดลบเหมือน SET50 Futures ช่วงก่อนฤดูปันผล</span></div>
+    </div>
     <div class="hero">
       <div class="stage">
         <div id="verdict" aria-live="polite"></div>
         <svg id="chart" role="img" aria-label="กราฟกำไรขาดทุนของ long forward ณ วันส่งมอบ"></svg>
       </div>
       <div class="extra">
-        <div class="legend"><span><i></i>long ที่ราคาตลาด</span><span><i class="a" style="border-top-style:dashed"></i>long ที่ราคายุติธรรม</span><span><i class="g"></i>ราคาวันนี้</span></div>
+        <div class="legend"><span><i></i>Long ที่ราคาตลาด</span><span><i class="a" style="border-top-style:dashed"></i>Long ที่ราคายุติธรรม (F*)</span><span><i class="g"></i>Spot วันนี้</span></div>
         <div class="kv" id="kv"></div>
-        <h3 style="margin:18px 0 4px;font-size:17px" id="arbh">ขั้นตอน arbitrage</h3>
+        <h3 style="margin:18px 0 4px;font-size:17px" id="arbh">ขั้นตอน Arbitrage</h3>
         <ul class="steps" id="arb"></ul>
       </div>
       <form class="ctl" id="ctl">
-        <div class="hd"><h3>สินค้าอ้างอิง</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
+        <div class="hd"><h3>สินทรัพย์อ้างอิง</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
         <div class="grid2">
-          <div class="f"><label for="S">ราคาวันนี้ (spot) <output id="Sv"></output></label>
+          <div class="f"><label for="S">Spot price (ราคาวันนี้) <output id="Sv"></output></label>
             <input type="range" id="S" min="50" max="150" step="1" value="100"></div>
-          <div class="f"><label for="m">ส่งมอบอีก <output id="mv"></output></label>
+          <div class="f"><label for="m">อายุถึงวันส่งมอบ <output id="mv"></output></label>
             <input type="range" id="m" min="1" max="24" step="1" value="6" data-unit=" เดือน"></div>
-          <div class="f"><label for="r">ดอกเบี้ย (ต้นทุนเงิน) <output id="rv"></output></label>
+          <div class="f"><label for="r">Interest rate (ต้นทุนดอกเบี้ย r) <output id="rv"></output></label>
             <input type="range" id="r" min="0" max="8" step="0.25" value="1.25" data-unit="%"></div>
-          <div class="f"><label for="q">รายได้จากการถือ <output id="qv"></output></label>
+          <div class="f"><label for="q">Dividend / Yield ระหว่างถือ (q) <output id="qv"></output></label>
             <input type="range" id="q" min="0" max="8" step="0.25" value="3.5" data-unit="%">
             <small>ปันผลของหุ้น หรือดอกเบี้ยของสกุลเงินต่างประเทศ</small></div>
         </div>
         <h3>ตลาด</h3>
-        <div class="f"><label for="dev">ราคาที่ตลาดเสนอ ห่างจากราคายุติธรรม <output id="devv"></output></label>
+        <div class="f"><label for="dev">Mispricing (ห่างจากราคายุติธรรม) <output id="devv"></output></label>
           <input type="range" id="dev" min="-5" max="5" step="0.1" value="1.5" data-sign="1" data-d="1" data-unit="%"></div>
       </form>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="why">
-  <div class="wrap">
-    <h2>เกิดมาเพื่อล็อกราคาล่วงหน้า</h2>
-    <div class="cols">
-      <div>
-        <h3>ผู้ใช้: อยากรู้ต้นทุนแน่นอน</h3>
-        <p>ร้านทองที่ต้องซื้อทองเดือนหน้า สายการบินที่ต้องซื้อน้ำมัน ผู้ส่งออกที่จะได้ดอลลาร์ใน 3 เดือน ล็อกราคาไว้ได้วันนี้ และวางแผนธุรกิจได้โดยไม่ต้องเดาตลาด</p>
-      </div>
-      <div>
-        <h3>ผู้เก็งกำไร: อยากได้ exposure โดยใช้เงินน้อย</h3>
-        <p>Futures วาง margin แค่ไม่กี่ % ของมูลค่าสัญญา จึงได้ leverage สูง และ short ได้ง่ายเท่า long ทำให้ตลาดมีสภาพคล่องพอให้ผู้ hedge เข้ามาใช้</p>
-      </div>
-    </div>
-    <h3 style="margin-top:14px">ราคายุติธรรมมาจากต้นทุนการถือ (cost of carry)</h3>
-    <div class="eq">
-      <div><b>ราคา forward</b><small>F = S·e<sup>(r − q)T</sup></small></div>
-      <i aria-label="เท่ากับ">=</i>
-      <div><b>ซื้อของวันนี้</b><small>จ่าย S</small></div>
-      <i aria-label="บวก">+</i>
-      <div><b>ดอกเบี้ยที่เสีย − รายได้ที่ได้</b><small>จากการถือของไว้จนถึงวันส่งมอบ</small></div>
-    </div>
-    <div class="scroll">
-      <table class="t stack" style="margin-top:12px">
-        <thead><tr><th></th><th>Forward</th><th>Futures</th></tr></thead>
-        <tbody>
-          <tr><td><b>ซื้อขายที่ไหน</b></td><td>OTC ตกลงกับธนาคารโดยตรง</td><td>ตลาดอนุพันธ์ เช่น TFEX</td></tr>
-          <tr><td><b>เงื่อนไข</b></td><td>ปรับได้ทั้งจำนวนและวัน</td><td>มาตรฐานตามที่ตลาดกำหนด</td></tr>
-          <tr><td><b>ความเสี่ยงคู่สัญญา</b></td><td>มี ถ้าอีกฝ่ายผิดนัด</td><td>สำนักหักบัญชีรับประกัน</td></tr>
-          <tr><td><b>เงินสด</b></td><td>ชำระครั้งเดียวตอนครบกำหนด</td><td>ปรับกำไรขาดทุนทุกวัน (mark-to-market) และวาง margin</td></tr>
-        </tbody>
-      </table>
     </div>
   </div>
 </section>
@@ -108,18 +153,18 @@
 <section class="band panel" id="views">
   <div class="wrap">
     <h2>มองจากสองฝั่งของโต๊ะ</h2>
-    <p class="kicker">ใช้ราคาและเงื่อนไขจากห้องทดลอง ปริมาณ 1,000 หน่วย</p>
+    <p class="kicker">ใช้ราคาและเงื่อนไขจากห้องทดลองด้านบน ปริมาณ 1,000 หน่วย</p>
     <div class="tabs seg" role="tablist">
-      <button role="tab" id="tb" aria-selected="true" aria-controls="pb">ผู้ใช้: hedge ต้นทุน</button>
-      <button role="tab" id="ti" aria-selected="false" aria-controls="pi" tabindex="-1">ดีลเลอร์: สร้าง forward</button>
+      <button role="tab" id="tb" aria-selected="true" aria-controls="pb">ผู้ใช้: Hedge ต้นทุน</button>
+      <button role="tab" id="ti" aria-selected="false" aria-controls="pi" tabindex="-1">ดีลเลอร์: สร้าง Forward</button>
     </div>
     <div id="pb" role="tabpanel" aria-labelledby="tb">
-      <p>โรงงานต้องซื้อวัตถุดิบ 1,000 หน่วยในวันส่งมอบ เทียบต้นทุนจริงระหว่างซื้อ forward ที่ราคายุติธรรมกับรอซื้อตามราคาตลาดวันนั้น</p>
+      <p>โรงงานต้องซื้อวัตถุดิบ 1,000 หน่วยในวันส่งมอบ เทียบต้นทุนจริงระหว่างล็อกราคาด้วย Forward ที่ราคายุติธรรม กับปล่อยลอยรอซื้อตามราคาตลาดวันนั้น</p>
       <div class="card"><h3>ต้นทุนรวม (บาท) ตามราคาวันส่งมอบ</h3><div class="rows" id="hrows"></div></div>
-      <p class="callout" style="background:var(--slatebg)">Hedge ทำให้ต้นทุนคงที่ทุกกรณี บางครั้งดูเหมือน "ขาดทุน" เพราะราคาตลาดต่ำกว่าที่ล็อก แต่เป้าหมายคือความแน่นอน ไม่ใช่การชนะตลาด</p>
+      <p class="callout info"><b>Hedge มีไว้ซื้อความแน่นอน ไม่ใช่ไว้ชนะตลาด:</b> บางครั้งอาจดูเหมือน "ขาดทุน" เมื่อราคาตลาดจริงตกลงต่ำกว่าที่ล็อกไว้ แต่เป้าหมายคือทำให้ต้นทุนนิ่งคงที่ในทุกสถานการณ์</p>
     </div>
     <div id="pi" role="tabpanel" aria-labelledby="ti" hidden>
-      <p>ธนาคารขาย forward ให้ลูกค้าโดยไม่ต้องเดาราคา: กู้เงินมาซื้อของวันนี้ ถือไว้ แล้วส่งมอบให้ลูกค้าตามสัญญา</p>
+      <p>ธนาคารขาย Forward ให้ลูกค้าได้โดยไม่ต้องเดาราคา: กู้เงินมาซื้อของจริงวันนี้ ถือรอไว้ แล้วส่งมอบให้ลูกค้าตามสัญญาในวันครบกำหนด</p>
       <div class="stats" id="dstats"></div>
       <ul class="steps" id="dsteps"></ul>
     </div>
@@ -128,23 +173,48 @@
 
 <section class="band" id="thai">
   <div class="wrap">
-    <h2>ในตลาดไทย</h2>
+    <h2>ในตลาดไทย &amp; มุมงาน บลจ.</h2>
     <div class="cols">
       <div>
-        <h3>ที่ใช้กันจริง</h3>
+        <h3>ที่ใช้กันจริงในไทย</h3>
         <ul class="steps">
-          <li><b>TFEX</b> มี futures บนดัชนี SET50, หุ้นรายตัว, ทองคำ, อัตราแลกเปลี่ยน และสินค้าอื่น</li>
-          <li><b>FX Forward</b> กับธนาคาร เป็นเครื่องมือ hedge ที่ผู้นำเข้าส่งออกไทยใช้มากที่สุด</li>
-          <li>ราคา SET50 futures มักต่ำกว่าดัชนีในช่วงก่อนฤดูปันผล เพราะ q สูงกว่า r</li>
+          <li><b>TFEX</b> มี Futures อ้างอิง SET50, หุ้นรายตัว (Single Stock), ทองคำ, อัตราแลกเปลี่ยน และสินค้าอื่น</li>
+          <li><b>FX Forward</b> กับธนาคารพาณิชย์ เป็นเครื่องมือ Hedge ที่ผู้นำเข้าส่งออกและกองทุน FIF ใช้มากที่สุด</li>
+          <li>ราคา SET50 Futures มักต่ำกว่าดัชนี (Negative basis) ช่วงก่อนฤดูจ่ายปันผล เพราะ Yield ปันผล (q) สูงกว่าดอกเบี้ย (r)</li>
         </ul>
       </div>
       <div>
-        <h3>สิ่งที่ต้องรู้</h3>
+        <h3>สิ่งที่ต้องระวัง</h3>
         <ul class="steps">
-          <li class="warn">Futures ขาดทุนได้มากกว่า margin ที่วาง ต้องเติมเงินเมื่อถูก margin call</li>
-          <li class="warn">Forward กับธนาคารต้องมีวงเงินและเอกสารประกอบธุรกรรมตามเกณฑ์ ธปท.</li>
+          <li class="warn">Futures ขาดทุนได้มากกว่า Margin ที่วางไว้ หากราคาวิ่งสวนต้องเติมเงินทันทีเมื่อถูก <b>Margin call</b></li>
+          <li class="warn">การทำ FX Forward กับธนาคารต้องมีวงเงิน (Credit line) และเอกสารแสดงธุรกรรมรองรับ (Underlying) ตามเกณฑ์ ธปท.</li>
         </ul>
-        <p class="note" style="margin-top:12px">ดูการวาง margin และ mark-to-market แบบละเอียดในหน้า SET50 Futures</p>
+        <p class="note" style="margin-top:12px">ดูกลไกการวาง Margin และ Mark-to-market รายวันแบบละเอียดในหน้า SET50 Futures</p>
+      </div>
+    </div>
+
+    <div class="ops-box">
+      <div class="ops-head">
+        <span class="ops-tag">AMC / Operations &amp; IT</span>
+        <h3>เบื้องหลังระบบงาน บลจ. ที่ต้องรู้</h3>
+      </div>
+      <div class="ops-grid">
+        <div>
+          <b>OTC Confirmation &amp; ISDA</b>
+          <p>สัญญา Forward กับธนาคารเป็นธุรกรรม OTC ที่ไม่มีตลาดกลาง ฝ่าย Operations ต้องตรวจยืนยัน <b>Trade confirmation</b> ภายใต้กรอบสัญญา <b>ISDA</b> และเช็กวงเงินคู่สัญญา (Counterparty limit) ก่อนเข้าทำรายการเสมอ</p>
+        </div>
+        <div>
+          <b>Daily MTM ของ OTC Forward ในกองทุน</b>
+          <p>แม้ Forward จะส่งมอบเงินสดจริงวันครบกำหนด แต่กองทุนรวมต้องตีราคา <b>Mark-to-market (MTM)</b> ทุกสิ้นวันจาก Forward curve เพื่อบันทึกกำไร/ขาดทุนยังไม่เกิดขึ้นจริง (Unrealized P&amp;L) รวมเข้า NAV</p>
+        </div>
+        <div>
+          <b>Basis Risk ในพอร์ต Hedge</b>
+          <p>เมื่อกองทุนใช้ Futures หรือ Forward เพื่อ Hedge พอร์ตจริง ราคาอนุพันธ์กับสินทรัพย์จริงอาจขยับไม่เท่ากันเป๊ะ (เกิด <b>Basis risk</b>) ฝ่าย Risk ต้องคอยวัดประสิทธิภาพการ Hedge (Hedge effectiveness) สม่ำเสมอ</p>
+        </div>
+        <div>
+          <b>Cash Settlement vs Physical Delivery</b>
+          <p>ระบบหลังบ้านต้องตั้งค่าวิธีชำระราคาให้ตรงสเปก: เช่น SET50 Futures ชำระเฉพาะส่วนต่างเป็นเงินสด (Cash settlement) ส่วน FX Forward ส่วนใหญ่ส่งมอบเงินจริงสองสกุล (Physical delivery) หรือทำ Net settlement</p>
+        </div>
       </div>
     </div>
   </div>
@@ -154,20 +224,22 @@
   <div class="wrap">
     <h2>ทบทวนความเข้าใจ</h2>
     <div class="quiz">
-      <details><summary>หุ้นปันผลสูง 4% ดอกเบี้ย 2% ราคา futures จะสูงหรือต่ำกว่าราคาหุ้น</summary>
-        <p>ต่ำกว่า เพราะผู้ถือหุ้นได้ปันผลมากกว่าต้นทุนดอกเบี้ย ผู้ซื้อ futures ไม่ได้ปันผลจึงต้องได้ราคาถูกกว่า</p></details>
-      <details><summary>ราคา forward ในตลาดสูงกว่าราคายุติธรรม ต้องทำอย่างไรถึงได้กำไรไม่มีความเสี่ยง</summary>
-        <p>ขาย forward ที่ราคาตลาด กู้เงินมาซื้อของวันนี้ ถือไว้แล้วส่งมอบตามสัญญา (cash-and-carry) ลองเลื่อนราคาตลาดในห้องทดลองเพื่อดูขั้นตอน</p></details>
-      <details><summary>ราคา forward บอกว่าตลาดคาดว่าราคาจะขึ้นใช่ไหม</summary>
-        <p>ไม่ใช่ ราคา forward สะท้อนต้นทุนการถือของเป็นหลัก ไม่ได้เป็นการพยากรณ์ราคาในอนาคต</p></details>
+      <details><summary>หุ้นปันผลสูง 4% แต่ดอกเบี้ย 2% ราคา Futures จะสูงหรือต่ำกว่าราคาหุ้น</summary>
+        <p><b>ต่ำกว่า</b> เพราะผู้ถือหุ้นจริงได้ปันผลสูงกว่าต้นทุนดอกเบี้ย ส่วนผู้ซื้อ Futures ไม่ได้ปันผล จึงต้องได้ราคาที่ต่ำกว่า Spot เพื่อชดเชย (Cost of carry ติดลบ)</p></details>
+      <details><summary>ราคา Forward ในตลาดสูงกว่าราคายุติธรรม (F*) ต้องทำยังไงถึงได้กำไรไร้ความเสี่ยง</summary>
+        <p>ทำ <b>Cash-and-carry arbitrage</b>: ขาย Forward ที่ราคาตลาด กู้เงินซื้อสินทรัพย์วันนี้ ถือรอแล้วส่งมอบตามสัญญา ลองปรับ Mispricing เป็นบวกในห้องทดลองเพื่อดูตัวเลข</p></details>
+      <details><summary>ราคา Forward สูงกว่า Spot แปลว่าตลาดทายว่าราคาจะขึ้นใช่ไหม</summary>
+        <p><b>ไม่ใช่</b> ราคา Forward สะท้อนต้นทุนการถือครอง (Cost of carry = ดอกเบี้ย − รายได้ระหว่างถือ) เป็นหลัก ไม่ได้เป็นการพยากรณ์ทิศทางราคา</p></details>
     </div>
     <h3 style="margin-top:34px">คำศัพท์ในหน้านี้</h3>
     <dl class="gl">
-      <div><dt>Cost of carry</dt><dd>ต้นทุนสุทธิของการถือสินค้าไว้ ดอกเบี้ยลบรายได้ที่ได้จากการถือ</dd></div>
-      <div><dt>Basis</dt><dd>ส่วนต่างระหว่างราคา futures กับราคา spot</dd></div>
-      <div><dt>Arbitrage</dt><dd>กำไรที่ไม่มีความเสี่ยงจากราคาที่ไม่สอดคล้องกัน</dd></div>
-      <div><dt>Mark-to-market</dt><dd>การปรับกำไรขาดทุนตามราคาปิดทุกวัน</dd></div>
-      <div><dt>Clearing house</dt><dd>สำนักหักบัญชีที่เป็นคู่สัญญากลางให้ทุกฝ่าย</dd></div>
+      <div><dt>Spot</dt><dd>ราคาซื้อขายและส่งมอบทันทีในตลาดปัจจุบัน (เช่น T+2)</dd></div>
+      <div><dt>Cost of carry</dt><dd>ต้นทุนสุทธิในการถือสินทรัพย์ไว้จนถึงวันส่งมอบ = ต้นทุนดอกเบี้ย ลบ รายได้ระหว่างถือ (เช่น ปันผล)</dd></div>
+      <div><dt>Basis</dt><dd>ส่วนต่างระหว่างราคา Futures/Forward กับราคา Spot (F − S)</dd></div>
+      <div><dt>Arbitrage</dt><dd>การทำกำไรแบบไร้ความเสี่ยงเมื่อราคาในตลาดเพี้ยนไปจากมูลค่ายุติธรรมตามทฤษฎี</dd></div>
+      <div><dt>Mark-to-market</dt><dd>การคำนวณกำไรขาดทุนตามราคาตลาดปิดทุกวันเพื่อปรับยอด Margin หรือประกาศ NAV</dd></div>
+      <div><dt>Clearing house</dt><dd>สำนักหักบัญชีกลางที่ทำหน้าที่เป็นคู่สัญญาให้ทั้งฝั่งซื้อและฝั่งขายบนตลาด Futures เพื่อลด Counterparty risk</dd></div>
+      <div><dt>Long / Short</dt><dd>Long คือฝั่งตกลงซื้อล่วงหน้า (ได้กำไรเมื่อราคาขึ้น) ส่วน Short คือฝั่งตกลงขายล่วงหน้า (ได้กำไรเมื่อราคาลง)</dd></div>
     </dl>
     <details class="math"><summary>สูตรที่ใช้</summary>
 <pre>F* = S · exp((r − q) · T)          ราคายุติธรรม, T เป็นปี

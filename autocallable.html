@@ -3,54 +3,137 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Autocallable note explainer</title>
+<title>Autocallable Note · หุ้นกู้อนุพันธ์</title>
 <meta name="claude:search" content="An interactive explainer of the autocallable structured note, in Thai. Adjust coupon, knock-in, autocall level and volatility, then watch simulated price paths, the spread of outcomes for the buyer and the issuer's fair-value breakdown. Like a derivatives textbook chapter with a Monte Carlo simulator, inside a product library menu grouped from basics to advanced products.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="theme-color" content="#0e2433">
+<meta name="theme-color" content="#fdfefe" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101416" media="(prefers-color-scheme: dark)">
 </head>
 <body>
 
 <nav class="top" id="top" aria-label="ห้องสมุด"></nav>
 <nav class="secnav" id="secnav" aria-label="ในหน้านี้">
   <a href="#overview">ภาพรวม</a>
+  <a href="#why">ถอดโครงสร้าง</a>
   <a href="#lab">ลองคำนวณ</a>
-  <a href="#why">มีไว้ทำไม</a>
   <a href="#views">ใครได้ ใครเสีย</a>
-  <a href="#thai">ในตลาดไทย</a>
+  <a href="#thai">ตลาดไทย &amp; งาน บลจ.</a>
   <a href="#check">ทบทวน</a>
 </nav>
 
 <header class="band" id="overview">
   <div class="wrap">
-    <h1>Autocallable note</h1>
-    <p class="lead">หุ้นกู้อนุพันธ์ที่ให้ coupon สูงกว่าเงินฝากหลายเท่า <b>เพราะผู้ซื้อกำลังขาย put option ให้ผู้ออกโดยไม่รู้ตัว</b></p>
+    <h1>Autocallable Note</h1>
+    <p class="lead">หุ้นกู้อนุพันธ์ที่ให้ <b>Coupon สูง 10–15%/ปี</b> ด้วยการพ่วงเงื่อนไขราคาหุ้นอ้างอิง — คุณได้ดอกเบี้ยสูงแลกกับการ <b>ขายความเสี่ยงขาลง (Put option)</b> ให้ผู้ออก</p>
     <div class="chips"><span>ระดับ <b>4 · ธนาคารและ wealth</b></span><span>ควรรู้ก่อน <b>Option, พันธบัตร</b></span><span>อ่านประมาณ <b>10 นาที</b></span></div>
-    <h2 class="hsub">จบได้ 3 แบบเท่านั้น</h2>
-    <div class="ways" style="margin-top:10px">
-      <div class="way"><small>วันสังเกตหลังช่วงห้าม call ราคา ≥ ระดับ autocall</small><b>ถูก call</b><span>ได้เงินต้นคืนพร้อม coupon ตามระยะเวลาที่ถือ แล้ว note จบทันที</span></div>
-      <div class="way par"><small>ครบกำหนด ไม่เคยแตะ knock-in หรือแตะแต่ราคาจบไม่ต่ำกว่าวันเริ่ม</small><b>ได้เงินต้นคืน</b><span>ไม่ได้ coupon แต่ไม่ขาดทุน</span></div>
-      <div class="way loss"><small>ครบกำหนด เคยแตะ knock-in และราคาจบต่ำกว่าวันเริ่ม</small><b>ขาดทุนเท่าหุ้น</b><span>หุ้นตก 35% ก็ได้คืน 65 หรือได้รับหุ้นแทนเงินสด</span></div>
+
+    <div class="story">
+      <h2>ทำไมถึงมี Autocallable และมันเปลี่ยนจากหุ้นกู้ธรรมดายังไง</h2>
+      <p>Product นี้เกิดมาเพื่ออุดช่องว่างในยุคดอกเบี้ยต่ำ: หุ้นกู้ปกติอายุ 1 ปีให้ดอกเบี้ยแค่ 2–4%/ปี แต่ลูกค้า Wealth อยากได้ผลตอบแทนระดับ 10–15%/ปี โดยไม่อยากเข้าไปถือหุ้นตรงๆ ขณะเดียวกันฝั่งธนาคารและ บล. ก็ต้องการแหล่งเงินทุน (<b>Funding</b>) ราคาถูกและต้องการซื้อความผันผวน (Volatility) เข้าพอร์ต Trading</p>
+      <p>ทางออกจึงเป็นการเอา <b>Option</b> มาพ่วงบนหุ้นกู้ — ลูกค้ายอมขายประกันขาลง (<b>Put option</b>) บนหุ้นอ้างอิงเพื่อนำค่าเบี้ยมาโปะเป็น Coupon ที่สูงขึ้น พร้อมยอมให้สัญญาตัดจบก่อนกำหนดทันทีที่หุ้นวิ่งขึ้นตามเป้า</p>
+      <p>กลไกทำงานด้วยวันตรวจราคาเป็นรอบๆ (<b>Observation date</b>) คู่กับเส้นสำคัญ 2 เส้น: เส้นบนคือ <b>Autocall</b> (หลังพ้นช่วงห้ามจบเร็วหรือ <b>Non-call period</b> ถ้าหุ้นปิดผ่านเส้นนี้ สัญญาจะจบทันทีพร้อมคืนเงินต้นบวก Coupon) กับเส้นล่างคือ <b>Knock-in (KI)</b> ซึ่งเป็นเกราะป้องกันเงินต้น — ถ้าหุ้นไม่เคยร่วงทะลุเส้นนี้ก็ยังได้เงินต้นคืนครบ แต่ถ้าหลุดแล้ววันครบกำหนดฟื้นไม่ทัน คุณต้องรับขาดทุนเท่าถือหุ้นเอง</p>
+    </div>
+
+    <div class="example-box">
+      <span class="eyebrow">เห็นภาพใน 30 วิ · ลง 1,000,000 บาท จบได้ 3 แบบนี้เท่านั้น</span>
+      <p>สมมติซื้อ Autocallable อายุ <b>12 เดือน</b> อ้างอิงหุ้น A (ราคาเริ่ม <b>100 บาท</b>) เงื่อนไข <b>Coupon 15%/ปี</b>, <b>Autocall 100%</b>, <b>Knock-in (KI) 65%</b>, <b>Non-call period 3 เดือน</b>, ตรวจราคา <b>Observation date</b> ทุกเดือน:</p>
+      <ol class="ex-steps">
+        <li><span class="n">1</span><span><b>เคสดี — ถูก Autocall เดือนที่ 6:</b> วัน Observation เดือนที่ 6 หุ้น A ปิดที่ 103 บาท (≥ 100%) → Note จบทันที! ได้เงินต้นคืน <b>1,000,000 บาท</b> + Coupon 6 เดือน <b>75,000 บาท</b> (แต่ถึงหุ้นวิ่งไป 130 บาท คุณก็ได้แค่นี้)</span></li>
+        <li><span class="n">2</span><span><b>เคสกลาง — ครบกำหนด ไม่หลุด KI:</b> ครบ 12 เดือน หุ้นไม่เคยร่วงแตะ 65 บาท และปิดที่ 85 บาท → ได้เงินต้นคืนครบ <b>1,000,000 บาท</b> (ไม่ได้ Coupon แต่ไม่ขาดทุน)</span></li>
+        <li><span class="n">3</span><span><b>เคสเจ็บ — หลุด KI แล้วฟื้นไม่ทัน:</b> ระหว่างปีหุ้นเคยร่วงไป 60 บาท (แตะ KI 65%) แล้ววันครบกำหนดปิดที่ 70 บาท → ได้เงินคืนแค่ <b>700,000 บาท</b> (ขาดทุน −30% เท่าถือหุ้นเอง หรือโดนส่งมอบหุ้น A แทนเงินสดที่เรียกว่า <b>Physical delivery</b>)</span></li>
+      </ol>
     </div>
   </div>
 </header>
 
-<section class="band panel lab" id="lab">
+<section class="band panel" id="why">
   <div class="wrap">
-    <h2>ห้องทดลอง</h2>
-    <p class="kicker">ปรับเงื่อนไขด้านขวา หรือเลือกสถานการณ์ตัวอย่าง แล้วดูว่า note จบแบบไหน</p>
+    <h2>ผู้ซื้อได้อะไร ผู้ออกได้อะไร และโครงสร้างไส้ใน</h2>
+    <div class="cols">
+      <div>
+        <h3>ผู้ซื้อได้อะไร: Coupon สูง 10–15% เมื่อตลาด Sideway หรือขึ้นช้าๆ</h3>
+        <p>ได้ผลตอบแทนสูงกว่าหุ้นกู้ทั่วไปหลายเท่าในภาวะที่หุ้นอ้างอิงทรงตัวหรือค่อยๆ ขึ้น — แต่มี Trade-off ชัดเจนคือ ถ้าหุ้นพุ่งแรงจะโดน Call ตัดจบก่อนและเสียโอกาสขาขึ้น (Upside) ทั้งหมด ส่วนถ้าหุ้นร่วงแรงทะลุ Knock-in ก็ต้องรับขาดทุนเต็มๆ เท่าถือหุ้นเอง</p>
+      </div>
+      <div>
+        <h3>ผู้ออกได้อะไร: Funding ราคาถูก + Issuer margin ที่ซ่อนในราคา</h3>
+        <p>ธนาคารหรือ บล. ได้เงินสดมาหมุนเป็นแหล่งเงินทุน (<b>Funding</b>) และได้ซื้อ Put Option จากลูกค้าในราคาต่ำกว่า <b>Fair value</b> (มูลค่ายุติธรรม) ส่วนต่างนี้คือกำไรของ Desk (<b>Issuer margin</b>) ซึ่งไม่เขียนเป็น % ค่าธรรมเนียมให้เห็นใน Term sheet</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:14px">ถอดโครงสร้างจะเห็น 3 ชิ้นส่วน</h3>
+    <div class="eq">
+      <div><b>Zero-coupon bond ของผู้ออก</b><small>สัญญาคืนเงินต้น 100 เมื่อถูก Call หรือครบกำหนด</small></div>
+      <i aria-label="บวก">+</i>
+      <div><b>Digital coupon</b><small>จ่ายดอกเบี้ยเฉพาะเมื่อราคาผ่านระดับ Autocall ในวัน Observation date</small></div>
+      <i aria-label="ลบ">−</i>
+      <div><b>Down-and-in put</b><small>Put Option ที่ผู้ซื้อเป็นฝ่าย<b>ขาย</b>ให้ผู้ออก (เริ่มทำงานเมื่อราคาหลุด Knock-in)</small></div>
+    </div>
+
+    <div class="scroll table-card" tabindex="0" role="region" aria-label="ตารางเปรียบเทียบซื้อหุ้นตรง หุ้นกู้ทั่วไป และ Autocallable Note">
+      <table class="t">
+        <caption>เทียบ 3 ทางเลือกให้เห็นความไม่สมมาตร (Asymmetric payoff) ชัดใน 5 วิ</caption>
+        <thead>
+          <tr>
+            <th scope="col">ทางเลือก</th>
+            <th scope="col">โอกาสกำไรขาขึ้น (Upside)</th>
+            <th scope="col">ความเสี่ยงขาดทุนขาลง (Downside)</th>
+            <th scope="col">กระแสเงินสดระหว่างทาง</th>
+            <th scope="col">ความเสี่ยงหลักที่ต้องระวัง</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">ซื้อหุ้นตรง</th>
+            <td>ไม่จำกัด (หุ้นขึ้น 50% ได้ 50%)</td>
+            <td>รับเต็มตามราคาหุ้น</td>
+            <td>ได้เงินปันผล (ถ้าบริษัทจ่าย)</td>
+            <td>ความผันผวนของราคาหุ้น (Market risk)</td>
+          </tr>
+          <tr>
+            <th scope="row">ซื้อหุ้นกู้ทั่วไป</th>
+            <td>จำกัดที่ Coupon (เช่น 3–5%/ปี)</td>
+            <td>ได้เงินต้นคืนครบที่ Par (ถ้าไม่ผิดนัด)</td>
+            <td>ได้ Coupon สม่ำเสมอทุกงวด</td>
+            <td>ดอกเบี้ยตลาดเปลี่ยน + ผู้ออกผิดนัดชำระหนี้</td>
+          </tr>
+          <tr>
+            <th scope="row">Autocallable Note</th>
+            <td><b>จำกัดเพดานแค่ Coupon</b> (ถูก Call จบเกมทันทีที่หุ้นขึ้น)</td>
+            <td><b>ลึกเท่าถือหุ้นเอง</b> ทันทีที่หลุด Knock-in และฟื้นไม่ทัน</td>
+            <td>ได้เฉพาะเมื่อถูก Call (ไม่ได้เงินปันผลของหุ้น)</td>
+            <td><b>ขาดทุนขาลง + ผู้ออกผิดนัด + ขายก่อนครบกำหนดยาก</b></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="callout info"><b>จำก่อนเข้าห้องทดลอง:</b> Coupon สูงไม่ได้แปลว่าดีลดี แต่แปลว่า Put ที่คุณขายให้ผู้ออกมันแพง (หุ้นผันผวนสูงหรือ KI ตื้น) ลองปรับ Volatility ด้านล่างดูได้ทันที</p>
+    <p class="note" style="margin-top:14px">DW, Collar และ Shark Fin Note ก็ประกอบขึ้นจากชิ้นส่วนชุดเดียวกัน อ่านหน้า Option ก่อนจะเห็นภาพชัดขึ้น</p>
+  </div>
+</section>
+
+<section class="band lab" id="lab">
+  <div class="wrap">
+    <h2>ห้องทดลอง: จำลองเส้นทางราคา 4,000 แบบ</h2>
+    <p class="kicker">ปรับเงื่อนไขใน Term sheet ด้านขวา หรือกดเลือกสถานการณ์ตัวอย่าง เพื่อดูว่า Note จบแบบไหน</p>
+    <div class="try-guide">
+      <div><b>1. กด "Crash แล้วฟื้น (2020)"</b><span>ดูว่าแม้หุ้นเคยหลุด Knock-in กลางทาง แต่ถ้ากลับมาผ่าน Autocall ในวัน Observation ได้ ก็ยังได้เงินต้น + Coupon ครบ</span></div>
+      <div><b>2. กด "หมีลากยาว (2022)"</b><span>เห็นเคสที่เจ็บที่สุด: หุ้นลงยาวหลุด KI ทำให้ขาดทุนเท่าถือหุ้นเอง ทั้งที่ไม่ได้ปันผลและไม่เคยมีโอกาสได้ Upside</span></div>
+      <div><b>3. ลองเพิ่ม Volatility เป็น 40%</b><span>แล้วเลื่อนลงไปดูแท็บ <b>"มุมผู้ออก"</b> — จะเห็นว่า Fair coupon พุ่งขึ้นทันที เพราะ Put ที่ลูกค้าขายมีราคาแพงขึ้น</span></div>
+    </div>
     <div class="hero">
       <div class="stage">
         <div id="verdict" aria-live="polite"></div>
         <svg id="chart" role="img" aria-label="กราฟเส้นทางราคาหุ้นอ้างอิงจากการจำลอง พร้อมเส้น autocall และ knock-in"></svg>
       </div>
       <div class="extra">
-        <div class="legend"><span><i></i>เส้นทางที่กำลังดู</span><span><i class="f"></i>เส้นทางอื่นที่สุ่มได้</span><span><i class="a"></i>autocall</span><span><i class="k"></i>knock-in</span></div>
+        <div class="legend"><span><i></i>เส้นทางที่กำลังดู</span><span><i class="f"></i>เส้นทางอื่นที่สุ่มได้</span><span><i class="a"></i>Autocall</span><span><i class="k"></i>Knock-in</span></div>
         <div class="btns">
           <button class="pri" id="again">สุ่มเส้นทางใหม่</button>
           <span class="lbl">สถานการณ์ตัวอย่าง</span>
@@ -59,46 +142,46 @@
           <button id="sc3" data-sc="crash" aria-pressed="false">Crash แล้วฟื้น (2020)</button>
           <button id="sc4" data-sc="bear" aria-pressed="false">หมีลากยาว (2022)</button>
         </div>
-        <p class="note" style="margin:14px 0 0">ตัวเลขมาจากแบบจำลอง (GBM, 4,000 เส้นทาง) เพื่อการเรียนรู้ ไม่ใช่ราคาจริงของ product ใด</p>
+        <p class="note" style="margin:14px 0 0">ตัวเลขมาจากแบบจำลอง Monte Carlo (GBM, 4,000 เส้นทาง) เพื่อการเรียนรู้ ไม่ใช่ราคาเสนอขายจริงของ product ใด</p>
       </div>
 
       <form class="ctl" id="ctl" onsubmit="return false">
-        <div class="hd"><h3>เงื่อนไขใน term sheet</h3><button type="button" id="reset">ค่าเริ่มต้น</button></div>
+        <div class="hd"><h3>เงื่อนไขใน Term sheet</h3><button type="button" id="reset">ค่าเริ่มต้น</button></div>
         <div class="grid2">
-          <div class="f"><label for="T">อายุ note <output id="Tv"></output></label>
+          <div class="f"><label for="T">อายุ Note (Tenor) <output id="Tv"></output></label>
             <input type="range" id="T" min="3" max="24" step="3" value="12"></div>
           <div class="f"><label for="c">Coupon ต่อปี <output id="cv"></output></label>
             <input type="range" id="c" min="2" max="30" step="0.5" value="15"></div>
-          <div class="f"><label for="ac">ระดับ autocall <output id="acv"></output></label>
+          <div class="f"><label for="ac">Autocall level <output id="acv"></output></label>
             <input type="range" id="ac" min="85" max="110" step="1" value="100">
-            <small>วันสังเกตไหนราคาสูงกว่านี้ note จบพร้อม coupon</small></div>
-          <div class="f"><label for="ki">ระดับ knock-in <output id="kiv"></output></label>
+            <small>วัน Observation ไหนราคา ≥ ระดับนี้ Note จบพร้อม Coupon</small></div>
+          <div class="f"><label for="ki">Knock-in (KI) barrier <output id="kiv"></output></label>
             <input type="range" id="ki" min="40" max="90" step="1" value="65">
-            <small>ราคาปิดวันไหนเคยต่ำกว่านี้ ผู้ซื้อเสี่ยงขาดทุนตอนครบกำหนด</small></div>
-          <div class="f"><label for="nc">ห้าม call ช่วงแรก (non-call) <output id="ncv"></output></label>
+            <small>ราคาปิดวันไหนเคย ≤ ระดับนี้ Put จะเริ่มมีผลตอนครบกำหนด</small></div>
+          <div class="f"><label for="nc">Non-call period <output id="ncv"></output></label>
             <input type="range" id="nc" min="0" max="12" step="1" value="3">
-            <small>product จริงส่วนใหญ่มีช่วงนี้ เพื่อให้ผู้ซื้อได้ถือนานพอ</small></div>
+            <small>ช่วงแรกที่ห้าม Call เพื่อให้ผู้ซื้อได้ถือรับ Coupon นานพอ</small></div>
         </div>
-        <div class="f"><label for="obs" id="obsl">วันสังเกต (observation date)</label>
+        <div class="f"><label for="obs" id="obsl">Observation date (วันตรวจราคา)</label>
           <select id="obs" hidden><option value="1">ทุกเดือน</option><option value="3">ทุกไตรมาส</option></select>
           <div class="seg" role="group" aria-labelledby="obsl"><button type="button" data-obs="1" aria-pressed="true">ทุกเดือน</button><button type="button" data-obs="3" aria-pressed="false">ทุกไตรมาส</button></div></div>
 
         <h3>สภาพตลาด</h3>
         <div class="grid2">
-          <div class="f"><label for="vol">ความผันผวน (volatility) <output id="volv"></output></label>
+          <div class="f"><label for="vol">Volatility (ความผันผวนต่อปี) <output id="volv"></output></label>
             <input type="range" id="vol" min="10" max="60" step="1" value="25">
             <small>หุ้นใหญ่ SET50 ประมาณ 20–30% หุ้นเทคต่างประเทศ 35–50%</small></div>
-          <div class="f"><label for="mu">ผลตอบแทนที่คาดหวังต่อปี <output id="muv"></output></label>
+          <div class="f"><label for="mu">Expected return (คาดหวังต่อปี) <output id="muv"></output></label>
             <input type="range" id="mu" min="-20" max="25" step="1" value="6">
-            <small>มุมมองของคุณต่อหุ้นตัวนี้ รวมปันผล</small></div>
+            <small>มุมมองของคุณต่อผลตอบแทนหุ้นอ้างอิง รวมปันผล</small></div>
         </div>
         <details class="math">
-          <summary>ตัวแปรที่ผู้ออกใช้ตั้งราคา</summary>
-          <div class="f"><label for="r">ดอกเบี้ยไร้ความเสี่ยง <output id="rv"></output></label>
+          <summary>ตัวแปรตั้งราคาของผู้ออก (Risk-neutral pricing)</summary>
+          <div class="f"><label for="r">Risk-free rate <output id="rv"></output></label>
             <input type="range" id="r" min="0" max="6" step="0.25" value="1"></div>
-          <div class="f"><label for="cs">Credit spread ของผู้ออก <output id="csv"></output></label>
+          <div class="f"><label for="cs">Issuer credit spread <output id="csv"></output></label>
             <input type="range" id="cs" min="0" max="4" step="0.25" value="1"></div>
-          <div class="f"><label for="q">อัตราปันผล <output id="qv"></output></label>
+          <div class="f"><label for="q">Dividend yield <output id="qv"></output></label>
             <input type="range" id="q" min="0" max="6" step="0.5" value="3"></div>
         </details>
       </form>
@@ -106,35 +189,10 @@
   </div>
 </section>
 
-<section class="band" id="why">
-  <div class="wrap">
-    <h2>เกิดมาเพื่อแก้ปัญหาของทั้งสองฝ่าย</h2>
-    <div class="cols">
-      <div>
-        <h3>ผู้ซื้อ: อยากได้ผลตอบแทนสูงกว่าเงินฝาก</h3>
-        <p>ช่วงดอกเบี้ยต่ำ เงินฝากและหุ้นกู้ทั่วไปให้ผลตอบแทนแค่ไม่กี่ % ต่อปี ลูกค้า wealth จึงต้องการอะไรที่ "ดูเหมือนตราสารหนี้" แต่ให้ coupon 8–15% ซึ่ง autocallable ทำได้ ถ้าลูกค้ายอมรับว่าหุ้นจะไม่ตกหนักในช่วงอายุ note</p>
-      </div>
-      <div>
-        <h3>ผู้ออก: ได้เงินทุนราคาถูก และได้ margin ที่ซ่อนอยู่</h3>
-        <p>ธนาคารหรือบริษัทหลักทรัพย์ได้เงินระดมทุน (funding) จากการออก note และได้ซื้อ put option จากลูกค้าในราคาที่ต่ำกว่ามูลค่ายุติธรรม ส่วนต่างนี้คือรายได้ของ desk ซึ่งไม่ปรากฏใน term sheet</p>
-      </div>
-    </div>
-    <h3 style="margin-top:14px">ถอดออกมาจะเห็น 3 ชิ้นส่วน</h3>
-    <div class="eq">
-      <div><b>พันธบัตรของผู้ออก</b><small>คืนเงินต้น 100 เมื่อถูก call หรือเมื่อครบกำหนด</small></div>
-      <i aria-label="บวก">+</i>
-      <div><b>Digital coupon</b><small>ได้ coupon เฉพาะเมื่อราคาอยู่สูงกว่าระดับ autocall ในวันสังเกต</small></div>
-      <i aria-label="ลบ">−</i>
-      <div><b>Down-and-in put</b><small>ผู้ซื้อเป็นฝ่ายขาย put ที่จะ "มีผล" เมื่อราคาแตะ knock-in</small></div>
-    </div>
-    <p class="note">DW, collar และ shark fin note ก็ประกอบจากชิ้นส่วนชุดเดียวกัน อ่านหน้า Option ก่อนจะเห็นภาพชัดขึ้น</p>
-  </div>
-</section>
-
 <section class="band panel" id="views">
   <div class="wrap">
     <h2>มองจากสองฝั่งของโต๊ะ</h2>
-    <p class="kicker">ตัวเลขด้านล่างเปลี่ยนตามเงื่อนไขที่ตั้งไว้ในห้องทดลอง</p>
+    <p class="kicker">ตัวเลขด้านล่างอัปเดตตามเงื่อนไขที่ตั้งไว้ในห้องทดลองทันที</p>
     <div class="tabs seg" role="tablist">
       <button role="tab" id="tb" aria-selected="true" aria-controls="pb">มุมผู้ซื้อ</button>
       <button role="tab" id="ti" aria-selected="false" aria-controls="pi" tabindex="-1">มุมผู้ออก</button>
@@ -143,26 +201,26 @@
     <div id="pb" role="tabpanel" aria-labelledby="tb">
       <div class="stats" id="bstats"></div>
       <div class="card">
-        <h3>ผลลัพธ์ทั้งหมดที่เป็นไปได้</h3>
+        <h3>การกระจายของผลลัพธ์ทั้งหมดที่เป็นไปได้</h3>
         <div class="rows" id="dist"></div>
-        <p class="callout">ฝั่งกำไรถูกจำกัดไว้ที่ coupon แต่ฝั่งขาดทุนลึกได้เท่าหุ้น ความไม่สมมาตรนี้คือลักษณะของการขาย put</p>
+        <p class="callout warn"><b>Asymmetric payoff:</b> ฝั่งกำไรถูกปิดเพดานไว้ที่ Coupon แต่ฝั่งขาดทุนเปิดโล่งลึกเท่าถือหุ้นเอง — นี่คือหน้าตาผลตอบแทนของคนขาย Put Option</p>
       </div>
-      <p class="note" style="margin-top:12px">จำลองด้วยผลตอบแทนที่คาดหวังตามที่ตั้งไว้ (มุมมองโลกจริง)</p>
+      <p class="note" style="margin-top:12px">จำลองด้วย <b>Expected return</b> ตามที่ตั้งไว้ในห้องทดลอง (มุมมองโลกจริง)</p>
     </div>
 
     <div id="pi" role="tabpanel" aria-labelledby="ti" hidden>
       <div class="stats" id="istats"></div>
       <div class="card">
-        <h3>ลูกค้าจ่าย 100 แล้วเงินไปอยู่ที่ไหน</h3>
+        <h3>ลูกค้าจ่าย 100 แล้วเงินแตกออกเป็นกี่ชิ้น</h3>
         <div class="rows" id="wf"></div>
       </div>
-      <p class="note" style="margin-top:12px">ผู้ออกตั้งราคาแบบ risk-neutral (หุ้นโตด้วยอัตราดอกเบี้ยลบปันผล) แล้ว discount ด้วยต้นทุนเงินของตัวเอง</p>
-      <h3 style="margin-top:28px">หลังขาย note ผู้ออกทำอะไรต่อ</h3>
+      <p class="note" style="margin-top:12px">ผู้ออกตั้งราคาแบบ <b>Risk-neutral</b> (วิธีตีราคาอนุพันธ์ที่สมมติว่าหุ้นโตด้วย Risk-free rate ลบ Dividend yield เพื่อไม่ต้องเดาทิศทางตลาด) แล้ว Discount ด้วยต้นทุนเงินของตัวเอง (Risk-free rate + Credit spread)</p>
+      <h3 style="margin-top:28px">หลังขาย Note แล้ว Desk ผู้ออกทำอะไรต่อ</h3>
       <ul class="steps">
-        <li><b>Hedge ด้วย delta</b> ผู้ออกถือ down-and-in put (delta เป็นลบ) จึงซื้อหุ้นอ้างอิงไว้ hedge และซื้อเพิ่มเมื่อหุ้นตกเข้าใกล้ knock-in</li>
-        <li class="warn"><b>ความเสี่ยงใกล้ barrier</b> มูลค่า put เปลี่ยนแบบกระโดด (gap risk) ทำให้ hedge ยากที่สุดในวันที่ตลาดผันผวนมาก</li>
-        <li><b>ถือ volatility (long vega)</b> desk ที่ขาย autocallable มากจะมี vol สะสม จึงขาย option ในตลาดเพื่อ hedge ซึ่งกด implied vol ของ underlying ยอดนิยมให้ต่ำลง</li>
-        <li><b>Funding</b> เงินจากลูกค้าคือหนี้ของผู้ออก ถ้า credit spread สูง ส่วนต่างนี้ถูกใช้เพิ่ม coupon หรือเก็บเป็น margin</li>
+        <li><b>Delta hedge (ซื้อหุ้นคานความเสี่ยง):</b> ผู้ออกถือ Down-and-in put ที่ลูกค้าขายให้ จึงต้องซื้อหุ้นอ้างอิง (Underlying) คานไว้และปรับจำนวนหุ้นทุกวัน — ยิ่งหุ้นร่วงเข้าใกล้ Knock-in ยิ่งต้องปรับพอร์ตแรงขึ้น</li>
+        <li class="warn"><b>Gap risk (ความเสี่ยงราคาโดดใกล้ Barrier):</b> จังหวะที่หุ้นป้วนเปี้ยนแถวเส้น Knock-in มูลค่า Put จะเปลี่ยนแบบกระโดด ทำให้ Desk hedge ยากที่สุดในวันที่ตลาดผันผวนหนัก</li>
+        <li><b>Long vega (ถือความผันผวนไว้เต็มมือ):</b> พอออก Autocallable เยอะๆ Desk จะสะสมความเสี่ยงด้าน Volatility ไว้มาก จึงมักไปขาย Option ในตลาดเพื่อคานพอร์ต (ซึ่งบางครั้งกด Implied vol ของหุ้นยอดนิยมให้ต่ำลง)</li>
+        <li><b>Funding benefit (ประโยชน์ด้านแหล่งเงินทุน):</b> เงิน 100 จากลูกค้าคือเงินกู้ของผู้ออก ถ้ารวม Credit spread แล้วต้นทุนกู้ผ่าน Note ถูกกว่าการออกหุ้นกู้ปกติ ผู้ออกก็ได้กำไรส่วนนี้เพิ่ม หรือนำมาโปะ Coupon ให้ดูน่าสนใจขึ้น</li>
       </ul>
     </div>
   </div>
@@ -170,25 +228,50 @@
 
 <section class="band" id="thai">
   <div class="wrap">
-    <h2>ในตลาดไทย</h2>
+    <h2>ในตลาดไทย &amp; มุมงาน บลจ.</h2>
     <div class="cols">
       <div>
-        <h3>หน้าตาที่พบบ่อย</h3>
+        <h3>หน้าตาที่พบบ่อยในไทย</h3>
         <ul class="steps">
-          <li>ชื่อทางการคือ <b>หุ้นกู้อนุพันธ์</b> (structured note) ออกโดยบริษัทหลักทรัพย์และธนาคาร</li>
-          <li>Underlying มักเป็นหุ้นใน SET50 หรือหุ้นและดัชนีต่างประเทศ บางรุ่นอ้างอิงหลายตัวแบบ <b>worst-of</b></li>
-          <li>อายุมักสั้น ประมาณ 3–12 เดือน และนิยมคิด coupon เป็น % ต่อปี</li>
+          <li>ชื่อทางการคือ <b>หุ้นกู้อนุพันธ์ (Structured Note)</b> ออกโดยธนาคารพาณิชย์และบริษัทหลักทรัพย์</li>
+          <li><b>Underlying</b> (สินทรัพย์อ้างอิง) มักเป็นหุ้นใหญ่ใน SET50 หรือหุ้น/ดัชนีต่างประเทศ บางรุ่นอ้างอิง 2–3 ตัวพร้อมกันแบบ <b>Worst-of</b> (วัดผลจากหุ้นตัวที่ร่วงหนักที่สุด)</li>
+          <li>อายุมักสั้นประมาณ 3–12 เดือน และนิยมโฆษณา Coupon เป็น <b>% ต่อปี</b> (ถ้าถูก Call เดือนที่ 3 จะได้จริงแค่ 3/12 ของอัตรารายปี)</li>
         </ul>
       </div>
       <div>
-        <h3>สิ่งที่ต้องรู้ก่อนซื้อ</h3>
+        <h3>สิ่งที่ต้องรู้ก่อนตัดสินใจ</h3>
         <ul class="steps">
-          <li class="warn">ไม่ใช่เงินฝาก ไม่ได้รับความคุ้มครองจากสถาบันคุ้มครองเงินฝาก ถ้าผู้ออกผิดนัดชำระ อาจเสียเงินต้น</li>
-          <li class="warn">สภาพคล่องต่ำ ขายก่อนครบกำหนดอาจทำไม่ได้ หรือได้ราคาที่ผู้ออกเป็นคนเสนอ</li>
-          <li>Worst-of ให้ coupon สูงกว่า เพราะโอกาสที่หุ้นตัวใดตัวหนึ่งแตะ knock-in สูงกว่าหุ้นตัวเดียว</li>
-          <li>ส่วนใหญ่เสนอขายให้นักลงทุนรายใหญ่หรือสถาบัน และต้องผ่านการประเมินความเหมาะสมสำหรับ product ซับซ้อน</li>
+          <li class="warn">ไม่ใช่เงินฝาก ไม่ได้รับความคุ้มครองจากสถาบันคุ้มครองเงินฝาก — ถ้าผู้ออกผิดนัดชำระหนี้ อาจเสียเงินต้นแม้หุ้นอ้างอิงจะไม่ตก</li>
+          <li class="warn">สภาพคล่องต่ำมาก ขายก่อนครบกำหนดมักทำไม่ได้ หรือต้องรับราคาไถ่ถอน (Unwind price) ที่ผู้ออกเป็นคนเสนอฝ่ายเดียว</li>
+          <li>แบบ <b>Worst-of</b> ให้ Coupon สูงกว่าหุ้นตัวเดียว เพราะโอกาสที่หุ้น<em>อย่างน้อยหนึ่งตัว</em>จะหลุด Knock-in สูงกว่ามาก</li>
+          <li>ส่วนใหญ่จำกัดขายเฉพาะผู้ลงทุนรายใหญ่หรือสถาบัน (<b>AI / UI</b>) และต้องผ่านการประเมินความรู้สำหรับตราสารซับซ้อน</li>
         </ul>
         <p class="note" style="margin-top:12px">ตรวจสอบเกณฑ์ผู้ลงทุนและภาษีล่าสุดกับ ก.ล.ต. และผู้ออกก่อนนำไปใช้จริง</p>
+      </div>
+    </div>
+
+    <div class="ops-box">
+      <div class="ops-head">
+        <span class="ops-tag">AMC / Private Fund &amp; Ops</span>
+        <h3>เบื้องหลังระบบงาน บลจ. และ Private Fund ที่ต้องรู้</h3>
+      </div>
+      <div class="ops-grid">
+        <div>
+          <b>Suitability &amp; AI/UI Control</b>
+          <p>Structured Note จัดเป็น <b>Complex Product</b> ที่มักอยู่ในพอร์ต <b>Private Fund</b> หรือกองทุนเฉพาะกลุ่ม (AI/UI) — ระบบ Front-office และ Compliance ต้องล็อกสิทธิ์ตรวจระดับความเสี่ยง (Suitability) และแบบทดสอบความเข้าใจก่อนส่งคำสั่งเสมอ</p>
+        </div>
+        <div>
+          <b>Valuation &amp; MTM (ไม่มีราคาตลาดกลาง)</b>
+          <p>ต่างจากหุ้นหรือพันธบัตรที่มีราคาปิดตลาด/ThaiBMA — ฝ่าย Fund Accounting ต้องรับราคาประเมินเบื้องต้น (<b>Indicative Valuation</b>) จากผู้ออก หรือใช้ Valuation Model กลางมาบันทึก <b>Mark-to-market</b> ลงรายงานพอร์ตและ NAV</p>
+        </div>
+        <div>
+          <b>Barrier Monitoring &amp; Physical Delivery</b>
+          <p>ฝ่าย Operations ต้องติดตามราคาปิดเทียบ <b>Knock-in barrier</b> และวัน <b>Observation date</b> ตลอดอายุ Note — หากครบกำหนดแล้วโดน KI แบบ <b>Physical delivery</b> ระบบหลังบ้านต้องรองรับการตัดเงินต้นและรับโอน<b>หุ้นอ้างอิง</b>เข้าพอร์ตแทนเงินสด</p>
+        </div>
+        <div>
+          <b>Counterparty Credit Limit</b>
+          <p>เพราะ Note คือหนี้ไม่มีหลักประกันของธนาคารหรือ บล. ผู้ออก (<b>Issuer Credit Risk</b>) ระบบ Risk ของ บลจ. ต้องนำมูลค่า Note ไปรวมใน <b>Single-entity Counterparty Limit</b> (วงเงินความเสี่ยงรายคู่สัญญา) ของผู้ออกแต่ละรายด้วย</p>
+        </div>
       </div>
     </div>
   </div>
@@ -198,22 +281,27 @@
   <div class="wrap">
     <h2>ทบทวนความเข้าใจ</h2>
     <div class="quiz">
-      <details><summary>KI 65% หุ้นตกไป 40% ในเดือนที่ 2 แล้วกลับมาอยู่ที่ 102% ในวันสังเกตเดือนที่ 6 จะเกิดอะไร</summary>
-        <p>Note ถูก call ในเดือนที่ 6 ได้เงินต้นพร้อม coupon 6 เดือน การแตะ knock-in มีผลเฉพาะเมื่อ note อยู่จนครบกำหนดและราคาจบต่ำกว่าวันเริ่ม ลองกด "Crash แล้วฟื้น" ในห้องทดลอง</p></details>
-      <details><summary>ทำไมเพิ่ม volatility แล้ว coupon ที่ยุติธรรมในมุมผู้ออกจึงสูงขึ้น</summary>
-        <p>Put ที่ผู้ซื้อขายมีมูลค่าสูงขึ้นตาม vol ผู้ซื้อจึงควรได้ค่าตอบแทนมากขึ้น coupon สูงคือสัญญาณว่าความเสี่ยงสูง ไม่ใช่ว่าผู้ออกใจดี</p></details>
-      <details><summary>ถ้ามองว่าหุ้นจะลง autocallable เหมาะไหม</summary>
-        <p>ไม่เหมาะ โอกาสถูก call จะลดลง note อยู่นานขึ้น และโอกาสแตะ knock-in เพิ่มขึ้น product นี้เหมาะกับมุมมองว่าหุ้นทรงตัวหรือขึ้นเล็กน้อย</p></details>
+      <details><summary>KI 65% หุ้นร่วงไป 40% ในเดือนที่ 2 แล้วกลับมาปิดที่ 102% ในวัน Observation date เดือนที่ 6 จะเกิดอะไร</summary>
+        <p>Note <b>ถูก Autocall ในเดือนที่ 6</b> ได้เงินต้นคืนพร้อม Coupon 6 เดือน การแตะ Knock-in ระหว่างทางจะมีผลเฉพาะเมื่อ Note อยู่จนครบกำหนดและราคาปิดต่ำกว่าวันเริ่มเท่านั้น ลองกดปุ่ม "Crash แล้วฟื้น (2020)" ในห้องทดลอง</p></details>
+      <details><summary>ทำไมเพิ่ม Volatility แล้ว Fair coupon ในมุมผู้ออกถึงสูงขึ้น</summary>
+        <p>เพราะ <b>Down-and-in put</b> ที่ผู้ซื้อขายให้ผู้ออกมีมูลค่าสูงขึ้นตาม Volatility (โอกาสหุ้นตกแรงเพิ่มขึ้น) ผู้ซื้อจึงควรได้ Coupon มากขึ้นเป็นการชดเชย — Coupon สูงคือสัญญาณของความเสี่ยงที่สูงขึ้น ไม่ใช่ว่าผู้ออกใจดี</p></details>
+      <details><summary>ถ้ามองว่าหุ้นกำลังจะเข้าขาลง Autocallable เหมาะไหม</summary>
+        <p>ไม่เหมาะ เพราะโอกาสถูก Autocall จะลดลง ทำให้ Note ถูกล็อกอยู่นานขึ้น และโอกาสหลุด Knock-in เพิ่มสูงขึ้น — Product นี้เหมาะกับมุมมองว่าหุ้นจะทรงตัว (Sideway) หรือค่อยๆ ขึ้นเล็กน้อย</p></details>
     </div>
 
     <h3 style="margin-top:34px">คำศัพท์ในหน้านี้</h3>
     <dl class="gl">
-      <div><dt>Autocall</dt><dd>เงื่อนไขที่ทำให้ note จบก่อนกำหนดเมื่อราคาในวันสังเกตสูงกว่าระดับที่ตั้งไว้</dd></div>
-      <div><dt>Knock-in (KI)</dt><dd>ระดับราคาที่ถ้าแตะแล้ว put ที่ผู้ซื้อขายไว้จะเริ่มมีผล</dd></div>
-      <div><dt>Observation date</dt><dd>วันที่ใช้ตรวจราคาเพื่อตัดสินว่าจะ autocall หรือไม่</dd></div>
-      <div><dt>Down-and-in put</dt><dd>Put option ที่จะมีผลก็ต่อเมื่อราคาลงไปแตะระดับ barrier</dd></div>
-      <div><dt>Worst-of</dt><dd>Note ที่อ้างอิงหุ้นหลายตัว และวัดผลจากตัวที่แย่ที่สุด</dd></div>
-      <div><dt>Credit spread</dt><dd>ดอกเบี้ยส่วนเพิ่มที่ผู้ออกต้องจ่ายเหนือดอกเบี้ยไร้ความเสี่ยง สะท้อนความเสี่ยงที่ผู้ออกจะผิดนัด</dd></div>
+      <div><dt>Autocall</dt><dd>เงื่อนไขที่ทำให้ Note จบก่อนกำหนดโดยอัตโนมัติ เมื่อราคาในวัน Observation date สูงกว่าหรือเท่ากับระดับที่ตั้งไว้</dd></div>
+      <div><dt>Knock-in (KI)</dt><dd>ระดับราคาแนวรับ (Barrier) ที่ถ้าหุ้นร่วงลงไปแตะหรือต่ำกว่า Put Option ที่ผู้ซื้อขายไว้จะเริ่มทำงานตอนครบกำหนด</dd></div>
+      <div><dt>Observation date</dt><dd>วันตรวจราคาอ้างอิงตามรอบ (เช่น ทุกเดือนหรือทุกไตรมาส) เพื่อตัดสินว่าเข้าเงื่อนไข Autocall หรือไม่</dd></div>
+      <div><dt>Non-call period</dt><dd>ช่วงเวลาแรกของอายุ Note ที่ห้าม Autocall แม้ราคาหุ้นจะสูงกว่าระดับ Autocall เพื่อให้ผู้ซื้อได้ถือรับ Coupon นานพอ</dd></div>
+      <div><dt>Down-and-in put</dt><dd>Put Option ชนิดมีเงื่อนไข (Barrier option) ที่จะเริ่มมีผลก็ต่อเมื่อราคาหุ้นร่วงลงไปแตะระดับ Knock-in</dd></div>
+      <div><dt>Worst-of</dt><dd>โครงสร้าง Note ที่อ้างอิงหุ้นหลายตัวพร้อมกัน และตัดสินผลขาดทุน/Autocall จากหุ้นตัวที่ทำผลงานแย่ที่สุด</dd></div>
+      <div><dt>Credit spread</dt><dd>ดอกเบี้ยส่วนเพิ่มที่ผู้ออกต้องจ่ายเหนือ Risk-free rate เพื่อสะท้อนความเสี่ยงที่ผู้ออกจะผิดนัดชำระหนี้</dd></div>
+      <div><dt>Risk-neutral</dt><dd>วิธีคำนวณราคายุติธรรม (Fair value) ของอนุพันธ์ โดยสมมติให้สินทรัพย์โตด้วย Risk-free rate ลบปันผล เพื่อให้ราคาสอดคล้องกับต้นทุนการ Hedge จริง</dd></div>
+      <div><dt>Gap risk</dt><dd>ความเสี่ยงที่ราคาหุ้นหรือมูลค่าอนุพันธ์กระโดดข้ามระดับ Barrier (เช่น ใกล้ Knock-in) จน Desk ปรับ Hedge ตามไม่ทัน</dd></div>
+      <div><dt>Long vega</dt><dd>สถานะพอร์ตที่ได้ประโยชน์เมื่อ Volatility เพิ่มขึ้น (และเสี่ยงเมื่อ Volatility ลดลง) ซึ่งเป็นสถานะสะสมของ Desk ที่ออก Autocallable จำนวนมาก</dd></div>
+      <div><dt>Physical delivery</dt><dd>การส่งมอบหุ้นอ้างอิงเข้าพอร์ตลูกค้าแทนเงินสดเมื่อครบกำหนดแล้วเกิด Knock-in โดยคิดต้นทุนตามราคา Strike วันเริ่มสัญญา</dd></div>
     </dl>
 
     <details class="math"><summary>สูตรและสมมติฐานของแบบจำลอง</summary>

@@ -3,97 +3,164 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DR and DRx</title>
+<title>DR และ DRx · Depositary Receipts</title>
 <meta name="claude:search" content="A Thai interactive explainer of depositary receipts (DR) on the Thai exchange: the fair DR price from the foreign share price, exchange rate and ratio, and what happens to a DR traded in Bangkok hours while the US market is closed. Shows the investor's view and the issuing broker's hedge and spread.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="theme-color" content="#0e2433">
+<meta name="theme-color" content="#fdfefe" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101416" media="(prefers-color-scheme: dark)">
 </head>
 <body>
 <nav class="top" id="top" aria-label="ห้องสมุด"></nav>
 <nav class="secnav" id="secnav" aria-label="ในหน้านี้">
-  <a href="#overview">ภาพรวม</a><a href="#lab">ลองคำนวณ</a><a href="#why">มีไว้ทำไม</a><a href="#views">ใครได้ ใครเสีย</a><a href="#thai">ในตลาดไทย</a><a href="#check">ทบทวน</a>
+  <a href="#overview">ภาพรวม</a>
+  <a href="#why">กลไกและราคา Fair Value</a>
+  <a href="#lab">ลองคำนวณ</a>
+  <a href="#views">ใครได้ ใครเสีย</a>
+  <a href="#thai">ตลาดไทย &amp; งาน บลจ.</a>
+  <a href="#check">ทบทวน</a>
 </nav>
 
 <header class="band" id="overview">
   <div class="wrap">
-    <h1>DR และ DRx</h1>
-    <p class="lead">ใบแสดงสิทธิในหุ้นต่างประเทศ ซื้อขายบน SET เป็นเงินบาท <b>ผู้ออก DR ถือหุ้นจริงไว้ให้</b> ราคา DR จึงต้องตามราคาหุ้นต่างประเทศคูณค่าเงิน</p>
+    <h1>DR และ DRx <span class="en">Depositary Receipt</span></h1>
+    <p class="lead">ใบแสดงสิทธิในหุ้นหรือ ETF ต่างประเทศที่ซื้อขายบน SET เป็นเงินบาท — <b>ผู้ออกถือหุ้นจริงไว้ให้</b> ราคาจึงวิ่งตามราคาหุ้นนอกคูณค่าเงิน</p>
     <div class="chips"><span>ระดับ <b>3 · ซื้อขายในตลาด</b></span><span>ควรรู้ก่อน <b>หุ้น, อัตราแลกเปลี่ยน</b></span><span>อ่านประมาณ <b>8 นาที</b></span></div>
-    <h2 class="hsub">ราคา DR มาจาก 3 อย่าง</h2>
-    <div class="ways" style="margin-top:10px">
-      <div class="way"><small>1</small><b>ราคาหุ้นต่างประเทศ</b><span>เช่น หุ้นอเมริกาเป็นดอลลาร์ หรือหุ้นฮ่องกงเป็นดอลลาร์ฮ่องกง</span></div>
-      <div class="way par"><small>2</small><b>อัตราแลกเปลี่ยน</b><span>บาทแข็ง DR ลง บาทอ่อน DR ขึ้น แม้หุ้นต้นทางไม่เปลี่ยน</span></div>
-      <div class="way loss"><small>3</small><b>อัตราส่วน (ratio)</b><span>DR 1 หน่วยแทนหุ้นจริงเป็นสัดส่วนเล็กๆ เพื่อให้ราคาต่อหน่วยไม่แพง</span></div>
+
+    <div class="story">
+      <h2>ทำไมถึงมี DR — ซื้อหุ้นนอกด้วยเงินบาทบนกระดานไทยได้ยังไง</h2>
+      <p>แต่ก่อนหากคนไทยอยากซื้อหุ้นสหรัฐหรือฮ่องกงรายตัวต้องเปิดบัญชีต่างประเทศ โอนเงินออกนอกประเทศ และแลกสกุลเงินเอง <b>DR (Depositary Receipt)</b> จึงเกิดมาแก้ปัญหานี้โดยให้ผู้ออก (บล. หรือธนาคารไทย) ไปซื้อหุ้นจริงในต่างประเทศมาฝากไว้กับ <b>Custodian</b> แล้วหั่นออกเป็นหน่วยย่อยตาม <b>Ratio</b> มาจดทะเบียนบนตลาดหลักทรัพย์ไทย เพื่อให้ซื้อขายเป็นเงินบาทด้วยเงินหลักร้อย-หลักพันผ่านบัญชีหุ้นเดิมได้เลย</p>
+      <p>ราคาที่ยุติธรรม (<b>Fair value</b>) ของ DR ขยับตาม 3 ปัจจัยพร้อมกันคือ <b>ราคาหุ้นต้นทาง × อัตราแลกเปลี่ยน ÷ Ratio</b> (คุณจึงรับความเสี่ยงค่าเงินเต็มๆ แบบ Unhedged) และจุดที่ต้องระวังมากคือ <b>Timezone gap</b> — ช่วงกลางวันไทยที่ตลาดสหรัฐปิด ราคา DR หุ้นสหรัฐจะเป็นราคาคาดการณ์ล่วงหน้าซึ่งอาจแพงหรือถูกกว่า Fair value จริงได้</p>
+    </div>
+
+    <div class="example-box">
+      <span class="eyebrow">เห็นภาพใน 30 วิ · ซื้อ DR หุ้นสหรัฐตอนกลางวันไทย</span>
+      <ol class="ex-steps">
+        <li><span class="n">1</span><span><b>คำนวณ Fair value:</b> หุ้นสหรัฐปิดเมื่อคืนที่ <b>$200</b>, USD/THB = <b>34.00</b>, <b>Ratio = 100</b> (100 DR = 1 หุ้นจริง) → Fair value วันนี้ = 200 × 34 ÷ 100 = <b>68.00 บาท</b></span></li>
+        <li><span class="n">2</span><span><b>เคาะซื้อตอนมี Premium:</b> บ่ายโมงไทยตลาดสหรัฐยังไม่เปิด แต่คนไทยเก็งว่าคืนนี้หุ้นจะขึ้น เลยไล่ซื้อ DR ที่ <b>69.36 บาท</b> (แพงกว่า Fair value <b>+2% Premium</b>)</span></li>
+        <li><span class="n">3</span><span><b>โดนสองเด้งพรุ่งนี้เช้า:</b> คืนนั้นหุ้นสหรัฐเปิดจริงแล้วลง <b>−1%</b> พรุ่งนี้เช้า Fair value เหลือ <b>67.32 บาท</b> — คุณขาดทุนเกือบ <b>−3%</b> (ทั้งหุ้นลงและ Premium ที่จ่ายล่วงหน้าหายไป)</span></li>
+      </ol>
     </div>
   </div>
 </header>
 
-<section class="band panel lab" id="lab">
+<section class="band panel" id="why">
   <div class="wrap">
-    <h2>ห้องทดลอง: ซื้อ DR ตอนตลาดต้นทางปิด</h2>
-    <p class="kicker">ช่วงกลางวันของไทย ตลาดอเมริกาปิด ราคา DR หุ้นอเมริกาช่วงนั้นจึงเป็นการคาดเดาว่าคืนนี้หุ้นจะไปทางไหน (รอบกลางคืนของ DR ซื้อขายพร้อมตลาดต้นทาง ปัญหานี้จึงน้อยกว่า)</p>
+    <h2>ผู้ลงทุนได้อะไร ผู้ออกได้อะไร และเทียบ DR กับทางเลือกอื่น</h2>
+    <div class="cols">
+      <div>
+        <h3>ผู้ลงทุนได้อะไร: ลงทุนหุ้นนอกรายตัวง่ายๆ เป็นเงินบาท</h3>
+        <p>ใช้บัญชีหุ้นไทยเดิมได้เลย ไม่ต้องโอนเงินออกนอกประเทศ เริ่มลงทุนได้ด้วยเงินน้อยตาม Ratio และได้ผลตอบแทนตามหุ้นจริงพร้อมปันผล (หลังหักภาษีต้นทางและค่าธรรมเนียม) โดยรับความเสี่ยงค่าเงินแบบไม่ Hedge</p>
+      </div>
+      <div>
+        <h3>ผู้ออก DR ได้อะไร: รายได้จาก Spread และค่าธรรมเนียมดูแล</h3>
+        <p>บริษัทหลักทรัพย์หรือธนาคารผู้ออกซื้อหุ้นจริงฝากไว้ที่ Custodian ทำหน้าที่ <b>Market maker</b> กิน Bid-ask spread ตลอดช่วงเปิดตลาด และอาจหักค่าธรรมเนียมการจัดการบางส่วนจากเงินปันผลที่ส่งผ่าน</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:14px">สูตร Fair value ของ DR</h3>
+    <div class="eq">
+      <div><b>Fair value ของ DR</b><small>บาทต่อ 1 หน่วย DR</small></div>
+      <i aria-label="เท่ากับ">=</i>
+      <div><b>ราคาหุ้นต่างประเทศ × อัตราแลกเปลี่ยน</b><small>มูลค่าหุ้นจริง 1 หุ้นเป็นบาท</small></div>
+      <i aria-label="หาร">÷</i>
+      <div><b>Ratio</b><small>จำนวน DR ต่อหุ้นจริง 1 หุ้น</small></div>
+    </div>
+
+    <div class="scroll table-card" tabindex="0" role="region" aria-label="ตารางเปรียบเทียบ DR, Feeder Fund และบัญชีหุ้นต่างประเทศตรง">
+      <table class="t">
+        <caption>เทียบ 3 ช่องทางลงทุนหุ้นต่างประเทศสำหรับคนไทย</caption>
+        <thead>
+          <tr>
+            <th scope="col">มิติเปรียบเทียบ</th>
+            <th scope="col">DR บน SET</th>
+            <th scope="col">Feeder Fund (FIF)</th>
+            <th scope="col">บัญชีหุ้นต่างประเทศตรง</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">สินทรัพย์อ้างอิง</th>
+            <td>หุ้นรายตัวหรือ ETF นอกที่ผู้ออกคัดมา</td>
+            <td>ทั้งพอร์ตของ Master fund ต่างประเทศ</td>
+            <td>เลือกซื้อได้เองแทบทุกตัวในตลาดนอก</td>
+          </tr>
+          <tr>
+            <th scope="row">สกุลเงิน &amp; FX Hedge</th>
+            <td>บาท · <b>ไม่ Hedge ค่าเงิน</b></td>
+            <td>บาท · เลือกกอง Hedged หรือ Unhedged ได้</td>
+            <td>โอนแลกสกุลต่างประเทศเอง</td>
+          </tr>
+          <tr>
+            <th scope="row">ค่าธรรมเนียมหลัก</th>
+            <td>ค่าคอม + Spread + ค่าดูแลแฝงในปันผล</td>
+            <td>Front-end fee + <b>TER 2 ชั้น</b></td>
+            <td>ค่าคอม + FX spread + ค่าโอนเงิน</td>
+          </tr>
+          <tr>
+            <th scope="row">เวลาซื้อขาย</th>
+            <td>รอบกลางวัน + รอบกลางคืน (US/EU)</td>
+            <td>NAV สิ้นวัน (Forward pricing)</td>
+            <td>ตรงตามเวลาเปิด-ปิดตลาดต่างประเทศ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band lab" id="lab">
+  <div class="wrap">
+    <h2>ห้องทดลอง: ซื้อ DR ตอนตลาดต้นทางปิด (Timezone Gap)</h2>
+    <p class="kicker">ช่วงกลางวันไทยตลาดสหรัฐปิด ราคา DR จึงเป็นการเก็งล่วงหน้า — ลองปรับ Premium และดูผลลัพธ์เช้าวันถัดไป</p>
+    <div class="try-guide">
+      <div><b>1. ตั้ง Premium +3% แล้วให้หุ้นคืนนี้ขึ้น +1%</b><span>เห็นทันทีว่าคุณยัง <b>ขาดทุน</b> แม้เดาทิศทางหุ้นถูก เพราะจ่าย Premium ล่วงหน้าแพงเกินจริง</span></div>
+      <div><b>2. ตั้ง Premium เป็น 0% (เทรดรอบกลางคืน)</b><span>เมื่อตลาดสหรัฐเปิดพร้อมกัน ราคา DR เกาะ Fair value แน่น ผลตอบแทนวิ่งตรงตามหุ้นจริง 1:1</span></div>
+      <div><b>3. ขยับ USD/THB จาก 34 → 32 (บาทแข็ง)</b><span>ดู Fair value ของ DR ร่วงลงทันทีแม้ราคาหุ้นดอลลาร์จะไม่ขยับเลยก็ตาม</span></div>
+    </div>
     <div class="hero">
       <div class="stage">
         <div id="verdict" aria-live="polite"></div>
         <svg id="chart" role="img" aria-label="กราฟมูลค่ายุติธรรมของ DR ตามการเปลี่ยนแปลงของหุ้นต้นทางคืนนี้"></svg>
       </div>
       <div class="extra">
-        <div class="legend"><span><i></i>มูลค่ายุติธรรมของ DR พรุ่งนี้เช้า</span><span><i class="k" style="border-top-style:solid"></i>ราคาที่คุณซื้อ</span></div>
+        <div class="legend"><span><i></i>Fair value ของ DR พรุ่งนี้เช้า</span><span><i class="k" style="border-top-style:solid"></i>ราคาที่คุณซื้อ</span></div>
         <div class="kv" id="kv"></div>
         <h3 style="margin:18px 0 4px;font-size:17px">เวลาซื้อขาย (เวลาไทย โดยประมาณ)</h3>
-        <table class="t"><tbody>
-          <tr><th>DR รอบกลางวัน</th><td>08:00–16:30</td></tr>
-          <tr><th>DR รอบกลางคืน<br><small>อ้างอิงอเมริกา/ยุโรป</small></th><td>ราว 19:00–03:00</td></tr>
-          <tr><th>ตลาดอเมริกา</th><td>21:30–04:00<br><small>ฤดูร้อน 20:30–03:00</small></td></tr>
-          <tr><th>ตลาดฮ่องกง</th><td>ราว 08:30–15:00</td></tr>
-        </tbody></table>
+        <div class="scroll" tabindex="0" role="region" aria-label="ตารางเวลาซื้อขาย DR เทียบตลาดต่างประเทศ">
+          <table class="t">
+            <thead><tr><th scope="col">ตลาด / รอบเทรด</th><th scope="col">เวลาไทย</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">DR รอบกลางวัน</th><td>08:00–16:30</td></tr>
+              <tr><th scope="row">DR รอบกลางคืน (อ้างอิง US/EU)</th><td>ราว 19:00–03:00</td></tr>
+              <tr><th scope="row">ตลาดอเมริกา</th><td>21:30–04:00 (ฤดูร้อน 20:30–03:00)</td></tr>
+              <tr><th scope="row">ตลาดฮ่องกง</th><td>ราว 08:30–15:00</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
       <form class="ctl" id="ctl">
         <div class="hd"><h3>หุ้นต่างประเทศ</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
         <div class="grid2">
-          <div class="f"><label for="px">ราคาปิดเมื่อคืน <output id="pxv"></output></label>
+          <div class="f"><label for="px">ราคาปิดหุ้นต้นทางเมื่อคืน <output id="pxv"></output></label>
             <input type="range" id="px" min="10" max="1000" step="1" value="200" data-unit=" ดอลลาร์"></div>
           <div class="f"><label for="fx">USD/THB <output id="fxv"></output></label>
             <input type="range" id="fx" min="30" max="40" step="0.05" value="34" data-d="2"></div>
-          <div class="f"><label for="ratio">DR 1 หน่วย = หุ้นจริง 1/ <output id="ratiov"></output></label>
+          <div class="f"><label for="ratio">Ratio (จำนวน DR ต่อ 1 หุ้นจริง) <output id="ratiov"></output></label>
             <input type="range" id="ratio" min="10" max="1000" step="10" value="100"></div>
         </div>
         <h3>ราคา DR ที่คุณซื้อระหว่างวัน</h3>
-        <div class="f"><label for="prem">ราคา DR ห่างจากมูลค่ายุติธรรม <output id="premv"></output></label>
+        <div class="f"><label for="prem">Premium / Discount ที่ซื้อเทียบ Fair value <output id="premv"></output></label>
           <input type="range" id="prem" min="-5" max="5" step="0.1" value="2" data-sign="1" data-d="1" data-unit="%">
-          <small>บวก = ตลาดไทยคาดว่าคืนนี้หุ้นจะขึ้น</small></div>
-        <div class="f"><label for="move">คืนนี้หุ้นจริงเปลี่ยนไป <output id="movev"></output></label>
+          <small>บวก = ตลาดไทยคาดว่าคืนนี้หุ้นจะขึ้น (จ่ายแพงกว่า Fair value)</small></div>
+        <div class="f"><label for="move">หุ้นจริงคืนนี้เปลี่ยนไป <output id="movev"></output></label>
           <input type="range" id="move" min="-10" max="10" step="0.5" value="-1" data-sign="1" data-d="1" data-unit="%"></div>
       </form>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="why">
-  <div class="wrap">
-    <h2>เกิดมาเพื่อให้ลงทุนต่างประเทศได้จากบัญชีหุ้นไทย</h2>
-    <div class="cols">
-      <div>
-        <h3>ผู้ลงทุน: ไม่อยากเปิดบัญชีต่างประเทศ</h3>
-        <p>ไม่ต้องโอนเงินออก ไม่ต้องแลกเงินเอง ซื้อด้วยเงินบาทหลักร้อยถึงหลักพันบาท และใช้บัญชีหุ้นเดิม</p>
-      </div>
-      <div>
-        <h3>ผู้ออก: ได้รายได้จาก spread และค่าธรรมเนียม</h3>
-        <p>บริษัทหลักทรัพย์ซื้อหุ้นจริงในต่างประเทศมาเก็บไว้ ออก DR ตามจำนวนนั้น และทำหน้าที่ market maker เสนอซื้อขายตลอดเวลา</p>
-      </div>
-    </div>
-    <div class="eq">
-      <div><b>มูลค่ายุติธรรมของ DR</b><small>บาทต่อหน่วย</small></div>
-      <i aria-label="เท่ากับ">=</i>
-      <div><b>ราคาหุ้นต่างประเทศ × USD/THB</b><small>มูลค่าหุ้น 1 หุ้นเป็นบาท</small></div>
-      <i aria-label="หาร">÷</i>
-      <div><b>Ratio</b><small>จำนวน DR ต่อหุ้นจริง 1 หุ้น</small></div>
     </div>
   </div>
 </section>
@@ -103,27 +170,27 @@
     <h2>มองจากสองฝั่งของโต๊ะ</h2>
     <div class="tabs seg" role="tablist">
       <button role="tab" id="tb" aria-selected="true" aria-controls="pb">ผู้ลงทุน: ได้อะไร เสียอะไร</button>
-      <button role="tab" id="ti" aria-selected="false" aria-controls="pi" tabindex="-1">ผู้ออก DR: hedge ยังไง</button>
+      <button role="tab" id="ti" aria-selected="false" aria-controls="pi" tabindex="-1">ผู้ออก DR: Hedge ยังไง</button>
     </div>
     <div id="pb" role="tabpanel" aria-labelledby="tb">
       <div class="cols">
         <ul class="steps">
-          <li>ได้ผลตอบแทนตามหุ้นจริงบวกผลของค่าเงิน</li>
-          <li>ได้ปันผลตามสัดส่วน หลังหักภาษีของประเทศต้นทางและค่าธรรมเนียม</li>
+          <li>ได้ผลตอบแทนตามราคาหุ้นจริงบวกผลของอัตราแลกเปลี่ยน</li>
+          <li>ได้รับปันผลตามสัดส่วน หลังหักภาษีประเทศต้นทางและค่าธรรมเนียมผู้ออก</li>
         </ul>
         <ul class="steps">
-          <li class="warn">ไม่มีสิทธิออกเสียงในบริษัทต่างประเทศโดยตรง</li>
-          <li class="warn">ช่วงตลาดต้นทางปิด ราคา DR อาจห่างจากมูลค่ายุติธรรม และ spread กว้างกว่าปกติ</li>
+          <li class="warn">ไม่มีสิทธิออกเสียงในที่ประชุมผู้ถือหุ้นของบริษัทต่างประเทศโดยตรง</li>
+          <li class="warn">ช่วงตลาดต้นทางปิด ราคา DR อาจห่างจาก Fair value และ Bid-ask spread กว้างกว่าปกติ</li>
         </ul>
       </div>
     </div>
     <div id="pi" role="tabpanel" aria-labelledby="ti" hidden>
-      <p>ผู้ออกขาย DR ให้ลูกค้าในตอนกลางวันของไทย แต่ซื้อหุ้นจริงมา hedge ได้ตอนตลาดอเมริกาเปิดในคืนนั้น ระหว่างนั้นผู้ออกรับความเสี่ยงราคาเอง จึงตั้ง spread และราคาให้เผื่อไว้</p>
+      <p>ผู้ออกขาย DR ให้ลูกค้าตอนกลางวันไทย แต่ต้องรอซื้อหุ้นจริงมา Hedge ตอนตลาดสหรัฐเปิดในคืนนั้น ระหว่างทางผู้ออกจึงรับความเสี่ยงราคาเองและต้องตั้ง Spread เผื่อไว้</p>
       <div class="stats" id="istats"></div>
       <ul class="steps">
-        <li>ช่วงกลางวัน hedge ด้วยเครื่องมือที่ยังซื้อขายได้ เช่น futures ดัชนีต่างประเทศช่วงต่อเวลา</li>
-        <li>คืนนั้นซื้อหุ้นจริงเท่ากับจำนวน DR ที่ขายสุทธิ แล้วเก็บไว้ที่ custodian</li>
-        <li class="warn">ถ้าหุ้นกระโดดแรงก่อนผู้ออก hedge ได้ ผู้ออกที่ขาย DR ไปแล้วจะขาดทุนเมื่อหุ้นขึ้น และกำไรเมื่อหุ้นลง</li>
+        <li>ช่วงกลางวันอาจ Hedge ชั่วคราวด้วยเครื่องมือที่เปิดเทรด เช่น US Index Futures นอกเวลา</li>
+        <li>คืนนั้นซื้อหุ้นจริงให้ครบตามจำนวน DR ที่ขายสุทธิ แล้วนำไปเก็บไว้ที่ <b>Custodian</b></li>
+        <li class="warn">ถ้าหุ้นกระโดดแรงก่อนผู้ออก Hedge ทัน ผู้ออกที่ขาย DR ไปแล้วจะขาดทุนเมื่อหุ้นขึ้น และกำไรเมื่อหุ้นลง</li>
       </ul>
     </div>
   </div>
@@ -131,24 +198,48 @@
 
 <section class="band" id="thai">
   <div class="wrap">
-    <h2>ในตลาดไทย</h2>
+    <h2>ในตลาดไทย &amp; มุมงาน บลจ.</h2>
     <div class="cols">
       <div>
-        <h3>หน้าตาที่พบบ่อย</h3>
+        <h3>หน้าตาที่พบบ่อยบน SET</h3>
         <ul class="steps">
-          <li>ชื่อย่อ DR ประกอบด้วยชื่อหุ้นต้นทางและเลขรหัสผู้ออก เช่น ชื่อหุ้นตามด้วยตัวเลขสองหลัก</li>
-          <li>อ้างอิงหุ้นและ ETF ในอเมริกา ฮ่องกง จีน ญี่ปุ่น สิงคโปร์ เวียดนาม และยุโรป</li>
-          <li><b>DRx</b> คือ DR ที่ซื้อขายเป็นเศษส่วนได้ เดิมแยกกระดาน ตั้งแต่ 6 พ.ค. 2568 DRx หุ้นสหรัฐ 20 ตัวถูกรวมเข้ากับ DR ตัวเดียวกัน</li>
-          <li>ตั้งแต่ 6 พ.ค. 2568 DR ที่อ้างอิงหุ้นอเมริกาและยุโรปมีรอบกลางคืนประมาณ 19:00–03:00 และตั้งแต่ 16 พ.ย. 2569 รอบกลางวันเปิด 08:00 (เดิม 10:00) DR อ้างอิงเอเชียซื้อขายเฉพาะรอบกลางวัน</li>
+          <li>ชื่อย่อ DR ประกอบด้วยชื่อหุ้นต้นทางตามด้วยเลขรหัสผู้ออก 2 หลัก อ้างอิงหุ้นและ ETF ทั้งในสหรัฐ ฮ่องกง จีน ญี่ปุ่น สิงคโปร์ เวียดนาม และยุโรป</li>
+          <li><b>DRx</b> (เดิมแยกกระดานซื้อขายเศษส่วน) ถูกรวมเข้ากับกระดาน DR ปกติแล้วตั้งแต่ พ.ค. 2568</li>
+          <li>DR อ้างอิงสหรัฐ/ยุโรปเปิดเทรดทั้งรอบกลางวัน (เริ่ม 08:00) และรอบกลางคืน (ราว 19:00–03:00) ส่วน DR เอเชียเทรดเฉพาะรอบกลางวัน</li>
         </ul>
       </div>
       <div>
-        <h3>สิ่งที่ต้องรู้</h3>
+        <h3>สิ่งที่ต้องรู้ก่อนซื้อ</h3>
         <ul class="steps">
-          <li class="warn">ผู้ออกต่างรายอาจออก DR บนหุ้นตัวเดียวกัน ratio และสภาพคล่องต่างกัน</li>
-          <li class="warn">ถ้าผู้ออกเลิกทำ DR ผู้ถืออาจได้รับเงินตามราคาขายหุ้นจริง</li>
-          <li>ภาษี: ปันผลถูกหักภาษีของประเทศต้นทาง และตาม พ.ร.ฎ. ฉบับที่ 775 (มีผล 16 ส.ค. 2566) เงินได้จาก DR ของบุคคลที่ถูกหัก ณ ที่จ่ายไม่เกิน 10% เลือกไม่นำมารวมคำนวณภาษีสิ้นปีได้ ส่วนกำไรจากการขาย DR ควรยืนยันกับกรมสรรพากรหรือผู้ออก</li>
+          <li class="warn">ผู้ออกต่างรายอาจออก DR บนหุ้นตัวเดียวกัน โดยมี <b>Ratio</b> และสภาพคล่องต่างกัน</li>
+          <li class="warn">หากผู้ออกยกเลิกการทำ DR ผู้ถือจะได้รับเงินสดคืนตามราคาขายหุ้นจริงสุทธิ</li>
+          <li>ภาษี: ปันผลถูกหักภาษีต้นทาง (เช่น 30% ในสหรัฐ) และตาม พ.ร.ฎ. 775 เงินได้จาก DR ของบุคคลที่ถูกหัก ณ ที่จ่ายไม่เกิน 10% เลือก Final tax ได้ ส่วนเกณฑ์กำไรขาย DR ควรตรวจสอบล่าสุดกับกรมสรรพากร</li>
         </ul>
+      </div>
+    </div>
+
+    <div class="ops-box">
+      <div class="ops-head">
+        <span class="ops-tag">AMC / Operations &amp; IT</span>
+        <h3>เบื้องหลังระบบงาน บลจ. ที่ต้องรู้</h3>
+      </div>
+      <div class="ops-grid">
+        <div>
+          <b>Foreign Asset Classification &amp; Limit</b>
+          <p>เมื่อกองทุนไทยลงทุนใน DR บน SET ระบบ Compliance ต้องตรวจสอบเกณฑ์ ก.ล.ต. ว่านับ DR เป็น <b>Foreign Exposure</b> และต้องนำมารวมในเพดานสัดส่วนการลงทุนต่างประเทศของกองทุนด้วยหรือไม่</p>
+        </div>
+        <div>
+          <b>Unhedged FX Risk โดยปริยาย</b>
+          <p>แม้ DR ซื้อขายเป็นเงินบาทบน SET แต่ความเสี่ยงค่าเงินแฝงอยู่เต็ม 100% — ระบบ Risk ของ บลจ. ต้องทำ <b>Look-through FX exposure</b> แตกสกุลเงินอ้างอิงออกมาวัดความเสี่ยงจริงด้วย</p>
+        </div>
+        <div>
+          <b>Pricing Gap ณ เวลาปิด NAV</b>
+          <p>ตลาดไทยปิด 16:30 น. ขณะที่ตลาดสหรัฐยังไม่เปิด ราคาปิด DR จึงสะท้อน Sentiment ล่วงหน้าต่างจากราคาปิดหุ้นแม่เมื่อคืน ฝ่าย Performance Attribution ต้องระวังความคลาดเคลื่อนจุดนี้</p>
+        </div>
+        <div>
+          <b>Dividend Pass-through &amp; Tax</b>
+          <p>ปันผล DR ผ่านการหักภาษีต้นทาง + ค่าธรรมเนียมผู้ออก + แปลงค่าเงินเป็นบาทก่อนจ่าย ระบบ Corporate Action ของ บลจ. ต้องบันทึกยอดรับสุทธิตามวัน XD และอัตราจ่ายที่ผู้ออก DR ประกาศบน SET</p>
+        </div>
       </div>
     </div>
   </div>
@@ -158,19 +249,21 @@
   <div class="wrap">
     <h2>ทบทวนความเข้าใจ</h2>
     <div class="quiz">
-      <details><summary>หุ้นอเมริกาไม่เปลี่ยน แต่บาทแข็งจาก 35 เป็น 33 DR เปลี่ยนเท่าไหร่</summary>
-        <p>ลดลงประมาณ 5.7% (33 ÷ 35 − 1) เพราะมูลค่าหุ้นเป็นบาทลดลง</p></details>
-      <details><summary>ซื้อ DR แพงกว่ามูลค่ายุติธรรม 2% แล้วคืนนั้นหุ้นขึ้น 1% กำไรไหม</summary>
-        <p>ขาดทุนประมาณ 1% ถ้าราคา DR พรุ่งนี้กลับมาเท่ามูลค่ายุติธรรม การจ่าย premium คือการจ่ายล่วงหน้าสำหรับข่าวดีที่อาจไม่เกิด</p></details>
-      <details><summary>DR กับ feeder fund ต่างกันอย่างไร</summary>
-        <p>DR อ้างอิงหุ้นตัวเดียวและซื้อขายระหว่างวัน feeder fund ลงทุนในกองทุนต่างประเทศทั้งกอง ซื้อขายที่ NAV สิ้นวัน และมีค่าธรรมเนียมรายปี</p></details>
+      <details><summary>หุ้นสหรัฐไม่ขยับเลย แต่บาทแข็งจาก 35 เป็น 33 บาท ราคา DR จะเปลี่ยนประมาณเท่าไหร่</summary>
+        <p><b>ลดลงประมาณ −5.7%</b> (33 ÷ 35 − 1) เพราะ DR ไม่ได้ Hedge ค่าเงิน มูลค่าหุ้นเมื่อแปลงเป็นบาทจึงลดลงทันที</p></details>
+      <details><summary>ซื้อ DR แพงกว่า Fair value +2% ตอนกลางวัน แล้วคืนนั้นหุ้นขึ้น +1% กำไรไหม</summary>
+        <p><b>ขาดทุนประมาณ −1%</b> หากพรุ่งนี้เช้าราคา DR กลับไปอยู่ที่ Fair value — การซื้อตอน Premium คือการจ่ายเงินล่วงหน้าสำหรับข่าวดีที่อาจเกิดขึ้นไม่มากพอ</p></details>
+      <details><summary>DR ต่างจาก Feeder Fund (FIF) อย่างไร</summary>
+        <p>DR อ้างอิงหุ้น/ETF รายตัว เทรด Real-time บน SET และไม่ Hedge ค่าเงิน ส่วน Feeder Fund ลงทุนทั้งพอร์ตกองแม่ ซื้อขายที่ NAV สิ้นวัน มี TER รายปี และมีทางเลือกแบบ FX Hedged</p></details>
     </div>
     <h3 style="margin-top:34px">คำศัพท์ในหน้านี้</h3>
     <dl class="gl">
-      <div><dt>Depositary receipt</dt><dd>ใบแสดงสิทธิในหลักทรัพย์ที่ผู้ออกถือไว้แทน</dd></div>
-      <div><dt>Ratio</dt><dd>จำนวน DR ที่เทียบเท่าหุ้นจริง 1 หุ้น</dd></div>
-      <div><dt>Custodian</dt><dd>ผู้รับฝากหุ้นจริงในต่างประเทศ</dd></div>
-      <div><dt>Fair value</dt><dd>มูลค่าที่คำนวณจากราคาหุ้นจริง ค่าเงิน และ ratio</dd></div>
+      <div><dt>DR (Depositary receipt)</dt><dd>ใบแสดงสิทธิในหลักทรัพย์ต่างประเทศที่จดทะเบียนซื้อขายเป็นเงินบาทบนตลาดหลักทรัพย์ไทย โดยผู้ออกถือหุ้นจริงไว้ให้</dd></div>
+      <div><dt>Ratio</dt><dd>จำนวนหน่วย DR ที่เทียบเท่าหุ้นต้นทางจริง 1 หุ้น (เช่น Ratio 100 แปลว่า 100 DR = 1 หุ้นจริง)</dd></div>
+      <div><dt>Fair value</dt><dd>มูลค่ายุติธรรมของ DR คำนวณจาก ราคาหุ้นต่างประเทศ × อัตราแลกเปลี่ยน ÷ Ratio</dd></div>
+      <div><dt>Custodian</dt><dd>สถาบันการเงินผู้รับฝากหุ้นต้นทางจริงในต่างประเทศแยกไว้เพื่อคุ้มครองผู้ถือ DR</dd></div>
+      <div><dt>Premium / Discount</dt><dd>ส่วนต่างเป็น % ที่ราคา DR บนกระดานสูงกว่า (Premium) หรือต่ำกว่า (Discount) Fair value</dd></div>
+      <div><dt>Timezone gap</dt><dd>ช่วงเวลาที่ตลาดหุ้นไทยเปิดแต่ตลาดหุ้นต้นทาง (เช่น สหรัฐ) ปิด ทำให้ราคา DR ช่วงกลางวันเป็นราคาคาดการณ์ล่วงหน้า</dd></div>
     </dl>
     <details class="math"><summary>สูตรที่ใช้</summary>
 <pre>มูลค่ายุติธรรม DR = ราคาหุ้น × USD/THB ÷ ratio

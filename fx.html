@@ -3,97 +3,152 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Exchange rates</title>
+<title>อัตราแลกเปลี่ยน · Exchange Rates (FX)</title>
 <meta name="claude:search" content="A Thai interactive explainer of exchange rates for a Thai investor holding US dollar assets: move the asset return, the baht's move and the hedge ratio to see the return in baht, and the cost of hedging from the interest rate gap. The bank view shows the buy-sell spread and covered interest parity.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="theme-color" content="#0e2433">
+<meta name="theme-color" content="#fdfefe" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101416" media="(prefers-color-scheme: dark)">
 </head>
 <body>
 <nav class="top" id="top" aria-label="ห้องสมุด"></nav>
 <nav class="secnav" id="secnav" aria-label="ในหน้านี้">
-  <a href="#overview">ภาพรวม</a><a href="#lab">ลองคำนวณ</a><a href="#why">มีไว้ทำไม</a><a href="#views">ใครได้ ใครเสีย</a><a href="#thai">ในตลาดไทย</a><a href="#check">ทบทวน</a>
+  <a href="#overview">ภาพรวม</a>
+  <a href="#why">กลไกการทำงาน</a>
+  <a href="#lab">ลองคำนวณ</a>
+  <a href="#views">ใครได้ ใครเสีย</a>
+  <a href="#thai">ตลาดไทย &amp; งาน บลจ.</a>
+  <a href="#check">ทบทวน</a>
 </nav>
 
 <header class="band" id="overview">
   <div class="wrap">
-    <h1>อัตราแลกเปลี่ยน</h1>
-    <p class="lead">ลงทุนต่างประเทศเท่ากับถือ 2 อย่างพร้อมกัน คือตัวสินทรัพย์และค่าเงิน <b>หุ้นขึ้น 10% แต่บาทแข็ง 10% ผลตอบแทนเป็นบาทแทบเป็นศูนย์</b></p>
+    <h1>อัตราแลกเปลี่ยน <span class="en">Exchange Rates / FX</span></h1>
+    <p class="lead">ลงทุนต่างประเทศด้วยเงินบาทเท่ากับถือ 2 อย่างพร้อมกัน คือตัวสินทรัพย์และค่าเงิน — <b>หุ้นขึ้น 10% แต่บาทแข็ง 10% ผลตอบแทนเป็นบาทแทบเป็นศูนย์</b></p>
     <div class="chips"><span>ระดับ <b>1 · พื้นฐาน</b></span><span>ควรรู้ก่อน <b>ดอกเบี้ย</b></span><span>อ่านประมาณ <b>8 นาที</b></span></div>
-    <h2 class="hsub">อ่าน USD/THB ให้ถูกทาง</h2>
-    <div class="ways" style="margin-top:10px">
-      <div class="way"><small>USD/THB = 35</small><b>1 ดอลลาร์ = 35 บาท</b><span>ตัวเลขนี้ขึ้น แปลว่าบาทอ่อน ตัวเลขลง แปลว่าบาทแข็ง</span></div>
-      <div class="way par"><small>บาทอ่อน (เช่น 35 → 38)</small><b>ดีกับผู้ถือดอลลาร์</b><span>ผู้ส่งออก และคนที่ลงทุนต่างประเทศแบบไม่ hedge ได้ประโยชน์</span></div>
-      <div class="way loss"><small>บาทแข็ง (เช่น 35 → 32)</small><b>ดีกับผู้ต้องจ่ายดอลลาร์</b><span>ผู้นำเข้าและคนเที่ยวต่างประเทศได้ประโยชน์ ผู้ลงทุนต่างประเทศเสียประโยชน์</span></div>
+
+    <div class="story">
+      <h2>ทำไมลงทุนต่างประเทศต้องเข้าใจค่าเงินและ FX Hedge</h2>
+      <p>ทุกครั้งที่คนไทยนำเงินบาทไปลงทุนหุ้นหรือกองทุนต่างประเทศ ผลตอบแทนตอนแลกกลับบ้านขึ้นกับทั้งราคาสินทรัพย์และอัตราแลกเปลี่ยน — วิธีอ่านคู่เงิน <b>USD/THB</b> จำง่ายๆ ว่า <b>เลขขึ้น = บาทอ่อน</b> (ต้องใช้บาทมากขึ้นเพื่อซื้อ 1 ดอลลาร์ เป็นผลดีต่อคนถือดอลลาร์) ส่วน <b>เลขลง = บาทแข็ง</b> (แลกกลับเป็นบาทได้น้อยลง)</p>
+      <p>เพื่อไม่ให้ค่าเงินมากินกำไรจากตัวสินทรัพย์ ตลาดการเงินจึงมีเครื่องมือป้องกันความเสี่ยง (<b>FX Hedge</b>) ด้วยสัญญา <b>FX Forward</b> ที่ล็อกอัตราแลกเปลี่ยนล่วงหน้าตั้งแต่วันนี้ แต่การ Hedge ไม่ได้ฟรีเสมอไป — ต้นทุนหรือกำไรของการ Hedge ถูกกำหนดด้วย <b>ส่วนต่างอัตราดอกเบี้ย</b> ระหว่างเงินบาทกับสกุลเงินต่างประเทศ ไม่ใช่จากการเดาว่าบาทจะแข็งหรืออ่อน</p>
+    </div>
+
+    <div class="example-box">
+      <span class="eyebrow">เห็นภาพใน 30 วิ · ลงหุ้นสหรัฐ 1,000,000 บาท</span>
+      <ol class="ex-steps">
+        <li><span class="n">1</span><span><b>วันเริ่ม:</b> USD/THB อยู่ที่ <b>35.00</b> คุณแลก 1,000,000 บาท ได้ <b>28,571 USD</b> ไปซื้อหุ้นสหรัฐ</span></li>
+        <li><span class="n">2</span><span><b>ครบ 1 ปี:</b> หุ้นสหรัฐขึ้นสวยๆ <b>+10%</b> (พอร์ตโตเป็น <b>31,429 USD</b>) แต่โชคร้าย <b>บาทแข็ง −8%</b> ลงมาที่ <b>32.20</b></span></li>
+        <li><span class="n">3</span><span><b>แลกกลับเป็นบาท:</b> ได้แค่ <b>1,012,000 บาท</b> (กำไรเหลือ <b>+1.2%</b> แทนที่จะเป็น +10%) — แต่ถ้าตอนแรกทำ <b>FX Hedge 100%</b> ด้วย Forward 1 ปี ผลตอบแทนจะนิ่งใกล้ผลตอบแทนหุ้นหักต้นทุนส่วนต่างดอกเบี้ย (ราว <b>~−3%/ปี</b> เมื่อดอกเบี้ย USD สูงกว่าไทย)</span></li>
+      </ol>
     </div>
   </div>
 </header>
 
-<section class="band panel lab" id="lab">
+<section class="band panel" id="why">
   <div class="wrap">
-    <h2>ห้องทดลอง: ลงทุนหุ้นอเมริกา 1 ปี</h2>
-    <p class="kicker">แยกผลตอบแทนเป็น 2 ส่วน แล้วลอง hedge ค่าเงินดู</p>
+    <h2>ผู้ลงทุนได้อะไร ธนาคารได้อะไร และสูตร Forward</h2>
+    <div class="cols">
+      <div>
+        <h3>ผู้ลงทุนได้อะไร: ล็อกผลตอบแทนไม่ให้ค่าเงินมากินกำไร</h3>
+        <p>คนไทยที่ไปลงทุนนอกหรือผู้นำเข้าที่ต้องจ่ายดอลลาร์สามารถใช้ <b>FX Forward</b> ตัดความผันผวนของค่าเงินออก ทำให้ผลลัพธ์คาดเดาได้ขึ้น แลกกับการรับต้นทุน (หรือรายได้) ตามส่วนต่างอัตราดอกเบี้ยของสองสกุลเงิน</p>
+      </div>
+      <div>
+        <h3>ธนาคารฝั่งขายได้อะไร: กำไรจาก Spread โดยไม่ต้องเดาทิศค่าเงิน</h3>
+        <p>ธนาคารทำหน้าที่จับคู่ฝั่งต้องการดอลลาร์ (ผู้นำเข้า/นักลงทุนไทยไปนอก) กับฝั่งต้องการบาท (ผู้ส่งออก/ท่องเที่ยว/ต่างชาติเข้าไทย) หรือสร้าง Forward ด้วยการกู้-ฝากสองสกุล แล้วทำกำไรจาก <b>Bid-Ask spread</b> โดยไม่ต้องเดิมพันทิศทางค่าเงิน</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:14px">ราคา Forward ไม่ใช่การเดาทิศค่าเงิน</h3>
+    <div class="eq">
+      <div><b>Forward rate</b><small>อัตราแลกเปลี่ยนที่ล็อกไว้วันนี้สำหรับอนาคต</small></div>
+      <i aria-label="เท่ากับ">=</i>
+      <div><b>Spot</b><small>อัตราแลกเปลี่ยนวันนี้</small></div>
+      <i aria-label="คูณ">×</i>
+      <div><b>(1 + r<sub>THB</sub>) ÷ (1 + r<sub>USD</sub>)</b><small>Covered interest parity — ถ้าเพี้ยนจะมีคนทำ Arbitrage ทันที</small></div>
+    </div>
+
+    <div class="scroll table-card" tabindex="0" role="region" aria-label="ตารางเปรียบเทียบ 3 นโยบาย FX Hedge ของกองทุนต่างประเทศ">
+      <table class="t">
+        <caption>เทียบ 3 นโยบาย FX Hedge ที่พบบ่อยในกองทุนต่างประเทศ (FIF)</caption>
+        <thead>
+          <tr>
+            <th scope="col">นโยบาย FX Hedge</th>
+            <th scope="col">เมื่อบาทแข็ง (USD/THB ลง)</th>
+            <th scope="col">เมื่อบาทอ่อน (USD/THB ขึ้น)</th>
+            <th scope="col">ต้นทุน Hedge (กรณี r<sub>USD</sub> &gt; r<sub>THB</sub>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Unhedged (0%)</th>
+            <td>ขาดทุนค่าเงินเต็มๆ</td>
+            <td>ได้กำไรค่าเงินเพิ่มเต็มๆ</td>
+            <td>ไม่มีต้นทุน Hedge</td>
+          </tr>
+          <tr>
+            <th scope="row">Full / Almost Full Hedge (≥90%)</th>
+            <td>แทบไม่กระทบ (ล็อกค่าเงินไว้แล้ว)</td>
+            <td>ไม่ได้กำไรค่าเงินเพิ่ม</td>
+            <td>เสียต้นทุนใกล้ส่วนต่างดอกเบี้ย (~2–3%/ปี)</td>
+          </tr>
+          <tr>
+            <th scope="row">Dynamic / Discretionary Hedge</th>
+            <td>ขึ้นกับสัดส่วนที่ผู้จัดการกองทุน Hedge ไว้</td>
+            <td>ขึ้นกับมุมมองของผู้จัดการกองทุน</td>
+            <td>เสียเฉพาะสัดส่วนที่ทำ Hedge</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:14px">ดูรายละเอียดการ Roll สัญญาของกองทุนและผู้นำเข้าส่งออกได้ในหน้า FX Forward และ FX Swap</p>
+  </div>
+</section>
+
+<section class="band lab" id="lab">
+  <div class="wrap">
+    <h2>ห้องทดลอง: ลงทุนหุ้นสหรัฐ 1 ปี แบบ Hedge vs ไม่ Hedge</h2>
+    <p class="kicker">แยกผลตอบแทนเป็น 2 ส่วน (ตัวหุ้น vs ค่าเงิน) แล้วลองปรับ Hedge ratio และส่วนต่างดอกเบี้ย</p>
+    <div class="try-guide">
+      <div><b>1. เลื่อน Hedge ratio จาก 0% → 100%</b><span>ดูเส้นสีดำหมุนจากเอียงชันเป็นเกือบแนวนอน — ผลตอบแทนจะนิ่งไม่แคร์ว่าค่าเงินเหวี่ยงแค่ไหน</span></div>
+      <div><b>2. ดูช่อง "ต้นทุน hedge ต่อปี"</b><span>เมื่อดอกเบี้ย USD 4% vs THB 1% ต้นทุน Hedge จะติดลบราว −2.9%/ปี ตามสูตร Covered interest parity</span></div>
+      <div><b>3. ลองปรับ r_THB ให้สูงกว่า r_USD</b><span>ต้นทุน Hedge จะพลิกเป็น <b>บวก (Carry gain)</b> ทันที เพราะ Forward แพงกว่า Spot</span></div>
+    </div>
     <div class="hero">
       <div class="stage">
         <div id="verdict" aria-live="polite"></div>
         <svg id="chart" role="img" aria-label="กราฟผลตอบแทนเป็นเงินบาทตามการเปลี่ยนแปลงของค่าเงิน ที่สัดส่วน hedge ต่างๆ"></svg>
       </div>
       <div class="extra">
-        <div class="legend"><span><i class="g"></i>ไม่ hedge</span><span><i></i>hedge ตามที่ตั้งไว้</span><span><i class="a"></i>hedge 100%</span></div>
+        <div class="legend"><span><i class="g"></i>Unhedged (0%)</span><span><i></i>ตาม Hedge ratio ที่ตั้ง</span><span><i class="a"></i>Full hedge (100%)</span></div>
         <div class="kv" id="kv"></div>
-        <p class="note" style="margin:12px 0 0">แกนนอนคือ USD/THB เปลี่ยนไปกี่ % ใน 1 ปี (บวก = บาทอ่อน) hedge เฉพาะเงินต้นด้วย forward 1 ปี</p>
+        <p class="note" style="margin:12px 0 0">แกนนอนคือ USD/THB เปลี่ยนไปกี่ % ใน 1 ปี (บวก = บาทอ่อน) โดย Hedge เฉพาะเงินต้นด้วย Forward 1 ปี</p>
       </div>
       <form class="ctl" id="ctl">
         <div class="hd"><h3>การลงทุน</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
         <div class="grid2">
-          <div class="f"><label for="R">ผลตอบแทนหุ้นเป็นดอลลาร์ <output id="Rv"></output></label>
+          <div class="f"><label for="R">ผลตอบแทนสินทรัพย์ (USD) <output id="Rv"></output></label>
             <input type="range" id="R" min="-30" max="40" step="1" value="10" data-sign="1" data-unit="%"></div>
           <div class="f"><label for="fx">USD/THB เปลี่ยนไป <output id="fxv"></output></label>
             <input type="range" id="fx" min="-20" max="20" step="0.5" value="-8" data-sign="1" data-unit="%">
-            <small>ติดลบ = บาทแข็ง</small></div>
-          <div class="f"><label for="h">สัดส่วน hedge <output id="hv"></output></label>
+            <small>ติดลบ = บาทแข็ง · บวก = บาทอ่อน</small></div>
+          <div class="f"><label for="h">Hedge ratio (สัดส่วนที่ Hedge) <output id="hv"></output></label>
             <input type="range" id="h" min="0" max="100" step="5" value="0" data-unit="%"></div>
         </div>
-        <h3>ดอกเบี้ย</h3>
+        <h3>อัตราดอกเบี้ย</h3>
         <div class="grid2">
-          <div class="f"><label for="rt">ดอกเบี้ยบาท <output id="rtv"></output></label>
+          <div class="f"><label for="rt">ดอกเบี้ย THB (r_THB) <output id="rtv"></output></label>
             <input type="range" id="rt" min="0" max="6" step="0.25" value="1" data-unit="%"></div>
-          <div class="f"><label for="ru">ดอกเบี้ยดอลลาร์ <output id="ruv"></output></label>
+          <div class="f"><label for="ru">ดอกเบี้ย USD (r_USD) <output id="ruv"></output></label>
             <input type="range" id="ru" min="0" max="6" step="0.25" value="4" data-unit="%">
-            <small>ส่วนต่างดอกเบี้ยคือต้นทุนหรือรายได้ของการ hedge</small></div>
+            <small>ส่วนต่างดอกเบี้ยคือต้นทุนหรือรายได้ของการ Hedge</small></div>
         </div>
       </form>
     </div>
-  </div>
-</section>
-
-<section class="band" id="why">
-  <div class="wrap">
-    <h2>ค่าเงินคือราคาของเงินสกุลหนึ่งเทียบอีกสกุล</h2>
-    <div class="cols">
-      <div>
-        <h3>คนต้องการดอลลาร์</h3>
-        <p>ผู้นำเข้าที่จ่ายค่าสินค้า คนไทยที่ลงทุนต่างประเทศ และบริษัทที่ชำระหนี้ต่างประเทศ ต้องขายบาทซื้อดอลลาร์ ทำให้บาทอ่อน</p>
-      </div>
-      <div>
-        <h3>คนต้องการบาท</h3>
-        <p>ผู้ส่งออกที่ได้เงินดอลลาร์ นักท่องเที่ยว และต่างชาติที่มาลงทุนในไทย ต้องขายดอลลาร์ซื้อบาท ทำให้บาทแข็ง</p>
-      </div>
-    </div>
-    <h3 style="margin-top:14px">ราคาล่วงหน้าไม่ใช่การเดา</h3>
-    <div class="eq">
-      <div><b>Forward rate</b><small>ราคาที่ล็อกไว้แลกในอนาคต</small></div>
-      <i aria-label="เท่ากับ">=</i>
-      <div><b>Spot</b><small>ราคาวันนี้</small></div>
-      <i aria-label="คูณ">×</i>
-      <div><b>(1 + ดอกเบี้ยบาท) ÷ (1 + ดอกเบี้ยดอลลาร์)</b><small>covered interest parity ถ้าไม่เป็นแบบนี้จะมีคนทำกำไรแบบไม่มีความเสี่ยง</small></div>
-    </div>
-    <p class="note">ดูรายละเอียดการใช้ forward ของผู้นำเข้าส่งออกในหน้า FX Forward และ FX Swap</p>
   </div>
 </section>
 
@@ -101,49 +156,74 @@
   <div class="wrap">
     <h2>มองจากสองฝั่งของโต๊ะ</h2>
     <div class="tabs seg" role="tablist">
-      <button role="tab" id="tb" aria-selected="true" aria-controls="pb">ผู้ลงทุน: ควร hedge ไหม</button>
-      <button role="tab" id="ti" aria-selected="false" aria-controls="pi" tabindex="-1">ธนาคาร: ส่วนต่างราคา</button>
+      <button role="tab" id="tb" aria-selected="true" aria-controls="pb">ผู้ลงทุน: ควร Hedge ไหม</button>
+      <button role="tab" id="ti" aria-selected="false" aria-controls="pi" tabindex="-1">ธนาคาร: Bid-Ask Spread</button>
     </div>
     <div id="pb" role="tabpanel" aria-labelledby="tb">
-      <div class="card"><h3>ผลตอบแทนเป็นบาท ภายใต้ค่าเงิน 5 แบบ</h3><div class="rows" id="srows"></div></div>
-      <p class="callout" style="background:var(--slatebg)">Hedge ไม่ได้ทำให้กำไรมากขึ้น แต่ทำให้ผลลัพธ์แคบลงและคาดเดาได้ แลกกับต้นทุนเท่าส่วนต่างดอกเบี้ย เมื่อดอกเบี้ยดอลลาร์สูงกว่าบาท</p>
+      <div class="card"><h3>ผลตอบแทนเป็นบาท ภายใต้ค่าเงิน 5 สถานการณ์</h3><div class="rows" id="srows"></div></div>
+      <p class="callout info"><b>Hedge ไม่ได้ทำให้กำไรมากขึ้น</b> แต่ช่วยบีบช่วงผลลัพธ์ให้แคบลงและคาดเดาได้ โดยแลกกับต้นทุนเท่าส่วนต่างอัตราดอกเบี้ยในช่วงที่ดอกเบี้ยดอลลาร์สูงกว่าบาท</p>
     </div>
     <div id="pi" role="tabpanel" aria-labelledby="ti" hidden>
       <form class="card" id="bf" style="margin-bottom:16px">
         <div class="fgrid">
-          <div class="f" style="margin-top:0"><label for="mid">ราคากลาง USD/THB <output id="midv"></output></label>
+          <div class="f" style="margin-top:0"><label for="mid">Mid rate (USD/THB) <output id="midv"></output></label>
             <input type="range" id="mid" min="30" max="40" step="0.05" value="34" data-d="2"></div>
-          <div class="f" style="margin-top:0"><label for="sp">ส่วนต่างซื้อขายแต่ละฝั่ง <output id="spv"></output></label>
+          <div class="f" style="margin-top:0"><label for="sp">Half spread (ส่วนต่างต่อฝั่ง) <output id="spv"></output></label>
             <input type="range" id="sp" min="0.02" max="1" step="0.01" value="0.25" data-d="2" data-unit=" บาท"></div>
-          <div class="f"><label for="amt">แลกเงิน <output id="amtv"></output></label>
+          <div class="f"><label for="amt">ยอดแลกเงิน <output id="amtv"></output></label>
             <input type="range" id="amt" min="100" max="100000" step="100" value="10000" data-d="0" data-unit=" ดอลลาร์"></div>
         </div>
       </form>
       <div class="stats" id="bstats"></div>
-      <p>ธนาคารไม่ต้องเดาทิศค่าเงิน รายได้มาจากส่วนต่างราคาซื้อกับราคาขาย ส่วน forward ธนาคารสร้างได้จากการกู้สกุลหนึ่งไปฝากอีกสกุล จึงตั้งราคาตามส่วนต่างดอกเบี้ยแล้วบวก spread</p>
+      <p>ธนาคารไม่ต้องเดาทิศค่าเงิน รายได้มาจาก <b>Bid-Ask spread</b> (ส่วนต่างระหว่างราคารับซื้อกับราคาขาย) ส่วนสัญญา Forward ธนาคารสร้างได้จากการกู้สกุลหนึ่งไปฝากอีกสกุล จึงตั้งราคาตามส่วนต่างดอกเบี้ยแล้วบวก Spread</p>
     </div>
   </div>
 </section>
 
 <section class="band" id="thai">
   <div class="wrap">
-    <h2>ในตลาดไทย</h2>
+    <h2>ในตลาดไทย &amp; มุมงาน บลจ.</h2>
     <div class="cols">
       <div>
-        <h3>กลไกที่ควรรู้</h3>
+        <h3>กลไกที่ควรรู้ในไทย</h3>
         <ul class="steps">
-          <li>ค่าเงินบาทเป็นระบบลอยตัวแบบมีการจัดการ ธปท. อาจเข้าดูแลเมื่อผันผวนผิดปกติ</li>
-          <li>ธปท. ประกาศอัตราอ้างอิงทุกวัน ใช้เป็นมาตรฐานในสัญญาหลายประเภท</li>
-          <li>บัญชีเงินฝากเงินตราต่างประเทศ (FCD) ใช้พักเงินดอลลาร์โดยไม่ต้องแลกกลับทันที</li>
+          <li>ค่าเงินบาทใช้ระบบลอยตัวแบบมีการจัดการ (Managed float) ธปท. อาจเข้าดูแลเมื่อค่าเงินผันผวนผิดปกติ</li>
+          <li>ธปท. ประกาศอัตราแลกเปลี่ยนอ้างอิงทุกวัน ใช้เป็นมาตรฐานในสัญญาการเงินหลายประเภท</li>
+          <li>บัญชี <b>FCD</b> (Foreign Currency Deposit) ใช้พักเงินสกุลต่างประเทศโดยไม่ต้องแลกกลับเป็นบาททันที</li>
         </ul>
       </div>
       <div>
-        <h3>สิ่งที่ต้องรู้</h3>
+        <h3>สิ่งที่ต้องระวัง</h3>
         <ul class="steps">
-          <li class="warn">DR และ feeder fund ที่ไม่ hedge ได้รับผลจากค่าเงินเต็มที่ แม้ซื้อขายเป็นบาท</li>
-          <li class="warn">ราคาแลกเงินที่เคาน์เตอร์ห่างจากราคากลางมากกว่าราคาที่บริษัทใหญ่ได้</li>
-          <li>ปัจจัยหลักของค่าบาท: ดุลการค้า การท่องเที่ยว ส่วนต่างดอกเบี้ยกับสหรัฐ และเงินทุนไหลเข้าออก</li>
+          <li class="warn"><b>DR</b> และ <b>Feeder fund</b> ที่ไม่ Hedge ได้รับผลกระทบจากค่าเงินเต็มๆ แม้จะซื้อขายเป็นเงินบาท</li>
+          <li class="warn">Spread แลกเงินที่เคาน์เตอร์สำหรับรายย่อยกว้างกว่าราคา Interbank ที่สถาบันหรือบริษัทใหญ่ได้รับมาก</li>
+          <li>ปัจจัยขับเคลื่อนค่าบาท: ดุลการค้า, รายได้ท่องเที่ยว, ส่วนต่างดอกเบี้ยกับสหรัฐ และกระแสเงินทุนไหลเข้าออก</li>
         </ul>
+      </div>
+    </div>
+
+    <div class="ops-box">
+      <div class="ops-head">
+        <span class="ops-tag">AMC / Operations &amp; IT</span>
+        <h3>เบื้องหลังระบบงาน บลจ. ที่ต้องรู้</h3>
+      </div>
+      <div class="ops-grid">
+        <div>
+          <b>Valuation FX Rate (Refinitiv / Bloomberg / BOT)</b>
+          <p>การคำนวณ NAV กองทุนต่างประเทศ (FIF) ต้องดึงอัตราแลกเปลี่ยนจากแหล่งมาตรฐานเดียวกัน ณ เวลาตัดรอบทุกวัน เพื่อให้ตัวเลข NAV ของ บลจ. กระทบยอดตรงกับ <b>Trustee</b></p>
+        </div>
+        <div>
+          <b>FX Hedge Ratio Monitoring</b>
+          <p>กองทุนที่มีนโยบาย "ป้องกันความเสี่ยงไม่น้อยกว่า 90%" ระบบ Compliance ต้องตรวจ <b>Hedge ratio</b> ทุกวันทำการ — ถ้าหุ้นนอกขึ้นหรือลงแรงจนสัดส่วนหลุดกรอบ ฝ่ายลงทุนต้องสั่งปรับสัญญา FX Forward ทันที</p>
+        </div>
+        <div>
+          <b>Hedge Cost Drag บน NAV กองทุน FIF</b>
+          <p>ช่วงที่ดอกเบี้ยสหรัฐสูงกว่าไทย กองทุน FIF แบบ Hedged จะโดนต้นทุน Hedge (~2–3%/ปี) กดผลตอบแทนเทียบกับ <b>Master fund</b> ตลอดปี นี่คือสาเหตุหลักที่ผลตอบแทนกองไทยต่างจากกองแม่</p>
+        </div>
+        <div>
+          <b>FCD Account &amp; Multi-Currency Ledger</b>
+          <p>ระบบบัญชีของกองทุนต่างประเทศต้องรองรับสมุดบัญชีหลายสกุลเงิน (Multi-currency) และบัญชี <b>FCD</b> เพื่อพักเงินดอลลาร์/ยูโรระหว่างส่งคำสั่งซื้อและรอรับเงินขายคืนจาก Master fund</p>
+        </div>
       </div>
     </div>
   </div>
@@ -153,20 +233,22 @@
   <div class="wrap">
     <h2>ทบทวนความเข้าใจ</h2>
     <div class="quiz">
-      <details><summary>USD/THB จาก 34 ไป 36 บาทแข็งหรืออ่อน</summary>
-        <p>บาทอ่อน ต้องใช้บาทมากขึ้นเพื่อซื้อ 1 ดอลลาร์ ผู้ลงทุนต่างประเทศที่ไม่ hedge ได้กำไรค่าเงินประมาณ 5.9%</p></details>
-      <details><summary>ทำไม hedge 100% แล้วผลตอบแทนยังต่ำกว่าผลตอบแทนหุ้นเป็นดอลลาร์</summary>
-        <p>เพราะ forward ราคาต่ำกว่า spot เมื่อดอกเบี้ยบาทต่ำกว่าดอกเบี้ยดอลลาร์ ส่วนต่างนี้คือต้นทุน hedge ประมาณส่วนต่างดอกเบี้ยต่อปี</p></details>
-      <details><summary>Forward บอกว่าตลาดคาดว่าบาทจะแข็งใช่ไหม</summary>
-        <p>ไม่ใช่ forward สะท้อนส่วนต่างดอกเบี้ยตามสูตร ไม่ได้สะท้อนการคาดการณ์ทิศทาง</p></details>
+      <details><summary>USD/THB ขยับจาก 34 ไป 36 บาทแข็งหรืออ่อน</summary>
+        <p><b>บาทอ่อน</b> เพราะต้องใช้บาทมากขึ้นเพื่อซื้อ 1 ดอลลาร์ ผู้ลงทุนต่างประเทศที่ไม่ได้ทำ Hedge จะได้กำไรจากค่าเงินเพิ่มประมาณ +5.9%</p></details>
+      <details><summary>ทำไม Hedge 100% แล้วผลตอบแทนยังต่ำกว่าผลตอบแทนหุ้นในสกุล USD</summary>
+        <p>เพราะเมื่อดอกเบี้ยบาทต่ำกว่าดอกเบี้ยดอลลาร์ ราคา <b>Forward</b> จะต่ำกว่า <b>Spot</b> ส่วนต่างนี้คือต้นทุนการ Hedge ที่คิดเป็นเปอร์เซ็นต์ต่อปีใกล้เคียงส่วนต่างอัตราดอกเบี้ย</p></details>
+      <details><summary>ราคา Forward ที่ต่ำกว่า Spot แปลว่าตลาดคาดว่าบาทจะแข็งใช่ไหม</summary>
+        <p><b>ไม่ใช่</b> ราคา Forward คำนวณจากส่วนต่างอัตราดอกเบี้ยตามหลัก Covered interest parity ไม่ได้สะท้อนการทำนายทิศทางค่าเงินในอนาคต</p></details>
     </div>
     <h3 style="margin-top:34px">คำศัพท์ในหน้านี้</h3>
     <dl class="gl">
-      <div><dt>Spot</dt><dd>อัตราแลกเปลี่ยนสำหรับส่งมอบภายใน 2 วันทำการ</dd></div>
-      <div><dt>Forward</dt><dd>อัตราที่ล็อกไว้วันนี้สำหรับแลกจริงในอนาคต</dd></div>
-      <div><dt>Forward points</dt><dd>ส่วนต่างระหว่าง forward กับ spot มาจากส่วนต่างดอกเบี้ย</dd></div>
-      <div><dt>Hedge ratio</dt><dd>สัดส่วนของเงินลงทุนที่ป้องกันความเสี่ยงค่าเงินไว้</dd></div>
-      <div><dt>Bid / Ask</dt><dd>ราคาที่ธนาคารรับซื้อ และราคาที่ธนาคารขาย</dd></div>
+      <div><dt>Spot</dt><dd>อัตราแลกเปลี่ยนปัจจุบันสำหรับการส่งมอบเงินจริงภายใน 2 วันทำการ (T+2)</dd></div>
+      <div><dt>Forward</dt><dd>อัตราแลกเปลี่ยนที่ล็อกตกลงกันไว้วันนี้เพื่อส่งมอบแลกเงินจริงในอนาคต</dd></div>
+      <div><dt>Forward points</dt><dd>ส่วนต่างระหว่าง Forward rate กับ Spot rate ซึ่งเกิดจากส่วนต่างอัตราดอกเบี้ยของสองสกุลเงิน</dd></div>
+      <div><dt>Hedge ratio</dt><dd>สัดส่วนของมูลค่าเงินลงทุนที่ทำสัญญาป้องกันความเสี่ยงค่าเงินไว้ (0% ถึง 100%)</dd></div>
+      <div><dt>Bid / Ask</dt><dd>Bid คือราคาที่ธนาคารรับซื้อ และ Ask คือราคาที่ธนาคารเสนอขาย ส่วนต่างคือรายได้ของธนาคาร</dd></div>
+      <div><dt>Covered interest parity</dt><dd>หลักการที่กำหนดว่า Forward rate ต้องเท่ากับ Spot ปรับด้วยส่วนต่างดอกเบี้ยสองสกุล มิฉะนั้นจะเกิด Arbitrage</dd></div>
+      <div><dt>FCD</dt><dd>Foreign Currency Deposit — บัญชีเงินฝากสกุลเงินตราต่างประเทศ ใช้พักเงินโดยไม่ต้องแลกกลับเป็นบาททันที</dd></div>
     </dl>
     <details class="math"><summary>สูตรที่ใช้</summary>
 <pre>S0 = USD/THB วันนี้ (ตั้งไว้ 35), S1 = S0 · (1 + การเปลี่ยนแปลง)

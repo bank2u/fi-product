@@ -3,72 +3,157 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Derivative warrants</title>
+<title>DW · Derivative Warrant</title>
 <meta name="claude:search" content="A Thai interactive explainer of derivative warrants (DW), call and put options issued by Thai brokers. Move the share price, strike, ratio, days left and the issuer's implied volatility to see the DW price, effective gearing and time decay, and how much the buyer pays above fair value.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="theme-color" content="#0e2433">
+<meta name="theme-color" content="#fdfefe" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101416" media="(prefers-color-scheme: dark)">
 </head>
 <body>
 <nav class="top" id="top" aria-label="ห้องสมุด"></nav>
 <nav class="secnav" id="secnav" aria-label="ในหน้านี้">
-  <a href="#overview">ภาพรวม</a><a href="#lab">ลองคำนวณ</a><a href="#why">มีไว้ทำไม</a><a href="#views">ใครได้ ใครเสีย</a><a href="#thai">ในตลาดไทย</a><a href="#check">ทบทวน</a>
+  <a href="#overview">ภาพรวม</a>
+  <a href="#why">กลไกและราคา DW</a>
+  <a href="#lab">ลองคำนวณ</a>
+  <a href="#views">ใครได้ ใครเสีย</a>
+  <a href="#thai">ตลาดไทย &amp; งาน บลจ.</a>
+  <a href="#check">ทบทวน</a>
 </nav>
 
 <header class="band" id="overview">
   <div class="wrap">
-    <h1>DW (Derivative Warrant)</h1>
-    <p class="lead">Call หรือ put option บนหุ้นและดัชนี ที่บริษัทหลักทรัพย์ออกเองและเป็น market maker เอง <b>ผู้ซื้อได้ leverage สูง ผู้ออกได้ส่วนต่าง implied vol</b></p>
+    <h1>DW <span class="en">Derivative Warrant</span></h1>
+    <p class="lead">Call หรือ Put Option บนหุ้นและดัชนีที่โบรกเกอร์ออกขายบนกระดาน SET — <b>ผู้ซื้อได้ Leverage สูงจำกัดขาดทุน ส่วนผู้ออกเก็บส่วนต่าง Implied Volatility</b></p>
     <div class="chips"><span>ระดับ <b>3 · ซื้อขายในตลาด</b></span><span>ควรรู้ก่อน <b>Option</b></span><span>อ่านประมาณ <b>10 นาที</b></span></div>
-    <h2 class="hsub">3 อย่างที่ทำให้ DW ไม่เหมือนหุ้น</h2>
-    <div class="ways" style="margin-top:10px">
-      <div class="way"><small>Gearing</small><b>ขยับแรงกว่าหุ้นหลายเท่า</b><span>หุ้นขึ้น 1% DW อาจขึ้น 5–10%</span></div>
-      <div class="way loss"><small>Time decay</small><b>มูลค่าลดลงทุกวัน</b><span>ถ้าหุ้นไม่ขยับ DW ก็ลดลงเรื่อยๆ จนวันหมดอายุ</span></div>
-      <div class="way par"><small>Implied vol</small><b>ผู้ออกเป็นคนตั้งราคา</b><span>ราคาขึ้นกับ IV ที่ผู้ออกใช้ ซึ่งอาจลดลงได้แม้หุ้นไม่เปลี่ยน</span></div>
+
+    <div class="story">
+      <h2>ทำไมถึงมี DW — และทำไมถือเฉยๆ ราคาก็ลดลงทุกวัน</h2>
+      <p>นักลงทุนรายย่อยจำนวนมากอยากใช้ Option เพื่อทำกำไรทั้งขาขึ้น-ขาลงด้วยเงินน้อย แต่ไม่อยากเปิดบัญชี TFEX หรือวาง Margin — <b>DW (Derivative Warrant)</b> จึงเกิดมาด้วยการให้บริษัทหลักทรัพย์ออก Call/Put Option มาห่อขายบนกระดานหุ้น SET และทำหน้าที่ <b>Market maker</b> เอง ผู้ซื้อจึงใช้บัญชีหุ้นเดิมได้ เสียสูงสุดไม่เกินเงินที่จ่าย แต่ได้อัตราทด (<b>Effective gearing</b>) สูงกว่าหุ้นหลายเท่า</p>
+      <p>จุดที่ต้องรู้ทันคือไส้ในของ DW เป็น Option ที่มีวันหมดอายุ มูลค่าของเวลาจึงละลายลดลงทุกวัน (<b>Time decay</b>) แม้หุ้นแม่จะไม่ขยับเลยก็ตาม และที่สำคัญผู้ออก DW มักตั้งราคาขายด้วย <b>Implied volatility (IV)</b> ที่สูงกว่าต้นทุน Hedge จริง — ส่วนต่าง IV นี้เองคือค่าบริการและกำไรหลักของผู้ออก</p>
+    </div>
+
+    <div class="example-box">
+      <span class="eyebrow">เห็นภาพใน 30 วิ · ซื้อ Call DW แล้วถือรอนิ่งๆ 2 เดือน</span>
+      <ol class="ex-steps">
+        <li><span class="n">1</span><span><b>วันซื้อ:</b> หุ้นอ้างอิงราคา <b>40 บาท</b> คุณซื้อ <b>Call DW</b> (Strike 44 บาท, Conversion ratio 10 DW : 1 หุ้น, เหลืออายุ 120 วัน) ในราคา <b>0.25 บาท</b> (Effective gearing ~6 เท่า — หุ้นขึ้น 2% DW ขึ้นราว 12%)</span></li>
+        <li><span class="n">2</span><span><b>ผ่านไป 60 วัน หุ้นนิ่งอยู่ที่ 40 บาทเท่าเดิม:</b> ราคา DW จะไหลลงเพราะ <b>Time decay</b> กินมูลค่าหายไปเกือบครึ่ง!</span></li>
+        <li><span class="n">3</span><span><b>ถึงวันหมดอายุ:</b> ถ้าหุ้นยังไม่ผ่าน 44 บาท มูลค่า DW จะเหลือ <b>0.00 บาท</b> ทันที (ขาดทุน 100%) — DW จึงเหมาะกับเทรดระยะสั้น ไม่ใช่ถือยาวเหมือนหุ้น</span></li>
+      </ol>
     </div>
   </div>
 </header>
 
-<section class="band panel lab" id="lab">
+<section class="band panel" id="why">
   <div class="wrap">
-    <h2>ห้องทดลอง: ถือ DW ไว้แล้วรอ</h2>
-    <p class="kicker">ถ้าราคาหุ้นไม่เปลี่ยนเลย DW จะเหลือเท่าไหร่ในแต่ละวัน</p>
+    <h2>ผู้ซื้อได้อะไร ผู้ออกได้อะไร และ DW vs หุ้น vs Options</h2>
+    <div class="cols">
+      <div>
+        <h3>ผู้ซื้อ DW ได้อะไร: Leverage สูงผ่านบัญชีหุ้น จำกัดขาดทุน</h3>
+        <p>ใช้เงินน้อยกว่าซื้อหุ้นจริงหลายเท่า เทรดขาลงผ่าน Put DW ได้โดยไม่ต้องยืมหุ้น Short ไม่ต้องเปิดบัญชีอนุพันธ์หรือวาง Margin และขาดทุนสูงสุดจำกัดอยู่ที่เงินที่จ่ายซื้อ DW</p>
+      </div>
+      <div>
+        <h3>ผู้ออก DW ได้อะไร: ขาย Volatility สูงกว่าทุนแล้ว Delta Hedge</h3>
+        <p>บริษัทหลักทรัพย์ขาย DW ด้วย <b>Issuer IV</b> ที่สูงกว่าต้นทุน Hedge จริง แล้วซื้อ/ขายหุ้นอ้างอิงเพื่อทำ <b>Delta hedge</b> ทุกวัน ส่วนต่าง IV (IV spread) จึงเป็นกำไรคาดหวังหลักเหมือน Market maker ในหน้า Option</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:14px">สูตรราคา DW</h3>
+    <div class="eq">
+      <div><b>ราคา DW (บาท)</b><small>ต่อ 1 หน่วย DW บนกระดาน</small></div>
+      <i aria-label="เท่ากับ">=</i>
+      <div><b>ราคา Option (Black-Scholes)</b><small>คำนวณด้วย IV ของผู้ออก</small></div>
+      <i aria-label="หาร">÷</i>
+      <div><b>Conversion ratio</b><small>จำนวน DW ต่อหุ้นอ้างอิง 1 หุ้น</small></div>
+    </div>
+
+    <div class="scroll table-card" tabindex="0" role="region" aria-label="ตารางเปรียบเทียบหุ้นสามัญ, DW และ TFEX Options">
+      <table class="t">
+        <caption>เทียบ หุ้นสามัญ vs DW (บน SET) vs Options (บน TFEX)</caption>
+        <thead>
+          <tr>
+            <th scope="col">มิติเปรียบเทียบ</th>
+            <th scope="col">หุ้นสามัญ</th>
+            <th scope="col">DW (บน SET)</th>
+            <th scope="col">Options (บน TFEX)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">วันหมดอายุ &amp; Time decay</th>
+            <td>ไม่มี (ถือยาวได้)</td>
+            <td>มี · เสีย <b>Time decay</b> ทุกวัน</td>
+            <td>มี · ฝั่งซื้อเสีย ฝั่งขายได้ Time decay</td>
+          </tr>
+          <tr>
+            <th scope="row">ฝั่งการเล่น</th>
+            <td>ซื้อ (Long) เป็นหลัก</td>
+            <td>ซื้อ Call/Put เท่านั้น (ขายชอร์ตไม่ได้)</td>
+            <td>เลือกได้ทั้งซื้อและขาย (Long / Short)</td>
+          </tr>
+          <tr>
+            <th scope="row">การวาง Margin</th>
+            <td>ไม่วาง</td>
+            <td>ไม่วาง (เสียสุดแค่เงินที่ซื้อ)</td>
+            <td>ฝั่งขายต้องวาง Margin</td>
+          </tr>
+          <tr>
+            <th scope="row">คนตั้งราคา / สภาพคล่อง</th>
+            <td>ตลาดจับคู่ผู้ซื้อ-ผู้ขาย</td>
+            <td><b>ผู้ออก DW เป็น Market maker</b></td>
+            <td>ตลาดกลาง TFEX</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band lab" id="lab">
+  <div class="wrap">
+    <h2>ห้องทดลอง: ถือ DW นิ่งๆ แล้วดู Time Decay กับ IV Spread</h2>
+    <p class="kicker">ถ้าหุ้นแม่ไม่ขยับเลย DW จะมูลค่าหดลงแค่ไหน และคุณจ่ายแพงกว่า Fair IV ไปกี่เปอร์เซ็นต์</p>
+    <div class="try-guide">
+      <div><b>1. ดูช่องว่างระหว่างเส้นทึบกับเส้นประ</b><span>ช่องว่างนั้นคือส่วนที่คุณจ่ายเกินมูลค่ายุติธรรมเพราะ <b>IV spread</b> ของผู้ออก</span></div>
+      <div><b>2. ลด Days to expiry จาก 120 → 20 วัน</b><span>สังเกต <b>Theta (Time decay)</b> เร่งความเร็วและ Effective gearing พุ่งสูงขึ้นมาก</span></div>
+      <div><b>3. ลองเพิ่ม Issuer IV เป็น 50%</b><span>ดูช่อง "จ่ายเกินมูลค่ายุติธรรม" พุ่งขึ้นทันที — ถ้าผู้ออกกด IV ลงทีหลัง ราคา DW จะตกแม้หุ้นไม่ลง</span></div>
+    </div>
     <div class="hero">
       <div class="stage">
         <div id="verdict" aria-live="polite"></div>
         <svg id="chart" role="img" aria-label="กราฟราคา DW ตามจำนวนวันที่เหลือ เมื่อราคาหุ้นคงที่"></svg>
       </div>
       <div class="extra">
-        <div class="legend"><span><i></i>ราคา DW ที่ IV ของผู้ออก</span><span><i class="a" style="border-top-style:dashed"></i>ราคาที่ IV ยุติธรรม</span></div>
+        <div class="legend"><span><i></i>ราคา DW ที่ Issuer IV</span><span><i class="a" style="border-top-style:dashed"></i>ราคาที่ Fair IV</span></div>
         <div class="kv" id="kv"></div>
         <h3 style="margin:18px 0 4px;font-size:17px">หุ้นขยับ DW ขยับเท่าไหร่ (วันนี้)</h3>
         <div class="rows" id="sens"></div>
       </div>
       <form class="ctl" id="ctl">
-        <div class="hd"><h3>DW</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
+        <div class="hd"><h3>สเปก DW</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
         <div class="f"><label id="tyl">ประเภท</label>
           <select id="ty" hidden><option value="call">call</option><option value="put">put</option></select>
           <div class="seg" data-for="ty" role="group" aria-labelledby="tyl"><button type="button" data-v="call">Call (C)</button><button type="button" data-v="put">Put (P)</button></div></div>
         <div class="grid2">
-          <div class="f"><label for="S">ราคาหุ้น <output id="Sv"></output></label>
+          <div class="f"><label for="S">Spot price (ราคาหุ้น) <output id="Sv"></output></label>
             <input type="range" id="S" min="10" max="100" step="0.25" value="40" data-d="2" data-unit=" บาท"></div>
-          <div class="f"><label for="K">ราคาใช้สิทธิ <output id="Kv"></output></label>
+          <div class="f"><label for="K">Strike price (ราคาใช้สิทธิ) <output id="Kv"></output></label>
             <input type="range" id="K" min="10" max="100" step="0.25" value="44" data-d="2" data-unit=" บาท"></div>
-          <div class="f"><label for="cr">อัตราใช้สิทธิ (DW ต่อ 1 หุ้น) <output id="crv"></output></label>
+          <div class="f"><label for="cr">Conversion ratio (DW ต่อ 1 หุ้น) <output id="crv"></output></label>
             <input type="range" id="cr" min="1" max="50" step="1" value="10"></div>
-          <div class="f"><label for="d">วันคงเหลือ <output id="dv"></output></label>
+          <div class="f"><label for="d">Days to expiry (วันคงเหลือ) <output id="dv"></output></label>
             <input type="range" id="d" min="5" max="270" step="1" value="120" data-unit=" วัน"></div>
         </div>
         <h3>Implied volatility</h3>
         <div class="grid2">
-          <div class="f"><label for="iv">IV ที่ผู้ออกใช้ตั้งราคาขาย <output id="ivv"></output></label>
+          <div class="f"><label for="iv">Issuer IV (IV ที่ผู้ออกตั้งราคา) <output id="ivv"></output></label>
             <input type="range" id="iv" min="10" max="80" step="1" value="38" data-unit="%"></div>
-          <div class="f"><label for="fv">IV ยุติธรรม (เท่าตลาด option) <output id="fvv"></output></label>
+          <div class="f"><label for="fv">Fair IV (IV ยุติธรรมตามตลาด) <output id="fvv"></output></label>
             <input type="range" id="fv" min="10" max="80" step="1" value="30" data-unit="%"></div>
         </div>
       </form>
@@ -76,47 +161,24 @@
   </div>
 </section>
 
-<section class="band" id="why">
-  <div class="wrap">
-    <h2>Option สำหรับรายย่อย ในรูปแบบที่ซื้อขายเหมือนหุ้น</h2>
-    <div class="cols">
-      <div>
-        <h3>ผู้ซื้อ: อยากได้ leverage โดยเสียไม่เกินเงินที่ลง</h3>
-        <p>ใช้เงินน้อยกว่าซื้อหุ้นหลายเท่า ไม่ต้องวาง margin และไม่ต้องเปิดบัญชีอนุพันธ์ ขาดทุนสูงสุดคือราคาที่จ่ายซื้อ DW</p>
-      </div>
-      <div>
-        <h3>ผู้ออก: ขาย volatility ในราคาที่สูงกว่าทุน</h3>
-        <p>ผู้ออกขาย DW ที่ IV สูงกว่าที่ตัวเอง hedge ได้ แล้ว delta hedge ด้วยหุ้นอ้างอิง ส่วนต่าง IV คือกำไรหลัก เหมือน market maker ในหน้า Option</p>
-      </div>
-    </div>
-    <div class="eq">
-      <div><b>ราคา DW</b><small>บาทต่อหน่วย</small></div>
-      <i aria-label="เท่ากับ">=</i>
-      <div><b>ราคา option (Black-Scholes)</b><small>ด้วย IV ของผู้ออก</small></div>
-      <i aria-label="หาร">÷</i>
-      <div><b>อัตราใช้สิทธิ</b><small>จำนวน DW ที่ต้องใช้แทนหุ้น 1 หุ้น</small></div>
-    </div>
-  </div>
-</section>
-
 <section class="band panel" id="views">
   <div class="wrap">
     <h2>มองจากสองฝั่งของโต๊ะ</h2>
-    <p class="kicker">สมมติขาย DW ได้ 10 ล้านหน่วยตามเงื่อนไขในห้องทดลอง</p>
+    <p class="kicker">สมมติผู้ออกขาย DW ได้ 10 ล้านหน่วยตามเงื่อนไขในห้องทดลองด้านบน</p>
     <div class="tabs seg" role="tablist">
-      <button role="tab" id="tb" aria-selected="true" aria-controls="pb">ผู้ซื้อ: จ่ายแพงไปเท่าไหร่</button>
-      <button role="tab" id="ti" aria-selected="false" aria-controls="pi" tabindex="-1">ผู้ออก: รายได้และ hedge</button>
+      <button role="tab" id="tb" aria-selected="true" aria-controls="pb">ผู้ซื้อ: จ่ายเกิน Fair Value เท่าไหร่</button>
+      <button role="tab" id="ti" aria-selected="false" aria-controls="pi" tabindex="-1">ผู้ออก: รายได้และ Delta Hedge</button>
     </div>
     <div id="pb" role="tabpanel" aria-labelledby="tb">
       <div class="stats" id="bstats"></div>
-      <p>ส่วนที่จ่ายเกินคือค่าบริการของผู้ออกที่ทำให้รายย่อยซื้อ option ได้ง่าย ควรเทียบ IV ของ DW หลายรุ่นในหุ้นตัวเดียวกันก่อนซื้อ และระวังผู้ออกปรับ IV ลงระหว่างทาง</p>
+      <p>ส่วนที่จ่ายเกินคือค่าบริการของผู้ออกที่เปิดทางให้รายย่อยเทรด Option ได้ง่าย ควรเทียบ <b>IV</b>, <b>Effective gearing</b> และ <b>Sensitivity</b> ของ DW หลายค่ายบนหุ้นตัวเดียวกันก่อนซื้อ และระวังการปรับลด IV ระหว่างทาง</p>
     </div>
     <div id="pi" role="tabpanel" aria-labelledby="ti" hidden>
       <div class="stats" id="istats"></div>
       <ul class="steps">
-        <li>ขาย DW แล้วซื้อหุ้นอ้างอิงจำนวน delta × หุ้นที่ DW เทียบเท่า เพื่อ hedge</li>
-        <li>ปรับจำนวนหุ้นทุกวันตามราคาที่เปลี่ยน กำไรขาดทุนจากทิศทางราคาจึงหักล้างกัน</li>
-        <li class="warn">ถ้าหุ้นผันผวนจริงสูงกว่า IV ที่ขาย ผู้ออกเสียค่า hedge มากกว่าที่คิด</li>
+        <li>ขาย DW แล้วซื้อหุ้นอ้างอิงจำนวน <b>Delta × (จำนวน DW ÷ Conversion ratio)</b> เพื่อทำ Delta hedge</li>
+        <li>ปรับจำนวนหุ้นทุกวันตามราคาที่เปลี่ยน เพื่อให้กำไรขาดทุนจากทิศทางราคาหักล้างกัน</li>
+        <li class="warn">ถ้าความผันผวนจริง (Realized vol) สูงกว่า Issuer IV ที่ขายไป ผู้ออกจะเสียต้นทุน Hedge มากกว่าที่คิด</li>
       </ul>
     </div>
   </div>
@@ -124,25 +186,49 @@
 
 <section class="band" id="thai">
   <div class="wrap">
-    <h2>ในตลาดไทย</h2>
+    <h2>ในตลาดไทย &amp; มุมงาน บลจ.</h2>
     <div class="cols">
       <div>
-        <h3>อ่านชื่อ DW</h3>
+        <h3>วิธีอ่านชื่อและกติกา DW ไทย</h3>
         <ul class="steps">
-          <li>ชื่อหุ้นอ้างอิง + เลขผู้ออก + C หรือ P + ปีเดือนที่หมดอายุ + ลำดับรุ่น เช่น รูปแบบ XXX13C2606A</li>
-          <li>ใช้สิทธิอัตโนมัติถ้ามีมูลค่า ได้เงินสด = (ราคาชำระราคา − ราคาใช้สิทธิ) × จำนวนหุ้นต่อ 1 DW หักค่าใช้จ่ายใช้สิทธิ ไม่ต้องรับหุ้นจริง</li>
-          <li>หลังวันซื้อขายสุดท้ายจะขึ้นเครื่องหมาย SP ไม่กี่วันทำการจนถึงวันครบกำหนด ผู้ออกมักแนะนำให้ขายก่อนหรือในวันซื้อขายสุดท้าย</li>
-          <li>DW ที่อ้างอิงหลักทรัพย์ต่างประเทศเปิดซื้อขาย 08:00 ตั้งแต่ 16 พ.ย. 2569</li>
+          <li>รหัสย่อ: ชื่อหุ้นอ้างอิง + เลขผู้ออก + <b>C/P</b> + ปีเดือนหมดอายุ + ลำดับรุ่น เช่น <b>XXX13C2606A</b></li>
+          <li>หากมีมูลค่า (ITM) วันหมดอายุจะใช้สิทธิอัตโนมัติรับเงินสด (Cash settlement) หักค่าใช้จ่ายใช้สิทธิ ไม่มีการส่งมอบหุ้นจริง</li>
+          <li>หลังวันซื้อขายสุดท้ายจะขึ้นเครื่องหมาย <b>SP</b> ไม่กี่วันทำการจนถึงวันครบกำหนด ส่วน DW อ้างอิงหลักทรัพย์ต่างประเทศเปิดเทรดตั้งแต่ 08:00</li>
         </ul>
       </div>
       <div>
-        <h3>สิ่งที่ต้องรู้</h3>
+        <h3>สิ่งที่ต้องระวัง</h3>
         <ul class="steps">
-          <li class="warn">ช่วงใกล้หมดอายุ time decay เร็วมาก DW ที่ไกลจาก strike อาจเหลือศูนย์</li>
-          <li class="warn">Market maker ไม่จำเป็นต้องเสนอราคาในทุกสถานการณ์ เช่น ตอนหุ้นติด ceiling หรือ DW ราคาต่ำมาก</li>
-          <li>ดูข้อมูล IV, effective gearing และ sensitivity ได้จากเว็บไซต์ของผู้ออก</li>
+          <li class="warn">ช่วงใกล้หมดอายุ <b>Time decay</b> เร็วมาก DW ที่อยู่ไกล Strike (Out-of-the-money) อาจลดเหลือ 0.01 หรือ 0 บาท</li>
+          <li class="warn">Market maker ได้รับยกเว้นไม่ต้องเสนอราคาในบางสถานการณ์ เช่น หุ้นแม่ติด Ceiling/Floor หรือ DW ราคาต่ำมาก</li>
+          <li>เช็กตารางราคาเทียบหุ้นแม่, IV, Effective gearing และ Sensitivity ได้จากเว็บไซต์ของผู้ออกแต่ละค่าย</li>
         </ul>
-        <p class="note" style="margin-top:12px">ตรวจกับประกาศของ SET และผู้ออกเมื่อ ธ.ค. 2569 อัตราใช้สิทธิบางที่เขียนเป็นจำนวนหุ้นต่อ 1 DW (เช่น 0.1) ซึ่งเท่ากับ 1 ÷ ค่าที่ใช้ในห้องทดลองนี้</p>
+        <p class="note" style="margin-top:12px">หมายเหตุ: บางผู้ออกแสดง Conversion ratio เป็นจำนวนหุ้นต่อ 1 DW (เช่น 0.1) ซึ่งเท่ากับ 1 ÷ ค่าที่ใช้ในห้องทดลองนี้</p>
+      </div>
+    </div>
+
+    <div class="ops-box">
+      <div class="ops-head">
+        <span class="ops-tag">AMC / Operations &amp; IT</span>
+        <h3>เบื้องหลังระบบงาน บลจ. ที่ต้องรู้</h3>
+      </div>
+      <div class="ops-grid">
+        <div>
+          <b>ข้อจำกัดการลงทุนในกองทุนรวม</b>
+          <p>กองทุนรวมไทยภายใต้เกณฑ์ ก.ล.ต. แทบไม่ถือ DW เพราะมีต้นทุน IV spread สูงและมี <b>Issuer credit risk</b> (นิยมใช้ TFEX Futures/Options ที่ผ่าน Clearing house แทน) ระบบ Compliance ต้องมีกฎตรวจจับไม่ให้หลุดเข้าพอร์ตผิดนโยบาย</p>
+        </div>
+        <div>
+          <b>Issuer &amp; Market Maker Liquidity Risk</b>
+          <p>ต่างจากหุ้นทั่วไป สภาพคล่องของ DW พึ่งพาผู้ออกเพียงรายเดียว — ช่วงตลาดผันผวนหนักหรือหุ้นแม่ติด Ceiling/Floor Market maker อาจหยุดเสนอราคาชั่วคราวตามเกณฑ์ยกเว้น</p>
+        </div>
+        <div>
+          <b>Auto-Exercise &amp; SP Period</b>
+          <p>ก่อนวันหมดอายุ DW จะขึ้นเครื่องหมาย <b>SP</b> ห้ามซื้อขาย และถ้าเป็น In-the-money จะชำระราคาอัตโนมัติเป็นเงินสด (Cash settlement) ระบบหลังบ้านต้องติดตามตารางวัน SP และวันรับเงินสด</p>
+        </div>
+        <div>
+          <b>Conversion Ratio Convention</b>
+          <p>ในไทยบางแห่งเก็บค่าอัตราใช้สิทธิเป็น <b>10 DW : 1 หุ้น</b> แต่บางแห่งเก็บเป็น <b>0.1 หุ้น/DW</b> — ระบบ Master Data ต้องแปลงมาตรฐานหน่วย (Standardize) ให้ตรงกันเสมอเพื่อไม่ให้คำนวณ Exposure ผิด 100 เท่า</p>
+        </div>
       </div>
     </div>
   </div>
@@ -152,20 +238,21 @@
   <div class="wrap">
     <h2>ทบทวนความเข้าใจ</h2>
     <div class="quiz">
-      <details><summary>Effective gearing 6 เท่า หุ้นขึ้น 2% DW ขึ้นประมาณเท่าไหร่</summary>
-        <p>ประมาณ 12% เป็นค่าประมาณสำหรับการขยับเล็กๆ ถ้าหุ้นขยับมาก gearing ก็เปลี่ยน</p></details>
-      <details><summary>หุ้นไม่เปลี่ยน 1 เดือน ทำไม DW call ลดลง</summary>
-        <p>Time value หายไปตามเวลา (theta) ยิ่งใกล้หมดอายุยิ่งหายเร็ว ดูเส้นในห้องทดลอง</p></details>
-      <details><summary>ซื้อ DW ที่ IV 38% แต่ IV ยุติธรรมคือ 30% เสียเปรียบตรงไหน</summary>
-        <p>จ่ายแพงกว่ามูลค่าทฤษฎีตั้งแต่วันแรก และถ้าผู้ออกลด IV ลงมาที่ 30% ราคา DW จะลดลงทันทีแม้หุ้นไม่ขยับ</p></details>
+      <details><summary>Effective gearing 6 เท่า หุ้นแม่ขึ้น 2% ราคา DW จะขึ้นประมาณกี่ %</summary>
+        <p>ประมาณ <b>12%</b> (6 × 2%) ซึ่งเป็นค่าประมาณสำหรับการขยับช่วงสั้นๆ ถ้าราคาหุ้นวิ่งไกล Gearing จะเปลี่ยนตาม Delta และราคา DW</p></details>
+      <details><summary>หุ้นแม่ไม่ขยับเลย 1 เดือน ทำไม Call DW ถึงราคาตกลงเรื่อยๆ</summary>
+        <p>เพราะ <b>Time decay (Theta)</b> ทำให้ Time value ลดลงทุกวัน และจะเร่งตัวเร็วขึ้นเมื่อใกล้หมดอายุ ดูเส้นโค้งในห้องทดลองด้านบน</p></details>
+      <details><summary>ซื้อ DW ที่ Issuer IV 38% ทั้งที่ Fair IV คือ 30% เสียเปรียบตรงไหน</summary>
+        <p>จ่ายแพงกว่ามูลค่าทฤษฎีตั้งแต่วันแรก และหากผู้ออกปรับลด IV ลงมาหา 30% ราคา DW จะร่วงลงทันทีแม้หุ้นแม่จะไม่ตกเลย</p></details>
     </div>
     <h3 style="margin-top:34px">คำศัพท์ในหน้านี้</h3>
     <dl class="gl">
-      <div><dt>อัตราใช้สิทธิ</dt><dd>จำนวน DW ที่ใช้แทนหุ้นอ้างอิง 1 หุ้น</dd></div>
-      <div><dt>Effective gearing</dt><dd>DW ขยับกี่ % เมื่อหุ้นขยับ 1% เท่ากับ delta × ราคาหุ้น ÷ (ราคา DW × อัตราใช้สิทธิ)</dd></div>
-      <div><dt>Implied volatility (IV)</dt><dd>ความผันผวนที่ใส่ไว้ในราคา option ยิ่งสูง DW ยิ่งแพง</dd></div>
-      <div><dt>Moneyness</dt><dd>หุ้นอยู่ห่างจากราคาใช้สิทธิแค่ไหน ITM ATM หรือ OTM</dd></div>
-      <div><dt>Sensitivity</dt><dd>หุ้นต้องขยับกี่ช่องราคา DW จึงขยับ 1 ช่อง</dd></div>
+      <div><dt>Conversion ratio</dt><dd>อัตราใช้สิทธิ — จำนวน DW ที่ใช้แทนหุ้นอ้างอิง 1 หุ้น (หรือเขียนกลับเป็นจำนวนหุ้นต่อ 1 DW)</dd></div>
+      <div><dt>Effective gearing</dt><dd>อัตราทดจริง บอกว่า DW ขยับกี่ % เมื่อหุ้นแม่ขยับ 1% (= |Delta| × ราคาหุ้น ÷ (ราคา DW × Conversion ratio))</dd></div>
+      <div><dt>Implied volatility (IV)</dt><dd>ความผันผวนที่ผู้ออกใส่ลงในสูตรตั้งราคา DW ยิ่ง IV สูง ราคา DW ยิ่งแพง</dd></div>
+      <div><dt>Time decay (Theta)</dt><dd>มูลค่า DW ที่ลดลงต่อวันเมื่อเวลาผ่านไปโดยที่ราคาหุ้นอ้างอิงไม่เปลี่ยน</dd></div>
+      <div><dt>Moneyness (ITM/ATM/OTM)</dt><dd>ตำแหน่งของราคาหุ้นเทียบกับ Strike (In / At / Out of the money)</dd></div>
+      <div><dt>Sensitivity</dt><dd>ความไวต่อช่องราคา บอกว่าหุ้นแม่ต้องขยับกี่ช่องราคา DW จึงจะขยับตาม 1 ช่อง</dd></div>
     </dl>
     <details class="math"><summary>สูตรที่ใช้</summary>
 <pre>ราคา DW = BlackScholes(S, K, T, r, σ_issuer) ÷ อัตราใช้สิทธิ     (r = 2%, ไม่มีปันผล)

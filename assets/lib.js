@@ -1,23 +1,23 @@
 /* Shared helpers for every page of the product library. */
 window.Lib = (() => {
   const PAGES = [
-    { id: 'tvm', pre: [], file: 'tvm.html', g: 0, name: 'ดอกเบี้ยและมูลค่าเงินตามเวลา', blurb: 'เงินวันนี้กับเงินวันหน้ามีค่าไม่เท่ากัน' },
-    { id: 'stock', pre: [], file: 'stock.html', g: 0, name: 'หุ้นและปันผล', blurb: 'ความเป็นเจ้าของ กำไร และความเสี่ยงของราคา' },
-    { id: 'bond', pre: ['tvm'], file: 'bond.html', g: 0, name: 'พันธบัตรและหุ้นกู้', blurb: 'ราคา yield และ duration' },
-    { id: 'fund', pre: ['stock', 'bond'], file: 'fund.html', g: 0, name: 'กองทุนรวม', blurb: 'NAV ค่าธรรมเนียม feeder fund และ unit-linked' },
-    { id: 'fx', pre: [], file: 'fx.html', g: 0, name: 'อัตราแลกเปลี่ยน', blurb: 'ค่าเงินบาทกระทบเงินลงทุนต่างประเทศอย่างไร' },
-    { id: 'forward', pre: ['tvm'], file: 'forward.html', g: 1, name: 'Forward และ Futures', blurb: 'ล็อกราคาวันนี้ ส่งมอบวันหน้า' },
-    { id: 'option', pre: ['stock'], file: 'option.html', g: 1, name: 'Option', blurb: 'สิทธิ ไม่ใช่ภาระ และราคาของสิทธินั้น' },
-    { id: 'swap', pre: ['bond'], file: 'swap.html', g: 1, name: 'Swap', blurb: 'แลกกระแสเงินสดสองชุดระหว่างกัน' },
-    { id: 'etf', pre: ['fund'], file: 'etf.html', g: 2, name: 'ETF', blurb: 'กองทุนที่ซื้อขายเหมือนหุ้น' },
-    { id: 'dr', pre: ['stock', 'fx'], file: 'dr.html', g: 2, name: 'DR / DRx', blurb: 'หุ้นต่างประเทศในรูปเงินบาท' },
-    { id: 'dw', pre: ['option'], file: 'dw.html', g: 2, name: 'DW', blurb: 'Option ที่ broker เป็นผู้ออก' },
-    { id: 'tfex', pre: ['forward'], file: 'tfex.html', g: 2, name: 'SET50 Futures', blurb: 'Margin, mark-to-market และการ hedge พอร์ต' },
-    { id: 'fxfwd', pre: ['fx', 'forward'], file: 'fxfwd.html', g: 3, name: 'FX Forward และ FX Swap', blurb: 'เครื่องมือ hedge ค่าเงินของผู้นำเข้าส่งออก' },
-    { id: 'irs', pre: ['swap', 'bond'], file: 'irs.html', g: 3, name: 'Interest Rate Swap', blurb: 'เปลี่ยนดอกเบี้ยลอยตัวเป็นคงที่' },
-    { id: 'autocall', pre: ['option', 'bond'], file: 'autocallable.html', g: 3, name: 'Autocallable note', blurb: 'coupon สูงแลกกับการขาย put' },
-    { id: 'ppn', pre: ['bond', 'option'], file: 'ppn.html', g: 3, name: 'Principal Protected Note', blurb: 'พันธบัตร + call option' },
-    { id: 'perp', pre: ['bond'], file: 'perp.html', g: 3, name: 'Perpetual bond', blurb: 'หุ้นกู้ไม่มีวันครบกำหนด' }
+    { id: 'tvm', pre: [], file: 'tvm.html', g: 0, name: 'ดอกเบี้ยและมูลค่าเงินตามเวลา', blurb: 'Compounding, Present value (PV) และ Real return หลังหักเงินเฟ้อ' },
+    { id: 'stock', pre: [], file: 'stock.html', g: 0, name: 'หุ้นและปันผล', blurb: 'Total return จากปันผลกับราคา, P/E, Volatility และ IPO Dilution' },
+    { id: 'bond', pre: ['tvm'], file: 'bond.html', g: 0, name: 'พันธบัตรและหุ้นกู้', blurb: 'ทำไม Yield ขึ้นราคาลง, Par/Discount, Modified duration และ Convexity' },
+    { id: 'fund', pre: ['stock', 'bond'], file: 'fund.html', g: 0, name: 'กองทุนรวม', blurb: 'NAV, Forward pricing, TER, Feeder fund, ETF และ Unit-linked' },
+    { id: 'fx', pre: [], file: 'fx.html', g: 0, name: 'อัตราแลกเปลี่ยน', blurb: 'USD/THB, FX Hedge และต้นทุน Hedge จากส่วนต่างดอกเบี้ย' },
+    { id: 'forward', pre: ['tvm'], file: 'forward.html', g: 1, name: 'Forward และ Futures', blurb: 'ล็อกราคาล่วงหน้า, Cost of carry, Arbitrage และความต่างจาก Futures' },
+    { id: 'option', pre: ['stock'], file: 'option.html', g: 1, name: 'Option', blurb: 'สิทธิไม่ใช่ภาระ, Premium, Time decay, Greeks และ Delta hedge' },
+    { id: 'swap', pre: ['bond'], file: 'swap.html', g: 1, name: 'Swap', blurb: 'แลกกระแสเงินสดสองชุดบน Notional โดยไม่แลกเงินต้น (Net settlement)' },
+    { id: 'etf', pre: ['fund'], file: 'etf.html', g: 2, name: 'ETF', blurb: 'กองทุนดัชนีที่เทรด Real-time, iNAV และกลไก AP Arbitrage' },
+    { id: 'dr', pre: ['stock', 'fx'], file: 'dr.html', g: 2, name: 'DR / DRx', blurb: 'หุ้นต่างประเทศเป็นเงินบาท, Fair value, Ratio และ Timezone gap' },
+    { id: 'dw', pre: ['option'], file: 'dw.html', g: 2, name: 'DW', blurb: 'Option บนกระดานหุ้น, Effective gearing, Time decay และ IV spread' },
+    { id: 'tfex', pre: ['forward'], file: 'tfex.html', g: 2, name: 'SET50 Futures', blurb: 'Leverage, Initial/Maintenance margin, Daily MTM และ Beta hedging' },
+    { id: 'fxfwd', pre: ['fx', 'forward'], file: 'fxfwd.html', g: 3, name: 'FX Forward และ FX Swap', blurb: 'ล็อกค่าเงินด้วย Forward points และต่ออายุสัญญา (Roll) ด้วย FX Swap' },
+    { id: 'irs', pre: ['swap', 'bond'], file: 'irs.html', g: 3, name: 'Interest Rate Swap', blurb: 'เปลี่ยนเงินกู้ลอยตัว (THOR) เป็นคงที่, Par swap rate, MTM และ DV01' },
+    { id: 'autocall', pre: ['option', 'bond'], file: 'autocallable.html', g: 3, name: 'Autocallable note', blurb: 'Coupon สูงจากการขาย Down-and-in put, Autocall และ Knock-in' },
+    { id: 'ppn', pre: ['bond', 'option'], file: 'ppn.html', g: 3, name: 'Principal Protected Note', blurb: 'Zero-coupon bond + Call option, Participation rate และ Cap' },
+    { id: 'perp', pre: ['bond'], file: 'perp.html', g: 3, name: 'Perpetual bond', blurb: 'หุ้นกู้คล้ายทุนไม่มีวันครบกำหนด, First call date, Reset และ Deferral' }
   ];
   const READY = new Set(['autocall', 'option', 'tvm', 'stock', 'bond', 'fund', 'fx', 'forward', 'swap', 'etf', 'dr', 'dw', 'tfex', 'fxfwd', 'irs', 'ppn', 'perp']);
   const GROUPS = [
@@ -132,6 +132,62 @@ window.Lib = (() => {
     const theta = (call ? th - r * K * dr * N(d2) + q * S * dq * N(d1) : th + r * K * dr * N(-d2) - q * S * dq * N(-d1)) / 365; // per calendar day
     return { price, delta, gamma, vega, theta, d1, d2 };
   }
+
+  /* ---------- the shape of each product ----------
+     One normalised curve per product, computed (not drawn): x runs 0..1, y runs 0 (bottom) to 1 (top).
+     f = the curve, ref = optional dashed reference, x/y = axis names, cap = how to read it. */
+  const SHAPES = (() => {
+    const NP = 160, walk = (seed, drift, vol, pull = 0) => { const g = gauss(rng(seed)), a = [.5]; for (let i = 1; i <= NP; i++) a.push(a[i - 1] + drift / NP + pull * (.5 - a[i - 1]) + vol * g()); const lo = Math.min(...a), hi = Math.max(...a); return a.map(v => (v - lo) / (hi - lo)); };
+    const at = a => x => a[Math.round(x * NP)];
+    const many = Array.from({ length: 12 }, (_, i) => walk(40 + i, 1.4, .035)), avg = many[0].map((_, i) => many.reduce((s, a) => s + a[i], 0) / 12);
+    const stock = walk(11, .9, .035), fx = walk(23, 0, .025, .03), track = walk(5, 1.2, .02), noise = walk(8, 0, .06, .3), gaps = walk(19, .7, .07);
+    const price = y => { let v = 0; for (let k = 1; k <= 15; k++) v += 3 / (1 + y) ** k; return v + 100 / (1 + y) ** 15; };
+    const floats = [.3, .22, .38, .52, .7, .62, .78, .9], step = (a, x) => a[Math.min(a.length - 1, Math.floor(x * a.length))];
+    const margin = x => { const p = x * 3 % 1; return x >= 1 ? .35 : 1 - .65 * p - .07 * Math.sin(p * Math.PI * 4); };
+    return {
+      tvm: { f: x => (Math.exp(2.6 * x) - 1) / (Math.exp(2.6) - 1), x: 'เวลา', y: 'มูลค่าเงิน', cap: 'ดอกเบี้ยทบต้น ยิ่งนานเส้นยิ่งชัน' },
+      stock: { f: at(stock), x: 'เวลา', y: 'ราคาหุ้น', cap: 'ราคาแกว่งตลอดทาง และไม่มีใครรู้ปลายทาง' },
+      bond: { f: x => (price(.005 + .12 * x) - price(.125)) / (price(.005) - price(.125)), x: 'Market Yield', y: 'ราคาพันธบัตร', cap: 'Yield ขึ้น ราคาลง และเส้นโค้งเข้าข้างผู้ถือ' },
+      fund: { f: at(avg), x: 'เวลา', y: 'NAV', cap: 'ถือหลายตัวรวมกัน เส้นจึงเรียบกว่าหุ้นตัวเดียว' },
+      fx: { f: at(fx), ref: () => .5, x: 'เวลา', y: 'USD/THB', cap: 'ค่าเงินขึ้นลงได้ทั้งสองทาง' },
+      forward: { f: x => x, ref: () => .5, x: 'ราคาวันส่งมอบ', y: 'กำไรขาดทุน', cap: 'กำไรและขาดทุนวิ่งเป็นเส้นตรงตามราคา' },
+      option: { f: x => .22 + Math.max(0, x - .5) * 1.5, ref: () => .42, x: 'ราคาวันหมดอายุ', y: 'กำไรขาดทุน', cap: 'ผู้ซื้อ Call เสียมากสุดแค่ Premium แต่กำไรเปิดกว้าง' },
+      swap: { f: x => step(floats, x), ref: () => .5, x: 'เวลา', y: 'อัตราดอกเบี้ย', cap: 'แลกดอกเบี้ยลอยตัวกับดอกเบี้ยคงที่ (เส้นประ)' },
+      etf: { f: x => .06 + .84 * at(track)(x) + .16 * (at(noise)(x) - .5), ref: x => .06 + .84 * at(track)(x), x: 'เวลา', y: 'ราคา', cap: 'ราคาตลาดเกาะไปกับ iNAV (เส้นประ)' },
+      dr: { f: x => gaps[Math.floor(Math.min(x, .999) * 6) * 26] * .85 + .06 + .05 * Math.sin(x * 60), x: 'วันทำการ', y: 'ราคา DR', cap: 'ตลาดเปิดคนละเวลา ราคาจึงกระโดดตอนเช้า' },
+      dw: { f: x => Math.sqrt(1 - x), x: 'เวลา', y: 'Time value', cap: 'เวลาผ่านไป มูลค่าหายเอง และเร็วขึ้นช่วงท้าย' },
+      tfex: { f: margin, ref: () => .35, x: 'เวลา', y: 'เงินหลักประกัน', cap: 'เงินลดถึงเส้นขั้นต่ำเมื่อไหร่ ต้องเติมทันที' },
+      fxfwd: { f: x => .82 - .6 * x, ref: () => .82, x: 'อายุสัญญา', y: 'Forward USD/THB', cap: 'เมื่อดอกเบี้ยบาทต่ำกว่าดอลลาร์ ยิ่งล็อกไกล Forward ยิ่งต่ำกว่า Spot' },
+      irs: { f: x => .12 + .8 * (1 - Math.exp(-2.4 * x)), ref: () => .6, x: 'อายุ', y: 'อัตราดอกเบี้ย', cap: 'จ่ายอัตราคงที่เส้นเดียว แทนดอกเบี้ยที่ขยับไปเรื่อยๆ' },
+      autocall: { f: x => x < .4 ? x * .9 : x < .66 ? .66 : .84, ref: () => .66, x: 'ราคาหุ้นวันครบกำหนด', y: 'เงินที่ได้คืน', cap: 'ขาขึ้นได้แค่ Coupon แต่หลุด Knock-in แล้วขาดทุนตามหุ้น' },
+      ppn: { f: x => .3 + Math.max(0, x - .45) * 1.05, x: 'ราคาหุ้นวันครบกำหนด', y: 'เงินที่ได้คืน', cap: 'มีพื้นรองรับเงินต้น แล้วได้ขาขึ้นตามสัดส่วน' },
+      perp: { f: x => x < .4 ? .36 : x < .75 ? .52 : .62, x: 'เวลา (ไม่มีวันครบกำหนด)', y: 'Coupon', cap: 'จ่าย Coupon ไปเรื่อยๆ และปรับอัตราใหม่ตามรอบ' }
+    };
+  })();
+  const SN = 160, sampled = {};
+  const sample = id => sampled[id] || (sampled[id] = Array.from({ length: SN + 1 }, (_, i) => SHAPES[id].f(i / SN)));
+  const VW = 400, VH = 220, PAD = 12;
+  const sx = i => PAD + (VW - 2 * PAD) * i / SN, sy = v => VH - PAD - (VH - 2 * PAD) * v;
+  const pathOf = ys => ys.map((v, i) => (i ? 'L' : 'M') + sx(i).toFixed(1) + ' ' + sy(v).toFixed(1)).join('');
+  const refOf = id => { const r = SHAPES[id].ref; return r ? pathOf(Array.from({ length: SN + 1 }, (_, i) => r(i / SN))) : ''; };
+  const shapeInner = (id, r) => { const ys = sample(id); return `<path class="rf" d="${refOf(id)}"/><path class="ln" pathLength="1" d="${pathOf(ys)}"/><circle class="dt" r="${r}" cx="${sx(SN)}" cy="${sy(ys[SN]).toFixed(1)}"/>`; };
+  const mini = id => `<svg class="mini" viewBox="0 0 ${VW} ${VH}" aria-hidden="true" data-shape="${id}">${shapeInner(id, 17)}</svg>`;
+  const calm = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Run the dot along its own curve once (hover or focus on a row).
+  function runDot(svg) {
+    if (!svg || svg._run || calm()) return; svg._run = true;
+    const ys = sample(svg.dataset.shape), d = svg.querySelector('.dt'), t0 = performance.now();
+    const tick = t => { const k = Math.min(1, (t - t0) / 800), i = Math.round((1 - (1 - k) ** 3) * SN); d.setAttribute('cx', sx(i)); d.setAttribute('cy', sy(ys[i])); if (k < 1) requestAnimationFrame(tick); else svg._run = false; };
+    requestAnimationFrame(tick);
+  }
+  // The dot follows the pointer along the curve.
+  function followDot(svg, ysNow) {
+    svg.addEventListener('pointermove', e => {
+      const r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(SN, Math.round(((e.clientX - r.left) / r.width * VW - PAD) / (VW - 2 * PAD) * SN))), d = svg.querySelector('.dt');
+      d.setAttribute('cx', sx(i)); d.setAttribute('cy', sy(ysNow()[i]));
+    });
+  }
+  const figure = id => { const s = SHAPES[id]; return `<div class="ax"><span>${s.y}</span></div><svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="${s.y} เทียบกับ ${s.x}: ${s.cap}">${shapeInner(id, 8)}</svg><div class="ax"><span></span><span>${s.x}</span></div><figcaption>${s.cap}</figcaption>`; };
 
   /* ---------- form binding ---------- */
   // Every input/select with an id inside the form is a parameter. <output id="{id}v"> shows its value + data-unit.
@@ -310,7 +366,7 @@ window.Lib = (() => {
       const link = p => READY.has(p.id)
         ? `<a href="${p.file}"${p.id === current ? ' class="on" aria-current="page"' : ''}>${p.name}${p.id === current ? ' <small>หน้านี้</small>' : ''}</a>`
         : `<a aria-disabled="true">${p.name} <small>เร็วๆ นี้</small></a>`;
-      top.innerHTML = `<a class="brand" href="index.html">ห้องสมุด Product</a><span class="crumb">${crumb}</span>
+      top.innerHTML = `<a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="28" height="28">ห้องสมุด Product</a><span class="crumb">${crumb}</span>
         <details class="menu" id="menu"><summary>ทุก product</summary><div class="sheet">${GROUPS.map((g, i) => `<div><h4>${g[0]}</h4><p>${g[1]}</p>${PAGES.filter(p => p.g === i).map(link).join('')}</div>`).join('')}</div></details>`;
       document.addEventListener('click', e => { const m = $('menu'); if (m && !m.contains(e.target)) m.open = false; });
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('menu')) $('menu').open = false; });
@@ -319,13 +375,15 @@ window.Lib = (() => {
     if (pn && current) {
       const i = PAGES.findIndex(p => p.id === current), ready = PAGES.filter(p => READY.has(p.id));
       const prev = [...PAGES.slice(0, i)].reverse().find(p => READY.has(p.id)), next = PAGES.slice(i + 1).find(p => READY.has(p.id));
-      pn.innerHTML = (prev ? `<a href="${prev.file}"><small>ก่อนหน้า</small><b>${prev.name}</b></a>` : `<a href="index.html"><small>กลับไป</small><b>หน้าห้องสมุด</b></a>`) +
-        (next ? `<a href="${next.file}" class="nx"><small>ถัดไป</small><b>${next.name}</b></a>` : `<a href="index.html" class="nx"><small>ดูทั้งหมด</small><b>หน้าห้องสมุด</b></a>`);
+      pn.innerHTML = (prev ? `<a href="${prev.file}">${mini(prev.id)}<small>ก่อนหน้า</small><b>${prev.name}</b></a>` : `<a href="index.html"><small>กลับไป</small><b>หน้าห้องสมุด</b></a>`) +
+        (next ? `<a href="${next.file}" class="nx">${mini(next.id)}<small>ถัดไป</small><b>${next.name}</b></a>` : `<a href="index.html" class="nx"><small>ดูทั้งหมด</small><b>หน้าห้องสมุด</b></a>`);
       void ready;
     }
     const links = [...document.querySelectorAll('#secnav a')];
     if (links.length) {
-      const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id)); }, { rootMargin: '-30% 0px -60% 0px' });
+      const nav = $('secnav'), bar = document.createElement('div'); bar.className = 'readline'; bar.setAttribute('aria-hidden', 'true'); nav.after(bar);
+      const mark = id => links.forEach(a => { const on = a.hash === '#' + id; a.classList.toggle('on', on); if (on) nav.scrollTo({ left: a.offsetLeft - nav.clientWidth / 2 + a.offsetWidth / 2, behavior: calm() ? 'auto' : 'smooth' }); });
+      const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) mark(e.target.id); }, { rootMargin: '-30% 0px -60% 0px' });
       links.forEach(a => { const s = document.querySelector(a.hash); if (s) io.observe(s); });
     }
     // Prerequisite chip links to the pages it names; read ones carry a check.
@@ -340,7 +398,15 @@ window.Lib = (() => {
       const end = $('check');
       if (end) new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { markRead(current); io.disconnect(); } }).observe(end);
     }
-    const ft = document.querySelector('body > footer'); if (ft) ft.classList.add('deep');
+    // Header figure: the product's own curve.
+    const chips = document.querySelector('#overview .chips');
+    if (me && chips) {
+      const fig = document.createElement('figure'); fig.className = 'shape draw'; fig.innerHTML = figure(me.id); chips.after(fig);
+      followDot(fig.querySelector('svg'), () => sample(me.id));
+    }
+    // On phones the legend sits between the chart and the sliders, so it is its own grid item.
+    const lg = document.querySelector('.hero > .extra > .legend'); if (lg) lg.parentNode.before(lg);
+    for (const ev of ['pointerover', 'focusin']) document.addEventListener(ev, e => { const a = e.target.closest?.('a.step, .pn a'); if (a && !a.contains(e.relatedTarget)) runDot(a.querySelector('.mini')); });
     document.querySelectorAll('#why .cols h3').forEach(h => {
       if (h.querySelector('.who')) return;
       const t = h.textContent, i = t.indexOf(': ');
@@ -355,5 +421,5 @@ window.Lib = (() => {
     });
   }
 
-  return { PAGES, READY, GROUPS, $, esc, fmt, pct, sgn, rng, gauss, N, npdf, bs, form, rows, stats, chart, chrome, readSet, store, CHECK };
+  return { PAGES, READY, GROUPS, $, esc, fmt, pct, sgn, rng, gauss, N, npdf, bs, form, rows, stats, chart, chrome, readSet, store, CHECK, SHAPES, SN, sample, pathOf, refOf, sx, sy, mini, figure, followDot, calm };
 })();
