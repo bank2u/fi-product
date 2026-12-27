@@ -19,7 +19,6 @@ window.Lib = (() => {
     { id: 'ppn', pre: ['bond', 'option'], file: 'ppn.html', g: 3, name: 'Principal Protected Note', blurb: 'Zero-coupon bond + Call option, Participation rate และ Cap' },
     { id: 'perp', pre: ['bond'], file: 'perp.html', g: 3, name: 'Perpetual bond', blurb: 'หุ้นกู้คล้ายทุนไม่มีวันครบกำหนด, First call date, Reset และ Deferral' }
   ];
-  const READY = new Set(['autocall', 'option', 'tvm', 'stock', 'bond', 'fund', 'fx', 'forward', 'swap', 'etf', 'dr', 'dw', 'tfex', 'fxfwd', 'irs', 'ppn', 'perp']);
   const GROUPS = [
     ['ระดับ 1 · พื้นฐาน', 'ภาษากลางที่ทุก product ใช้'],
     ['ระดับ 2 · Building blocks', 'ชิ้นส่วนที่นำไปประกอบเป็น product'],
@@ -63,9 +62,8 @@ window.Lib = (() => {
     return null;
   }
   function linkify(root) {
-    if (!root || !terms().length) return;
-    const els = root.matches && root.matches('.f label, .kv small, .stats small, table.t th') ? [root] : root.querySelectorAll('.f label, .kv small, .stats small, table.t th');
-    els.forEach(el => {
+    if (!terms().length) return;
+    root.querySelectorAll('.f label, .kv small, .stats small, table.t th').forEach(el => {
       if (el.querySelector('.term')) return;
       if (el.tagName === 'LABEL') { // keep label text in one flex item so the term stays inline
         const sp = document.createElement('span');
@@ -84,7 +82,6 @@ window.Lib = (() => {
     });
   }
   function tipSetup() {
-    if (document.getElementById('tip')) return;
     const tip = document.createElement('div'); tip.id = 'tip'; tip.setAttribute('role', 'status'); tip.hidden = true; document.body.appendChild(tip);
     let cur = null;
     const close = () => { if (cur) cur.setAttribute('aria-expanded', 'false'); cur = null; tip.hidden = true; };
@@ -107,9 +104,12 @@ window.Lib = (() => {
   /* ---------- formatting ---------- */
   const fmt = (x, d = 1) => (isFinite(x) ? x : 0).toLocaleString('th-TH', { minimumFractionDigits: d, maximumFractionDigits: d });
   const pct = (x, d = 1) => fmt(x * 100, d) + '%';
+  const baht = x => fmt(x, 0) + ' บาท';
+  const short = x => x >= 1e6 ? fmt(x / 1e6, 1) + 'ล.' : fmt(x / 1e3, 0) + 'k'; // money on a chart axis
   const sgn = (x, d = 2) => (x > 0 ? '+' : x < 0 ? '−' : '') + fmt(Math.abs(x), d);
 
   /* ---------- math ---------- */
+  const range = (a, b, step) => { const r = []; for (let v = a; v <= b + 1e-9; v += step) r.push(v); return r; };
   function rng(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   function gauss(u) { let spare = null; return () => { if (spare !== null) { const v = spare; spare = null; return v; } let a, b, s; do { a = u() * 2 - 1; b = u() * 2 - 1; s = a * a + b * b; } while (s >= 1 || s === 0); const m = Math.sqrt(-2 * Math.log(s) / s); spare = b * m; return a * m; }; }
   // Normal CDF, Abramowitz-Stegun 7.1.26 on erf (abs error < 1.5e-7)
@@ -136,9 +136,10 @@ window.Lib = (() => {
   /* ---------- the shape of each product ----------
      One normalised curve per product, computed (not drawn): x runs 0..1, y runs 0 (bottom) to 1 (top).
      f = the curve, ref = optional dashed reference, x/y = axis names, cap = how to read it. */
+  const SN = 160; // points per curve
   const SHAPES = (() => {
-    const NP = 160, walk = (seed, drift, vol, pull = 0) => { const g = gauss(rng(seed)), a = [.5]; for (let i = 1; i <= NP; i++) a.push(a[i - 1] + drift / NP + pull * (.5 - a[i - 1]) + vol * g()); const lo = Math.min(...a), hi = Math.max(...a); return a.map(v => (v - lo) / (hi - lo)); };
-    const at = a => x => a[Math.round(x * NP)];
+    const walk = (seed, drift, vol, pull = 0) => { const g = gauss(rng(seed)), a = [.5]; for (let i = 1; i <= SN; i++) a.push(a[i - 1] + drift / SN + pull * (.5 - a[i - 1]) + vol * g()); const lo = Math.min(...a), hi = Math.max(...a); return a.map(v => (v - lo) / (hi - lo)); };
+    const at = a => x => a[Math.round(x * SN)];
     const many = Array.from({ length: 12 }, (_, i) => walk(40 + i, 1.4, .035)), avg = many[0].map((_, i) => many.reduce((s, a) => s + a[i], 0) / 12);
     const stock = walk(11, .9, .035), fx = walk(23, 0, .025, .03), track = walk(5, 1.2, .02), noise = walk(8, 0, .06, .3), gaps = walk(19, .7, .07);
     const price = y => { let v = 0; for (let k = 1; k <= 15; k++) v += 3 / (1 + y) ** k; return v + 100 / (1 + y) ** 15; };
@@ -164,15 +165,15 @@ window.Lib = (() => {
       perp: { f: x => x < .4 ? .36 : x < .75 ? .52 : .62, x: 'เวลา (ไม่มีวันครบกำหนด)', y: 'Coupon', cap: 'จ่าย Coupon ไปเรื่อยๆ และปรับอัตราใหม่ตามรอบ' }
     };
   })();
-  const SN = 160, sampled = {};
-  const sample = id => sampled[id] || (sampled[id] = Array.from({ length: SN + 1 }, (_, i) => SHAPES[id].f(i / SN)));
+  const sampled = {}, grid = f => Array.from({ length: SN + 1 }, (_, i) => f(i / SN));
+  const sample = id => sampled[id] || (sampled[id] = grid(SHAPES[id].f));
   const VW = 400, VH = 220, PAD = 12;
   const sx = i => PAD + (VW - 2 * PAD) * i / SN, sy = v => VH - PAD - (VH - 2 * PAD) * v;
   const pathOf = ys => ys.map((v, i) => (i ? 'L' : 'M') + sx(i).toFixed(1) + ' ' + sy(v).toFixed(1)).join('');
-  const refOf = id => { const r = SHAPES[id].ref; return r ? pathOf(Array.from({ length: SN + 1 }, (_, i) => r(i / SN))) : ''; };
+  const refOf = id => { const r = SHAPES[id].ref; return r ? pathOf(grid(r)) : ''; };
   const shapeInner = (id, r) => { const ys = sample(id); return `<path class="rf" d="${refOf(id)}"/><path class="ln" pathLength="1" d="${pathOf(ys)}"/><circle class="dt" r="${r}" cx="${sx(SN)}" cy="${sy(ys[SN]).toFixed(1)}"/>`; };
   const mini = id => `<svg class="mini" viewBox="0 0 ${VW} ${VH}" aria-hidden="true" data-shape="${id}">${shapeInner(id, 17)}</svg>`;
-  const calm = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Run the dot along its own curve once (hover or focus on a row).
   function runDot(svg) {
     if (!svg || svg._run || calm()) return; svg._run = true;
@@ -202,7 +203,8 @@ window.Lib = (() => {
       if (e.tagName === 'SELECT' ? [...e.options].some(o => o.value === v) : isFinite(+v)) e.value = v;
     }
     const read = () => Object.fromEntries(els.map(e => [e.id, e.type === 'range' || e.type === 'number' || /^-?[\d.]+$/.test(e.value) ? +e.value : e.value]));
-    const show = e => (e.dataset.sign && +e.value > 0 ? '+' : '') + (e.dataset.d ? fmt(+e.value, +e.dataset.d) : e.value) + (e.dataset.unit || '');
+    // data-unit = suffix, data-d = decimals, data-sign = show +, data-zero = text shown instead of 0
+    const show = e => e.dataset.zero && +e.value === 0 ? e.dataset.zero : (e.dataset.sign && +e.value > 0 ? '+' : '') + (e.dataset.d ? fmt(+e.value, +e.dataset.d) : e.value) + (e.dataset.unit || '');
     const label = () => {
       for (const e of els) {
         const o = $(e.id + 'v'); if (o && !o.hidden) o.textContent = show(e);
@@ -265,12 +267,14 @@ window.Lib = (() => {
     return { read, fire, now: () => { label(); onChange(read()); } };
   }
 
-
   /* ---------- small renderers ---------- */
   function rows(el, items, max) {
     el.innerHTML = items.map(r => `<div class="row${r.sep ? ' sep' : ''}"><span>${r.l}</span><div class="bar"><i class="${r.cls || ''}" style="width:${Math.max(0, Math.min(100, r.v / max * 100))}%"></i></div><em>${r.t}</em></div>`).join('');
   }
   const stats = (el, arr) => { el.innerHTML = arr.map(s => `<div class="${s[2] || ''}"><small>${s[0]}</small><b>${s[1]}</b></div>`).join(''); linkify(el); };
+  // Headline result above the chart: pill, big number, one sentence. tone = '' | loss | par
+  const verdict = (pill, amt, text, tone = '') => { $('verdict').innerHTML = `<div class="vd"><span class="pill ${tone}">${pill}</span><span class="amt">${amt}</span></div><p class="vdp">${text}</p>`; };
+  const steps = (el, items) => { el.innerHTML = items.map(s => `<li>${s}</li>`).join(''); };
 
   /* ---------- line chart (SVG, drawn at its own width) ----------
      o = {x:[min,max], y:[min,max], xfmt, yfmt, xstep, ystep,
@@ -299,6 +303,7 @@ window.Lib = (() => {
     readoutBind(svg);
     if (svg._rv != null) readout(svg, svg._rv);
     summary(svg);
+    return svg._g;
   }
 
   /* ---------- chart readout: pointer, touch-drag or arrow keys show exact values at one x ---------- */
@@ -359,25 +364,20 @@ window.Lib = (() => {
 
   /* ---------- page chrome ---------- */
   function chrome(current) {
-    const top = $('top');
+    const at = PAGES.findIndex(p => p.id === current), me = PAGES[at], top = $('top');
     if (top) {
-      const me = PAGES.find(p => p.id === current);
       const crumb = me ? `${GROUPS[me.g][0]} › ${me.name}` : 'ระดับ 1 ถึง 4';
-      const link = p => READY.has(p.id)
-        ? `<a href="${p.file}"${p.id === current ? ' class="on" aria-current="page"' : ''}>${p.name}${p.id === current ? ' <small>หน้านี้</small>' : ''}</a>`
-        : `<a aria-disabled="true">${p.name} <small>เร็วๆ นี้</small></a>`;
+      const link = p => `<a href="${p.file}"${p === me ? ' class="on" aria-current="page"' : ''}>${p.name}${p === me ? ' <small>หน้านี้</small>' : ''}</a>`;
       top.innerHTML = `<a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="28" height="28">ห้องสมุด Product</a><span class="crumb">${crumb}</span>
         <details class="menu" id="menu"><summary>ทุก product</summary><div class="sheet">${GROUPS.map((g, i) => `<div><h4>${g[0]}</h4><p>${g[1]}</p>${PAGES.filter(p => p.g === i).map(link).join('')}</div>`).join('')}</div></details>`;
-      document.addEventListener('click', e => { const m = $('menu'); if (m && !m.contains(e.target)) m.open = false; });
-      document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('menu')) $('menu').open = false; });
+      document.addEventListener('click', e => { if (!$('menu').contains(e.target)) $('menu').open = false; });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') $('menu').open = false; });
     }
     const pn = $('pn');
-    if (pn && current) {
-      const i = PAGES.findIndex(p => p.id === current), ready = PAGES.filter(p => READY.has(p.id));
-      const prev = [...PAGES.slice(0, i)].reverse().find(p => READY.has(p.id)), next = PAGES.slice(i + 1).find(p => READY.has(p.id));
+    if (pn && me) {
+      const prev = PAGES[at - 1], next = PAGES[at + 1];
       pn.innerHTML = (prev ? `<a href="${prev.file}">${mini(prev.id)}<small>ก่อนหน้า</small><b>${prev.name}</b></a>` : `<a href="index.html"><small>กลับไป</small><b>หน้าห้องสมุด</b></a>`) +
         (next ? `<a href="${next.file}" class="nx">${mini(next.id)}<small>ถัดไป</small><b>${next.name}</b></a>` : `<a href="index.html" class="nx"><small>ดูทั้งหมด</small><b>หน้าห้องสมุด</b></a>`);
-      void ready;
     }
     const links = [...document.querySelectorAll('#secnav a')];
     if (links.length) {
@@ -387,7 +387,6 @@ window.Lib = (() => {
       links.forEach(a => { const s = document.querySelector(a.hash); if (s) io.observe(s); });
     }
     // Prerequisite chip links to the pages it names; read ones carry a check.
-    const me = PAGES.find(p => p.id === current);
     if (me) {
       store.set('last', current);
       const chip = [...document.querySelectorAll('.chips span')].find(c => c.textContent.includes('ควรรู้ก่อน'));
@@ -398,17 +397,16 @@ window.Lib = (() => {
       const end = $('check');
       if (end) new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { markRead(current); io.disconnect(); } }).observe(end);
     }
-    // Header figure: the product's own curve.
-    const chips = document.querySelector('#overview .chips');
-    if (me && chips) {
-      const fig = document.createElement('figure'); fig.className = 'shape draw'; fig.innerHTML = figure(me.id); chips.after(fig);
+    // Header figure: the product's own curve. The page holds an empty #shape so nothing moves when it fills in.
+    const fig = $('shape');
+    if (me && fig) {
+      fig.innerHTML = figure(me.id);
       followDot(fig.querySelector('svg'), () => sample(me.id));
     }
     // On phones the legend sits between the chart and the sliders, so it is its own grid item.
     const lg = document.querySelector('.hero > .extra > .legend'); if (lg) lg.parentNode.before(lg);
     for (const ev of ['pointerover', 'focusin']) document.addEventListener(ev, e => { const a = e.target.closest?.('a.step, .pn a'); if (a && !a.contains(e.relatedTarget)) runDot(a.querySelector('.mini')); });
     document.querySelectorAll('#why .cols h3').forEach(h => {
-      if (h.querySelector('.who')) return;
       const t = h.textContent, i = t.indexOf(': ');
       if (i > 0 && i < 24) h.innerHTML = `<span class="who">${esc(t.slice(0, i))}</span>${esc(t.slice(i + 2))}`;
       else if (t.length < 24) { h.classList.add('solo'); h.innerHTML = `<span class="who">${esc(t)}</span>`; }
@@ -421,5 +419,32 @@ window.Lib = (() => {
     });
   }
 
-  return { PAGES, READY, GROUPS, $, esc, fmt, pct, sgn, rng, gauss, N, npdf, bs, form, rows, stats, chart, chrome, readSet, store, CHECK, SHAPES, SN, sample, pathOf, refOf, sx, sy, mini, figure, followDot, calm };
+  /* ---------- boot of a product page ----------
+     draw(p) paints everything that depends on form #ctl; it also reruns when the chart changes size.
+     onChange replaces it for input changes when a page has extra work to do. Call after the page's other forms exist:
+     chrome() turns glossary terms in their labels into buttons. */
+  function lab(id, draw, onChange = draw) {
+    let p = null, size = '';
+    const el = $('chart'), sizeNow = () => el.clientWidth + 'x' + el.clientHeight;
+    const run = f => { size = sizeNow(); f(p); };
+    const ctl = form('ctl', v => { p = v; run(onChange); });
+    chrome(id);
+    ctl.now();
+    new ResizeObserver(() => { if (sizeNow() !== size) run(draw); }).observe(el);
+    return { redraw: () => run(draw) };
+  }
+
+  // Chromium fetches the next page as soon as a link is hovered or pressed, so it opens at once.
+  if (typeof HTMLScriptElement !== 'undefined' && HTMLScriptElement.supports?.('speculationrules')) {
+    const sr = document.createElement('script'); sr.type = 'speculationrules';
+    sr.textContent = JSON.stringify({ prefetch: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }] });
+    document.head.append(sr);
+  }
+
+  return {
+    $, esc, fmt, pct, sgn, baht, short, range, rng, gauss, N, bs, // helpers and math
+    form, rows, stats, steps, verdict, chart, lab, chrome,         // page building
+    PAGES, GROUPS, CHECK, readSet, store, mini,                    // home: list and progress
+    SHAPES, SN, sample, pathOf, refOf, sx, sy, figure, followDot, calm // home: morphing curve
+  };
 })();

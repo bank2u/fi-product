@@ -4,10 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Perpetual Bond · หุ้นกู้ด้อยสิทธิคล้ายทุน</title>
-<meta name="claude:search" content="A Thai interactive explainer of perpetual subordinated bonds: compare cash received and yield when the issuer calls at the first call date, does not call and resets the coupon, or defers coupons; see the claims waterfall in liquidation and why issuers count perps as equity.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;600&display=swap" rel="stylesheet">
+<meta name="description" content="หุ้นกู้ด้อยสิทธิที่ ไม่มีวันครบกำหนดไถ่ถอน ผู้ออกเลือกได้ว่าจะไถ่ถอนเมื่อไหร่ (Call) และเลื่อนจ่ายดอกเบี้ยได้ จ่าย Coupon สูงแลกกับการอยู่ลำดับท้ายเกือบเท่าผู้ถือหุ้น">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -31,6 +28,7 @@
     <h1>Perpetual Bond <span class="en">หุ้นกู้คล้ายทุน</span></h1>
     <p class="lead">หุ้นกู้ด้อยสิทธิที่ <b>ไม่มีวันครบกำหนดไถ่ถอน</b> ผู้ออกเลือกได้ว่าจะไถ่ถอนเมื่อไหร่ (Call) และเลื่อนจ่ายดอกเบี้ยได้ — จ่าย Coupon สูงแลกกับการอยู่ลำดับท้ายเกือบเท่าผู้ถือหุ้น</p>
     <div class="chips"><span>ระดับ <b>4 · ธนาคารและ wealth</b></span><span>ควรรู้ก่อน <b>พันธบัตรและหุ้นกู้</b></span><span>อ่านประมาณ <b>10 นาที</b></span></div>
+    <figure class="shape draw" id="shape"></figure>
 
     <div class="story">
       <h2>ทำไมถึงมี Perpetual Bond — หุ้นกู้ลูกครึ่งที่ไม่มีวันคืนเงินต้น</h2>
@@ -50,7 +48,7 @@
   </div>
 </header>
 
-<section class="band panel" id="why">
+<section class="band" id="why">
   <div class="wrap">
     <h2>ผู้ซื้อได้อะไร ผู้ออกได้อะไร และ Senior Bond vs Perp vs Bank AT1</h2>
     <div class="cols">
@@ -64,7 +62,7 @@
       </div>
     </div>
 
-    <h3 style="margin-top:14px">สูตร Coupon หลัง Reset (กรณีไม่ Call)</h3>
+    <h3>สูตร Coupon หลัง Reset (กรณีไม่ Call)</h3>
     <div class="eq">
       <div><b>Coupon หลัง Reset</b><small>ต่อปี</small></div>
       <i aria-label="เท่ากับ">=</i>
@@ -126,7 +124,7 @@
         <svg id="chart" role="img" aria-label="กราฟเงินสดสะสมที่ได้รับต่อเงินลงทุน 100 บาท ใน 3 สถานการณ์"></svg>
       </div>
       <div class="extra">
-        <div class="legend"><span><i></i>Call ตาม First call date</span><span><i class="a" style="border-top-style:dashed"></i>ไม่ Call (Coupon reset)</span><span><i class="k"></i>Deferral แล้วค่อย Call</span></div>
+        <div class="legend"><span><i></i>Call ตาม First call date</span><span><i class="a d"></i>ไม่ Call (Coupon reset)</span><span><i class="k"></i>Deferral แล้วค่อย Call</span></div>
         <div class="kv" id="kv"></div>
       </div>
       <form class="ctl" id="ctl">
@@ -155,7 +153,7 @@
   </div>
 </section>
 
-<section class="band panel" id="views">
+<section class="band" id="views">
   <div class="wrap">
     <h2>มองจากสองฝั่งของโต๊ะ</h2>
     <div class="tabs seg" role="tablist">
@@ -164,7 +162,7 @@
     </div>
     <div id="pb" role="tabpanel" aria-labelledby="tb">
       <p>สมมติบริษัทมีหนี้มีหลักประกัน 30, หุ้นกู้ปกติ 40, หุ้นกู้ด้อยสิทธิ 10 และ Perpetual 10 — ถ้าชำระบัญชีแล้วขายทรัพย์สินได้เท่านี้ แต่ละลำดับสิทธิ์จะได้รับคืนกี่ %</p>
-      <form class="ctl" id="wf" style="margin:16px 0">
+      <form class="ctl" id="wf">
         <div class="f"><label for="A">มูลค่าทรัพย์สินที่ขายได้ <output id="Av"></output></label>
           <input type="range" id="A" min="10" max="110" step="5" value="75"></div>
       </form>
@@ -200,7 +198,7 @@
           <li class="warn">จัดเป็นตราสารซับซ้อน (Complex product) และมีสภาพคล่องตลาดรองต่ำมาก ขายก่อนอาจโดนกดราคาหนัก</li>
           <li>ดอกเบี้ยที่เลื่อนจ่ายบางรุ่นสะสมและคิดดอกเบี้ยทบ (Cumulative) บางรุ่นไม่สะสม ต้องอ่านข้อกำหนดสิทธิทุกบรรทัด</li>
         </ul>
-        <p class="note" style="margin-top:12px">เกณฑ์ผู้ลงทุน, Step-up และรอบ Reset ต่างกันแต่ละรุ่น ควรตรวจสอบกับ ก.ล.ต., ThaiBMA และหนังสือชี้ชวน</p>
+        <p class="note">เกณฑ์ผู้ลงทุน, Step-up และรอบ Reset ต่างกันแต่ละรุ่น ควรตรวจสอบกับ ก.ล.ต., ThaiBMA และหนังสือชี้ชวน</p>
       </div>
     </div>
 
@@ -231,7 +229,7 @@
   </div>
 </section>
 
-<section class="band panel" id="check">
+<section class="band" id="check">
   <div class="wrap">
     <h2>ทบทวนความเข้าใจ</h2>
     <div class="quiz">
@@ -242,7 +240,7 @@
       <details><summary>ถ้าผู้ออกไม่ Call ทำไมราคาในตลาดรองถึงร่วงแรง</summary>
         <p>เพราะตลาดจะเปลี่ยนวิธีตีราคาจากอายุสั้น 5 ปี (YTC) เป็นตราสารอายุยาวไม่มีกำหนด (Duration พุ่งสูงมาก) ราคาจะไวต่อการเปลี่ยนของ Yield และ Credit spread อย่างรุนแรง</p></details>
     </div>
-    <h3 style="margin-top:34px">คำศัพท์ในหน้านี้</h3>
+    <h3>คำศัพท์ในหน้านี้</h3>
     <dl class="gl">
       <div><dt>First call date</dt><dd>วันแรกที่ผู้ออกมีสิทธิไถ่ถอนหุ้นกู้คืน (มักเป็นปีที่ 5) แต่ไม่ใช่ภาระผูกพันที่ต้องไถ่ถอน</dd></div>
       <div><dt>Yield to call (YTC)</dt><dd>ผลตอบแทนเฉลี่ยต่อปีภายใต้สมมติฐานว่าผู้ออกจะไถ่ถอนคืน ณ First call date</dd></div>
@@ -268,15 +266,15 @@ y หาโดย bisection</pre>
 <footer class="band">
   <div class="wrap">
     <div class="pn" id="pn"></div>
-    <p class="note" style="margin-top:24px">ต้นแบบเพื่อการเรียนรู้ส่วนตัว ไม่ใช่คำแนะนำการลงทุน</p>
+    <p class="note">ต้นแบบเพื่อการเรียนรู้ส่วนตัว ไม่ใช่คำแนะนำการลงทุน</p>
   </div>
 </footer>
 
 <script src="assets/lib.js"></script>
 <script>
 {
-const {$,fmt,pct,sgn,chart,rows,stats}=Lib;
-let P=null,W=null;
+const {$,fmt,N,form,rows,stats,verdict,chart,lab}=Lib;
+let W=null;
 const H=15;
 function flows(p){const c=p.g0+p.s0,c2=p.g1+p.s0+p.up/100,d=Math.min(p.d,p.N-1),call=[],nc=[],df=[];
   for(let t=1;t<=H;t++){call.push(t<p.N?c:t===p.N?c+100:0);nc.push(t<=p.N?c:c2);df.push(t>p.N?0:(t<=d?0:t===d+1?c*(d+1):c)+(t===p.N?100:0));}
@@ -290,14 +288,14 @@ function yields(p){const f=flows(p),N=p.N;
   return{...f,ytc,ync,ydf};}
 function waterfall(A){const cl=[['หนี้มีหลักประกัน',30],['หุ้นกู้ปกติ',40],['หุ้นกู้ด้อยสิทธิ',10],['Perpetual',10]];let left=A;
   const out=cl.map(([l,c])=>{const got=Math.min(left,c);left-=got;return{l,c,got};});out.push({l:'ผู้ถือหุ้นสามัญ',c:null,got:left});return out;}
-function draw(){
-  if(!P)return;const p=P,y=yields(p),cum=a=>{let s=-p.px;return[[0,s],...a.map((x,i)=>[i+1,s+=x])];};
+function draw(p){
+  const y=yields(p),cum=a=>{let s=-p.px;return[[0,s],...a.map((x,i)=>[i+1,s+=x])];};
   const A=cum(y.call),B=cum(y.nc),C=cum(y.df),all=[...A,...B,...C].map(v=>v[1]);
   chart($('chart'),{x:[0,H],y:[Math.min(...all)*1.1,Math.max(...all)*1.1],xstep:H>10?5:1,xfmt:v=>'ปี '+fmt(v,0),yfmt:v=>fmt(v,0),zero:true,
     vl:[{x:p.N,label:'call ได้ปี '+p.N}],
     series:[{pts:B,color:'var(--slate)',w:2,dash:'6 4'},{pts:C,color:'var(--red)',w:2},{pts:A,color:'var(--ink)',w:2.5}]});
-  $('verdict').innerHTML=`<div class="vd"><span class="pill">คูปอง</span><span class="amt">${fmt(y.c,2)}% ต่อปี</span></div>
-    <p class="vdp">ถ้า call ปีที่ ${p.N} ได้ผลตอบแทน ${fmt(y.ytc*100,2)}% ต่อปี ถ้าไม่ call คูปองเปลี่ยนเป็น ${fmt(y.c2,2)}% และเงินต้นไม่มีวันคืน ต้องขายในตลาดเอง เส้นสะสมจึงขึ้นช้าๆ แทนที่จะได้ 100 คืน</p>`;
+  verdict(`คูปอง`,`${fmt(y.c,2)}% ต่อปี`,
+    `ถ้า call ปีที่ ${p.N} ได้ผลตอบแทน ${fmt(y.ytc*100,2)}% ต่อปี ถ้าไม่ call คูปองเปลี่ยนเป็น ${fmt(y.c2,2)}% และเงินต้นไม่มีวันคืน ต้องขายในตลาดเอง เส้นสะสมจึงขึ้นช้าๆ แทนที่จะได้ 100 คืน`);
   stats($('kv'),[['Yield to call',fmt(y.ytc*100,2)+'%'],['ไม่ call (ถือตลอดไป)',fmt(y.ync*100,2)+'%',y.ync<y.ytc?'hot':'good'],[`เลื่อนจ่าย ${y.d} ปีแล้ว call`,fmt(y.ydf*100,2)+'%','hot'],['คืนทุน (ไม่ call)','ปีที่ '+(B.findIndex(v=>v[1]>=0)>0?B.findIndex(v=>v[1]>=0):'>'+H)]]);
   const D=600,E=300,X=200;
   stats($('istats'),[['D/E ก่อนออก',fmt(D/E,2)+' เท่า'],['ออกเป็นหุ้นกู้ปกติ',fmt((D+X)/E,2)+' เท่า','hot'],['ออกเป็น perpetual',fmt(D/(E+X),2)+' เท่า','good'],['ต้นทุนเพิ่มต่อปี',fmt(X*y.c/100,1)+' ล้าน']]);
@@ -305,13 +303,9 @@ function draw(){
 }
 function drawW(){if(!W)return;const w=waterfall(W.A);
   rows($('wat'),w.map(o=>({l:o.l+(o.c?` (${o.c})`:''),v:o.c?o.got/o.c*100:(o.got>0?100:0),t:o.c?fmt(o.got/o.c*100,0)+'%':fmt(o.got,0)+' ที่เหลือ',cls:o.c&&o.got<o.c?'bad':o.l==='Perpetual'?'ink':''})),100);}
-Lib.form('wf',w=>{W=w;drawW();}).now();
-const F=Lib.form('ctl',p=>{P=p;draw();});
-Lib.chrome('perp');
-new ResizeObserver(()=>draw()).observe($('chart'));
-F.now();
+form('wf',w=>{W=w;drawW();}).now();
+lab('perp',draw);
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

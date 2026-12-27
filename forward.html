@@ -4,10 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Forward และ Futures · Forwards &amp; Futures</title>
-<meta name="claude:search" content="A Thai interactive explainer of forwards and futures: the cost-of-carry fair price, the linear payoff, and what happens when a quoted forward price drifts from fair value, with the cash-and-carry arbitrage laid out step by step. Compares forwards with exchange-traded futures and shows the hedger's and the dealer's side.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;600&display=swap" rel="stylesheet">
+<meta name="description" content="สัญญาล็อกราคาซื้อขายวันนี้เพื่อส่งมอบในอนาคต ทั้งสองฝ่ายมีภาระผูกพันต้องทำตาม ต่างจาก Option ที่ผู้ซื้อมีแค่สิทธิ">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -31,6 +28,7 @@
     <h1>Forward และ Futures</h1>
     <p class="lead">สัญญาล็อกราคาซื้อขายวันนี้เพื่อส่งมอบในอนาคต — <b>ทั้งสองฝ่ายมีภาระผูกพันต้องทำตาม</b> ต่างจาก Option ที่ผู้ซื้อมีแค่สิทธิ</p>
     <div class="chips"><span>ระดับ <b>2 · Building blocks</b></span><span>ควรรู้ก่อน <b>ดอกเบี้ย</b></span><span>อ่านประมาณ <b>10 นาที</b></span></div>
+    <figure class="shape draw" id="shape"></figure>
 
     <div class="story">
       <h2>ทำไมถึงมี Forward &amp; Futures — และทำไมราคาถึงไม่ใช่การเดา</h2>
@@ -49,7 +47,7 @@
   </div>
 </header>
 
-<section class="band panel" id="why">
+<section class="band" id="why">
   <div class="wrap">
     <h2>ผู้ Hedge ได้อะไร ฝั่งตรงข้ามได้อะไร และ Forward vs Futures</h2>
     <div class="cols">
@@ -63,7 +61,7 @@
       </div>
     </div>
 
-    <h3 style="margin-top:14px">ราคายุติธรรมมาจาก Cost of carry</h3>
+    <h3>ราคายุติธรรมมาจาก Cost of carry</h3>
     <div class="eq">
       <div><b>Fair Forward (F*)</b><small>F* = S · e<sup>(r − q)T</sup></small></div>
       <i aria-label="เท่ากับ">=</i>
@@ -124,9 +122,9 @@
         <svg id="chart" role="img" aria-label="กราฟกำไรขาดทุนของ long forward ณ วันส่งมอบ"></svg>
       </div>
       <div class="extra">
-        <div class="legend"><span><i></i>Long ที่ราคาตลาด</span><span><i class="a" style="border-top-style:dashed"></i>Long ที่ราคายุติธรรม (F*)</span><span><i class="g"></i>Spot วันนี้</span></div>
+        <div class="legend"><span><i></i>Long ที่ราคาตลาด</span><span><i class="a d"></i>Long ที่ราคายุติธรรม (F*)</span><span><i class="g"></i>Spot วันนี้</span></div>
         <div class="kv" id="kv"></div>
-        <h3 style="margin:18px 0 4px;font-size:1.0625rem" id="arbh">ขั้นตอน Arbitrage</h3>
+        <h3 id="arbh">ขั้นตอน Arbitrage</h3>
         <ul class="steps" id="arb"></ul>
       </div>
       <form class="ctl" id="ctl">
@@ -150,7 +148,7 @@
   </div>
 </section>
 
-<section class="band panel" id="views">
+<section class="band" id="views">
   <div class="wrap">
     <h2>มองจากสองฝั่งของโต๊ะ</h2>
     <p class="kicker">ใช้ราคาและเงื่อนไขจากห้องทดลองด้านบน ปริมาณ 1,000 หน่วย</p>
@@ -189,7 +187,7 @@
           <li class="warn">Futures ขาดทุนได้มากกว่า Margin ที่วางไว้ หากราคาวิ่งสวนต้องเติมเงินทันทีเมื่อถูก <b>Margin call</b></li>
           <li class="warn">การทำ FX Forward กับธนาคารต้องมีวงเงิน (Credit line) และเอกสารแสดงธุรกรรมรองรับ (Underlying) ตามเกณฑ์ ธปท.</li>
         </ul>
-        <p class="note" style="margin-top:12px">ดูกลไกการวาง Margin และ Mark-to-market รายวันแบบละเอียดในหน้า SET50 Futures</p>
+        <p class="note">ดูกลไกการวาง Margin และ Mark-to-market รายวันแบบละเอียดในหน้า SET50 Futures</p>
       </div>
     </div>
 
@@ -220,7 +218,7 @@
   </div>
 </section>
 
-<section class="band panel" id="check">
+<section class="band" id="check">
   <div class="wrap">
     <h2>ทบทวนความเข้าใจ</h2>
     <div class="quiz">
@@ -231,7 +229,7 @@
       <details><summary>ราคา Forward สูงกว่า Spot แปลว่าตลาดทายว่าราคาจะขึ้นใช่ไหม</summary>
         <p><b>ไม่ใช่</b> ราคา Forward สะท้อนต้นทุนการถือครอง (Cost of carry = ดอกเบี้ย − รายได้ระหว่างถือ) เป็นหลัก ไม่ได้เป็นการพยากรณ์ทิศทางราคา</p></details>
     </div>
-    <h3 style="margin-top:34px">คำศัพท์ในหน้านี้</h3>
+    <h3>คำศัพท์ในหน้านี้</h3>
     <dl class="gl">
       <div><dt>Spot</dt><dd>ราคาซื้อขายและส่งมอบทันทีในตลาดปัจจุบัน (เช่น T+2)</dd></div>
       <div><dt>Cost of carry</dt><dd>ต้นทุนสุทธิในการถือสินทรัพย์ไว้จนถึงวันส่งมอบ = ต้นทุนดอกเบี้ย ลบ รายได้ระหว่างถือ (เช่น ปันผล)</dd></div>
@@ -255,30 +253,29 @@
 <footer class="band">
   <div class="wrap">
     <div class="pn" id="pn"></div>
-    <p class="note" style="margin-top:24px">ต้นแบบเพื่อการเรียนรู้ส่วนตัว ไม่ใช่คำแนะนำการลงทุน</p>
+    <p class="note">ต้นแบบเพื่อการเรียนรู้ส่วนตัว ไม่ใช่คำแนะนำการลงทุน</p>
   </div>
 </footer>
 
 <script src="assets/lib.js"></script>
 <script>
 {
-const {$,fmt,sgn,chart,rows,stats}=Lib;
-let P=null;
+const {$,fmt,sgn,short,rows,stats,steps,verdict,chart,lab}=Lib;
 const Q=1000;
 /* fair forward and arbitrage profit at delivery, per unit */
 function fwd(p){const T=p.m/12,F0=p.S*Math.exp((p.r-p.q)/100*T),F=F0*(1+p.dev/100);return{T,F0,F,profit:Math.abs(F-F0),pv:Math.abs(F-F0)*Math.exp(-p.r/100*T)};}
 
-function draw(){
-  if(!P)return;const p=P,o=fwd(p),x0=p.S*.6,x1=p.S*1.4,xs=[x0,x1];
+function draw(p){
+  const o=fwd(p),x0=p.S*.6,x1=p.S*1.4,xs=[x0,x1];
   chart($('chart'),{x:[x0,x1],y:[-(p.S*.45),p.S*.45],zero:true,
     bands:[{y0:0,y1:p.S*.45,fill:'var(--slatebg)',op:.6},{y0:-p.S*.45,y1:0,fill:'var(--redbg)',op:.6}],
     vl:[{x:p.S,label:'spot '+p.S},{x:o.F,color:'var(--slate)',label:'F ตลาด '+fmt(o.F,2)}],
     series:[{pts:xs.map(x=>[x,x-o.F0]),color:'var(--slate)',w:2,dash:'6 4'},{pts:xs.map(x=>[x,x-o.F]),color:'var(--ink)',w:2.5}]});
   const rich=o.F>o.F0, none=Math.abs(p.dev)<0.05;
-  $('verdict').innerHTML=`<div class="vd"><span class="pill ${none?'par':rich?'':'loss'}">${none?'ราคาตลาด = ราคายุติธรรม':rich?'ตลาดแพงกว่ายุติธรรม':'ตลาดถูกกว่ายุติธรรม'}</span><span class="amt">F* = ${fmt(o.F0,2)}</span></div>
-    <p class="vdp">${none?'ไม่มีโอกาส arbitrage ราคาตลาดอยู่ที่ราคาต้นทุนการถือพอดี':`ทำ arbitrage ได้กำไร <b>${fmt(o.profit,2)}</b> ต่อหน่วย ณ วันส่งมอบ โดยไม่ต้องรู้ว่าราคาจะขึ้นหรือลง`}</p>`;
+  verdict(`${none?'ราคาตลาด = ราคายุติธรรม':rich?'ตลาดแพงกว่ายุติธรรม':'ตลาดถูกกว่ายุติธรรม'}`,`F* = ${fmt(o.F0,2)}`,
+    `${none?'ไม่มีโอกาส arbitrage ราคาตลาดอยู่ที่ราคาต้นทุนการถือพอดี':`ทำ arbitrage ได้กำไร <b>${fmt(o.profit,2)}</b> ต่อหน่วย ณ วันส่งมอบ โดยไม่ต้องรู้ว่าราคาจะขึ้นหรือลง`}`,none?'par':rich?'':'loss');
   stats($('kv'),[['ราคายุติธรรม F*',fmt(o.F0,2)],['ราคาตลาด F',fmt(o.F,2)],['Basis (F* − S)',sgn(o.F0-p.S,2),o.F0<p.S?'hot':''],['กำไร arbitrage ต่อหน่วย',none?'–':fmt(o.profit,2),'good']]);
-  const T=o.T, steps=none?['ไม่มีขั้นตอน เพราะราคาสอดคล้องกันแล้ว']:rich?[
+  const T=o.T, todo=none?['ไม่มีขั้นตอน เพราะราคาสอดคล้องกันแล้ว']:rich?[
     `<b>ขาย forward</b> ที่ ${fmt(o.F,2)} ส่งมอบใน ${p.m} เดือน`,
     `<b>กู้เงิน ${fmt(p.S*Math.exp(-p.q/100*T),2)}</b> ซื้อของ ${fmt(Math.exp(-p.q/100*T),4)} หน่วย นำรายได้จากการถือไปซื้อเพิ่มจนครบ 1 หน่วยวันส่งมอบ`,
     `<b>วันส่งมอบ</b> ส่งของ 1 หน่วย รับ ${fmt(o.F,2)} คืนเงินกู้พร้อมดอกเบี้ย ${fmt(o.F0,2)}`,
@@ -287,21 +284,17 @@ function draw(){
     `<b>ยืมของมาขาย</b> (short) ได้เงิน ${fmt(p.S*Math.exp(-p.q/100*T),2)} นำไปฝากได้ดอกเบี้ย และจ่ายรายได้ของการถือคืนให้ผู้ให้ยืม`,
     `<b>วันส่งมอบ</b> รับของจาก forward จ่าย ${fmt(o.F,2)} คืนของให้ผู้ให้ยืม เงินฝากโตเป็น ${fmt(o.F0,2)}`,
     `<b>เหลือกำไร ${fmt(o.profit,2)}</b> ไม่ว่าราคาวันนั้นจะเป็นเท่าไหร่`];
-  $('arb').innerHTML=steps.map((s,i)=>`<li${i===steps.length-1&&!none?' class="warn" style="border-left-color:var(--slate)"':''}>${s}</li>`).join('');
+  steps($('arb'),todo);
   // hedger
   const sc=[.7,.85,1,1.15,1.3].map(k=>p.S*k), mx=Q*p.S*1.35;
   rows($('hrows'),sc.flatMap((s,i)=>[{l:`ราคาวันส่งมอบ ${fmt(s,0)} · ไม่ hedge`,v:Q*s,t:fmt(Q*s/1000,1)+'k',cls:'ink',sep:i>0},{l:'hedge ด้วย forward',v:Q*o.F0,t:fmt(Q*o.F0/1000,1)+'k'}]),mx);
   // dealer
   const borrow=p.S*Math.exp(-p.q/100*T);
   stats($('dstats'),[['ขายให้ลูกค้าที่ (รวม spread 0.2%)',fmt(o.F0*1.002,2)],['ต้นทุนสร้าง forward',fmt(o.F0,2)],['กำไรต่อสัญญา 1,000 หน่วย',fmt(o.F0*0.002*Q,0)+' บาท','good']]);
-  $('dsteps').innerHTML=[`กู้เงิน ${fmt(borrow*Q,0)} บาท ที่ดอกเบี้ย ${p.r}% ต่อปี`,`ซื้อของ ${fmt(Math.exp(-p.q/100*T)*Q,1)} หน่วย รายได้จากการถือทบกลับจนครบ 1,000 หน่วย`,`ครบกำหนด ส่งของให้ลูกค้า รับเงินตามราคา forward แล้วคืนเงินกู้ ${fmt(o.F0*Q,0)} บาท`,`ความเสี่ยงราคาเป็นศูนย์ เหลือความเสี่ยงที่ลูกค้าผิดนัด ธนาคารจึงต้องให้วงเงินและเก็บหลักประกัน`].map(s=>`<li>${s}</li>`).join('');
+  steps($('dsteps'),[`กู้เงิน ${fmt(borrow*Q,0)} บาท ที่ดอกเบี้ย ${p.r}% ต่อปี`,`ซื้อของ ${fmt(Math.exp(-p.q/100*T)*Q,1)} หน่วย รายได้จากการถือทบกลับจนครบ 1,000 หน่วย`,`ครบกำหนด ส่งของให้ลูกค้า รับเงินตามราคา forward แล้วคืนเงินกู้ ${fmt(o.F0*Q,0)} บาท`,`ความเสี่ยงราคาเป็นศูนย์ เหลือความเสี่ยงที่ลูกค้าผิดนัด ธนาคารจึงต้องให้วงเงินและเก็บหลักประกัน`]);
 }
-const F=Lib.form('ctl',p=>{P=p;draw();});
-Lib.chrome('forward');
-const ro=new ResizeObserver(()=>draw());ro.observe($('chart'));
-F.now();
+lab('forward',draw);
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

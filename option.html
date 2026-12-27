@@ -4,10 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Option · ออปชันและ Greeks</title>
-<meta name="claude:search" content="An interactive Thai explainer of call and put options. Pick long or short call or put, move strike, spot, days to expiry and volatility, and watch the payoff and today's value curve, the Greeks, a protective put example and a delta-hedging simulation from the seller's side.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;600&display=swap" rel="stylesheet">
+<meta name="description" content="สัญญาที่ให้ สิทธิ ซื้อหรือขายสินทรัพย์ในราคาที่กำหนดโดยไม่มีภาระ ผู้ซื้อจ่ายค่าเบี้ย (Premium) เพื่อโยกความเสี่ยงไปให้ผู้ขายรับแทน">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -31,6 +28,7 @@
     <h1>Option <span class="en">ออปชัน</span></h1>
     <p class="lead">สัญญาที่ให้ <b>สิทธิ</b> ซื้อหรือขายสินทรัพย์ในราคาที่กำหนดโดยไม่มีภาระ — ผู้ซื้อจ่ายค่าเบี้ย (<b>Premium</b>) เพื่อโยกความเสี่ยงไปให้ผู้ขายรับแทน</p>
     <div class="chips"><span>ระดับ <b>2 · Building blocks</b></span><span>ควรรู้ก่อน <b>ดอกเบี้ย, หุ้น</b></span><span>อ่านประมาณ <b>12 นาที</b></span></div>
+    <figure class="shape draw" id="shape"></figure>
 
     <div class="story">
       <h2>ทำไมถึงมี Option — และทำไม "สิทธิ" ถึงมีราคา</h2>
@@ -49,7 +47,7 @@
   </div>
 </header>
 
-<section class="band panel" id="why">
+<section class="band" id="why">
   <div class="wrap">
     <h2>ผู้ซื้อได้อะไร ผู้ขายได้อะไร และ 4 ตำแหน่งหลัก</h2>
     <div class="cols">
@@ -63,7 +61,7 @@
       </div>
     </div>
 
-    <h3 style="margin-top:14px">ความสัมพันธ์แกนหลัก: Put-Call Parity</h3>
+    <h3>ความสัมพันธ์แกนหลัก: Put-Call Parity</h3>
     <div class="eq">
       <div><b>ซื้อ Call (Long Call)</b><small>ได้ Upside เหนือ Strike K</small></div>
       <i aria-label="บวก">+</i>
@@ -124,7 +122,7 @@
       • <b>Theta (Θ)</b> — มูลค่าที่ละลายหายไปต่อวัน (<b>Time decay</b>) ศัตรูของคนซื้อ แต่เป็นเพื่อนของคนขาย<br>
       • <b>Vega (ν)</b> — ราคา Option เปลี่ยนกี่บาทเมื่อ <b>Implied volatility</b> ขยับ 1%
     </div>
-    <p class="note" style="margin-top:14px">Option คือชิ้นส่วนประกอบสำคัญของ DW, Autocallable Note, Principal Protected Note และ FX Collar</p>
+    <p class="note">Option คือชิ้นส่วนประกอบสำคัญของ DW, Autocallable Note, Principal Protected Note และ FX Collar</p>
   </div>
 </section>
 
@@ -143,19 +141,19 @@
         <svg id="chart" role="img" aria-label="กราฟกำไรขาดทุนของ option ณ วันหมดอายุและวันนี้"></svg>
       </div>
       <div class="extra">
-        <div class="legend"><span><i></i>P&amp;L ณ วันหมดอายุ</span><span><i class="a" style="border-top-style:dashed"></i>มูลค่าวันนี้ (ยังมี Time value)</span><span><i class="g"></i>Strike</span></div>
+        <div class="legend"><span><i></i>P&amp;L ณ วันหมดอายุ</span><span><i class="a d"></i>มูลค่าวันนี้ (ยังมี Time value)</span><span><i class="g"></i>Strike</span></div>
         <div class="kv" id="kv"></div>
-        <h3 style="margin:18px 0 4px;font-size:1.0625rem">Greeks: Option ไวต่อแต่ละปัจจัยแค่ไหน</h3>
-        <p class="note" style="margin:0 0 8px">เครื่องหมาย + / − ปรับตามฝั่งที่คุณเลือก (Long หรือ Short)</p>
+        <h3>Greeks: Option ไวต่อแต่ละปัจจัยแค่ไหน</h3>
+        <p class="note">เครื่องหมาย + / − ปรับตามฝั่งที่คุณเลือก (Long หรือ Short)</p>
         <div class="kv" id="greeks"></div>
-        <p class="note" style="margin:12px 0 0">ต่อหุ้นอ้างอิง 1 หน่วย คำนวณด้วย Black-Scholes เพื่อการเรียนรู้ (สมมติไม่มีปันผล)</p>
+        <p class="note">ต่อหุ้นอ้างอิง 1 หน่วย คำนวณด้วย Black-Scholes เพื่อการเรียนรู้ (สมมติไม่มีปันผล)</p>
       </div>
 
       <form class="ctl" id="ctl">
         <div class="hd"><h3>สเปกสัญญา</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
         <div class="f"><label id="posl">ตำแหน่ง (Position)</label>
           <select id="pos" hidden><option value="lc">lc</option><option value="lp">lp</option><option value="sc">sc</option><option value="sp">sp</option></select>
-          <div class="seg" data-for="pos" role="group" aria-labelledby="posl" style="grid-auto-flow:row;grid-template-columns:1fr 1fr;border-radius:16px">
+          <div class="seg two" data-for="pos" role="group" aria-labelledby="posl">
             <button type="button" data-v="lc">ซื้อ call</button><button type="button" data-v="lp">ซื้อ put</button>
             <button type="button" data-v="sc">ขาย call</button><button type="button" data-v="sp">ขาย put</button></div></div>
         <div class="grid2">
@@ -180,7 +178,7 @@
   </div>
 </section>
 
-<section class="band panel" id="views">
+<section class="band" id="views">
   <div class="wrap">
     <h2>มองจากสองฝั่งของโต๊ะ</h2>
     <p class="kicker">ใช้ Strike, Days to expiry, Volatility และ Risk-free rate จากห้องทดลองด้านบน</p>
@@ -192,8 +190,8 @@
     <div id="pb" role="tabpanel" aria-labelledby="tb">
       <div class="card">
         <h3>ถือหุ้น 1 หน่วย + ซื้อ Put 1 สัญญาเป็นประกัน (Protective Put)</h3>
-        <p class="note" style="margin-top:-6px">ใช้ Strike จากห้องทดลอง ราคาหุ้นเริ่มต้น = 100</p>
-        <svg id="pchart" style="width:100%;height:280px;display:block" role="img" aria-label="กราฟเทียบมูลค่าพอร์ตหุ้นอย่างเดียวกับหุ้นที่มี put ประกัน"></svg>
+        <p class="note">ใช้ Strike จากห้องทดลอง ราคาหุ้นเริ่มต้น = 100</p>
+        <svg id="pchart" role="img" aria-label="กราฟเทียบมูลค่าพอร์ตหุ้นอย่างเดียวกับหุ้นที่มี put ประกัน"></svg>
         <div class="legend"><span><i class="g"></i>ถือหุ้นอย่างเดียว</span><span><i></i>หุ้น + Put</span></div>
         <div class="kv" id="pkv"></div>
       </div>
@@ -202,8 +200,8 @@
 
     <div id="pi" role="tabpanel" aria-labelledby="ti" hidden>
       <p>Market maker ขาย Call แล้วทำ <b>Delta hedge</b> ด้วยการถือหุ้นจำนวน Δ ปรับทุกวัน ความเสี่ยงทิศทางราคาจะหายไปเกือบหมด เหลือคำถามเดียวคือ <b>Realized volatility</b> (ความผันผวนจริง) สูงหรือต่ำกว่า <b>Implied volatility</b> ที่ขายไป</p>
-      <form class="card" id="hf" style="margin-bottom:16px">
-        <div class="f" style="margin-top:0"><label for="rv2">Realized volatility (ความผันผวนจริง) <output id="rv2v"></output></label>
+      <form class="card" id="hf">
+        <div class="f"><label for="rv2">Realized volatility (ความผันผวนจริง) <output id="rv2v"></output></label>
           <input type="range" id="rv2" min="5" max="80" step="1" value="25" data-unit="%">
           <small>ขายไปที่ Implied vol <b id="ivshow"></b> — ถ้า Realized สูงกว่า ผู้ขายขาดทุนแม้จะ Delta hedge ทุกวัน</small></div>
       </form>
@@ -211,7 +209,7 @@
       <div class="card">
         <h3>กำไรขาดทุนของผู้ขาย Call จาก 2,000 เส้นทาง (ต่อหุ้นอ้างอิง 1 หน่วย)</h3>
         <div class="rows" id="hrows"></div>
-        <p class="note" style="margin:12px 0 0">แท่งสีฟ้าคือแบบ Delta hedge ทุกวัน แท่งสีดำคือไม่ Hedge — จะเห็นว่าแบบไม่ Hedge กระจายความเสี่ยงกว้างกว่ามาก</p>
+        <p class="note">แท่งสีฟ้าคือแบบ Delta hedge ทุกวัน แท่งสีดำคือไม่ Hedge — จะเห็นว่าแบบไม่ Hedge กระจายความเสี่ยงกว้างกว่ามาก</p>
       </div>
     </div>
   </div>
@@ -236,7 +234,7 @@
           <li class="warn"><b>Time decay</b> เร่งตัวเร็วมากในช่วงเดือนสุดท้าย ผู้ซื้อที่ถือรอนานอาจขาดทุนหมด Premium แม้มองทิศถูก</li>
           <li>ขนาดสัญญา SET50 Index Options คิดเป็นบาทต่อ 1 จุดดัชนี (เช่น 200 บาท/จุด) ควรเช็กสเปกล่าสุดกับ TFEX</li>
         </ul>
-        <p class="note" style="margin-top:12px">ตรวจสอบรายละเอียดสัญญาและอัตรา Margin ล่าสุดกับ TFEX และโบรกเกอร์ก่อนใช้งานจริง</p>
+        <p class="note">ตรวจสอบรายละเอียดสัญญาและอัตรา Margin ล่าสุดกับ TFEX และโบรกเกอร์ก่อนใช้งานจริง</p>
       </div>
     </div>
 
@@ -267,7 +265,7 @@
   </div>
 </section>
 
-<section class="band panel" id="check">
+<section class="band" id="check">
   <div class="wrap">
     <h2>ทบทวนความเข้าใจ</h2>
     <div class="quiz">
@@ -278,7 +276,7 @@
       <details><summary>Market maker ขาย Call แล้ว Delta hedge ทุกวัน เมื่อไหร่ถึงจะขาดทุน</summary>
         <p>เมื่อ <b>Realized volatility</b> สูงกว่า <b>Implied volatility</b> ที่ขายไป — ทิศทางราคาขึ้นหรือลงไม่สำคัญเพราะ Delta hedge ไว้แล้ว ลองเลื่อน Realized vol ในแท็บผู้ขายดูผลลัพธ์</p></details>
     </div>
-    <h3 style="margin-top:34px">คำศัพท์ในหน้านี้</h3>
+    <h3>คำศัพท์ในหน้านี้</h3>
     <dl class="gl">
       <div><dt>Strike</dt><dd>ราคาใช้สิทธิที่ตกลงไว้ล่วงหน้าในสัญญา Option ว่าจะซื้อ (Call) หรือขาย (Put) ที่ราคานี้</dd></div>
       <div><dt>Premium</dt><dd>ราคาค่าสิทธิของ Option ที่ผู้ซื้อจ่ายให้ผู้ขายตั้งแต่วันแรก</dd></div>
@@ -310,14 +308,14 @@ Delta hedge: ปรับจำนวนหุ้นให้เท่ากั�
 <footer class="band">
   <div class="wrap">
     <div class="pn" id="pn"></div>
-    <p class="note" style="margin-top:24px">ต้นแบบเพื่อการเรียนรู้ส่วนตัว ไม่ใช่คำแนะนำการลงทุน</p>
+    <p class="note">ต้นแบบเพื่อการเรียนรู้ส่วนตัว ไม่ใช่คำแนะนำการลงทุน</p>
   </div>
 </footer>
 
 <script src="assets/lib.js"></script>
 <script>
 {
-const {$,fmt,sgn,bs,chart,rows,stats,rng,gauss}=Lib;
+const {$,fmt,pct,sgn,range,rng,gauss,bs,form,rows,stats,steps,verdict,chart,lab}=Lib;
 const NAMES={lc:'ซื้อ call',lp:'ซื้อ put',sc:'ขาย call',sp:'ขาย put'};
 let P=null;
 
@@ -332,10 +330,9 @@ function position(p){
   return {type,sign,T,r,v,g,prem,atExp,today,be,payoff};
 }
 
-function draw(){
-  if(!P)return;
-  const p=P, o=position(p), xs=[];
-  for(let x=50;x<=150;x+=0.5)xs.push(x);
+function draw(p){
+  P=p;
+  const o=position(p), xs=range(50,150,.5);
   const e=xs.map(x=>[x,o.atExp(x)]), t=xs.map(x=>[x,o.today(x)]);
   const ys=[...e,...t].map(a=>a[1]); let lo=Math.min(...ys), hi=Math.max(...ys);
   lo=Math.max(lo,-60);hi=Math.min(hi,60);const pad=(hi-lo)*.1+1;
@@ -345,8 +342,8 @@ function draw(){
     series:[{pts:t,color:'var(--slate)',w:2,dash:'6 4'},{pts:e,color:'var(--ink)',w:2.5}],
     dots:[{x:p.S,y:o.atExp(p.S),color:o.atExp(p.S)>=0?'var(--slate)':'var(--red)'}]});
   const pnl=o.atExp(p.S);
-  $('verdict').innerHTML=`<div class="vd"><span class="pill ${pnl<0?'loss':''}">${NAMES[p.pos]} strike ${p.K}</span><span class="amt">${o.sign>0?'จ่าย':'รับ'} premium ${fmt(o.prem,2)}</span></div>
-    <p class="vdp">ถ้าหุ้นอยู่ที่ ${p.S} ณ วันหมดอายุ ${pnl>=0?'กำไร':'ขาดทุน'} <b>${fmt(Math.abs(pnl),2)}</b> ต่อหุ้น (รวมต้นทุนดอกเบี้ยของ premium) จุดคุ้มทุนอยู่ที่ ${fmt(o.be,2)}</p>`;
+  verdict(`${NAMES[p.pos]} strike ${p.K}`,`${o.sign>0?'จ่าย':'รับ'} premium ${fmt(o.prem,2)}`,
+    `ถ้าหุ้นอยู่ที่ ${p.S} ณ วันหมดอายุ ${pnl>=0?'กำไร':'ขาดทุน'} <b>${fmt(Math.abs(pnl),2)}</b> ต่อหุ้น (รวมต้นทุนดอกเบี้ยของ premium) จุดคุ้มทุนอยู่ที่ ${fmt(o.be,2)}`,pnl<0?'loss':'');
   const iv=o.payoff(p.S), tv=o.prem-iv;
   const maxG=o.sign>0?(o.type==='call'?'ไม่จำกัด':fmt(p.K-o.prem*Math.exp(o.r*o.T),2)):fmt(o.prem*Math.exp(o.r*o.T),2);
   const maxL=o.sign>0?fmt(o.prem*Math.exp(o.r*o.T),2):(o.type==='call'?'ไม่จำกัด':fmt(p.K-o.prem*Math.exp(o.r*o.T),2));
@@ -358,7 +355,7 @@ function draw(){
 
 function protective(p){
   const T=p.d/365,r=p.r/100,v=p.v/100,prem=bs('put',100,p.K,T,r,0,v).price,c=prem*Math.exp(r*T);
-  const xs=[];for(let x=50;x<=150;x+=1)xs.push(x);
+  const xs=range(50,150,1);
   const stock=xs.map(x=>[x,x-100]), prot=xs.map(x=>[x,x+Math.max(p.K-x,0)-100-c]);
   chart($('pchart'),{x:[50,150],y:[-55,55],zero:true,vl:[{x:p.K,label:'strike '+p.K}],
     series:[{pts:stock,color:'var(--amber)',w:2.5},{pts:prot,color:'var(--ink)',w:2.5}],xfmt:v=>'หุ้น '+fmt(v,0)});
@@ -385,7 +382,6 @@ function hedgeSim(p,rv,n=2000,seed=5){
 }
 
 function hedge(){
-  if(!P)return;
   const rv=+$('rv2').value; $('rv2v').textContent=rv+'%'; $('ivshow').textContent=P.v+'%';
   const {out,prem}=hedgeSim(P,rv), n=out.length;
   const mean=a=>a.reduce((s,x)=>s+x,0)/a.length, sd=a=>{const m=mean(a);return Math.sqrt(mean(a.map(x=>(x-m)**2)))};
@@ -395,17 +391,13 @@ function hedge(){
   const edges=[-Infinity,-10,-5,-2,-0.5,0.5,2,5,Infinity], lab=['ขาดทุนเกิน 10','ขาดทุน 5–10','ขาดทุน 2–5','ขาดทุน 0.5–2','ใกล้ 0 (±0.5)','กำไร 0.5–2','กำไร 2–5','กำไรเกิน 5'];
   const cnt=a=>edges.slice(0,-1).map((e,i)=>a.filter(x=>x>=e&&x<edges[i+1]).length/n);
   const ch=cnt(H), cu=cnt(U), it=[];
-  lab.forEach((l,i)=>{it.push({l:l+' · hedge',v:ch[i],t:Lib.pct(ch[i]),cls:i<4?'bad':'',sep:1});it.push({l:'ไม่ hedge',v:cu[i],t:Lib.pct(cu[i]),cls:'ink'})});
+  lab.forEach((l,i)=>{it.push({l:l+' · hedge',v:ch[i],t:pct(ch[i]),cls:i<4?'bad':'',sep:1});it.push({l:'ไม่ hedge',v:cu[i],t:pct(cu[i]),cls:'ink'})});
   rows($('hrows'),it,Math.max(...ch,...cu,.01));
 }
 
-const F=Lib.form('ctl',p=>{P=p;draw();hedge();});
-Lib.form('hf',()=>hedge(),80);
-Lib.chrome('option');
-const ro=new ResizeObserver(()=>{draw()});ro.observe($('chart'));
-F.now();
+form('hf',hedge,80);
+lab('option',draw,p=>{draw(p);hedge();});
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

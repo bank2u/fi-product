@@ -4,10 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ETF · กองทุนดัชนีที่ซื้อขายบนตลาดหุ้น</title>
-<meta name="claude:search" content="A Thai interactive explainer of exchange-traded funds: watch a simulated trading day of an ETF's market price against its iNAV, with and without an authorised participant arbitraging the gap through creation and redemption. Shows the investor's all-in cost and the market maker's side.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;600&display=swap" rel="stylesheet">
+<meta name="description" content="กองทุนดัชนีที่ซื้อขายบนกระดานหุ้นแบบเห็นราคา Real-time ราคาตลาดเกาะติด NAV ได้เพราะมีผู้ทำ Arbitrage คอยดึงราคา ไม่ใช่เพราะกฎบังคับ">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -31,6 +28,7 @@
     <h1>ETF <span class="en">Exchange-Traded Fund</span></h1>
     <p class="lead">กองทุนดัชนีที่ซื้อขายบนกระดานหุ้นแบบเห็นราคา Real-time — <b>ราคาตลาดเกาะติด NAV ได้เพราะมีผู้ทำ Arbitrage คอยดึงราคา</b> ไม่ใช่เพราะกฎบังคับ</p>
     <div class="chips"><span>ระดับ <b>3 · ซื้อขายในตลาด</b></span><span>ควรรู้ก่อน <b>กองทุนรวม, หุ้น</b></span><span>อ่านประมาณ <b>8 นาที</b></span></div>
+    <figure class="shape draw" id="shape"></figure>
 
     <div class="story">
       <h2>ทำไมถึงมี ETF — และทำไมราคาตลาดถึงวิ่งเกาะ NAV ได้</h2>
@@ -49,7 +47,7 @@
   </div>
 </header>
 
-<section class="band panel" id="why">
+<section class="band" id="why">
   <div class="wrap">
     <h2>ผู้ลงทุนได้อะไร ฝั่ง AP ได้อะไร และ ETF vs กองทุนดัชนี</h2>
     <div class="cols">
@@ -63,7 +61,7 @@
       </div>
     </div>
 
-    <h3 style="margin-top:14px">วงจร Creation / Redemption ที่เชื่อมกระดานกับตะกร้าหุ้น</h3>
+    <h3>วงจร Creation / Redemption ที่เชื่อมกระดานกับตะกร้าหุ้น</h3>
     <div class="eq">
       <div><b>ตะกร้าหุ้นจริง</b><small>ตามองค์ประกอบดัชนี (ระบุใน PCF)</small></div>
       <i aria-label="แลกได้">⇄</i>
@@ -124,7 +122,7 @@
         <svg id="chart" role="img" aria-label="กราฟส่วนต่างราคาตลาดของ ETF จาก iNAV ระหว่างวัน"></svg>
       </div>
       <div class="extra">
-        <div class="legend"><span><i></i>ราคาตลาดห่างจาก iNAV (%)</span><span><i style="border-top:8px solid var(--slatebg)"></i>ช่วงที่ AP ยังไม่คุ้มทำ Arbitrage</span></div>
+        <div class="legend"><span><i></i>ราคาตลาดห่างจาก iNAV (%)</span><span><i class="up"></i>ช่วงที่ AP ยังไม่คุ้มทำ Arbitrage</span></div>
         <div class="btns"><button class="pri" type="button" id="again">สุ่มวันใหม่</button></div>
         <div class="kv" id="kv"></div>
       </div>
@@ -151,7 +149,7 @@
   </div>
 </section>
 
-<section class="band panel" id="views">
+<section class="band" id="views">
   <div class="wrap">
     <h2>มองจากสองฝั่งของโต๊ะ</h2>
     <div class="tabs seg" role="tablist">
@@ -222,7 +220,7 @@
   </div>
 </section>
 
-<section class="band panel" id="check">
+<section class="band" id="check">
   <div class="wrap">
     <h2>ทบทวนความเข้าใจ</h2>
     <div class="quiz">
@@ -233,7 +231,7 @@
       <details><summary>ETF ที่ไม่มี AP คอยดูแลมีความเสี่ยงอะไร</summary>
         <p>ราคาตลาดอาจลอยห่างจาก <b>iNAV</b> ไปได้มากและนาน คนที่ซื้อตอน Premium แพงอาจขาดทุนแม้ดัชนีอ้างอิงไม่ตก ลองเลือก "ไม่มี AP" ในห้องทดลองด้านบน</p></details>
     </div>
-    <h3 style="margin-top:34px">คำศัพท์ในหน้านี้</h3>
+    <h3>คำศัพท์ในหน้านี้</h3>
     <dl class="gl">
       <div><dt>iNAV</dt><dd>Indicative NAV — มูลค่าทรัพย์สินสุทธิต่อหน่วยระหว่างวัน คำนวณ Real-time จากราคาหุ้นล่าสุดในตะกร้า</dd></div>
       <div><dt>Premium / Discount</dt><dd>ส่วนต่างเป็น % ที่ราคาตลาดของ ETF ซื้อขายสูงกว่า (Premium) หรือต่ำกว่า (Discount) iNAV</dd></div>
@@ -256,43 +254,39 @@
 <footer class="band">
   <div class="wrap">
     <div class="pn" id="pn"></div>
-    <p class="note" style="margin-top:24px">ต้นแบบเพื่อการเรียนรู้ส่วนตัว ไม่ใช่คำแนะนำการลงทุน</p>
+    <p class="note">ต้นแบบเพื่อการเรียนรู้ส่วนตัว ไม่ใช่คำแนะนำการลงทุน</p>
   </div>
 </footer>
 
 <script src="assets/lib.js"></script>
 <script>
 {
-const {$,fmt,sgn,chart,rows,stats,rng,gauss}=Lib;
-let P=null, seed=3;
+const {$,fmt,sgn,rng,gauss,rows,stats,verdict,chart,lab}=Lib;
+let seed=3;
 const MIN=300;
 /* premium path in %, one step per minute; AP caps |p| at cost and counts trades */
 function day(p,s){const g=gauss(rng(s));let x=0,trades=0,profit=0;const a=[];
   for(let t=0;t<=MIN;t++){x=0.97*x+p.noise*g();
-    if(+p.ap===1&&Math.abs(x)>p.cost){profit+=Math.abs(x)-p.cost;trades++;x=Math.sign(x)*p.cost;}
+    if(p.ap===1&&Math.abs(x)>p.cost){profit+=Math.abs(x)-p.cost;trades++;x=Math.sign(x)*p.cost;}
     a.push([t,x]);}
   return{a,trades,profit};}
-function draw(){
-  if(!P)return;const p=P,d=day(p,seed),ys=d.a.map(v=>v[1]),m=Math.max(1,...ys.map(Math.abs))*1.15,last=ys[ys.length-1];
+function draw(p){
+  const d=day(p,seed),ys=d.a.map(v=>v[1]),m=Math.max(1,...ys.map(Math.abs))*1.15,last=ys[ys.length-1];
   chart($('chart'),{x:[0,MIN],y:[-m,m],zero:true,xfmt:v=>{const h=10+Math.floor(v/60),mm=v%60;return h+':'+String(mm).padStart(2,'0')},yfmt:v=>fmt(v,1)+'%',
-    bands:+p.ap===1?[{y0:-p.cost,y1:p.cost,fill:'var(--slatebg)',op:.9}]:[],series:[{pts:d.a,color:'var(--ink)',w:1.8}],dots:[{x:MIN,y:last,color:last>0?'var(--red)':'var(--slate)'}]});
+    bands:p.ap===1?[{y0:-p.cost,y1:p.cost,fill:'var(--slatebg)',op:.9}]:[],series:[{pts:d.a,color:'var(--ink)',w:1.8}],dots:[{x:MIN,y:last,color:last>0?'var(--red)':'var(--slate)'}]});
   const mx=Math.max(...ys.map(Math.abs));
-  $('verdict').innerHTML=`<div class="vd"><span class="pill ${mx>1?'loss':''}">${+p.ap===1?'มี AP คอยดูแล':'ไม่มี AP'}</span><span class="amt">ห่างสุด ${fmt(mx,2)}%</span></div>
-    <p class="vdp">${+p.ap===1?`AP ทำ arbitrage ${d.trades} ครั้ง ราคาจึงห่างจาก iNAV ไม่เกินต้นทุนของ AP ที่ ${fmt(p.cost,2)}%`:'ไม่มีใครดึงราคากลับ ราคาตลาดลอยห่างจาก iNAV ได้ตามแรงซื้อขาย ผู้ที่ซื้อตอนแพงรับส่วนต่างนั้นไปเต็มๆ'}</p>`;
+  verdict(`${p.ap===1?'มี AP คอยดูแล':'ไม่มี AP'}`,`ห่างสุด ${fmt(mx,2)}%`,
+    `${p.ap===1?`AP ทำ arbitrage ${d.trades} ครั้ง ราคาจึงห่างจาก iNAV ไม่เกินต้นทุนของ AP ที่ ${fmt(p.cost,2)}%`:'ไม่มีใครดึงราคากลับ ราคาตลาดลอยห่างจาก iNAV ได้ตามแรงซื้อขาย ผู้ที่ซื้อตอนแพงรับส่วนต่างนั้นไปเต็มๆ'}`,mx>1?'loss':'');
   const prem=Math.max(0,last);
-  stats($('kv'),[['ส่วนต่างตอนปิด',sgn(last,2)+'%',Math.abs(last)>0.5?'hot':''],['ถ้าซื้อตอนปิด จ่ายเกินมูลค่า',fmt(prem/100*p.buy,0)+' บาท',prem>0?'hot':''],['AP ทำ arbitrage',(+p.ap===1?d.trades:0)+' ครั้ง']]);
+  stats($('kv'),[['ส่วนต่างตอนปิด',sgn(last,2)+'%',Math.abs(last)>0.5?'hot':''],['ถ้าซื้อตอนปิด จ่ายเกินมูลค่า',fmt(prem/100*p.buy,0)+' บาท',prem>0?'hot':''],['AP ทำ arbitrage',(p.ap===1?d.trades:0)+' ครั้ง']]);
   const items=[['spread (ซื้อ+ขาย)',p.spread/100*p.buy],['ค่านายหน้า 2 ครั้ง',0.002*p.buy],['ค่าธรรมเนียมจัดการ 1 ปี',0.003*p.buy],['premium ที่จ่ายตอนซื้อ',prem/100*p.buy]];
   const tot=items.reduce((s,a)=>s+a[1],0);
   rows($('crows'),[...items.map(a=>({l:a[0],v:a[1],t:fmt(a[1],0)})),{l:'รวม',v:tot,t:fmt(tot,0)+' ('+fmt(tot/p.buy*100,2)+'%)',cls:'ink',sep:1}],tot||1);
-  stats($('mstats'),[['รายได้ market maker ต่อการซื้อขาย 1 ล้านบาท',fmt(p.spread/200*1e6,0)+' บาท','good'],['กำไรของ AP วันนี้ (ต่อมูลค่า 1 ล้านต่อรอบ)',fmt((+p.ap===1?d.profit:0)/100*1e6,0)+' บาท','good']]);
+  stats($('mstats'),[['รายได้ market maker ต่อการซื้อขาย 1 ล้านบาท',fmt(p.spread/200*1e6,0)+' บาท','good'],['กำไรของ AP วันนี้ (ต่อมูลค่า 1 ล้านต่อรอบ)',fmt((p.ap===1?d.profit:0)/100*1e6,0)+' บาท','good']]);
 }
-const F=Lib.form('ctl',p=>{P=p;draw();});
-$('again').addEventListener('click',()=>{seed++;draw();});
-Lib.chrome('etf');
-const ro=new ResizeObserver(()=>draw());ro.observe($('chart'));
-F.now();
+const L=lab('etf',draw);
+$('again').addEventListener('click',()=>{seed++;L.redraw();});
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

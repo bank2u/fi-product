@@ -4,10 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Autocallable Note · หุ้นกู้อนุพันธ์</title>
-<meta name="claude:search" content="An interactive explainer of the autocallable structured note, in Thai. Adjust coupon, knock-in, autocall level and volatility, then watch simulated price paths, the spread of outcomes for the buyer and the issuer's fair-value breakdown. Like a derivatives textbook chapter with a Monte Carlo simulator, inside a product library menu grouped from basics to advanced products.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;600&display=swap" rel="stylesheet">
+<meta name="description" content="หุ้นกู้อนุพันธ์ที่ให้ Coupon สูง 10–15%/ปี ด้วยการพ่วงเงื่อนไขราคาหุ้นอ้างอิง คุณได้ดอกเบี้ยสูงแลกกับการ ขายความเสี่ยงขาลง (Put option) ให้ผู้ออก">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -32,6 +29,7 @@
     <h1>Autocallable Note</h1>
     <p class="lead">หุ้นกู้อนุพันธ์ที่ให้ <b>Coupon สูง 10–15%/ปี</b> ด้วยการพ่วงเงื่อนไขราคาหุ้นอ้างอิง — คุณได้ดอกเบี้ยสูงแลกกับการ <b>ขายความเสี่ยงขาลง (Put option)</b> ให้ผู้ออก</p>
     <div class="chips"><span>ระดับ <b>4 · ธนาคารและ wealth</b></span><span>ควรรู้ก่อน <b>Option, พันธบัตร</b></span><span>อ่านประมาณ <b>10 นาที</b></span></div>
+    <figure class="shape draw" id="shape"></figure>
 
     <div class="story">
       <h2>ทำไมถึงมี Autocallable และมันเปลี่ยนจากหุ้นกู้ธรรมดายังไง</h2>
@@ -52,7 +50,7 @@
   </div>
 </header>
 
-<section class="band panel" id="why">
+<section class="band" id="why">
   <div class="wrap">
     <h2>ผู้ซื้อได้อะไร ผู้ออกได้อะไร และโครงสร้างไส้ใน</h2>
     <div class="cols">
@@ -66,7 +64,7 @@
       </div>
     </div>
 
-    <h3 style="margin-top:14px">ถอดโครงสร้างจะเห็น 3 ชิ้นส่วน</h3>
+    <h3>ถอดโครงสร้างจะเห็น 3 ชิ้นส่วน</h3>
     <div class="eq">
       <div><b>Zero-coupon bond ของผู้ออก</b><small>สัญญาคืนเงินต้น 100 เมื่อถูก Call หรือครบกำหนด</small></div>
       <i aria-label="บวก">+</i>
@@ -114,7 +112,7 @@
     </div>
 
     <p class="callout info"><b>จำก่อนเข้าห้องทดลอง:</b> Coupon สูงไม่ได้แปลว่าดีลดี แต่แปลว่า Put ที่คุณขายให้ผู้ออกมันแพง (หุ้นผันผวนสูงหรือ KI ตื้น) ลองปรับ Volatility ด้านล่างดูได้ทันที</p>
-    <p class="note" style="margin-top:14px">DW, Collar และ Shark Fin Note ก็ประกอบขึ้นจากชิ้นส่วนชุดเดียวกัน อ่านหน้า Option ก่อนจะเห็นภาพชัดขึ้น</p>
+    <p class="note">DW, Collar และ Shark Fin Note ก็ประกอบขึ้นจากชิ้นส่วนชุดเดียวกัน อ่านหน้า Option ก่อนจะเห็นภาพชัดขึ้น</p>
   </div>
 </section>
 
@@ -142,54 +140,54 @@
           <button id="sc3" data-sc="crash" aria-pressed="false">Crash แล้วฟื้น (2020)</button>
           <button id="sc4" data-sc="bear" aria-pressed="false">หมีลากยาว (2022)</button>
         </div>
-        <p class="note" style="margin:14px 0 0">ตัวเลขมาจากแบบจำลอง Monte Carlo (GBM, 4,000 เส้นทาง) เพื่อการเรียนรู้ ไม่ใช่ราคาเสนอขายจริงของ product ใด</p>
+        <p class="note">ตัวเลขมาจากแบบจำลอง Monte Carlo (GBM, 4,000 เส้นทาง) เพื่อการเรียนรู้ ไม่ใช่ราคาเสนอขายจริงของ product ใด</p>
       </div>
 
-      <form class="ctl" id="ctl" onsubmit="return false">
-        <div class="hd"><h3>เงื่อนไขใน Term sheet</h3><button type="button" id="reset">ค่าเริ่มต้น</button></div>
+      <form class="ctl" id="ctl">
+        <div class="hd"><h3>เงื่อนไขใน Term sheet</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
         <div class="grid2">
           <div class="f"><label for="T">อายุ Note (Tenor) <output id="Tv"></output></label>
-            <input type="range" id="T" min="3" max="24" step="3" value="12"></div>
+            <input type="range" id="T" min="3" max="24" step="3" value="12" data-unit=" เดือน"></div>
           <div class="f"><label for="c">Coupon ต่อปี <output id="cv"></output></label>
-            <input type="range" id="c" min="2" max="30" step="0.5" value="15"></div>
+            <input type="range" id="c" min="2" max="30" step="0.5" value="15" data-unit="%"></div>
           <div class="f"><label for="ac">Autocall level <output id="acv"></output></label>
-            <input type="range" id="ac" min="85" max="110" step="1" value="100">
+            <input type="range" id="ac" min="85" max="110" step="1" value="100" data-unit="%">
             <small>วัน Observation ไหนราคา ≥ ระดับนี้ Note จบพร้อม Coupon</small></div>
           <div class="f"><label for="ki">Knock-in (KI) barrier <output id="kiv"></output></label>
-            <input type="range" id="ki" min="40" max="90" step="1" value="65">
+            <input type="range" id="ki" min="40" max="90" step="1" value="65" data-unit="%">
             <small>ราคาปิดวันไหนเคย ≤ ระดับนี้ Put จะเริ่มมีผลตอนครบกำหนด</small></div>
           <div class="f"><label for="nc">Non-call period <output id="ncv"></output></label>
-            <input type="range" id="nc" min="0" max="12" step="1" value="3">
+            <input type="range" id="nc" min="0" max="12" step="1" value="3" data-unit=" เดือน" data-zero="ไม่มี">
             <small>ช่วงแรกที่ห้าม Call เพื่อให้ผู้ซื้อได้ถือรับ Coupon นานพอ</small></div>
         </div>
         <div class="f"><label for="obs" id="obsl">Observation date (วันตรวจราคา)</label>
           <select id="obs" hidden><option value="1">ทุกเดือน</option><option value="3">ทุกไตรมาส</option></select>
-          <div class="seg" role="group" aria-labelledby="obsl"><button type="button" data-obs="1" aria-pressed="true">ทุกเดือน</button><button type="button" data-obs="3" aria-pressed="false">ทุกไตรมาส</button></div></div>
+          <div class="seg" data-for="obs" role="group" aria-labelledby="obsl"><button type="button" data-v="1">ทุกเดือน</button><button type="button" data-v="3">ทุกไตรมาส</button></div></div>
 
         <h3>สภาพตลาด</h3>
         <div class="grid2">
           <div class="f"><label for="vol">Volatility (ความผันผวนต่อปี) <output id="volv"></output></label>
-            <input type="range" id="vol" min="10" max="60" step="1" value="25">
+            <input type="range" id="vol" min="10" max="60" step="1" value="25" data-unit="%">
             <small>หุ้นใหญ่ SET50 ประมาณ 20–30% หุ้นเทคต่างประเทศ 35–50%</small></div>
           <div class="f"><label for="mu">Expected return (คาดหวังต่อปี) <output id="muv"></output></label>
-            <input type="range" id="mu" min="-20" max="25" step="1" value="6">
+            <input type="range" id="mu" min="-20" max="25" step="1" value="6" data-unit="%" data-sign="1">
             <small>มุมมองของคุณต่อผลตอบแทนหุ้นอ้างอิง รวมปันผล</small></div>
         </div>
         <details class="math">
           <summary>ตัวแปรตั้งราคาของผู้ออก (Risk-neutral pricing)</summary>
           <div class="f"><label for="r">Risk-free rate <output id="rv"></output></label>
-            <input type="range" id="r" min="0" max="6" step="0.25" value="1"></div>
+            <input type="range" id="r" min="0" max="6" step="0.25" value="1" data-unit="%"></div>
           <div class="f"><label for="cs">Issuer credit spread <output id="csv"></output></label>
-            <input type="range" id="cs" min="0" max="4" step="0.25" value="1"></div>
+            <input type="range" id="cs" min="0" max="4" step="0.25" value="1" data-unit="%"></div>
           <div class="f"><label for="q">Dividend yield <output id="qv"></output></label>
-            <input type="range" id="q" min="0" max="6" step="0.5" value="3"></div>
+            <input type="range" id="q" min="0" max="6" step="0.5" value="3" data-unit="%"></div>
         </details>
       </form>
     </div>
   </div>
 </section>
 
-<section class="band panel" id="views">
+<section class="band" id="views">
   <div class="wrap">
     <h2>มองจากสองฝั่งของโต๊ะ</h2>
     <p class="kicker">ตัวเลขด้านล่างอัปเดตตามเงื่อนไขที่ตั้งไว้ในห้องทดลองทันที</p>
@@ -205,7 +203,7 @@
         <div class="rows" id="dist"></div>
         <p class="callout warn"><b>Asymmetric payoff:</b> ฝั่งกำไรถูกปิดเพดานไว้ที่ Coupon แต่ฝั่งขาดทุนเปิดโล่งลึกเท่าถือหุ้นเอง — นี่คือหน้าตาผลตอบแทนของคนขาย Put Option</p>
       </div>
-      <p class="note" style="margin-top:12px">จำลองด้วย <b>Expected return</b> ตามที่ตั้งไว้ในห้องทดลอง (มุมมองโลกจริง)</p>
+      <p class="note">จำลองด้วย <b>Expected return</b> ตามที่ตั้งไว้ในห้องทดลอง (มุมมองโลกจริง)</p>
     </div>
 
     <div id="pi" role="tabpanel" aria-labelledby="ti" hidden>
@@ -214,7 +212,7 @@
         <h3>ลูกค้าจ่าย 100 แล้วเงินแตกออกเป็นกี่ชิ้น</h3>
         <div class="rows" id="wf"></div>
       </div>
-      <p class="note" style="margin-top:12px">ผู้ออกตั้งราคาแบบ <b>Risk-neutral</b> (วิธีตีราคาอนุพันธ์ที่สมมติว่าหุ้นโตด้วย Risk-free rate ลบ Dividend yield เพื่อไม่ต้องเดาทิศทางตลาด) แล้ว Discount ด้วยต้นทุนเงินของตัวเอง (Risk-free rate + Credit spread)</p>
+      <p class="note">ผู้ออกตั้งราคาแบบ <b>Risk-neutral</b> (วิธีตีราคาอนุพันธ์ที่สมมติว่าหุ้นโตด้วย Risk-free rate ลบ Dividend yield เพื่อไม่ต้องเดาทิศทางตลาด) แล้ว Discount ด้วยต้นทุนเงินของตัวเอง (Risk-free rate + Credit spread)</p>
       <h3 style="margin-top:28px">หลังขาย Note แล้ว Desk ผู้ออกทำอะไรต่อ</h3>
       <ul class="steps">
         <li><b>Delta hedge (ซื้อหุ้นคานความเสี่ยง):</b> ผู้ออกถือ Down-and-in put ที่ลูกค้าขายให้ จึงต้องซื้อหุ้นอ้างอิง (Underlying) คานไว้และปรับจำนวนหุ้นทุกวัน — ยิ่งหุ้นร่วงเข้าใกล้ Knock-in ยิ่งต้องปรับพอร์ตแรงขึ้น</li>
@@ -246,7 +244,7 @@
           <li>แบบ <b>Worst-of</b> ให้ Coupon สูงกว่าหุ้นตัวเดียว เพราะโอกาสที่หุ้น<em>อย่างน้อยหนึ่งตัว</em>จะหลุด Knock-in สูงกว่ามาก</li>
           <li>ส่วนใหญ่จำกัดขายเฉพาะผู้ลงทุนรายใหญ่หรือสถาบัน (<b>AI / UI</b>) และต้องผ่านการประเมินความรู้สำหรับตราสารซับซ้อน</li>
         </ul>
-        <p class="note" style="margin-top:12px">ตรวจสอบเกณฑ์ผู้ลงทุนและภาษีล่าสุดกับ ก.ล.ต. และผู้ออกก่อนนำไปใช้จริง</p>
+        <p class="note">ตรวจสอบเกณฑ์ผู้ลงทุนและภาษีล่าสุดกับ ก.ล.ต. และผู้ออกก่อนนำไปใช้จริง</p>
       </div>
     </div>
 
@@ -277,7 +275,7 @@
   </div>
 </section>
 
-<section class="band panel" id="check">
+<section class="band" id="check">
   <div class="wrap">
     <h2>ทบทวนความเข้าใจ</h2>
     <div class="quiz">
@@ -289,7 +287,7 @@
         <p>ไม่เหมาะ เพราะโอกาสถูก Autocall จะลดลง ทำให้ Note ถูกล็อกอยู่นานขึ้น และโอกาสหลุด Knock-in เพิ่มสูงขึ้น — Product นี้เหมาะกับมุมมองว่าหุ้นจะทรงตัว (Sideway) หรือค่อยๆ ขึ้นเล็กน้อย</p></details>
     </div>
 
-    <h3 style="margin-top:34px">คำศัพท์ในหน้านี้</h3>
+    <h3>คำศัพท์ในหน้านี้</h3>
     <dl class="gl">
       <div><dt>Autocall</dt><dd>เงื่อนไขที่ทำให้ Note จบก่อนกำหนดโดยอัตโนมัติ เมื่อราคาในวัน Observation date สูงกว่าหรือเท่ากับระดับที่ตั้งไว้</dd></div>
       <div><dt>Knock-in (KI)</dt><dd>ระดับราคาแนวรับ (Barrier) ที่ถ้าหุ้นร่วงลงไปแตะหรือต่ำกว่า Put Option ที่ผู้ซื้อขายไว้จะเริ่มทำงานตอนครบกำหนด</dd></div>
@@ -325,25 +323,16 @@ Coupon ที่ยุติธรรม คือ c ที่ทำให้ม
 <footer class="band">
   <div class="wrap">
     <div class="pn" id="pn"></div>
-    <p class="note" style="margin-top:24px">ต้นแบบเพื่อการเรียนรู้ส่วนตัว ไม่ใช่คำแนะนำการลงทุน และไม่ได้อ้างอิง product ของผู้ออกรายใด</p>
+    <p class="note">ต้นแบบเพื่อการเรียนรู้ส่วนตัว ไม่ใช่คำแนะนำการลงทุน และไม่ได้อ้างอิง product ของผู้ออกรายใด</p>
   </div>
 </footer>
 
 <script src="assets/lib.js"></script>
 <script>
 {
-const $=id=>document.getElementById(id);
-const ids=['T','obs','c','ac','ki','nc','vol','mu','r','cs','q'];
-const D=21, N=4000;
-const defaults={};for(const i of ids)defaults[i]=$(i).value;
-let real=null, rn=null, shown=0, scen=null, tmr=0, lastSc=null;
-
-const fmt=(x,d=1)=>x.toLocaleString('th-TH',{minimumFractionDigits:d,maximumFractionDigits:d});
-const pct=x=>fmt(x*100,1)+'%';
-
-const {rng,gauss}=Lib;
-
-function read(){const p={};for(const i of ids)p[i]=+$(i).value;if(p.T%p.obs)p.T=Math.ceil(p.T/p.obs)*p.obs;return p}
+const {$,fmt,pct,rng,gauss,form,rows,stats,verdict,lab}=Lib;
+const D=21, N=4000; // trading days per month, simulated paths
+let P=null, real=null, rn=null, shown=0, scen=null, lastSc=null;
 
 function settle(p,S,step,ki){
   const steps=p.T*D, t=step/252;
@@ -381,7 +370,7 @@ function scenarioPath(p,kind){
   res.path=path.slice(0,Math.round(res.t*252)+1);return res;
 }
 
-function verdict(o,p){
+function headline(o,p){
   const mo=Math.round(o.t*12);
   let pill,amt,txt;
   if(o.kind==='call'){pill=`ถูก call เดือนที่ ${mo}`;amt=`ได้คืน ${fmt(o.pay,2)}`;
@@ -390,13 +379,12 @@ function verdict(o,p){
     txt=`ราคาจบที่ ${fmt(o.S)}% ${o.ki?'แม้เคยแตะ knock-in แต่จบสูงกว่าราคาเริ่ม':'และไม่เคยแตะ knock-in'} ได้เงินต้นคืนแต่ไม่ได้ coupon`}
   else{pill=`ครบ ${mo} เดือน · ขาดทุน`;amt=`ได้คืน ${fmt(o.pay,2)}`;
     txt=`ราคาเคยต่ำกว่า knock-in ${p.ki}% และจบที่ ${fmt(o.S)}% ขาดทุน ${fmt(100-o.S)}% เท่าหุ้น แต่ไม่เคยได้ upside ของหุ้น`}
-  return `<div class="vd"><span class="pill ${o.kind}">${pill}</span><span class="amt">${amt}</span></div><p class="vdp">${txt}</p>`;
+  verdict(pill,amt,txt,o.kind);
 }
 
 function draw(){
   const svg=$('chart'), W=svg.clientWidth||600, H=svg.clientHeight||340;
-  if(!real)return;
-  const p=read(), L=40,R=8,Tp=10,B=26, steps=p.T*D;
+  const p=P, L=40,R=8,Tp=10,B=26, steps=p.T*D;
   const many=real.slice(0,40), hi=scen||real[shown];
   let lo=p.ki-10, up=Math.max(p.ac+15,120);
   for(const o of [...many,hi])for(const v of o.path){if(v<lo)lo=v;if(v>up)up=v}
@@ -417,13 +405,8 @@ function draw(){
   const e=hi.path.length-1;
   h+=`<circle cx="${x(e)}" cy="${y(hi.path[e])}" r="7" fill="${hi.kind==='loss'?'var(--red)':hi.kind==='par'?'var(--ink)':'var(--slate)'}" stroke="var(--bg)" stroke-width="2.5"/>`;
   svg.innerHTML=h;
-  $('verdict').innerHTML=verdict(hi,p);
+  headline(hi,p);
 }
-
-function rows(el,items,max){
-  el.innerHTML=items.map(r=>`<div class="row${r.sep?' sep':''}"><span>${r.l}</span><div class="bar"><i class="${r.cls||''}" style="width:${Math.max(0,Math.min(100,r.v/max*100))}%"></i></div><em>${r.t}</em></div>`).join('');
-}
-const stat=s=>`<div class="${s[2]||''}"><small>${s[0]}</small><b>${s[1]}</b></div>`;
 
 function buyer(p){
   const n=real.length; let call=0,loss=0,lossAmt=0,gain=0,yrs=0,par=0; const q={}, lb=[0,0,0,0,0];
@@ -433,13 +416,13 @@ function buyer(p){
     else if(o.kind==='par')par++;
     else{loss++;lossAmt+=100-o.pay;lb[Math.min(4,Math.floor((100-o.pay)/10))]++}}
   const w=pays[Math.floor(n*.05)];
-  $('bstats').innerHTML=[
+  stats($('bstats'),[
     ['โอกาสถูก call',pct(call/n)],
     ['โอกาสขาดทุนเงินต้น',pct(loss/n),'hot'],
     ['ขาดทุนเฉลี่ยเมื่อขาดทุน',loss?fmt(lossAmt/loss)+'%':'–','hot'],
     ['อายุถือเฉลี่ย',fmt(yrs/n*12)+' เดือน'],
     ['ผลตอบแทนเฉลี่ยต่อปี',pct(gain/yrs/100)],
-    ['กรณีแย่สุด 1 ใน 20',w>=100?'ได้เงินต้นคืน':'ได้คืน '+fmt(w)]].map(stat).join('');
+    ['กรณีแย่สุด 1 ใน 20',w>=100?'ได้เงินต้นคืน':'ได้คืน '+fmt(w)]]);
   const it=[];
   for(let k=1;k<=Math.ceil(p.T/3);k++)it.push({l:`ถูก call ในไตรมาสที่ ${k}`,v:(q[k]||0)/n,t:pct((q[k]||0)/n)});
   it.push({l:'ครบกำหนด ได้เงินต้นคืน',v:par/n,t:pct(par/n),cls:'ink',sep:1});
@@ -454,11 +437,11 @@ function issuer(p){
     life+=o.t;A+=100*a;B+=o.cpn*a;A0+=100*b;B0+=o.cpn*b;if(o.kind==='loss'){P+=(100-o.pay)*a;P0+=(100-o.pay)*b}}
   A/=n;B/=n;P/=n;A0/=n;B0/=n;P0/=n;
   const C=p.c*B, FV=A+C-P, FV0=A0+p.c*B0-P0, fair=(100-A+P)/B, m=100-FV;
-  $('istats').innerHTML=[
+  stats($('istats'),[
     ['ส่วนต่างของผู้ออก ต่อเงิน 100',fmt(m,2),'hot'],
     ['คิดเป็นต่อปี (อายุเฉลี่ย '+fmt(life/n*12)+' เดือน)','≈ '+fmt(m/(life/n))+'%','hot'],
     ['Coupon ที่ยุติธรรม (ไม่มี margin)',fmt(fair,1)+'% ต่อปี'],
-    ['ส่วนที่มาจาก credit spread',fmt(FV0-FV,2)]].map(stat).join('');
+    ['ส่วนที่มาจาก credit spread',fmt(FV0-FV,2)]]);
   rows($('wf'),[
     {l:'ลูกค้าจ่าย',v:100,t:'100.00',cls:'ink'},
     {l:'พันธบัตร (คืนเงินต้น)',v:A,t:fmt(A,2),sep:1},
@@ -468,32 +451,18 @@ function issuer(p){
     {l:'ส่วนต่างของผู้ออก',v:Math.abs(m),t:fmt(m,2),cls:'bad'}],110);
 }
 
-function labels(p){
-  $('Tv').textContent=p.T+' เดือน';$('cv').textContent=p.c+'%';$('acv').textContent=p.ac+'%';$('kiv').textContent=p.ki+'%';$('ncv').textContent=p.nc?p.nc+' เดือน':'ไม่มี';
-  $('volv').textContent=p.vol+'%';$('muv').textContent=(p.mu>0?'+':'')+p.mu+'%';$('rv').textContent=p.r+'%';$('csv').textContent=p.cs+'%';$('qv').textContent=p.q+'%';
-  document.querySelectorAll('[data-obs]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.obs===$('obs').value));
-}
-function run(){
-  const p=read(); labels(p);
-  real=sim(p,p.mu,N,7,40); rn=sim(p,p.r,N,11,0);
+function run(p){
+  P=p;real=sim(p,p.mu,N,7,40);rn=sim(p,p.r,N,11,0);
   if(lastSc)scen=scenarioPath(p,lastSc);
   draw();buyer(p);issuer(p);
 }
 function setSc(k){lastSc=k;document.querySelectorAll('[data-sc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sc===k));
-  scen=k?scenarioPath(read(),k):null;draw()}
+  scen=k?scenarioPath(P,k):null;draw()}
 
-$('ctl').addEventListener('input',()=>{labels(read());clearTimeout(tmr);tmr=setTimeout(run,60)});
-$('ctl').addEventListener('change',()=>{clearTimeout(tmr);tmr=setTimeout(run,60)});
-document.querySelectorAll('[data-obs]').forEach(b=>b.addEventListener('click',()=>{$('obs').value=b.dataset.obs;$('obs').dispatchEvent(new Event('input',{bubbles:true}))}));
-$('reset').addEventListener('click',()=>{for(const i of ids)$(i).value=defaults[i];run()});
+lab('autocall',draw,run);
 $('again').addEventListener('click',()=>{shown=(shown+1+Math.floor(Math.random()*38))%40;setSc(null)});
 document.querySelectorAll('[data-sc]').forEach(b=>b.addEventListener('click',()=>setSc(b.dataset.sc)));
-
-Lib.chrome('autocall');
-const ro=new ResizeObserver(draw);ro.observe($('chart'));
-run();
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

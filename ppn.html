@@ -4,10 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Principal Protected Note (PPN) · หุ้นกู้อนุพันธ์คุ้มครองเงินต้น</title>
-<meta name="claude:search" content="A Thai interactive explainer of principal protected notes: split the investor's money into a zero-coupon bond and a call option, see how rates, volatility, tenor, fees, protection level and a cap change the participation rate, compare the payoff with a deposit and the stock, and see how the issuer builds and earns from the note.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;600&display=swap" rel="stylesheet">
+<meta name="description" content="หุ้นกู้อนุพันธ์ที่ คืนเงินต้นครบ (หรือเกือบครบ) เมื่อถือจนครบกำหนด พร้อมลุ้นกำไรตามขาขึ้นของหุ้น ไส้ในคือ Zero-coupon bond บวก Call option">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -31,6 +28,7 @@
     <h1>Principal Protected Note <span class="en">PPN</span></h1>
     <p class="lead">หุ้นกู้อนุพันธ์ที่ <b>คืนเงินต้นครบ (หรือเกือบครบ) เมื่อถือจนครบกำหนด</b> พร้อมลุ้นกำไรตามขาขึ้นของหุ้น — ไส้ในคือ Zero-coupon bond บวก Call option</p>
     <div class="chips"><span>ระดับ <b>4 · ธนาคารและ wealth</b></span><span>ควรรู้ก่อน <b>พันธบัตร, Option</b></span><span>อ่านประมาณ <b>10 นาที</b></span></div>
+    <figure class="shape draw" id="shape"></figure>
 
     <div class="story">
       <h2>ทำไมถึงมี PPN — คุ้มครองเงินต้นแต่ได้กำไรตามหุ้น ทำได้ยังไง</h2>
@@ -50,7 +48,7 @@
   </div>
 </header>
 
-<section class="band panel" id="why">
+<section class="band" id="why">
   <div class="wrap">
     <h2>ผู้ซื้อได้อะไร ผู้ออกได้อะไร และ PPN vs Autocallable</h2>
     <div class="cols">
@@ -64,7 +62,7 @@
       </div>
     </div>
 
-    <h3 style="margin-top:14px">สูตร Participation Rate (PR)</h3>
+    <h3>สูตร Participation Rate (PR)</h3>
     <div class="eq">
       <div><b>Participation rate (PR)</b><small>ได้กี่ % ของขาขึ้นหุ้น</small></div>
       <i aria-label="เท่ากับ">=</i>
@@ -107,7 +105,7 @@
         </tbody>
       </table>
     </div>
-    <p class="note" style="margin-top:14px">ดอกเบี้ยสูงขึ้น → Zero bond ถูกลง งบซื้อ Option มากขึ้น PR สูงขึ้น · Volatility สูงขึ้น → Option แพงขึ้น PR ลดลง</p>
+    <p class="note">ดอกเบี้ยสูงขึ้น → Zero bond ถูกลง งบซื้อ Option มากขึ้น PR สูงขึ้น · Volatility สูงขึ้น → Option แพงขึ้น PR ลดลง</p>
   </div>
 </section>
 
@@ -126,9 +124,9 @@
         <svg id="chart" role="img" aria-label="กราฟผลตอบแทนเมื่อครบกำหนดของ PPN เทียบกับเงินฝากและหุ้น ตามผลตอบแทนของหุ้นอ้างอิง"></svg>
       </div>
       <div class="extra">
-        <div class="legend"><span><i></i>PPN</span><span><i class="g"></i>ถือหุ้นเอง (ไม่รวมปันผล)</span><span><i class="a" style="border-top-style:dashed"></i>เงินฝาก</span></div>
+        <div class="legend"><span><i></i>PPN</span><span><i class="g"></i>ถือหุ้นเอง (ไม่รวมปันผล)</span><span><i class="a d"></i>เงินฝาก</span></div>
         <div class="kv" id="kv"></div>
-        <h3 style="margin:18px 0 4px;font-size:1.0625rem">เงิน 100 บาทถูกแยกเป็นกี่ชิ้น</h3>
+        <h3>เงิน 100 บาทถูกแยกเป็นกี่ชิ้น</h3>
         <div class="rows" id="split"></div>
       </div>
       <form class="ctl" id="ctl">
@@ -158,7 +156,7 @@
   </div>
 </section>
 
-<section class="band panel" id="views">
+<section class="band" id="views">
   <div class="wrap">
     <h2>มองจากสองฝั่งของโต๊ะ</h2>
     <div class="tabs seg" role="tablist">
@@ -203,7 +201,7 @@
           <li><b>Participation rate</b> และ <b>Cap</b> เท่าไหร่ ใช้วัดราคาวันสุดท้ายหรือราคาเฉลี่ย (Asian option)</li>
           <li>ผู้ออกมี <b>Credit rating</b> ระดับใด (Issuer risk)</li>
         </ul>
-        <p class="note" style="margin-top:12px">ตรวจสอบเกณฑ์ผู้ลงทุนและลักษณะตราสารซับซ้อนล่าสุดกับ ก.ล.ต. ก่อนใช้งานจริง</p>
+        <p class="note">ตรวจสอบเกณฑ์ผู้ลงทุนและลักษณะตราสารซับซ้อนล่าสุดกับ ก.ล.ต. ก่อนใช้งานจริง</p>
       </div>
     </div>
 
@@ -234,7 +232,7 @@
   </div>
 </section>
 
-<section class="band panel" id="check">
+<section class="band" id="check">
   <div class="wrap">
     <h2>ทบทวนความเข้าใจ</h2>
     <div class="quiz">
@@ -245,7 +243,7 @@
       <details><summary>PPN กับ Autocallable Note ต่างกันตรงไหนเรื่อง Option</summary>
         <p>PPN ผู้ซื้อเป็นฝ่าย <b>ซื้อ Call Option</b> (จ่ายด้วยดอกเบี้ยที่สละไป) ส่วน Autocallable ผู้ซื้อเป็นฝ่าย <b>ขาย Put Option</b> (รับค่าเบี้ยมาเป็น Coupon สูง แลกกับความเสี่ยงขาดทุนเงินต้น)</p></details>
     </div>
-    <h3 style="margin-top:34px">คำศัพท์ในหน้านี้</h3>
+    <h3>คำศัพท์ในหน้านี้</h3>
     <dl class="gl">
       <div><dt>Participation rate (PR)</dt><dd>สัดส่วนเป็น % ของผลตอบแทนขาขึ้นของหุ้นอ้างอิงที่ผู้ถือ PPN จะได้รับ</dd></div>
       <div><dt>Zero-coupon bond</dt><dd>พันธบัตรที่ไม่จ่ายดอกเบี้ยระหว่างทาง ซื้อที่ราคาส่วนลด (Discount) แล้วรับเงินต้นเต็ม 100 ในวันครบกำหนด</dd></div>
@@ -271,37 +269,32 @@ Participation PR = งบ option ÷ ราคา call
 <footer class="band">
   <div class="wrap">
     <div class="pn" id="pn"></div>
-    <p class="note" style="margin-top:24px">ต้นแบบเพื่อการเรียนรู้ส่วนตัว ไม่ใช่คำแนะนำการลงทุน</p>
+    <p class="note">ต้นแบบเพื่อการเรียนรู้ส่วนตัว ไม่ใช่คำแนะนำการลงทุน</p>
   </div>
 </footer>
 
 <script src="assets/lib.js"></script>
 <script>
 {
-const {$,fmt,pct,sgn,bs,chart,rows,stats}=Lib;
-let P=null;
+const {$,fmt,sgn,range,bs,rows,stats,verdict,chart,lab}=Lib;
 function build(p){const r=p.r/100,q=p.q/100,v=p.vol/100,DF=Math.exp(-r*p.T),bond=p.pr*DF,budget=100-bond-p.fee,
   capped=p.cap<100,call=bs('call',100,100,p.T,r,q,v).price-(capped?bs('call',100,100*(1+p.cap/100),p.T,r,q,v).price:0),
   PR=Math.max(0,budget)/call,dep=Math.exp(r*p.T)-1,be=PR>0?dep/PR:Infinity;
   return{DF,bond,budget,call,PR,dep,be,capped};}
 const pay=(p,b,R)=>(p.pr-100)/100+b.PR*(b.capped?Math.min(Math.max(R,0),p.cap/100):Math.max(R,0));
-function draw(){
-  if(!P)return;const p=P,b=build(p),xs=[];for(let R=-.5;R<=.8+1e-9;R+=.01)xs.push(R);
+function draw(p){
+  const b=build(p),xs=range(-.5,.8,.01);
   chart($('chart'),{x:[-50,80],y:[-50,80],xfmt:v=>'หุ้น '+sgn(v,0)+'%',yfmt:v=>fmt(v,0)+'%',zero:true,
     series:[{pts:xs.map(R=>[R*100,R*100]),color:'var(--amber)',w:2.5},{pts:[[-50,b.dep*100],[80,b.dep*100]],color:'var(--slate)',w:2,dash:'6 4'},{pts:xs.map(R=>[R*100,pay(p,b,R)*100]),color:'var(--ink)',w:2.8}]});
-  $('verdict').innerHTML=`<div class="vd"><span class="pill ${b.PR<.5?'loss':''}">Participation rate</span><span class="amt">${fmt(b.PR*100,0)}%</span></div>
-    <p class="vdp">หุ้นขึ้น 20% ได้ ${fmt(pay(p,b,.2)*100,1)}% หุ้นลงเท่าไหร่ก็ได้คืน ${p.pr}% ของเงินต้น ${b.be<10?`หุ้นต้องขึ้นมากกว่า <b>${fmt(b.be*100,1)}%</b> จึงชนะเงินฝาก`:'แทบไม่มีทางชนะเงินฝาก'}${b.capped&&b.be>p.cap/100?' (เกิน cap แล้ว จึงไม่มีทางชนะ)':''}</p>`;
+  verdict(`Participation rate`,`${fmt(b.PR*100,0)}%`,
+    `หุ้นขึ้น 20% ได้ ${fmt(pay(p,b,.2)*100,1)}% หุ้นลงเท่าไหร่ก็ได้คืน ${p.pr}% ของเงินต้น ${b.be<10?`หุ้นต้องขึ้นมากกว่า <b>${fmt(b.be*100,1)}%</b> จึงชนะเงินฝาก`:'แทบไม่มีทางชนะเงินฝาก'}${b.capped&&b.be>p.cap/100?' (เกิน cap แล้ว จึงไม่มีทางชนะ)':''}`,b.PR<.5?'loss':'');
   stats($('kv'),[['ราคา zero bond',fmt(b.bond,2)],['งบซื้อ option',fmt(b.budget,2),b.budget<=0?'hot':''],['ราคา '+(b.capped?'call spread':'call'),fmt(b.call,2)],['ผลตอบแทนสูงสุด',b.capped?fmt(pay(p,b,1)*100,1)+'%':'ไม่จำกัด']]);
   rows($('split'),[{l:'Zero-coupon bond',v:b.bond,t:fmt(b.bond,2),cls:'ink'},{l:b.capped?'Call spread':'Call option',v:Math.max(0,b.budget),t:fmt(b.budget,2)},{l:'ค่าธรรมเนียมผู้ออก',v:p.fee,t:fmt(p.fee,2),cls:'bad'}],100);
   stats($('bstats'),[['เงินฝากได้แน่นอน',fmt(b.dep*100,2)+'%'],['หุ้นต้องขึ้นเกิน',b.be<10?fmt(b.be*100,1)+'%':'—','hot'],['ปันผลที่ไม่ได้ (โดยประมาณ)',fmt(p.q*p.T,1)+'%']]);
   stats($('istats'),[['ระดมทุนผ่าน zero bond',fmt(b.bond,1)+' ต่อ 100'],['รายได้ค่าธรรมเนียม',fmt(p.fee,2)+' ต่อ 100','good'],['ถ้าขาย 500 ล้านบาท รายได้',fmt(p.fee*5,1)+' ล้านบาท','good']]);
 }
-const F=Lib.form('ctl',p=>{P=p;draw();});
-Lib.chrome('ppn');
-new ResizeObserver(()=>draw()).observe($('chart'));
-F.now();
+lab('ppn',draw);
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

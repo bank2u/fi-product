@@ -4,10 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SET50 Futures (TFEX) · ฟิวเจอร์สและ Margin</title>
-<meta name="claude:search" content="A Thai interactive explainer of SET50 index futures on TFEX: simulate a futures position with daily mark-to-market, initial and maintenance margin and margin calls; size a portfolio hedge with beta; see why the clearing house is zero-sum.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;600&display=swap" rel="stylesheet">
+<meta name="description" content="Forward มาตรฐานบนดัชนี SET50 ที่เทรดบนตลาดกลาง วางเงินประกันแค่บางส่วน (Margin) และคิดกำไรขาดทุนเข้าออกบัญชีทุกสิ้นวัน (Mark-to-market)">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -31,6 +28,7 @@
     <h1>SET50 Futures <span class="en">TFEX</span></h1>
     <p class="lead">Forward มาตรฐานบนดัชนี SET50 ที่เทรดบนตลาดกลาง — <b>วางเงินประกันแค่บางส่วน (Margin) และคิดกำไรขาดทุนเข้าออกบัญชีทุกสิ้นวัน (Mark-to-market)</b></p>
     <div class="chips"><span>ระดับ <b>3 · ซื้อขายในตลาด</b></span><span>ควรรู้ก่อน <b>Forward</b></span><span>อ่านประมาณ <b>10 นาที</b></span></div>
+    <figure class="shape draw" id="shape"></figure>
 
     <div class="story">
       <h2>ทำไมถึงมี SET50 Futures — และทำไมโดนเรียกเติมเงินได้ทุกวัน</h2>
@@ -50,7 +48,7 @@
   </div>
 </header>
 
-<section class="band panel" id="why">
+<section class="band" id="why">
   <div class="wrap">
     <h2>ผู้ใช้ได้อะไร ตลาดได้อะไร และ 3 เส้นระดับ Margin</h2>
     <div class="cols">
@@ -64,7 +62,7 @@
       </div>
     </div>
 
-    <h3 style="margin-top:14px">สูตร P&amp;L รายวัน</h3>
+    <h3>สูตร P&amp;L รายวัน</h3>
     <div class="eq">
       <div><b>P&amp;L รายวัน (บาท)</b><small>โอนเข้า/ออกบัญชีสิ้นวัน</small></div>
       <i aria-label="เท่ากับ">=</i>
@@ -122,7 +120,7 @@
         <svg id="chart" role="img" aria-label="กราฟเงินในบัญชี margin รายวัน เทียบกับระดับ IM และ MM"></svg>
       </div>
       <div class="extra">
-        <div class="legend"><span><i></i>เงินในบัญชี Margin</span><span><i class="a" style="border-top-style:dashed"></i>เส้น IM และ MM</span><span><i style="border:0;background:var(--red);width:8px;height:8px;border-radius:50%"></i>Margin call</span></div>
+        <div class="legend"><span><i></i>เงินในบัญชี Margin</span><span><i class="a d"></i>เส้น IM และ MM</span><span><i class="pt"></i>Margin call</span></div>
         <div class="btns"><button class="pri" type="button" id="again">สุ่มเส้นทางใหม่</button></div>
         <div class="kv" id="kv"></div>
       </div>
@@ -150,7 +148,7 @@
   </div>
 </section>
 
-<section class="band panel" id="views">
+<section class="band" id="views">
   <div class="wrap">
     <h2>มองจากสองฝั่งของโต๊ะ</h2>
     <div class="tabs seg" role="tablist">
@@ -159,7 +157,7 @@
     </div>
     <div id="pb" role="tabpanel" aria-labelledby="tb">
       <p>กองทุนหรือนักลงทุนที่ถือพอร์ตหุ้นใหญ่ ไม่อยากขายหุ้นแต่กังวลตลาดปรับฐานช่วงสั้น สามารถ <b>Short SET50 Futures</b> เพื่อลดความเสี่ยงพอร์ตได้</p>
-      <form class="ctl" id="hf" style="margin:16px 0">
+      <form class="ctl" id="hf">
         <div class="grid2">
           <div class="f"><label for="pv">มูลค่าพอร์ตหุ้น <output id="pvv"></output></label>
             <input type="range" id="pv" min="5" max="200" step="5" value="50" data-unit=" ล้านบาท"></div>
@@ -211,7 +209,7 @@
           <li><b>Single Stock Futures</b> บนหุ้นรายตัวขนาดใหญ่</li>
           <li><b>Gold Online / Gold-D</b>, <b>USD / EUR / JPY Futures</b> และสินค้าโภคภัณฑ์อื่น</li>
         </ul>
-        <p class="note" style="margin-top:12px">ระดับ Margin ปรับอย่างน้อยทุกไตรมาส ควรตรวจสอบตารางล่าสุดจาก TFEX หรือโบรกเกอร์ก่อนใช้งานจริง</p>
+        <p class="note">ระดับ Margin ปรับอย่างน้อยทุกไตรมาส ควรตรวจสอบตารางล่าสุดจาก TFEX หรือโบรกเกอร์ก่อนใช้งานจริง</p>
       </div>
     </div>
 
@@ -242,7 +240,7 @@
   </div>
 </section>
 
-<section class="band panel" id="check">
+<section class="band" id="check">
   <div class="wrap">
     <h2>ทบทวนความเข้าใจ</h2>
     <div class="quiz">
@@ -253,7 +251,7 @@
       <details><summary>พอร์ตหุ้น 50 ล้านบาท Beta 1.1 ขณะดัชนี SET50 อยู่ที่ 1,050 ต้อง Short กี่สัญญา</summary>
         <p><b>262 สัญญา</b> คำนวณจาก 50,000,000 × 1.1 ÷ (1,050 × 200) ≈ 261.9 ปัดเป็นจำนวนเต็ม</p></details>
     </div>
-    <h3 style="margin-top:34px">คำศัพท์ในหน้านี้</h3>
+    <h3>คำศัพท์ในหน้านี้</h3>
     <dl class="gl">
       <div><dt>IM (Initial margin)</dt><dd>เงินประกันขั้นต่ำที่ต้องวางตอนเปิดสถานะ Futures และเป็นระดับที่ต้องเติมกลับไปให้ถึงเมื่อโดน Margin call</dd></div>
       <div><dt>MM (Maintenance margin)</dt><dd>ระดับเงินประกันรักษาสภาพ (~70% ของ IM) หากบัญชีลดต่ำกว่านี้จะโดนเรียกเติมเงินทันที</dd></div>
@@ -278,14 +276,14 @@ IM รวม = มูลค่าสัญญาวันเปิด × IM% × 
 <footer class="band">
   <div class="wrap">
     <div class="pn" id="pn"></div>
-    <p class="note" style="margin-top:24px">ต้นแบบเพื่อการเรียนรู้ส่วนตัว ไม่ใช่คำแนะนำการลงทุน</p>
+    <p class="note">ต้นแบบเพื่อการเรียนรู้ส่วนตัว ไม่ใช่คำแนะนำการลงทุน</p>
   </div>
 </footer>
 
 <script src="assets/lib.js"></script>
 <script>
 {
-const {$,fmt,pct,sgn,rng,gauss,chart,rows,stats}=Lib;
+const {$,fmt,sgn,rng,gauss,form,rows,stats,verdict,chart,lab}=Lib;
 const MULT=200, MMR=0.7, DT=1/245;
 let P=null, seed=7, H=null;
 function run(p,s){
@@ -300,15 +298,15 @@ function run(p,s){
   return{im,mm,dep,eq,top,calls,eqs,idx,I,pnl:p.sd*(I-p.I0)*MULT*p.n};
 }
 function hedge(h,I0){const c=h.pv*1e6*h.beta/(I0*MULT),k=Math.round(c),port=-h.pv*1e6*h.beta*h.drop/100,fut=k*h.drop/100*I0*MULT;return{c,k,port,fut,net:port+fut};}
-function draw(){
-  if(!P)return;const p=P,r=run(p,seed),ys=r.eqs.map(v=>v[1]),lo=Math.min(0,...ys),hi=Math.max(r.im*1.1,...ys);
+function draw(p){
+  P=p;const r=run(p,seed),ys=r.eqs.map(v=>v[1]),lo=Math.min(0,...ys),hi=Math.max(r.im*1.1,...ys);
   chart($('chart'),{x:[0,p.days],y:[lo/1e3,hi/1e3*1.05],xfmt:v=>'วันที่ '+fmt(v,0),yfmt:v=>fmt(v,0)+'k',zero:true,
     hl:[{y:r.im/1e3,color:'var(--slate)',dash:'6 4',label:'IM'},{y:r.mm/1e3,color:'var(--red)',dash:'6 4',label:'MM',below:true}],
     series:[{pts:r.eqs.map(v=>[v[0],v[1]/1e3]),color:'var(--ink)',w:2.2}],
     dots:r.calls.map(c=>({x:c.t,y:(r.im-c.amt)/1e3,color:'var(--red)',r:5}))});
   const ret=(r.eq-r.dep-r.top)/r.dep, mv=r.I/p.I0-1;
-  $('verdict').innerHTML=`<div class="vd"><span class="pill ${r.pnl<0?'loss':''}">${r.pnl>=0?'กำไร':'ขาดทุน'}</span><span class="amt">${sgn(r.pnl/1e3,1)}k บาท</span></div>
-    <p class="vdp">ดัชนีไป ${fmt(r.I,1)} (${sgn(mv*100,1)}%) ทำให้เงินวางตอนแรกเปลี่ยน <b>${sgn(ret*100,0)}%</b> ${r.calls.length?`โดนเรียกเติมเงิน ${r.calls.length} ครั้ง`:'ไม่โดน margin call'}</p>`;
+  verdict(`${r.pnl>=0?'กำไร':'ขาดทุน'}`,`${sgn(r.pnl/1e3,1)}k บาท`,
+    `ดัชนีไป ${fmt(r.I,1)} (${sgn(mv*100,1)}%) ทำให้เงินวางตอนแรกเปลี่ยน <b>${sgn(ret*100,0)}%</b> ${r.calls.length?`โดนเรียกเติมเงิน ${r.calls.length} ครั้ง`:'ไม่โดน margin call'}`,r.pnl<0?'loss':'');
   stats($('kv'),[['มูลค่าสัญญารวม',fmt(p.I0*MULT*p.n/1e3,0)+'k'],['IM / MM',fmt(r.im/1e3,1)+'k / '+fmt(r.mm/1e3,1)+'k'],['Leverage',fmt(p.I0*MULT*p.n/r.dep,1)+' เท่า'],['เงินที่เติมทั้งหมด',fmt(r.top/1e3,1)+'k',r.top>0?'hot':''],['เงินในบัญชีสุดท้าย',fmt(r.eq/1e3,1)+'k']]);
   stats($('cstats'),[['ฝั่งคุณ',sgn(r.pnl/1e3,1)+'k'],['คู่สัญญาอีกฝั่ง',sgn(-r.pnl/1e3,1)+'k'],['ผลรวมที่ clearing house','0']]);
   drawH();
@@ -318,14 +316,10 @@ function drawH(){
   stats($('hstats'),[['สัญญาที่ต้องขาย',fmt(h.c,1)+' → '+fmt(h.k,0)],['มูลค่า futures ที่ short',fmt(h.k*P.I0*MULT/1e6,1)+' ล้าน'],['ใช้ IM ประมาณ',fmt(h.k*P.I0*MULT*P.im/100/1e6,2)+' ล้าน']]);
   rows($('hrows'),[{l:'พอร์ตหุ้น (ล้านบาท)',v:Math.abs(h.port),t:sgn(h.port/1e6,2),cls:h.port<0?'bad':''},{l:'Short futures (ล้านบาท)',v:Math.abs(h.fut),t:sgn(h.fut/1e6,2)},{l:'สุทธิ (ล้านบาท)',v:Math.abs(h.net),t:sgn(h.net/1e6,2),cls:'ink',sep:true}],m);
 }
-Lib.form('hf',h=>{H=h;drawH();}).now();
-const F=Lib.form('ctl',p=>{P=p;draw();});
-$('again').addEventListener('click',()=>{seed++;draw();});
-Lib.chrome('tfex');
-new ResizeObserver(()=>draw()).observe($('chart'));
-F.now();
+form('hf',h=>{H=h;drawH();}).now();
+const L=lab('tfex',draw);
+$('again').addEventListener('click',()=>{seed++;L.redraw();});
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

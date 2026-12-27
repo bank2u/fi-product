@@ -4,10 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DR และ DRx · Depositary Receipts</title>
-<meta name="claude:search" content="A Thai interactive explainer of depositary receipts (DR) on the Thai exchange: the fair DR price from the foreign share price, exchange rate and ratio, and what happens to a DR traded in Bangkok hours while the US market is closed. Shows the investor's view and the issuing broker's hedge and spread.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;600&display=swap" rel="stylesheet">
+<meta name="description" content="ใบแสดงสิทธิในหุ้นหรือ ETF ต่างประเทศที่ซื้อขายบน SET เป็นเงินบาท ผู้ออกถือหุ้นจริงไว้ให้ ราคาจึงวิ่งตามราคาหุ้นนอกคูณค่าเงิน">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -31,6 +28,7 @@
     <h1>DR และ DRx <span class="en">Depositary Receipt</span></h1>
     <p class="lead">ใบแสดงสิทธิในหุ้นหรือ ETF ต่างประเทศที่ซื้อขายบน SET เป็นเงินบาท — <b>ผู้ออกถือหุ้นจริงไว้ให้</b> ราคาจึงวิ่งตามราคาหุ้นนอกคูณค่าเงิน</p>
     <div class="chips"><span>ระดับ <b>3 · ซื้อขายในตลาด</b></span><span>ควรรู้ก่อน <b>หุ้น, อัตราแลกเปลี่ยน</b></span><span>อ่านประมาณ <b>8 นาที</b></span></div>
+    <figure class="shape draw" id="shape"></figure>
 
     <div class="story">
       <h2>ทำไมถึงมี DR — ซื้อหุ้นนอกด้วยเงินบาทบนกระดานไทยได้ยังไง</h2>
@@ -49,7 +47,7 @@
   </div>
 </header>
 
-<section class="band panel" id="why">
+<section class="band" id="why">
   <div class="wrap">
     <h2>ผู้ลงทุนได้อะไร ผู้ออกได้อะไร และเทียบ DR กับทางเลือกอื่น</h2>
     <div class="cols">
@@ -63,7 +61,7 @@
       </div>
     </div>
 
-    <h3 style="margin-top:14px">สูตร Fair value ของ DR</h3>
+    <h3>สูตร Fair value ของ DR</h3>
     <div class="eq">
       <div><b>Fair value ของ DR</b><small>บาทต่อ 1 หน่วย DR</small></div>
       <i aria-label="เท่ากับ">=</i>
@@ -129,9 +127,9 @@
         <svg id="chart" role="img" aria-label="กราฟมูลค่ายุติธรรมของ DR ตามการเปลี่ยนแปลงของหุ้นต้นทางคืนนี้"></svg>
       </div>
       <div class="extra">
-        <div class="legend"><span><i></i>Fair value ของ DR พรุ่งนี้เช้า</span><span><i class="k" style="border-top-style:solid"></i>ราคาที่คุณซื้อ</span></div>
+        <div class="legend"><span><i></i>Fair value ของ DR พรุ่งนี้เช้า</span><span><i class="k s"></i>ราคาที่คุณซื้อ</span></div>
         <div class="kv" id="kv"></div>
-        <h3 style="margin:18px 0 4px;font-size:1.0625rem">เวลาซื้อขาย (เวลาไทย โดยประมาณ)</h3>
+        <h3>เวลาซื้อขาย (เวลาไทย โดยประมาณ)</h3>
         <div class="scroll" tabindex="0" role="region" aria-label="ตารางเวลาซื้อขาย DR เทียบตลาดต่างประเทศ">
           <table class="t">
             <thead><tr><th scope="col">ตลาด / รอบเทรด</th><th scope="col">เวลาไทย</th></tr></thead>
@@ -165,7 +163,7 @@
   </div>
 </section>
 
-<section class="band panel" id="views">
+<section class="band" id="views">
   <div class="wrap">
     <h2>มองจากสองฝั่งของโต๊ะ</h2>
     <div class="tabs seg" role="tablist">
@@ -245,7 +243,7 @@
   </div>
 </section>
 
-<section class="band panel" id="check">
+<section class="band" id="check">
   <div class="wrap">
     <h2>ทบทวนความเข้าใจ</h2>
     <div class="quiz">
@@ -256,7 +254,7 @@
       <details><summary>DR ต่างจาก Feeder Fund (FIF) อย่างไร</summary>
         <p>DR อ้างอิงหุ้น/ETF รายตัว เทรด Real-time บน SET และไม่ Hedge ค่าเงิน ส่วน Feeder Fund ลงทุนทั้งพอร์ตกองแม่ ซื้อขายที่ NAV สิ้นวัน มี TER รายปี และมีทางเลือกแบบ FX Hedged</p></details>
     </div>
-    <h3 style="margin-top:34px">คำศัพท์ในหน้านี้</h3>
+    <h3>คำศัพท์ในหน้านี้</h3>
     <dl class="gl">
       <div><dt>DR (Depositary receipt)</dt><dd>ใบแสดงสิทธิในหลักทรัพย์ต่างประเทศที่จดทะเบียนซื้อขายเป็นเงินบาทบนตลาดหลักทรัพย์ไทย โดยผู้ออกถือหุ้นจริงไว้ให้</dd></div>
       <div><dt>Ratio</dt><dd>จำนวนหน่วย DR ที่เทียบเท่าหุ้นต้นทางจริง 1 หุ้น (เช่น Ratio 100 แปลว่า 100 DR = 1 หุ้นจริง)</dd></div>
@@ -277,33 +275,28 @@
 <footer class="band">
   <div class="wrap">
     <div class="pn" id="pn"></div>
-    <p class="note" style="margin-top:24px">ต้นแบบเพื่อการเรียนรู้ส่วนตัว ไม่ใช่คำแนะนำการลงทุน</p>
+    <p class="note">ต้นแบบเพื่อการเรียนรู้ส่วนตัว ไม่ใช่คำแนะนำการลงทุน</p>
   </div>
 </footer>
 
 <script src="assets/lib.js"></script>
 <script>
 {
-const {$,fmt,sgn,chart,rows,stats}=Lib;
-let P=null;
+const {$,fmt,sgn,range,stats,verdict,chart,lab}=Lib;
 const fair=p=>p.px*p.fx/p.ratio;
-function draw(){
-  if(!P)return;const p=P,fv=fair(p),paid=fv*(1+p.prem/100),xs=[];for(let m=-10;m<=10;m+=0.5)xs.push(m);
+function draw(p){
+  const fv=fair(p),paid=fv*(1+p.prem/100),xs=range(-10,10,.5);
   const tomorrow=m=>fv*(1+m/100), pnl=tomorrow(p.move)/paid-1;
   chart($('chart'),{x:[-10,10],y:[fv*.88,fv*1.12],xfmt:v=>sgn(v,0)+'%',yfmt:v=>fmt(v,v<10?2:1),
     hl:[{y:paid,color:'var(--red)',label:'ราคาที่ซื้อ '+fmt(paid,2)}],vl:[{x:p.move,label:'คืนนี้ '+sgn(p.move,1)+'%'}],
     series:[{pts:xs.map(m=>[m,tomorrow(m)]),color:'var(--ink)',w:2.5}],dots:[{x:p.move,y:tomorrow(p.move),color:pnl<0?'var(--red)':'var(--slate)'}]});
-  $('verdict').innerHTML=`<div class="vd"><span class="pill ${pnl<0?'loss':''}">พรุ่งนี้เช้า</span><span class="amt">${sgn(pnl*100,2)}%</span></div>
-    <p class="vdp">มูลค่ายุติธรรมวันนี้ ${fmt(fv,2)} บาท คุณซื้อที่ ${fmt(paid,2)} คืนนี้หุ้นจริง ${sgn(p.move,1)}% ถ้าราคา DR กลับไปที่มูลค่ายุติธรรม จะ${pnl<0?'ขาดทุน':'กำไร'} <b>${fmt(Math.abs(pnl*100),2)}%</b>${p.prem>0&&p.move>0&&pnl<0?' แม้หุ้นจะขึ้น':''}</p>`;
+  verdict(`พรุ่งนี้เช้า`,`${sgn(pnl*100,2)}%`,
+    `มูลค่ายุติธรรมวันนี้ ${fmt(fv,2)} บาท คุณซื้อที่ ${fmt(paid,2)} คืนนี้หุ้นจริง ${sgn(p.move,1)}% ถ้าราคา DR กลับไปที่มูลค่ายุติธรรม จะ${pnl<0?'ขาดทุน':'กำไร'} <b>${fmt(Math.abs(pnl*100),2)}%</b>${p.prem>0&&p.move>0&&pnl<0?' แม้หุ้นจะขึ้น':''}`,pnl<0?'loss':'');
   stats($('kv'),[['มูลค่ายุติธรรมต่อหน่วย',fmt(fv,2)+' บาท'],['หุ้นต้องขึ้นเท่าไหร่ถึงคุ้ม',sgn(p.prem,1)+'%',p.prem>0?'hot':''],['DR ที่เท่ากับหุ้นจริง 1 หุ้น',fmt(p.ratio,0)+' หน่วย']]);
   stats($('istats'),[['ลูกค้าซื้อ DR 1,000 หน่วย ผู้ออกต้องซื้อหุ้นจริง',fmt(1000/p.ratio,2)+' หุ้น'],['ผู้ออกได้ premium ส่วนเกิน',fmt((paid-fv)*1000,0)+' บาท','good'],['ความเสี่ยงถ้าคืนนี้หุ้นขยับ '+sgn(p.move,1)+'%',sgn(-(tomorrow(p.move)-fv)*1000,0)+' บาท',p.move>0?'hot':'good']]);
 }
-const F=Lib.form('ctl',p=>{P=p;draw();});
-Lib.chrome('dr');
-const ro=new ResizeObserver(()=>draw());ro.observe($('chart'));
-F.now();
+lab('dr',draw);
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

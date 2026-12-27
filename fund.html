@@ -4,10 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>กองทุนรวม · Mutual Funds</title>
-<meta name="claude:search" content="A Thai interactive explainer of mutual funds: NAV, front-end and management fees and how fees compound over decades, comparing a low-cost index fund with an active fund. It compares Thai funds, feeder funds, offshore unit trusts, ETFs and unit-linked insurance, and shows the fund manager's fee revenue.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;600&display=swap" rel="stylesheet">
+<meta name="description" content="การลงขันเงินของนักลงทุนหลายคน ให้ บลจ. (Asset Management Company) นำไปลงทุนตามนโยบายที่กำหนด แต่ละคนถือ หน่วยลงทุน (Unit) ตามสัดส่วน และซื้อขายกันที่ราคา NAV สิ้นวัน">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -31,6 +28,7 @@
     <h1>กองทุนรวม <span class="en">Mutual Fund</span></h1>
     <p class="lead">การลงขันเงินของนักลงทุนหลายคน ให้ <b>บลจ. (Asset Management Company)</b> นำไปลงทุนตามนโยบายที่กำหนด แต่ละคนถือ <b>หน่วยลงทุน (Unit)</b> ตามสัดส่วน และซื้อขายกันที่ราคา <b>NAV</b> สิ้นวัน</p>
     <div class="chips"><span>ระดับ <b>1 · พื้นฐาน</b></span><span>ควรรู้ก่อน <b>หุ้น, พันธบัตร</b></span><span>อ่านประมาณ <b>10 นาที</b></span></div>
+    <figure class="shape draw" id="shape"></figure>
 
     <div class="story">
       <h2>ทำไมถึงมีกองทุนรวม และมันทำงานยังไง</h2>
@@ -50,7 +48,7 @@
   </div>
 </header>
 
-<section class="band panel" id="why">
+<section class="band" id="why">
   <div class="wrap">
     <h2>ผู้ซื้อได้อะไร บลจ. ได้อะไร และกองทุนมีกี่แบบ</h2>
     <div class="cols">
@@ -64,7 +62,7 @@
       </div>
     </div>
 
-    <h3 style="margin-top:14px">NAV คำนวณยังไง</h3>
+    <h3>NAV คำนวณยังไง</h3>
     <div class="eq">
       <div><b>NAV ต่อหน่วย</b><small>ราคาอ้างอิงในการซื้อขายสิ้นวัน</small></div>
       <i aria-label="เท่ากับ">=</i>
@@ -130,9 +128,9 @@
         <svg id="chart" role="img" aria-label="กราฟมูลค่าเงินลงทุนในกองทุนดัชนีเทียบกองทุน active ตามเวลา"></svg>
       </div>
       <div class="extra">
-        <div class="legend"><span><i></i>Index fund</span><span><i class="k" style="border-top-style:solid"></i>Active fund</span><span><i class="g"></i>ถ้าไม่มีค่าธรรมเนียมเลย</span></div>
+        <div class="legend"><span><i></i>Index fund</span><span><i class="k s"></i>Active fund</span><span><i class="g"></i>ถ้าไม่มีค่าธรรมเนียมเลย</span></div>
         <div class="kv" id="kv"></div>
-        <p class="note" style="margin:12px 0 0">สมมติผลตอบแทนตลาดคงที่ทุกปี และค่าใช้จ่ายทั้งหมดของกองทุนรวมอยู่ใน <b>TER</b> (Total Expense Ratio) ต่อปี</p>
+        <p class="note">สมมติผลตอบแทนตลาดคงที่ทุกปี และค่าใช้จ่ายทั้งหมดของกองทุนรวมอยู่ใน <b>TER</b> (Total Expense Ratio) ต่อปี</p>
       </div>
       <form class="ctl" id="ctl">
         <div class="hd"><h3>การลงทุน</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
@@ -163,7 +161,7 @@
   </div>
 </section>
 
-<section class="band panel" id="views">
+<section class="band" id="views">
   <div class="wrap">
     <h2>มองจากสองฝั่งของโต๊ะ</h2>
     <div class="tabs seg" role="tablist">
@@ -171,11 +169,11 @@
       <button role="tab" id="ti" aria-selected="false" aria-controls="pi" tabindex="-1">บลจ.: รายได้จากค่าธรรมเนียม</button>
     </div>
     <div id="pb" role="tabpanel" aria-labelledby="tb">
-      <form class="card" id="nf" style="margin-bottom:16px">
+      <form class="card" id="nf">
         <div class="fgrid">
-          <div class="f" style="margin-top:0"><label for="nav">NAV ต่อหน่วยสิ้นวัน <output id="navv"></output></label>
+          <div class="f"><label for="nav">NAV ต่อหน่วยสิ้นวัน <output id="navv"></output></label>
             <input type="range" id="nav" min="5" max="30" step="0.1" value="12.5" data-d="2" data-unit=" บาท"></div>
-          <div class="f" style="margin-top:0"><label for="buy">เงินที่สั่งซื้อ <output id="buyv"></output></label>
+          <div class="f"><label for="buy">เงินที่สั่งซื้อ <output id="buyv"></output></label>
             <input type="range" id="buy" min="1000" max="1000000" step="1000" value="100000" data-d="0" data-unit=" บาท"></div>
         </div>
       </form>
@@ -183,11 +181,11 @@
       <p><b>สูตรจัดสรรหน่วย:</b> หน่วยที่ได้ = เงินซื้อหลังหัก <b>Front-end fee</b> (อ้างอิงค่าจากห้องทดลองด้านบน) ÷ <b>NAV</b> สิ้นวัน — จำไว้ว่า NAV แพงหรือถูก (เช่น 10 บาท vs 30 บาท) <b>ไม่ได้บอกว่ากองนั้นถูกหรือแพง</b> เพราะวัดกันที่ % การเติบโตของ NAV ไม่ใช่ราคาต่อหน่วย</p>
     </div>
     <div id="pi" role="tabpanel" aria-labelledby="ti" hidden>
-      <form class="card" id="af" style="margin-bottom:16px">
+      <form class="card" id="af">
         <div class="fgrid">
-          <div class="f" style="margin-top:0"><label for="aum">ขนาดกองทุน (AUM) <output id="aumv"></output></label>
+          <div class="f"><label for="aum">ขนาดกองทุน (AUM) <output id="aumv"></output></label>
             <input type="range" id="aum" min="100" max="100000" step="100" value="10000" data-d="0" data-unit=" ล้านบาท"></div>
-          <div class="f" style="margin-top:0"><label for="mf">Management fee ต่อปี <output id="mfv"></output></label>
+          <div class="f"><label for="mf">Management fee ต่อปี <output id="mfv"></output></label>
             <input type="range" id="mf" min="0.1" max="2.5" step="0.05" value="1.2" data-d="2" data-unit="%"></div>
           <div class="f"><label for="tr">Trailer fee (ส่วนแบ่งให้ผู้ขาย) <output id="trv"></output></label>
             <input type="range" id="tr" min="0" max="70" step="5" value="40" data-unit="% ของค่าธรรมเนียม"></div>
@@ -218,7 +216,7 @@
           <li class="warn"><b>Feeder fund</b> ต่างประเทศแต่ละกองมีนโยบาย <b>FX Hedge</b> ต่างกัน (ป้องกันทั้งหมด / ตามดุลยพินิจ / ไม่ป้องกัน) ทำให้ผลตอบแทนเป็นเงินบาทต่างจากกองแม่ได้มาก</li>
           <li>บุคคลธรรมดาได้รับยกเว้นภาษีจากกำไรขายคืนหน่วยลงทุน (Capital gain) แต่หากรับเงินปันผลจะถูกหักภาษี ณ ที่จ่าย 10%</li>
         </ul>
-        <p class="note" style="margin-top:12px">ตรวจสอบเกณฑ์ลดหย่อนภาษีปีล่าสุดกับกรมสรรพากรและ ก.ล.ต. ก่อนใช้งานจริง</p>
+        <p class="note">ตรวจสอบเกณฑ์ลดหย่อนภาษีปีล่าสุดกับกรมสรรพากรและ ก.ล.ต. ก่อนใช้งานจริง</p>
       </div>
     </div>
 
@@ -249,7 +247,7 @@
   </div>
 </section>
 
-<section class="band panel" id="check">
+<section class="band" id="check">
   <div class="wrap">
     <h2>ทบทวนความเข้าใจ</h2>
     <div class="quiz">
@@ -260,7 +258,7 @@
       <details><summary>Unit-linked กับซื้อประกันชีวิตแยกแล้วลงทุนกองทุนเอง ต่างกันอย่างไร</summary>
         <p>Unit-linked รวมความคุ้มครองและการลงทุนไว้ในกรมธรรม์เดียว สะดวกและปรับสัดส่วนได้ แต่มีค่าการประกันภัย (COI) และค่าบริหารกรมธรรม์ซ้อนอยู่บน TER ของกองทุนอีกชั้น จึงควรเทียบค่าใช้จ่ายรวมทั้งสองทางก่อนตัดสินใจ</p></details>
     </div>
-    <h3 style="margin-top:34px">คำศัพท์ในหน้านี้</h3>
+    <h3>คำศัพท์ในหน้านี้</h3>
     <dl class="gl">
       <div><dt>NAV</dt><dd>Net Asset Value — มูลค่าทรัพย์สินสุทธิต่อหน่วยลงทุน ใช้เป็นราคาอ้างอิงในการซื้อขายสิ้นวัน</dd></div>
       <div><dt>AUM</dt><dd>Assets Under Management — ขนาดมูลค่าสินทรัพย์รวมภายใต้การบริหารของกองทุนหรือ บลจ.</dd></div>
@@ -285,44 +283,38 @@ alpha ที่ต้องทำได้เพื่อเสมอกัน: 
 <footer class="band">
   <div class="wrap">
     <div class="pn" id="pn"></div>
-    <p class="note" style="margin-top:24px">ต้นแบบเพื่อการเรียนรู้ส่วนตัว ไม่ใช่คำแนะนำการลงทุน</p>
+    <p class="note">ต้นแบบเพื่อการเรียนรู้ส่วนตัว ไม่ใช่คำแนะนำการลงทุน</p>
   </div>
 </footer>
 
 <script src="assets/lib.js"></script>
 <script>
 {
-const {$,fmt,pct,chart,stats}=Lib;
+const {$,fmt,pct,baht,short,range,form,stats,verdict,chart,lab}=Lib;
 let P=null;
-const baht=x=>fmt(x,0)+' บาท';
 const valA=(p,t)=>p.P*Math.pow((1+p.g/100)*(1-p.fa/100),t);
 const valB=(p,t,a=p.alpha)=>p.P*(1-p.front/100)*Math.pow((1+(p.g+a)/100)*(1-p.fb/100),t);
 const valN=(p,t)=>p.P*Math.pow(1+p.g/100,t);
 /* alpha that makes active = index at horizon y (closed form) */
 function breakeven(p){const r=Math.pow(valA(p,p.y)/(p.P*(1-p.front/100)),1/p.y)/(1-p.fb/100)-1;return r*100-p.g;}
 
-function draw(){
-  if(!P)return;const p=P,ts=[];for(let t=0;t<=p.y;t++)ts.push(t);
+function draw(p){
+  P=p;const ts=range(0,p.y,1);
   const top=Math.max(valN(p,p.y),valB(p,p.y))*1.08;
-  chart($('chart'),{x:[0,p.y],y:[0,top],L:58,xfmt:v=>'ปี '+fmt(v,0),yfmt:v=>v>=1e6?fmt(v/1e6,1)+'ล.':fmt(v/1e3,0)+'k',
+  chart($('chart'),{x:[0,p.y],y:[0,top],L:58,xfmt:v=>'ปี '+fmt(v,0),yfmt:short,
     series:[{pts:ts.map(t=>[t,valN(p,t)]),color:'var(--amber)',w:2},{pts:ts.map(t=>[t,valB(p,t)]),color:'var(--red)',w:2.5},{pts:ts.map(t=>[t,valA(p,t)]),color:'var(--ink)',w:2.5}],
     dots:[{x:p.y,y:valA(p,p.y)},{x:p.y,y:valB(p,p.y),color:'var(--red)'}]});
   const a=valA(p,p.y),b=valB(p,p.y),d=a-b,win=d>=0;
-  $('verdict').innerHTML=`<div class="vd"><span class="pill ${win?'':'loss'}">${win?'กองทุนดัชนีเหลือมากกว่า':'กองทุน active เหลือมากกว่า'}</span><span class="amt">ต่างกัน ${baht(Math.abs(d))}</span></div>
-    <p class="vdp">หลัง ${p.y} ปี กองทุนดัชนีเหลือ ${baht(a)} กองทุน active เหลือ ${baht(b)} ผู้จัดการต้องชนะตลาดปีละ <b>${fmt(breakeven(p),2)}%</b> แค่เพื่อให้เสมอกัน</p>`;
+  verdict(`${win?'กองทุนดัชนีเหลือมากกว่า':'กองทุน active เหลือมากกว่า'}`,`ต่างกัน ${baht(Math.abs(d))}`,
+    `หลัง ${p.y} ปี กองทุนดัชนีเหลือ ${baht(a)} กองทุน active เหลือ ${baht(b)} ผู้จัดการต้องชนะตลาดปีละ <b>${fmt(breakeven(p),2)}%</b> แค่เพื่อให้เสมอกัน`,win?'':'loss');
   stats($('kv'),[['ค่าธรรมเนียมที่จ่ายจริง (ดัชนี)',baht(valN(p,p.y)-a)],['ค่าธรรมเนียมที่จ่ายจริง (active)',baht(valN(p,p.y)-valB(p,p.y,0)),'hot'],['สัดส่วนผลตอบแทนที่ถูกกิน (active)',pct((valN(p,p.y)-valB(p,p.y,0))/(valN(p,p.y)-p.P||1),0),'hot'],['Alpha ที่ต้องทำเพื่อเสมอ',fmt(breakeven(p),2)+'% ต่อปี']]);
 }
-function navCalc(v){const front=P?P.front:1,units=v.buy*(1-front/100)/v.nav;
+function navCalc(v){const front=P.front,units=v.buy*(1-front/100)/v.nav;
   stats($('nstats'),[['หน่วยที่ได้',fmt(units,4)+' หน่วย'],['Front-end fee (ตอนซื้อ)',baht(v.buy*front/100),'hot'],['มูลค่าทันทีหลังซื้อ',baht(units*v.nav)]]);}
 function amc(v){const fee=v.aum*v.mf/100;stats($('astats'),[['ค่าธรรมเนียมรวมต่อปี',fmt(fee,1)+' ล้านบาท'],['ส่วนของผู้ขาย',fmt(fee*v.tr/100,1)+' ล้านบาท'],['เหลือให้ บลจ.',fmt(fee*(1-v.tr/100),1)+' ล้านบาท','good']]);}
-let N1=null;
-const F=Lib.form('ctl',p=>{P=p;draw();N1&&N1.now();});
-N1=Lib.form('nf',navCalc);const A=Lib.form('af',amc);
-Lib.chrome('fund');
-const ro=new ResizeObserver(()=>draw());ro.observe($('chart'));
-F.now();N1.now();A.now();
+const N1=form('nf',navCalc), A=form('af',amc);
+lab('fund',draw,p=>{draw(p);N1.now();});A.now();
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

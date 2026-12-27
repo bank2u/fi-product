@@ -1,9 +1,7 @@
-const fs=require('fs');
-const html=fs.readFileSync(''+require("path").join(__dirname,"..","autocallable.html")+'','utf8');
-global.window={};eval(fs.readFileSync(require('path').join(__dirname,'..','assets','lib.js'),'utf8'));const Lib=window.Lib;
-const code='const {rng,gauss}=Lib;'+html.slice(html.indexOf('function settle'),html.indexOf('function scenarioPath'));
+const {Lib,chk,grab,done}=require('./common.js');
+const {rng,gauss}=Lib;
 const D=21;
-eval(code);
+eval(grab('autocallable.html','function settle','function scenarioPath'));
 const N=40000;
 function price(p){ // replicates issuer() exactly
   const rn=sim(p,p.r,N,11,0),n=rn.length,d1=(p.r+p.cs)/100;let A=0,B=0,P=0,calls=0,ki=0;
@@ -12,7 +10,6 @@ function price(p){ // replicates issuer() exactly
 }
 const Ncdf=x=>{const t=1/(1+.2316419*Math.abs(x)),d=.3989423*Math.exp(-x*x/2),q=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-q:q};
 const base={T:12,obs:1,c:18,ac:100,ki:65,nc:0,vol:30,mu:6,r:2,cs:1,q:2};
-let ok=0,bad=0;const chk=(name,got,exp,tol)=>{const pass=Math.abs(got-exp)<=tol;pass?ok++:bad++;console.log((pass?'PASS':'FAIL'),name,'got',got.toFixed(4),'expected',exp.toFixed(4),'tol',tol)};
 
 // 1) never call, never KI -> pure zero-coupon bond 100*e^-(r+cs)T
 let p={...base,ac:1e9,ki:0};let r=price(p);
@@ -65,4 +62,4 @@ console.log('fair coupon base monthly',price(base).fair.toFixed(2),'quarterly',p
 // 10) non-call period: with AC=0 and nc=3, call happens exactly at month 3
 {const r=price({...base,ac:0,nc:3});chk('10 non-call 3m -> call at month 3',r.FV,(100+18*0.25)*Math.exp(-.03*0.25),1e-9);}
 console.log('fair coupon nc3 monthly vol30',price({...base,nc:3}).fair.toFixed(2),'nc3 vol25',price({...base,nc:3,vol:25}).fair.toFixed(2));
-console.log(`\n${ok} passed, ${bad} failed`);
+done();

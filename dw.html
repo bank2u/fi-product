@@ -4,10 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DW · Derivative Warrant</title>
-<meta name="claude:search" content="A Thai interactive explainer of derivative warrants (DW), call and put options issued by Thai brokers. Move the share price, strike, ratio, days left and the issuer's implied volatility to see the DW price, effective gearing and time decay, and how much the buyer pays above fair value.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;600&display=swap" rel="stylesheet">
+<meta name="description" content="Call หรือ Put Option บนหุ้นและดัชนีที่โบรกเกอร์ออกขายบนกระดาน SET ผู้ซื้อได้ Leverage สูงจำกัดขาดทุน ส่วนผู้ออกเก็บส่วนต่าง Implied Volatility">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -31,6 +28,7 @@
     <h1>DW <span class="en">Derivative Warrant</span></h1>
     <p class="lead">Call หรือ Put Option บนหุ้นและดัชนีที่โบรกเกอร์ออกขายบนกระดาน SET — <b>ผู้ซื้อได้ Leverage สูงจำกัดขาดทุน ส่วนผู้ออกเก็บส่วนต่าง Implied Volatility</b></p>
     <div class="chips"><span>ระดับ <b>3 · ซื้อขายในตลาด</b></span><span>ควรรู้ก่อน <b>Option</b></span><span>อ่านประมาณ <b>10 นาที</b></span></div>
+    <figure class="shape draw" id="shape"></figure>
 
     <div class="story">
       <h2>ทำไมถึงมี DW — และทำไมถือเฉยๆ ราคาก็ลดลงทุกวัน</h2>
@@ -49,7 +47,7 @@
   </div>
 </header>
 
-<section class="band panel" id="why">
+<section class="band" id="why">
   <div class="wrap">
     <h2>ผู้ซื้อได้อะไร ผู้ออกได้อะไร และ DW vs หุ้น vs Options</h2>
     <div class="cols">
@@ -63,7 +61,7 @@
       </div>
     </div>
 
-    <h3 style="margin-top:14px">สูตรราคา DW</h3>
+    <h3>สูตรราคา DW</h3>
     <div class="eq">
       <div><b>ราคา DW (บาท)</b><small>ต่อ 1 หน่วย DW บนกระดาน</small></div>
       <i aria-label="เท่ากับ">=</i>
@@ -129,9 +127,9 @@
         <svg id="chart" role="img" aria-label="กราฟราคา DW ตามจำนวนวันที่เหลือ เมื่อราคาหุ้นคงที่"></svg>
       </div>
       <div class="extra">
-        <div class="legend"><span><i></i>ราคา DW ที่ Issuer IV</span><span><i class="a" style="border-top-style:dashed"></i>ราคาที่ Fair IV</span></div>
+        <div class="legend"><span><i></i>ราคา DW ที่ Issuer IV</span><span><i class="a d"></i>ราคาที่ Fair IV</span></div>
         <div class="kv" id="kv"></div>
-        <h3 style="margin:18px 0 4px;font-size:1.0625rem">หุ้นขยับ DW ขยับเท่าไหร่ (วันนี้)</h3>
+        <h3>หุ้นขยับ DW ขยับเท่าไหร่ (วันนี้)</h3>
         <div class="rows" id="sens"></div>
       </div>
       <form class="ctl" id="ctl">
@@ -161,7 +159,7 @@
   </div>
 </section>
 
-<section class="band panel" id="views">
+<section class="band" id="views">
   <div class="wrap">
     <h2>มองจากสองฝั่งของโต๊ะ</h2>
     <p class="kicker">สมมติผู้ออกขาย DW ได้ 10 ล้านหน่วยตามเงื่อนไขในห้องทดลองด้านบน</p>
@@ -203,7 +201,7 @@
           <li class="warn">Market maker ได้รับยกเว้นไม่ต้องเสนอราคาในบางสถานการณ์ เช่น หุ้นแม่ติด Ceiling/Floor หรือ DW ราคาต่ำมาก</li>
           <li>เช็กตารางราคาเทียบหุ้นแม่, IV, Effective gearing และ Sensitivity ได้จากเว็บไซต์ของผู้ออกแต่ละค่าย</li>
         </ul>
-        <p class="note" style="margin-top:12px">หมายเหตุ: บางผู้ออกแสดง Conversion ratio เป็นจำนวนหุ้นต่อ 1 DW (เช่น 0.1) ซึ่งเท่ากับ 1 ÷ ค่าที่ใช้ในห้องทดลองนี้</p>
+        <p class="note">หมายเหตุ: บางผู้ออกแสดง Conversion ratio เป็นจำนวนหุ้นต่อ 1 DW (เช่น 0.1) ซึ่งเท่ากับ 1 ÷ ค่าที่ใช้ในห้องทดลองนี้</p>
       </div>
     </div>
 
@@ -234,7 +232,7 @@
   </div>
 </section>
 
-<section class="band panel" id="check">
+<section class="band" id="check">
   <div class="wrap">
     <h2>ทบทวนความเข้าใจ</h2>
     <div class="quiz">
@@ -245,7 +243,7 @@
       <details><summary>ซื้อ DW ที่ Issuer IV 38% ทั้งที่ Fair IV คือ 30% เสียเปรียบตรงไหน</summary>
         <p>จ่ายแพงกว่ามูลค่าทฤษฎีตั้งแต่วันแรก และหากผู้ออกปรับลด IV ลงมาหา 30% ราคา DW จะร่วงลงทันทีแม้หุ้นแม่จะไม่ตกเลย</p></details>
     </div>
-    <h3 style="margin-top:34px">คำศัพท์ในหน้านี้</h3>
+    <h3>คำศัพท์ในหน้านี้</h3>
     <dl class="gl">
       <div><dt>Conversion ratio</dt><dd>อัตราใช้สิทธิ — จำนวน DW ที่ใช้แทนหุ้นอ้างอิง 1 หุ้น (หรือเขียนกลับเป็นจำนวนหุ้นต่อ 1 DW)</dd></div>
       <div><dt>Effective gearing</dt><dd>อัตราทดจริง บอกว่า DW ขยับกี่ % เมื่อหุ้นแม่ขยับ 1% (= |Delta| × ราคาหุ้น ÷ (ราคา DW × Conversion ratio))</dd></div>
@@ -266,37 +264,32 @@ Effective gearing = |delta| × S ÷ (ราคา DW × อัตราใช้
 <footer class="band">
   <div class="wrap">
     <div class="pn" id="pn"></div>
-    <p class="note" style="margin-top:24px">ต้นแบบเพื่อการเรียนรู้ส่วนตัว ไม่ใช่คำแนะนำการลงทุน</p>
+    <p class="note">ต้นแบบเพื่อการเรียนรู้ส่วนตัว ไม่ใช่คำแนะนำการลงทุน</p>
   </div>
 </footer>
 
 <script src="assets/lib.js"></script>
 <script>
 {
-const {$,fmt,pct,sgn,bs,chart,rows,stats}=Lib;
+const {$,fmt,pct,sgn,range,bs,rows,stats,verdict,chart,lab}=Lib;
 const R=0.01, UNITS=1e7;
-let P=null;
 function dw(p,S=p.S,d=p.d,iv=p.iv){const g=bs(p.ty,S,p.K,d/365,R,0,iv/100);return{price:g.price/p.cr,delta:g.delta,theta:g.theta/p.cr,gear:Math.abs(g.delta)*S/(g.price||1e-9)};}
-function draw(){
-  if(!P)return;const p=P,now=dw(p),fair=dw(p,p.S,p.d,p.fv),ds=[];for(let d=p.d;d>=0;d--)ds.push(p.d-d);
+function draw(p){
+  const now=dw(p),fair=dw(p,p.S,p.d,p.fv),ds=range(0,p.d,1);
   const issuer=ds.map(x=>[x,dw(p,p.S,p.d-x).price]),fl=ds.map(x=>[x,dw(p,p.S,p.d-x,p.fv).price]);
   chart($('chart'),{x:[0,p.d],y:[0,Math.max(now.price,fair.price)*1.15+0.001],xfmt:v=>'วันที่ '+fmt(v,0),yfmt:v=>fmt(v,2),
     series:[{pts:fl,color:'var(--slate)',w:2,dash:'6 4'},{pts:issuer,color:'var(--ink)',w:2.5}],dots:[{x:0,y:now.price}]});
   const half=dw(p,p.S,Math.round(p.d/2)).price, lost=1-half/now.price;
-  $('verdict').innerHTML=`<div class="vd"><span class="pill ${lost>.3?'loss':''}">ราคา DW วันนี้</span><span class="amt">${fmt(now.price,3)} บาท</span></div>
-    <p class="vdp">ถ้าหุ้นอยู่ที่ ${fmt(p.S,2)} บาทไปเรื่อยๆ ผ่านไปครึ่งทาง DW จะเหลือ ${fmt(half,3)} (หายไป <b>${pct(lost,0)}</b>) และวันหมดอายุเหลือ ${fmt(dw(p,p.S,0).price,3)}</p>`;
+  verdict(`ราคา DW วันนี้`,`${fmt(now.price,3)} บาท`,
+    `ถ้าหุ้นอยู่ที่ ${fmt(p.S,2)} บาทไปเรื่อยๆ ผ่านไปครึ่งทาง DW จะเหลือ ${fmt(half,3)} (หายไป <b>${pct(lost,0)}</b>) และวันหมดอายุเหลือ ${fmt(dw(p,p.S,0).price,3)}`,lost>.3?'loss':'');
   stats($('kv'),[['Effective gearing',fmt(now.gear,1)+' เท่า'],['Delta',sgn(now.delta,2)],['ลดลงต่อวัน (theta)',fmt(Math.abs(now.theta),4)+' บาท','hot'],['จ่ายเกินมูลค่ายุติธรรม',pct(now.price/fair.price-1,1),'hot']]);
   rows($('sens'),[-5,-2,2,5].map(m=>{const r=dw(p,p.S*(1+m/100)).price/now.price-1;return{l:`หุ้น ${sgn(m,0)}%`,v:Math.abs(r),t:sgn(r*100,1)+'%',cls:r<0?'bad':''};}),Math.max(...[-5,5].map(m=>Math.abs(dw(p,p.S*(1+m/100)).price/now.price-1)),.01));
   const extra=(now.price-fair.price)*UNITS;
   stats($('bstats'),[['ราคาที่ IV ผู้ออก',fmt(now.price,3)],['ราคาที่ IV ยุติธรรม',fmt(fair.price,3)],['ผู้ซื้อทั้งหมดจ่ายเกินรวม',fmt(extra/1e6,2)+' ล้านบาท','hot']]);
   stats($('istats'),[['เงินที่ได้จากการขาย',fmt(now.price*UNITS/1e6,2)+' ล้านบาท'],['ส่วนต่าง IV (กำไรคาดหวัง)',fmt(extra/1e6,2)+' ล้านบาท','good'],['หุ้นที่ต้องถือ hedge',fmt(now.delta*UNITS/p.cr/1e3,0)+' พันหุ้น']]);
 }
-const F=Lib.form('ctl',p=>{P=p;draw();});
-Lib.chrome('dw');
-const ro=new ResizeObserver(()=>draw());ro.observe($('chart'));
-F.now();
+lab('dw',draw);
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

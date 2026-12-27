@@ -4,10 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Interest Rate Swap (IRS) · สวอปอัตราดอกเบี้ย</title>
-<meta name="claude:search" content="A Thai interactive explainer of THB interest rate swaps on THOR: a company with a floating-rate loan swaps to fixed. Build a yield curve, price the par swap rate from discount factors, see yearly net settlements when rates move, mark-to-market and DV01, and how the bank earns its margin and manages credit exposure.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;600&display=swap" rel="stylesheet">
+<meta name="description" content="บริษัทกู้เงินดอกเบี้ยลอยตัวแล้วทำสัญญากับธนาคารเพื่อ จ่าย Fixed รับ Floating (THOR) บน Notional ล็อกต้นทุนดอกเบี้ยคงที่ได้ทันทีโดยไม่ต้องรีไฟแนนซ์">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -31,6 +28,7 @@
     <h1>Interest Rate Swap <span class="en">IRS</span></h1>
     <p class="lead">บริษัทกู้เงินดอกเบี้ยลอยตัวแล้วทำสัญญากับธนาคารเพื่อ <b>จ่าย Fixed รับ Floating (THOR)</b> บน Notional — ล็อกต้นทุนดอกเบี้ยคงที่ได้ทันทีโดยไม่ต้องรีไฟแนนซ์</p>
     <div class="chips"><span>ระดับ <b>4 · ธนาคารและ wealth</b></span><span>ควรรู้ก่อน <b>Swap, พันธบัตร</b></span><span>อ่านประมาณ <b>14 นาที</b></span></div>
+    <figure class="shape draw" id="shape"></figure>
 
     <div class="story">
       <h2>ทำไมถึงมี Interest Rate Swap — เปลี่ยนหนี้ลอยตัวเป็นคงที่โดยไม่ต้องรีไฟแนนซ์</h2>
@@ -50,7 +48,7 @@
   </div>
 </header>
 
-<section class="band panel" id="why">
+<section class="band" id="why">
   <div class="wrap">
     <h2>บริษัทได้อะไร ธนาคารได้อะไร และ Payer vs Receiver</h2>
     <div class="cols">
@@ -64,7 +62,7 @@
       </div>
     </div>
 
-    <h3 style="margin-top:14px">ทำไมขา THOR ถึงหักล้างกันพอดี</h3>
+    <h3>ทำไมขา THOR ถึงหักล้างกันพอดี</h3>
     <div class="eq">
       <div><b>ต้นทุนรวมต่อปี</b><small>หลังทำ IRS</small></div>
       <i aria-label="เท่ากับ">=</i>
@@ -120,9 +118,9 @@
         <svg id="chart" role="img" aria-label="กราฟอัตราดอกเบี้ยรายปี: ลอยตัวที่คาดการณ์ ลอยตัวที่เกิดจริงตามสถานการณ์ และอัตราคงที่ที่จ่าย"></svg>
       </div>
       <div class="extra">
-        <div class="legend"><span><i></i>Fixed rate ที่บริษัทจ่าย</span><span><i class="a" style="border-top-style:dashed"></i>Forward THOR ที่ตลาดคาดวันนี้</span><span><i class="g"></i>THOR หลังดอกเบี้ยขยับ</span></div>
+        <div class="legend"><span><i></i>Fixed rate ที่บริษัทจ่าย</span><span><i class="a d"></i>Forward THOR ที่ตลาดคาดวันนี้</span><span><i class="g"></i>THOR หลังดอกเบี้ยขยับ</span></div>
         <div class="kv" id="kv"></div>
-        <h3 style="margin:18px 0 4px;font-size:1.0625rem">Net settlement แต่ละปี (ล้านบาท · + บริษัทรับ)</h3>
+        <h3>Net settlement แต่ละปี (ล้านบาท · + บริษัทรับ)</h3>
         <div class="rows" id="net"></div>
       </div>
       <form class="ctl" id="ctl">
@@ -154,7 +152,7 @@
   </div>
 </section>
 
-<section class="band panel" id="views">
+<section class="band" id="views">
   <div class="wrap">
     <h2>มองจากสองฝั่งของโต๊ะ</h2>
     <div class="tabs seg" role="tablist">
@@ -195,7 +193,7 @@
           <li>ทำสัญญา OTC กับธนาคารพาณิชย์ภายใต้กรอบ <b>ISDA</b> และต้องมีวงเงิน Derivatives กับธนาคาร</li>
           <li>บริษัทจดทะเบียนสามารถใช้ <b>Hedge Accounting</b> ตามมาตรฐาน <b>TFRS 9</b> เพื่อลดความผันผวนของกำไรขาดทุนจาก MTM ในงบกำไรขาดทุน</li>
         </ul>
-        <p class="note" style="margin-top:12px">รายละเอียด Day-count, Lookback convention และหลักบัญชีให้ตรวจสอบตามสัญญาและสภาวิชาชีพบัญชี</p>
+        <p class="note">รายละเอียด Day-count, Lookback convention และหลักบัญชีให้ตรวจสอบตามสัญญาและสภาวิชาชีพบัญชี</p>
       </div>
     </div>
 
@@ -226,7 +224,7 @@
   </div>
 </section>
 
-<section class="band panel" id="check">
+<section class="band" id="check">
   <div class="wrap">
     <h2>ทบทวนความเข้าใจ</h2>
     <div class="quiz">
@@ -237,7 +235,7 @@
       <details><summary>Yield curve ชัน (ระยะยาวสูงกว่าระยะสั้น) ทำให้ Par rate 5 ปีสูงกว่า THOR วันนี้ แปลว่าธนาคารเอาเปรียบไหม</summary>
         <p><b>ไม่ใช่</b> Curve ที่ชันสะท้อนว่าตลาดคาดการณ์ Forward rate ในปีถัดๆ ไปสูงขึ้น Par swap rate คือค่าเฉลี่ยถ่วงน้ำหนักของ Forward rate ตลอด 5 ปี</p></details>
     </div>
-    <h3 style="margin-top:34px">คำศัพท์ในหน้านี้</h3>
+    <h3>คำศัพท์ในหน้านี้</h3>
     <dl class="gl">
       <div><dt>Notional</dt><dd>เงินต้นสมมติที่ใช้เป็นฐานคูณคำนวณดอกเบี้ยในสัญญา IRS โดยไม่มีการโอนแลกเงินต้นจริง</dd></div>
       <div><dt>Par swap rate</dt><dd>อัตราดอกเบี้ยคงที่ยุติธรรมที่คำนวณจาก Yield curve ทำให้มูลค่าสัญญา Swap เท่ากับ 0 ในวันเริ่มต้น</dd></div>
@@ -264,29 +262,28 @@ DV01 = MTM เมื่อ curve ขยับ +1 bp − MTM เดิม
 <footer class="band">
   <div class="wrap">
     <div class="pn" id="pn"></div>
-    <p class="note" style="margin-top:24px">ต้นแบบเพื่อการเรียนรู้ส่วนตัว ไม่ใช่คำแนะนำการลงทุน</p>
+    <p class="note">ต้นแบบเพื่อการเรียนรู้ส่วนตัว ไม่ใช่คำแนะนำการลงทุน</p>
   </div>
 </footer>
 
 <script src="assets/lib.js"></script>
 <script>
 {
-const {$,fmt,pct,sgn,chart,rows,stats}=Lib;
-let P=null;
+const {$,fmt,sgn,rows,stats,verdict,chart,lab}=Lib;
 const z=(p,t,s=0)=>t<=0?p.r0/100+s:(p.rL/100+(p.r0-p.rL)/100*(1-Math.exp(-t/2))/(t/2)+s);
 const DF=(p,t,s=0)=>Math.exp(-z(p,t,s)*t);
 function curve(p,s=0){const df=[1],f=[];for(let i=1;i<=p.T;i++){df.push(DF(p,i,s));f.push(df[i-1]/df[i]-1);}const ann=df.slice(1).reduce((a,b)=>a+b,0);return{df,f,ann,par:(1-df[p.T])/ann};}
 function swap(p){const c0=curve(p),K=c0.par+p.mg/1e4,s=p.sh/1e4,c1=curve(p,s),c2=curve(p,s+1e-4);
   const mtm=cv=>p.N*((1-cv.df[p.T])-K*cv.ann);
   return{c0,c1,K,mtm0:mtm(c0),mtm:mtm(c1),dv01:mtm(c2)-mtm(c1),net:c1.f.map(f=>p.N*(f-K)),bank:p.N*p.mg/1e4*c0.ann};}
-function draw(){
-  if(!P)return;const p=P,w=swap(p),c=p.cs/1e4;
+function draw(p){
+  const w=swap(p),c=p.cs/1e4;
   const step=a=>a.flatMap((v,i)=>[[i,v*100],[i+1,v*100]]);
   const all=[...w.c0.f,...w.c1.f,w.K].map(v=>v*100),lo=Math.min(0,...all),hi=Math.max(...all)*1.15+.2;
   chart($('chart'),{x:[0,p.T],y:[lo,hi],xstep:1,xfmt:v=>'ปี '+fmt(v,0),yfmt:v=>fmt(v,1)+'%',zero:true,
     series:[{pts:step(w.c0.f),color:'var(--slate)',w:2,dash:'6 4'},{pts:step(w.c1.f),color:'var(--amber)',w:2.5},{pts:[[0,w.K*100],[p.T,w.K*100]],color:'var(--ink)',w:2.5}]});
-  $('verdict').innerHTML=`<div class="vd"><span class="pill">ต้นทุนรวมล็อกที่</span><span class="amt">${fmt((w.K+c)*100,2)}% ต่อปี</span></div>
-    <p class="vdp">Par swap rate ${p.T} ปี ${fmt(w.c0.par*100,3)}% บวก margin ${p.mg} bps และ credit spread ${p.cs} bps ถ้าดอกเบี้ยขยับ ${sgn(p.sh,0)} bps หลังทำสัญญา swap มีมูลค่า <b>${sgn(w.mtm,1)} ล้านบาท</b> สำหรับบริษัท</p>`;
+  verdict(`ต้นทุนรวมล็อกที่`,`${fmt((w.K+c)*100,2)}% ต่อปี`,
+    `Par swap rate ${p.T} ปี ${fmt(w.c0.par*100,3)}% บวก margin ${p.mg} bps และ credit spread ${p.cs} bps ถ้าดอกเบี้ยขยับ ${sgn(p.sh,0)} bps หลังทำสัญญา swap มีมูลค่า <b>${sgn(w.mtm,1)} ล้านบาท</b> สำหรับบริษัท`);
   stats($('kv'),[['Par swap rate',fmt(w.c0.par*100,3)+'%'],['มูลค่าวันแรก (หลัง margin)',sgn(w.mtm0,2)+' ล้าน',w.mtm0<0?'hot':''],['MTM หลังขยับ',sgn(w.mtm,1)+' ล้าน',w.mtm<0?'hot':'good'],['DV01',fmt(w.dv01*1e3,0)+'k บาท']]);
   const m=Math.max(...w.net.map(Math.abs),1e-9);
   rows($('net'),w.net.map((v,i)=>({l:'ปี '+(i+1),v:Math.abs(v),t:sgn(v,2),cls:v<0?'bad':''})),m);
@@ -295,12 +292,8 @@ function draw(){
   rows($('cost'),sc.flatMap(o=>[{l:`ดอกเบี้ย ${sgn(o.s,0)} bps: ลอยตัว`,v:o.fl,t:fmt(o.fl,1)+' ล้าน',cls:o.fl>o.fx?'bad':''},{l:'ทำ swap',v:o.fx,t:fmt(o.fx,1)+' ล้าน',cls:'ink'}]),mx);
   stats($('bstats'),[['รายได้ margin (มูลค่าปัจจุบัน)',fmt(w.bank*1e3,0)+'k บาท','good'],['เท่ากับต่อปีประมาณ',fmt(p.N*p.mg/1e4*1e3,0)+'k บาท'],['ธนาคารเสี่ยงเครดิตลูกค้าเมื่อ',w.mtm<0?'ตอนนี้ (MTM ลูกค้าติดลบ)':'ดอกเบี้ยลง',w.mtm<0?'hot':'']]);
 }
-const F=Lib.form('ctl',p=>{P=p;draw();});
-Lib.chrome('irs');
-new ResizeObserver(()=>draw()).observe($('chart'));
-F.now();
+lab('irs',draw);
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
