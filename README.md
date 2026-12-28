@@ -1,6 +1,6 @@
 # fi-product
 
-ห้องสมุด Product การเงิน: เว็บเรียนรู้ product การเงินที่มีในไทยด้วยตัวเอง ระดับ intermediate ถึง advanced ตั้งแต่พื้นฐานจนถึง structured note
+คู่มือ Product การเงิน: เว็บเรียนรู้ product การเงินที่มีในไทยด้วยตัวเอง ระดับ intermediate ถึง advanced ตั้งแต่พื้นฐานจนถึง structured note
 
 ทุกหน้ามีห้องทดลอง (simulation) มุมผู้ซื้อกับมุมผู้ออก บริบทตลาดไทย แบบทบทวน คำศัพท์ และสูตรที่ใช้
 

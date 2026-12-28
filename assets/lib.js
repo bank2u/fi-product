@@ -434,7 +434,7 @@ window.Lib = (() => {
     if (top) {
       const crumb = me ? `${GROUPS[me.g][0]} › ${me.name}` : 'ระดับ 1 ถึง 4';
       const link = p => `<a href="${p.file}"${p === me ? ' class="on" aria-current="page"' : ''}>${p.name}${p === me ? ' <small>หน้านี้</small>' : ''}</a>`;
-      top.innerHTML = `<a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="28" height="28">ห้องสมุด Product</a><span class="crumb">${crumb}</span>
+      top.innerHTML = `<a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="28" height="28">คู่มือ Product</a><span class="crumb">${crumb}</span>
         <details class="menu" id="menu"><summary>ทุก product</summary><div class="sheet">${GROUPS.map((g, i) => `<div><h4>${g[0]}</h4><p>${g[1]}</p>${PAGES.filter(p => p.g === i).map(link).join('')}</div>`).join('')}</div></details>`;
       document.addEventListener('click', e => { if (!$('menu').contains(e.target)) $('menu').open = false; });
       document.addEventListener('keydown', e => { if (e.key === 'Escape') $('menu').open = false; });
@@ -442,8 +442,8 @@ window.Lib = (() => {
     const pn = $('pn');
     if (pn && me) {
       const prev = PAGES[at - 1], next = PAGES[at + 1];
-      pn.innerHTML = (prev ? `<a href="${prev.file}">${mini(prev.id)}<small>ก่อนหน้า</small><b>${prev.name}</b></a>` : `<a href="index.html"><small>กลับไป</small><b>หน้าห้องสมุด</b></a>`) +
-        (next ? `<a href="${next.file}" class="nx">${mini(next.id)}<small>ถัดไป</small><b>${next.name}</b></a>` : `<a href="index.html" class="nx"><small>ดูทั้งหมด</small><b>หน้าห้องสมุด</b></a>`);
+      pn.innerHTML = (prev ? `<a href="${prev.file}">${mini(prev.id)}<small>ก่อนหน้า</small><b>${prev.name}</b></a>` : `<a href="index.html"><small>กลับไป</small><b>หน้าแรก</b></a>`) +
+        (next ? `<a href="${next.file}" class="nx">${mini(next.id)}<small>ถัดไป</small><b>${next.name}</b></a>` : `<a href="index.html" class="nx"><small>ดูทั้งหมด</small><b>หน้าแรก</b></a>`);
     }
     const links = [...document.querySelectorAll('#secnav a')];
     if (links.length) {
