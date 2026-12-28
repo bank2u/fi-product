@@ -114,11 +114,7 @@
   <div class="wrap">
     <h2>ห้องทดลอง: ล็อกอัตราแลกเปลี่ยนด้วย FX Forward</h2>
     <p class="kicker">เลือกฝั่งผู้ส่งออกหรือผู้นำเข้า ปรับ Hedge ratio และดอกเบี้ย แล้วเทียบเงินบาทจริงในแต่ละสถานการณ์</p>
-    <div class="try-guide">
-      <div><b>1. สลับ "ผู้ส่งออก" vs "ผู้นำเข้า"</b><span>ดูว่าเมื่อดอกเบี้ย USD สูงกว่าบาท (Forward discount) ผู้นำเข้ากลับได้อัตราซื้อ USD ถูกกว่า Spot วันนี้!</span></div>
-      <div><b>2. ลด Hedge ratio เหลือ 50%</b><span>ดูเส้นสีดำเอียงครึ่งทางระหว่างไม่ Hedge (ส้ม) กับ Hedge 100% — เป็นจุดสมดุลที่ธุรกิจและกองทุนนิยมใช้</span></div>
-      <div><b>3. ลงไปเล่นแท็บ "FX Swap Roll" ด้านล่าง</b><span>ลองปรับ Spot วันครบกำหนดเป็น 36 บาท ดูภาระเงินสดขาใกล้ (Near leg) ที่ต้องจ่ายก่อน</span></div>
-    </div>
+    <div id="scn"></div>
     <div class="hero">
       <div class="stage">
         <div id="verdict" aria-live="polite"></div>
@@ -152,6 +148,12 @@
             <input type="range" id="sp" min="0" max="20" step="1" value="5" data-unit=" สตางค์"></div>
         </div>
       </form>
+    </div>
+    <h3 class="try-h">ลองปรับต่อเอง</h3>
+    <div class="try-guide">
+      <div><b>1. สลับ "ผู้ส่งออก" vs "ผู้นำเข้า"</b><span>ดูว่าเมื่อดอกเบี้ย USD สูงกว่าบาท (Forward discount) ผู้นำเข้ากลับได้อัตราซื้อ USD ถูกกว่า Spot วันนี้!</span></div>
+      <div><b>2. ลด Hedge ratio เหลือ 50%</b><span>ดูเส้นสีดำเอียงครึ่งทางระหว่างไม่ Hedge (ส้ม) กับ Hedge 100% — เป็นจุดสมดุลที่ธุรกิจและกองทุนนิยมใช้</span></div>
+      <div><b>3. ลงไปเล่นแท็บ "FX Swap Roll" ด้านล่าง</b><span>ลองปรับ Spot วันครบกำหนดเป็น 36 บาท ดูภาระเงินสดขาใกล้ (Near leg) ที่ต้องจ่ายก่อน</span></div>
     </div>
   </div>
 </section>
@@ -238,9 +240,8 @@
 <section class="band" id="check">
   <div class="wrap">
     <h2>ทบทวนความเข้าใจ</h2>
+    <p class="kicker">คำถามเชิงความเข้าใจ ไม่ต้องคำนวณ ตอบในใจก่อนแล้วค่อยเปิดดู</p>
     <div class="quiz">
-      <details><summary>ดอกเบี้ยบาท 1.5%, USD 4%, Spot 34.00 บาท Forward 3 เดือนจะอยู่ที่ประมาณเท่าไหร่</summary>
-        <p>ประมาณ <b>33.79 บาท</b> (34 × 1.00375 ÷ 1.01) ต่ำกว่า Spot ราว 21 สตางค์ (Forward discount)</p></details>
       <details><summary>ผู้ส่งออกทำ Hedge 100% แล้วบาทอ่อนไป 36 บาท ถือว่าเสียหายไหม</summary>
         <p>ได้เงินบาทน้อยกว่าคนไม่ Hedge แต่ได้รายได้ตรงตามงบประมาณที่วางแผนไว้ ส่วนที่พลาดไปคือค่าเสียโอกาส ไม่ใช่ขาดทุนจากธุรกิจ — หลายบริษัทจึงเลือก Hedge บางส่วน เช่น 50–80%</p></details>
       <details><summary>FX Swap ต่างจาก Cross-Currency Swap (CCS) อย่างไร</summary>
@@ -283,7 +284,7 @@ FX swap เลื่อนวัน d เดือน (ผู้ส่งออ�
 <script src="assets/lib.js"></script>
 <script>
 {
-const {$,fmt,sgn,range,form,rows,stats,verdict,chart,lab}=Lib;
+const {$,fmt,sgn,range,form,rows,stats,verdict,chart,scenes,lab}=Lib;
 let P=null,Q=null;
 const fwd=(S,rt,ru,m)=>S*(1+rt/100*m/12)/(1+ru/100*m/12);
 const cust=p=>fwd(p.S,p.rt,p.ru,p.m)+(p.sd==='ex'?-1:1)*p.sp/100;
@@ -316,7 +317,15 @@ function drawR(){
   stats($('rstats'),[['อัตรารวมต่อ USD',fmt(r.total,3)],['เทียบ forward เดิม',sgn((r.total-r.F1)*100,1)+' สต.'],['เงินบาทที่ได้ทั้งหมด',fmt(r.total*p.amt,3)+' ล้าน']]);
 }
 form('rf',q=>{Q=q;drawR();}).now();
-lab('fxfwd',draw);
+const L=lab('fxfwd',draw);
+scenes('scn',[
+  {t:'ดอกเบี้ยบาทสูงกว่า USD',q:'ผู้ส่งออกจะได้รับ 1 ล้านดอลลาร์ในอีก 3 เดือน ถ้าดอกเบี้ยบาท 3% แต่ดอกเบี้ย USD แค่ 1% ราคา Forward ที่ขายได้จะสูงหรือต่ำกว่า Spot',
+   o:['สูงกว่า Spot','ต่ำกว่า Spot','เท่ากับ Spot'],a:0,v:{sd:'ex',rt:3,ru:1},
+   why:'สูงกว่า เพราะธนาคารสร้าง Forward จากการกู้ USD มาแลกเป็นบาทแล้วฝากไว้ ได้ดอกเบี้ยบาทมากกว่าที่จ่ายดอกเบี้ย USD ส่วนต่างนี้ส่งต่อมาเป็นราคา Forward ที่ดีขึ้น ไม่ใช่การคาดการณ์ค่าเงิน'},
+  {t:'ล็อกยาว 12 เดือน',q:'กลับมาที่ดอกเบี้ย USD 4% บาท 1% ถ้าผู้ส่งออกล็อก 12 เดือนแทน 3 เดือน ราคาที่ได้ต่อดอลลาร์จะเปลี่ยนอย่างไร',
+   o:['ดีขึ้น','แย่ลงราว 1 บาทต่อดอลลาร์','เท่าเดิม'],a:1,v:{sd:'ex',m:12,rt:1,ru:4},
+   why:'แย่ลงราว 1 บาท จาก Spot 34 เหลือราว 33 ส่วนต่างดอกเบี้ยราว 3% ต่อปีสะสมตามระยะเวลา ล็อกนานขึ้นจึงเสียส่วนต่างมากขึ้น ผู้ส่งออกต้องชั่งระหว่างความแน่นอนกับต้นทุนนี้'}
+],L.set);
 }
 </script>
 </body>

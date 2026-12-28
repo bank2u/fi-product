@@ -111,11 +111,7 @@
   <div class="wrap">
     <h2>ห้องทดลอง: Fair Forward และ Arbitrage</h2>
     <p class="kicker">เลื่อนราคาที่ตลาดเสนอให้เพี้ยนจากราคายุติธรรม แล้วดูขั้นตอนทำกำไรแบบไร้ความเสี่ยงทีละก้าว</p>
-    <div class="try-guide">
-      <div><b>1. เลื่อน Mispricing เป็น +2%</b><span>ดูขั้นตอน <b>Cash-and-carry arbitrage</b> ด้านล่างกราฟ: ขาย Forward แพง + กู้ซื้อ Spot มาถือรอส่งมอบ</span></div>
-      <div><b>2. เลื่อน Mispricing เป็น −2%</b><span>ดูทิศทางกลับกัน (<b>Reverse cash-and-carry</b>): ซื้อ Forward ถูก + ยืมของมาขาย Short เอาเงินไปฝาก</span></div>
-      <div><b>3. ตั้งรายได้จากการถือ (q) ให้สูงกว่าดอกเบี้ย (r)</b><span>สังเกต <b>Basis (F* − S)</b> พลิกติดลบเหมือน SET50 Futures ช่วงก่อนฤดูปันผล</span></div>
-    </div>
+    <div id="scn"></div>
     <div class="hero">
       <div class="stage">
         <div id="verdict" aria-live="polite"></div>
@@ -144,6 +140,12 @@
         <div class="f"><label for="dev">Mispricing (ห่างจากราคายุติธรรม) <output id="devv"></output></label>
           <input type="range" id="dev" min="-5" max="5" step="0.1" value="1.5" data-sign="1" data-d="1" data-unit="%"></div>
       </form>
+    </div>
+    <h3 class="try-h">ลองปรับต่อเอง</h3>
+    <div class="try-guide">
+      <div><b>1. เลื่อน Mispricing เป็น +2%</b><span>ดูขั้นตอน <b>Cash-and-carry arbitrage</b> ด้านล่างกราฟ: ขาย Forward แพง + กู้ซื้อ Spot มาถือรอส่งมอบ</span></div>
+      <div><b>2. เลื่อน Mispricing เป็น −2%</b><span>ดูทิศทางกลับกัน (<b>Reverse cash-and-carry</b>): ซื้อ Forward ถูก + ยืมของมาขาย Short เอาเงินไปฝาก</span></div>
+      <div><b>3. ตั้งรายได้จากการถือ (q) ให้สูงกว่าดอกเบี้ย (r)</b><span>สังเกต <b>Basis (F* − S)</b> พลิกติดลบเหมือน SET50 Futures ช่วงก่อนฤดูปันผล</span></div>
     </div>
   </div>
 </section>
@@ -221,11 +223,10 @@
 <section class="band" id="check">
   <div class="wrap">
     <h2>ทบทวนความเข้าใจ</h2>
+    <p class="kicker">คำถามเชิงความเข้าใจ ไม่ต้องคำนวณ ตอบในใจก่อนแล้วค่อยเปิดดู</p>
     <div class="quiz">
-      <details><summary>หุ้นปันผลสูง 4% แต่ดอกเบี้ย 2% ราคา Futures จะสูงหรือต่ำกว่าราคาหุ้น</summary>
+      <details><summary>หุ้นที่ปันผลสูงกว่าดอกเบี้ย ราคา Futures จะสูงหรือต่ำกว่าราคาหุ้น</summary>
         <p><b>ต่ำกว่า</b> เพราะผู้ถือหุ้นจริงได้ปันผลสูงกว่าต้นทุนดอกเบี้ย ส่วนผู้ซื้อ Futures ไม่ได้ปันผล จึงต้องได้ราคาที่ต่ำกว่า Spot เพื่อชดเชย (Cost of carry ติดลบ)</p></details>
-      <details><summary>ราคา Forward ในตลาดสูงกว่าราคายุติธรรม (F*) ต้องทำยังไงถึงได้กำไรไร้ความเสี่ยง</summary>
-        <p>ทำ <b>Cash-and-carry arbitrage</b>: ขาย Forward ที่ราคาตลาด กู้เงินซื้อสินทรัพย์วันนี้ ถือรอแล้วส่งมอบตามสัญญา ลองปรับ Mispricing เป็นบวกในห้องทดลองเพื่อดูตัวเลข</p></details>
       <details><summary>ราคา Forward สูงกว่า Spot แปลว่าตลาดทายว่าราคาจะขึ้นใช่ไหม</summary>
         <p><b>ไม่ใช่</b> ราคา Forward สะท้อนต้นทุนการถือครอง (Cost of carry = ดอกเบี้ย − รายได้ระหว่างถือ) เป็นหลัก ไม่ได้เป็นการพยากรณ์ทิศทางราคา</p></details>
     </div>
@@ -260,7 +261,7 @@
 <script src="assets/lib.js"></script>
 <script>
 {
-const {$,fmt,sgn,short,rows,stats,steps,verdict,chart,lab}=Lib;
+const {$,fmt,sgn,short,rows,stats,steps,verdict,chart,scenes,lab}=Lib;
 const Q=1000;
 /* fair forward and arbitrage profit at delivery, per unit */
 function fwd(p){const T=p.m/12,F0=p.S*Math.exp((p.r-p.q)/100*T),F=F0*(1+p.dev/100);return{T,F0,F,profit:Math.abs(F-F0),pv:Math.abs(F-F0)*Math.exp(-p.r/100*T)};}
@@ -293,7 +294,15 @@ function draw(p){
   stats($('dstats'),[['ขายให้ลูกค้าที่ (รวม spread 0.2%)',fmt(o.F0*1.002,2)],['ต้นทุนสร้าง forward',fmt(o.F0,2)],['กำไรต่อสัญญา 1,000 หน่วย',fmt(o.F0*0.002*Q,0)+' บาท','good']]);
   steps($('dsteps'),[`กู้เงิน ${fmt(borrow*Q,0)} บาท ที่ดอกเบี้ย ${p.r}% ต่อปี`,`ซื้อของ ${fmt(Math.exp(-p.q/100*T)*Q,1)} หน่วย รายได้จากการถือทบกลับจนครบ 1,000 หน่วย`,`ครบกำหนด ส่งของให้ลูกค้า รับเงินตามราคา forward แล้วคืนเงินกู้ ${fmt(o.F0*Q,0)} บาท`,`ความเสี่ยงราคาเป็นศูนย์ เหลือความเสี่ยงที่ลูกค้าผิดนัด ธนาคารจึงต้องให้วงเงินและเก็บหลักประกัน`]);
 }
-lab('forward',draw);
+const L=lab('forward',draw);
+scenes('scn',[
+  {t:'ดอกเบี้ยสูงกว่าปันผล',q:'ดอกเบี้ย 5% ต่อปี สินค้าไม่มีรายได้จากการถือ (เช่น ทองคำ) ราคาส่งมอบอีก 6 เดือนที่ยุติธรรม สูงหรือต่ำกว่าราคาวันนี้',
+   o:['สูงกว่า','ต่ำกว่า','เท่ากัน'],a:0,v:{r:5,q:0,dev:0},
+   why:'สูงกว่าราว 2.5% คนขาย Forward ต้องกู้เงินมาซื้อของถือไว้ 6 เดือน ราคา Forward จึงต้องชดเชยดอกเบี้ยที่เสียไป ไม่ได้แปลว่าตลาดคาดว่าราคาจะขึ้น'},
+  {t:'Forward แพงเกินไป',q:'ตลาดเสนอราคา Forward สูงกว่าราคายุติธรรม 2% คนที่ทำ Arbitrage ควรทำอย่างไร',
+   o:['ซื้อ Forward ไว้','ขาย Forward แล้วกู้เงินซื้อของจริงถือไว้','ไม่ทำอะไร เพราะต้องเดาทิศราคา'],a:1,v:{dev:2},
+   why:'ขายของที่แพง (Forward) แล้วสร้างของเดียวกันที่ถูกกว่า (กู้เงินซื้อของจริงถือไว้) วันส่งมอบส่งของที่ถือไว้ได้เลย กำไรล็อกตั้งแต่วันแรกโดยไม่ต้องสนใจว่าราคาจะไปทางไหน'}
+],L.set);
 }
 </script>
 </body>

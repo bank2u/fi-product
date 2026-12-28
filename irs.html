@@ -107,11 +107,7 @@
   <div class="wrap">
     <h2>ห้องทดลอง: สร้าง Yield Curve, คำนวณ Par Swap Rate และ DV01</h2>
     <p class="kicker">ปรับรูปทรง Yield curve และแรงกระแทกของดอกเบี้ยหลังทำสัญญา เพื่อดู Par rate, MTM และ Net settlement รายปี</p>
-    <div class="try-guide">
-      <div><b>1. เลื่อน Curve shift จาก +100 → −100 bps</b><span>ดู MTM ของบริษัทพลิกติดลบหนัก — นี่คือจังหวะที่ธนาคารเริ่มมี Credit exposure กับลูกค้า</span></div>
-      <div><b>2. ตั้ง Long-term rate สูงกว่า THOR (Curve ชัน)</b><span>ดู <b>Par swap rate</b> 5 ปีสูงกว่า THOR วันนี้ทันที เพราะมันคือค่าเฉลี่ยถ่วงน้ำหนักของ Forward rate ในอนาคต</span></div>
-      <div><b>3. ขยาย Tenor จาก 2 ปี → 10 ปี</b><span>สังเกตค่า <b>DV01</b> พุ่งขึ้นหลายเท่าตัว ยิ่งสัญญาอายุยาว MTM ยิ่งเหวี่ยงแรงต่อดอกเบี้ยทุก 1 bp</span></div>
-    </div>
+    <div id="scn"></div>
     <div class="hero">
       <div class="stage">
         <div id="verdict" aria-live="polite"></div>
@@ -126,8 +122,6 @@
       <form class="ctl" id="ctl">
         <div class="hd"><h3>สเปก Swap</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
         <div class="grid2">
-          <div class="f"><label for="N">Notional (เงินต้นสมมติ) <output id="Nv"></output></label>
-            <input type="range" id="N" min="100" max="2000" step="50" value="500" data-unit=" ล้านบาท"></div>
           <div class="f"><label for="T">Tenor (อายุสัญญา) <output id="Tv"></output></label>
             <input type="range" id="T" min="1" max="10" step="1" value="5" data-unit=" ปี"></div>
         </div>
@@ -147,7 +141,18 @@
           <div class="f"><label for="sh">Parallel curve shift (หลังทำสัญญา) <output id="shv"></output></label>
             <input type="range" id="sh" min="-200" max="200" step="25" value="100" data-sign="1" data-unit=" bps"></div>
         </div>
+        <details class="math adv">
+          <summary>ปรับเพิ่มเติม</summary>
+          <div class="f"><label for="N">Notional (เงินต้นสมมติ) <output id="Nv"></output></label>
+            <input type="range" id="N" min="100" max="2000" step="50" value="500" data-unit=" ล้านบาท"></div>
+        </details>
       </form>
+    </div>
+    <h3 class="try-h">ลองปรับต่อเอง</h3>
+    <div class="try-guide">
+      <div><b>1. เลื่อน Curve shift จาก +100 → −100 bps</b><span>ดู MTM ของบริษัทพลิกติดลบหนัก — นี่คือจังหวะที่ธนาคารเริ่มมี Credit exposure กับลูกค้า</span></div>
+      <div><b>2. ตั้ง Long-term rate สูงกว่า THOR (Curve ชัน)</b><span>ดู <b>Par swap rate</b> 5 ปีสูงกว่า THOR วันนี้ทันที เพราะมันคือค่าเฉลี่ยถ่วงน้ำหนักของ Forward rate ในอนาคต</span></div>
+      <div><b>3. ขยาย Tenor จาก 2 ปี → 10 ปี</b><span>สังเกตค่า <b>DV01</b> พุ่งขึ้นหลายเท่าตัว ยิ่งสัญญาอายุยาว MTM ยิ่งเหวี่ยงแรงต่อดอกเบี้ยทุก 1 bp</span></div>
     </div>
   </div>
 </section>
@@ -227,13 +232,12 @@
 <section class="band" id="check">
   <div class="wrap">
     <h2>ทบทวนความเข้าใจ</h2>
+    <p class="kicker">คำถามเชิงความเข้าใจ ไม่ต้องคำนวณ ตอบในใจก่อนแล้วค่อยเปิดดู</p>
     <div class="quiz">
       <details><summary>ทำไมวันแรกที่ทำ Swap ที่ Par swap rate มูลค่าสัญญาจึงเท่ากับ 0</summary>
         <p>เพราะ <b>Par swap rate</b> ถูกคำนวณจาก Discount factor ให้มูลค่าปัจจุบันของขาคงที่เท่ากับขาลอยตัวพอดี สองฝั่งไม่ได้เปรียบกัน (ก่อนบวก Bank margin)</p></details>
-      <details><summary>บริษัทเป็นฝั่ง Payer (จ่ายคงที่) แล้วดอกเบี้ยพุ่งขึ้น +100 bps ทั้งเส้น MTM จะเป็นบวกหรือลบ</summary>
-        <p><b>เป็นบวกต่อฝั่ง Payer</b> เพราะบริษัทล็อกอัตราจ่ายต่ำไว้แล้วแต่จะรับขาลอยตัวสูงขึ้น ขนาดกำไร MTM ประมาณ <b>DV01 × 100</b></p></details>
-      <details><summary>Yield curve ชัน (ระยะยาวสูงกว่าระยะสั้น) ทำให้ Par rate 5 ปีสูงกว่า THOR วันนี้ แปลว่าธนาคารเอาเปรียบไหม</summary>
-        <p><b>ไม่ใช่</b> Curve ที่ชันสะท้อนว่าตลาดคาดการณ์ Forward rate ในปีถัดๆ ไปสูงขึ้น Par swap rate คือค่าเฉลี่ยถ่วงน้ำหนักของ Forward rate ตลอด 5 ปี</p></details>
+      <details><summary>ทำ Swap ล็อกดอกเบี้ยแล้ว บริษัทยังต้องระวังอะไรอีก</summary>
+        <p>Swap ล็อกแค่ดอกเบี้ยอ้างอิง <b>Credit spread</b> ของเงินกู้ยังเปลี่ยนได้เมื่อต้องกู้ใหม่ ถ้ายกเลิกก่อนครบกำหนดต้องจ่ายหรือรับตาม <b>MTM</b> วันนั้น และถ้าคืนเงินกู้ก่อน Swap จะเหลือเป็นการเดาดอกเบี้ยล้วนๆ</p></details>
     </div>
     <h3>คำศัพท์ในหน้านี้</h3>
     <dl class="gl">
@@ -269,7 +273,7 @@ DV01 = MTM เมื่อ curve ขยับ +1 bp − MTM เดิม
 <script src="assets/lib.js"></script>
 <script>
 {
-const {$,fmt,sgn,rows,stats,verdict,chart,lab}=Lib;
+const {$,fmt,sgn,rows,stats,verdict,chart,scenes,lab}=Lib;
 const z=(p,t,s=0)=>t<=0?p.r0/100+s:(p.rL/100+(p.r0-p.rL)/100*(1-Math.exp(-t/2))/(t/2)+s);
 const DF=(p,t,s=0)=>Math.exp(-z(p,t,s)*t);
 function curve(p,s=0){const df=[1],f=[];for(let i=1;i<=p.T;i++){df.push(DF(p,i,s));f.push(df[i-1]/df[i]-1);}const ann=df.slice(1).reduce((a,b)=>a+b,0);return{df,f,ann,par:(1-df[p.T])/ann};}
@@ -292,7 +296,15 @@ function draw(p){
   rows($('cost'),sc.flatMap(o=>[{l:`ดอกเบี้ย ${sgn(o.s,0)} bps: ลอยตัว`,v:o.fl,t:fmt(o.fl,1)+' ล้าน',cls:o.fl>o.fx?'bad':''},{l:'ทำ swap',v:o.fx,t:fmt(o.fx,1)+' ล้าน',cls:'ink'}]),mx);
   stats($('bstats'),[['รายได้ margin (มูลค่าปัจจุบัน)',fmt(w.bank*1e3,0)+'k บาท','good'],['เท่ากับต่อปีประมาณ',fmt(p.N*p.mg/1e4*1e3,0)+'k บาท'],['ธนาคารเสี่ยงเครดิตลูกค้าเมื่อ',w.mtm<0?'ตอนนี้ (MTM ลูกค้าติดลบ)':'ดอกเบี้ยลง',w.mtm<0?'hot':'']]);
 }
-lab('irs',draw);
+const L=lab('irs',draw);
+scenes('scn',[
+  {t:'ดอกเบี้ยขึ้นหลังทำสัญญา',q:'บริษัทจ่ายคงที่ รับลอยตัว ทำสัญญาไปแล้ว ดอกเบี้ยทั้งเส้นขึ้นอีก 1% มูลค่า Swap (MTM) ของบริษัทเป็นบวกหรือลบ',
+   o:['บวก','ลบ','ยังเป็นศูนย์'],a:0,v:{sh:100},
+   why:'เป็นบวก บริษัทล็อกจ่ายคงที่ไว้ต่ำกว่าอัตราที่ตลาดต้องการตอนนี้ ขาลอยตัวที่รับจะสูงขึ้น ถ้ายกเลิกสัญญาวันนี้ธนาคารต้องจ่ายให้บริษัท ส่วนธนาคารที่ไม่ได้ Hedge จะขาดทุนเท่ากัน'},
+  {t:'Curve ชัน',q:'THOR วันนี้ 1% แต่ดอกเบี้ยระยะยาว 3% ถ้าล็อกดอกเบี้ยคงที่ 5 ปีด้วย Swap จะได้อัตราราวเท่าไหร่ (ยังไม่รวม Margin และ Credit spread)',
+   o:['ราว 1% เท่า THOR','สูงกว่า THOR ชัดเจน','ต่ำกว่า THOR'],a:1,v:{r0:1,rL:3,sh:0},
+   why:'สูงกว่า THOR ชัดเจน Par swap rate คือค่าเฉลี่ยของดอกเบี้ยลอยตัวที่ตลาดคาดตลอด 5 ปี เมื่อ Curve ชัน ตลาดคาดว่าดอกเบี้ยลอยตัวจะสูงขึ้น ธนาคารไม่ได้เอาเปรียบ ดู Par swap rate ในคำอธิบายใต้หัวผล'}
+],L.set);
 }
 </script>
 </body>

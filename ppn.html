@@ -113,11 +113,7 @@
   <div class="wrap">
     <h2>ห้องทดลอง: ประกอบ PPN จากเงิน 100 บาท</h2>
     <p class="kicker">ปรับดอกเบี้ย ความผันผวน ระดับคุ้มครอง และ Cap แล้วดูเงิน 100 บาทถูกแบ่งเป็นกี่ชิ้นและได้ PR เท่าไหร่</p>
-    <div class="try-guide">
-      <div><b>1. เพิ่ม Funding rate จาก 1.75% → 4.5%</b><span>ดู Zero bond ถูกลงจนเหลืองบ Option เพิ่มมหาศาล ดัน <b>Participation rate</b> พุ่งทะลุ 60%+</span></div>
-      <div><b>2. ลด Principal protection จาก 100% → 95%</b><span>เงิน 5 บาทที่ยอมเสี่ยงเพิ่มขึ้นทำให้งบซื้อ Call โตขึ้นหลายเท่าตัว</span></div>
-      <div><b>3. ลองตั้ง Cap เหลือ 30%</b><span>Call เปลี่ยนเป็น <b>Call spread</b> ที่ถูกลงทำให้ PR สูงขึ้น แลกกับเส้นกราฟฝั่งขวาที่หักแบนราบตรงเพดาน</span></div>
-    </div>
+    <div id="scn"></div>
     <div class="hero">
       <div class="stage">
         <div id="verdict" aria-live="polite"></div>
@@ -152,6 +148,12 @@
         </div>
         <p class="note">Cap 100% ในที่นี้ถือว่าแทบไม่มีเพดานขาขึ้น</p>
       </form>
+    </div>
+    <h3 class="try-h">ลองปรับต่อเอง</h3>
+    <div class="try-guide">
+      <div><b>1. เพิ่ม Funding rate จาก 1.75% → 4.5%</b><span>ดู Zero bond ถูกลงจนเหลืองบ Option เพิ่มมหาศาล ดัน <b>Participation rate</b> พุ่งทะลุ 60%+</span></div>
+      <div><b>2. ลด Principal protection จาก 100% → 95%</b><span>เงิน 5 บาทที่ยอมเสี่ยงเพิ่มขึ้นทำให้งบซื้อ Call โตขึ้นหลายเท่าตัว</span></div>
+      <div><b>3. ลองตั้ง Cap เหลือ 30%</b><span>Call เปลี่ยนเป็น <b>Call spread</b> ที่ถูกลงทำให้ PR สูงขึ้น แลกกับเส้นกราฟฝั่งขวาที่หักแบนราบตรงเพดาน</span></div>
     </div>
   </div>
 </section>
@@ -235,9 +237,8 @@
 <section class="band" id="check">
   <div class="wrap">
     <h2>ทบทวนความเข้าใจ</h2>
+    <p class="kicker">คำถามเชิงความเข้าใจ ไม่ต้องคำนวณ ตอบในใจก่อนแล้วค่อยเปิดดู</p>
     <div class="quiz">
-      <details><summary>ทำไมช่วงดอกเบี้ยต่ำ PPN คุ้มครอง 100% มักให้ Participation rate ต่ำมาก</summary>
-        <p>เพราะ <b>Zero-coupon bond</b> แพงมาก (ราคาใกล้ 100) จึงแทบไม่เหลืองบไปซื้อ Call Option ผู้ออกจึงมักแก้ด้วยการลดคุ้มครองเหลือ 90–95%, ยืดอายุ Note, หรือใส่ <b>Cap</b></p></details>
       <details><summary>การใส่ Cap ช่วยเพิ่ม Participation rate ได้ยังไง</summary>
         <p>Cap เปลี่ยนจากการซื้อ Call เดี่ยว เป็น <b>Call spread</b> (ซื้อ Call ที่ Strike 100 และขาย Call ที่ระดับ Cap) ทำให้ต้นทุน Option ถูกลง งบเท่าเดิมจึงซื้อ Participation rate ได้สูงขึ้น แลกกับการไม่รับกำไรเกินเพดาน</p></details>
       <details><summary>PPN กับ Autocallable Note ต่างกันตรงไหนเรื่อง Option</summary>
@@ -276,7 +277,7 @@ Participation PR = งบ option ÷ ราคา call
 <script src="assets/lib.js"></script>
 <script>
 {
-const {$,fmt,sgn,range,bs,rows,stats,verdict,chart,lab}=Lib;
+const {$,fmt,sgn,range,bs,rows,stats,verdict,chart,scenes,lab}=Lib;
 function build(p){const r=p.r/100,q=p.q/100,v=p.vol/100,DF=Math.exp(-r*p.T),bond=p.pr*DF,budget=100-bond-p.fee,
   capped=p.cap<100,call=bs('call',100,100,p.T,r,q,v).price-(capped?bs('call',100,100*(1+p.cap/100),p.T,r,q,v).price:0),
   PR=Math.max(0,budget)/call,dep=Math.exp(r*p.T)-1,be=PR>0?dep/PR:Infinity;
@@ -293,7 +294,15 @@ function draw(p){
   stats($('bstats'),[['เงินฝากได้แน่นอน',fmt(b.dep*100,2)+'%'],['หุ้นต้องขึ้นเกิน',b.be<10?fmt(b.be*100,1)+'%':'—','hot'],['ปันผลที่ไม่ได้ (โดยประมาณ)',fmt(p.q*p.T,1)+'%']]);
   stats($('istats'),[['ระดมทุนผ่าน zero bond',fmt(b.bond,1)+' ต่อ 100'],['รายได้ค่าธรรมเนียม',fmt(p.fee,2)+' ต่อ 100','good'],['ถ้าขาย 500 ล้านบาท รายได้',fmt(p.fee*5,1)+' ล้านบาท','good']]);
 }
-lab('ppn',draw);
+const L=lab('ppn',draw);
+scenes('scn',[
+  {t:'ดอกเบี้ยต่ำ',q:'PPN คุ้มครองเงินต้น 100% อายุ 2 ปี ถ้าดอกเบี้ยของผู้ออกลดจาก 1.75% เหลือ 0.5% Participation rate จะเป็นอย่างไร',
+   o:['สูงขึ้น','ต่ำลงมาก','ไม่เปลี่ยน'],a:1,v:{r:0.5},
+   why:'ต่ำลงจนเหลือ 0% เพราะต้องกันเงินราว 99 บาทไว้ซื้อ Zero bond ให้โตกลับเป็น 100 เงินที่เหลือไม่พอจ่ายค่าธรรมเนียมด้วยซ้ำ ไม่มีงบซื้อ Call เลย ช่วงดอกเบี้ยต่ำ PPN คุ้มครอง 100% จึงให้ขาขึ้นน้อยหรือต้องลดการคุ้มครองลง'},
+  {t:'คุ้มครอง 90%',q:'ถ้ายอมให้คุ้มครองเงินต้นแค่ 90% แทน 100% Participation rate จะเปลี่ยนแค่ไหน',
+   o:['แทบไม่เปลี่ยน','สูงขึ้นหลายเท่า','ต่ำลง'],a:1,v:{pr:90},
+   why:'สูงขึ้นหลายเท่า เพราะ Zero bond ที่ต้องโตกลับเป็นแค่ 90 ราคาถูกลงเกือบ 10 บาท เงินส่วนนั้นไปซื้อ Call ได้ทั้งหมด ยอมเสี่ยงเงินต้นเล็กน้อยจึงแลกขาขึ้นได้มาก'}
+],L.set);
 }
 </script>
 </body>

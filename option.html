@@ -130,11 +130,7 @@
   <div class="wrap">
     <h2>ห้องทดลอง: Payoff, Time Value และ Greeks</h2>
     <p class="kicker">เลือก 1 ใน 4 ตำแหน่ง แล้วขยับ Spot, Days to expiry และ Implied volatility เพื่อดูเส้นมูลค่าและ Greeks</p>
-    <div class="try-guide">
-      <div><b>1. สลับดูทั้ง 4 ตำแหน่ง (Call / Put)</b><span>สังเกตกราฟ Payoff พลิกด้านและความไม่สมมาตรระหว่างคนซื้อ (ขาดทุนจำกัด) กับคนขาย (กำไรจำกัด)</span></div>
-      <div><b>2. เลื่อน Days to expiry ลงสู่ 0</b><span>ดูเส้นประสีฟ้า (มูลค่าวันนี้) ค่อยๆ ยุบลงมาชนเส้นทึบ เพราะ <b>Time value</b> ละลายหายหมด</span></div>
-      <div><b>3. เพิ่ม Implied vol จาก 25% → 50%</b><span>เห็นทันทีว่า Premium แพงขึ้นเกือบเท่าตัว — ยิ่งตลาดเหวี่ยง ประกันยิ่งแพง</span></div>
-    </div>
+    <div id="scn"></div>
     <div class="hero">
       <div class="stage">
         <div id="verdict" aria-live="polite"></div>
@@ -174,6 +170,12 @@
             <input type="range" id="r" min="0" max="8" step="0.25" value="1" data-unit="%"></div>
         </div>
       </form>
+    </div>
+    <h3 class="try-h">ลองปรับต่อเอง</h3>
+    <div class="try-guide">
+      <div><b>1. สลับดูทั้ง 4 ตำแหน่ง (Call / Put)</b><span>สังเกตกราฟ Payoff พลิกด้านและความไม่สมมาตรระหว่างคนซื้อ (ขาดทุนจำกัด) กับคนขาย (กำไรจำกัด)</span></div>
+      <div><b>2. เลื่อน Days to expiry ลงสู่ 0</b><span>ดูเส้นประสีฟ้า (มูลค่าวันนี้) ค่อยๆ ยุบลงมาชนเส้นทึบ เพราะ <b>Time value</b> ละลายหายหมด</span></div>
+      <div><b>3. เพิ่ม Implied vol จาก 25% → 50%</b><span>เห็นทันทีว่า Premium แพงขึ้นเกือบเท่าตัว — ยิ่งตลาดเหวี่ยง ประกันยิ่งแพง</span></div>
     </div>
   </div>
 </section>
@@ -268,11 +270,10 @@
 <section class="band" id="check">
   <div class="wrap">
     <h2>ทบทวนความเข้าใจ</h2>
+    <p class="kicker">คำถามเชิงความเข้าใจ ไม่ต้องคำนวณ ตอบในใจก่อนแล้วค่อยเปิดดู</p>
     <div class="quiz">
-      <details><summary>ซื้อ Call Strike 100 จ่าย Premium 5 บาท วันหมดอายุหุ้นปิดที่ 103 บาท กำไรหรือขาดทุน</summary>
-        <p><b>ขาดทุน 2 บาทต่อหุ้น</b> เพราะใช้สิทธิได้ส่วนต่าง 3 บาท (103 − 100) แต่จ่ายค่า Premium ไปแล้ว 5 บาท จุดคุ้มทุน (Breakeven) คือ 105 บาท</p></details>
-      <details><summary>ทำไม Option ที่ At-the-money เสีย Time value ต่อวันเร็วที่สุดช่วงใกล้หมดอายุ</summary>
-        <p>ยิ่งใกล้หมดอายุ โอกาสที่ราคาจะวิ่งข้าม Strike เหลือน้อยลงและต้องตัดสินในเวลาอันสั้น มูลค่าของ "โอกาส" จึงละลายเร็วมาก ลองเลื่อน Days to expiry จาก 30 ลงไปที่ 0 แล้วสังเกตค่า <b>Theta</b></p></details>
+      <details><summary>ซื้อ Put ประกันพอร์ต ต่างจากตั้ง Stop loss อย่างไร</summary>
+        <p><b>Put</b> รับประกันราคาขายขั้นต่ำจนถึงวันหมดอายุแม้ตลาดเปิดกระโดดลง แต่ต้องจ่าย Premium ส่วน Stop loss ไม่มีค่าใช้จ่ายล่วงหน้า แต่อาจขายได้ต่ำกว่าที่ตั้งไว้มาก และอาจถูกขายออกก่อนที่ราคาจะฟื้น</p></details>
       <details><summary>Market maker ขาย Call แล้ว Delta hedge ทุกวัน เมื่อไหร่ถึงจะขาดทุน</summary>
         <p>เมื่อ <b>Realized volatility</b> สูงกว่า <b>Implied volatility</b> ที่ขายไป — ทิศทางราคาขึ้นหรือลงไม่สำคัญเพราะ Delta hedge ไว้แล้ว ลองเลื่อน Realized vol ในแท็บผู้ขายดูผลลัพธ์</p></details>
     </div>
@@ -315,7 +316,7 @@ Delta hedge: ปรับจำนวนหุ้นให้เท่ากั�
 <script src="assets/lib.js"></script>
 <script>
 {
-const {$,fmt,pct,sgn,range,rng,gauss,bs,form,rows,stats,steps,verdict,chart,lab}=Lib;
+const {$,fmt,pct,sgn,range,rng,gauss,bs,form,rows,stats,steps,verdict,chart,scenes,lab}=Lib;
 const NAMES={lc:'ซื้อ call',lp:'ซื้อ put',sc:'ขาย call',sp:'ขาย put'};
 let P=null;
 
@@ -396,7 +397,18 @@ function hedge(){
 }
 
 form('hf',hedge,80);
-lab('option',draw,p=>{draw(p);hedge();});
+const L=lab('option',draw,p=>{draw(p);hedge();});
+scenes('scn',[
+  {t:'ความผันผวนเพิ่มเป็นเท่าตัว',q:'ซื้อ Call Strike 100 หุ้นอยู่ที่ 100 อีก 90 วันหมดอายุ ถ้า Implied volatility เพิ่มจาก 25% เป็น 50% ค่า Premium จะเปลี่ยนอย่างไร',
+   o:['ลดลง','เพิ่มขึ้นเกือบเท่าตัว','แทบไม่เปลี่ยน'],a:1,v:{pos:'lc',K:100,S:100,d:90,v:50},
+   why:'Premium จากราว 5 เป็นราว 10 เพราะ Option ที่ At-the-money มีราคาเกือบเป็นสัดส่วนตรงกับ Volatility ผู้ซื้อได้ประโยชน์จากการแกว่งแรงแต่เสียไม่เกิน Premium'},
+  {t:'ขาย Put ได้เท่าไหร่ เสียเท่าไหร่',q:'ขาย Put Strike 100 อายุ 90 วัน หุ้นอยู่ที่ 100 ผู้ขายกำไรได้มากที่สุดเท่าไหร่ และขาดทุนได้มากที่สุดเท่าไหร่',
+   o:['กำไรไม่จำกัด ขาดทุนไม่เกิน Premium','กำไรไม่เกิน Premium ราว 5 ขาดทุนได้ถึงราว 95','กำไรและขาดทุนพอๆ กัน'],a:1,v:{pos:'sp',K:100,S:100,d:90,v:25},
+   why:'ผู้ขาย Put ได้แค่ Premium ที่รับมา แต่ถ้าหุ้นลงแรงต้องรับซื้อที่ 100 เสมอ หุ้นไปที่ 80 ก็ขาดทุนราว 15 หลังหัก Premium เลื่อนเส้นในกราฟไปทางซ้ายดูได้ รายได้ที่ดูสม่ำเสมอแลกกับความเสี่ยงก้อนใหญ่ที่นานๆ เกิดที'},
+  {t:'ใกล้หมดอายุ',q:'ซื้อ Call Strike 100 หุ้นอยู่ที่ 100 เหลือแค่ 7 วัน ค่า Premium ถูกลงจาก 90 วันมากแค่ไหน',
+   o:['ถูกลงราว 10%','ถูกลงราวครึ่งหนึ่ง','ถูกลงเหลือราวหนึ่งในสาม หรือน้อยกว่า'],a:2,v:{pos:'lc',K:100,S:100,d:7,v:25},
+   why:'Premium เหลือราว 1.4 จากราว 5 ค่าเวลาของ Option ลดตามรากที่สองของเวลา ไม่ใช่เส้นตรง ช่วงท้ายจึงหายเร็วที่สุด คนซื้อ Option ระยะสั้นต้องให้หุ้นขยับเร็ว'}
+],L.set);
 }
 </script>
 </body>

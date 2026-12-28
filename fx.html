@@ -111,11 +111,7 @@
   <div class="wrap">
     <h2>ห้องทดลอง: ลงทุนหุ้นสหรัฐ 1 ปี แบบ Hedge vs ไม่ Hedge</h2>
     <p class="kicker">แยกผลตอบแทนเป็น 2 ส่วน (ตัวหุ้น vs ค่าเงิน) แล้วลองปรับ Hedge ratio และส่วนต่างดอกเบี้ย</p>
-    <div class="try-guide">
-      <div><b>1. เลื่อน Hedge ratio จาก 0% → 100%</b><span>ดูเส้นสีดำหมุนจากเอียงชันเป็นเกือบแนวนอน — ผลตอบแทนจะนิ่งไม่แคร์ว่าค่าเงินเหวี่ยงแค่ไหน</span></div>
-      <div><b>2. ดูช่อง "ต้นทุน hedge ต่อปี"</b><span>เมื่อดอกเบี้ย USD 4% vs THB 1% ต้นทุน Hedge จะติดลบราว −2.9%/ปี ตามสูตร Covered interest parity</span></div>
-      <div><b>3. ลองปรับ r_THB ให้สูงกว่า r_USD</b><span>ต้นทุน Hedge จะพลิกเป็น <b>บวก (Carry gain)</b> ทันที เพราะ Forward แพงกว่า Spot</span></div>
-    </div>
+    <div id="scn"></div>
     <div class="hero">
       <div class="stage">
         <div id="verdict" aria-live="polite"></div>
@@ -147,6 +143,12 @@
         </div>
       </form>
     </div>
+    <h3 class="try-h">ลองปรับต่อเอง</h3>
+    <div class="try-guide">
+      <div><b>1. เลื่อน Hedge ratio จาก 0% → 100%</b><span>ดูเส้นสีดำหมุนจากเอียงชันเป็นเกือบแนวนอน — ผลตอบแทนจะนิ่งไม่แคร์ว่าค่าเงินเหวี่ยงแค่ไหน</span></div>
+      <div><b>2. ดูช่อง "ต้นทุน hedge ต่อปี"</b><span>เมื่อดอกเบี้ย USD 4% vs THB 1% ต้นทุน Hedge จะติดลบราว −2.9%/ปี ตามสูตร Covered interest parity</span></div>
+      <div><b>3. ลองปรับ r_THB ให้สูงกว่า r_USD</b><span>ต้นทุน Hedge จะพลิกเป็น <b>บวก (Carry gain)</b> ทันที เพราะ Forward แพงกว่า Spot</span></div>
+    </div>
   </div>
 </section>
 
@@ -162,16 +164,7 @@
       <p class="callout info"><b>Hedge ไม่ได้ทำให้กำไรมากขึ้น</b> แต่ช่วยบีบช่วงผลลัพธ์ให้แคบลงและคาดเดาได้ โดยแลกกับต้นทุนเท่าส่วนต่างอัตราดอกเบี้ยในช่วงที่ดอกเบี้ยดอลลาร์สูงกว่าบาท</p>
     </div>
     <div id="pi" role="tabpanel" aria-labelledby="ti" hidden>
-      <form class="card" id="bf">
-        <div class="fgrid">
-          <div class="f"><label for="mid">Mid rate (USD/THB) <output id="midv"></output></label>
-            <input type="range" id="mid" min="30" max="40" step="0.05" value="34" data-d="2"></div>
-          <div class="f"><label for="sp">Half spread (ส่วนต่างต่อฝั่ง) <output id="spv"></output></label>
-            <input type="range" id="sp" min="0.02" max="1" step="0.01" value="0.25" data-d="2" data-unit=" บาท"></div>
-          <div class="f"><label for="amt">ยอดแลกเงิน <output id="amtv"></output></label>
-            <input type="range" id="amt" min="100" max="100000" step="100" value="10000" data-d="0" data-unit=" ดอลลาร์"></div>
-        </div>
-      </form>
+      <p class="note">ตัวอย่าง: แลก 10,000 ดอลลาร์ Mid rate 34.00 ธนาคารบวก Half spread ฝั่งละ 0.25 บาท</p>
       <div class="stats" id="bstats"></div>
       <p>ธนาคารไม่ต้องเดาทิศค่าเงิน รายได้มาจาก <b>Bid-Ask spread</b> (ส่วนต่างระหว่างราคารับซื้อกับราคาขาย) ส่วนสัญญา Forward ธนาคารสร้างได้จากการกู้สกุลหนึ่งไปฝากอีกสกุล จึงตั้งราคาตามส่วนต่างดอกเบี้ยแล้วบวก Spread</p>
     </div>
@@ -230,11 +223,10 @@
 <section class="band" id="check">
   <div class="wrap">
     <h2>ทบทวนความเข้าใจ</h2>
+    <p class="kicker">คำถามเชิงความเข้าใจ ไม่ต้องคำนวณ ตอบในใจก่อนแล้วค่อยเปิดดู</p>
     <div class="quiz">
-      <details><summary>USD/THB ขยับจาก 34 ไป 36 บาทแข็งหรืออ่อน</summary>
-        <p><b>บาทอ่อน</b> เพราะต้องใช้บาทมากขึ้นเพื่อซื้อ 1 ดอลลาร์ ผู้ลงทุนต่างประเทศที่ไม่ได้ทำ Hedge จะได้กำไรจากค่าเงินเพิ่มประมาณ +5.9%</p></details>
-      <details><summary>ทำไม Hedge 100% แล้วผลตอบแทนยังต่ำกว่าผลตอบแทนหุ้นในสกุล USD</summary>
-        <p>เพราะเมื่อดอกเบี้ยบาทต่ำกว่าดอกเบี้ยดอลลาร์ ราคา <b>Forward</b> จะต่ำกว่า <b>Spot</b> ส่วนต่างนี้คือต้นทุนการ Hedge ที่คิดเป็นเปอร์เซ็นต์ต่อปีใกล้เคียงส่วนต่างอัตราดอกเบี้ย</p></details>
+      <details><summary>USD/THB ขยับจาก 34 ไป 36 บาทแข็งหรืออ่อน ใครได้ประโยชน์</summary>
+        <p><b>บาทอ่อน</b> เพราะต้องใช้บาทมากขึ้นเพื่อซื้อ 1 ดอลลาร์ ผู้ส่งออกและผู้ลงทุนต่างประเทศที่ไม่ได้ทำ Hedge ได้ประโยชน์ ส่วนผู้นำเข้าเสียประโยชน์</p></details>
       <details><summary>ราคา Forward ที่ต่ำกว่า Spot แปลว่าตลาดคาดว่าบาทจะแข็งใช่ไหม</summary>
         <p><b>ไม่ใช่</b> ราคา Forward คำนวณจากส่วนต่างอัตราดอกเบี้ยตามหลัก Covered interest parity ไม่ได้สะท้อนการทำนายทิศทางค่าเงินในอนาคต</p></details>
     </div>
@@ -269,7 +261,7 @@ Forward 1 ปี  F = S0 · (1 + r_THB) / (1 + r_USD)
 <script src="assets/lib.js"></script>
 <script>
 {
-const {$,fmt,pct,sgn,range,form,rows,stats,verdict,chart,lab}=Lib;
+const {$,fmt,pct,sgn,range,rows,stats,verdict,chart,scenes,lab}=Lib;
 const S0=35, THB0=1e6;
 /* THB return for asset return R, fx move d (decimals), hedge ratio h */
 function ret(p,R,d,h){const usd0=THB0/S0,F=S0*(1+p.rt/100)/(1+p.ru/100),S1=S0*(1+d);
@@ -292,8 +284,18 @@ function draw(p){
 }
 function bank(b){const bid=b.mid-b.sp,ask=b.mid+b.sp;
   stats($('bstats'),[['ธนาคารรับซื้อดอลลาร์ (bid)',fmt(bid,2)],['ธนาคารขายดอลลาร์ (ask)',fmt(ask,2)],['คุณจ่ายเพิ่มจากราคากลาง',fmt(b.sp*b.amt,0)+' บาท','hot'],['คิดเป็น',pct(b.sp/b.mid,2)]]);}
-const B=form('bf',bank);
-lab('fx',draw);B.now();
+const L=lab('fx',draw);bank({mid:34,sp:0.25,amt:10000});
+scenes('scn',[
+  {t:'หุ้นขึ้น แต่บาทแข็ง',q:'หุ้นอเมริกาขึ้น 10% เป็นดอลลาร์ แต่ปีเดียวกันบาทแข็งขึ้น 10% ไม่ได้ Hedge ค่าเงิน ผลตอบแทนเป็นเงินบาทเท่าไหร่',
+   o:['ราว +10%','ราว 0% (ติดลบเล็กน้อย)','ราว −10%'],a:1,v:{R:10,fx:-10,h:0},
+   why:'ได้ราว −1% กำไรจากหุ้นถูกค่าเงินกินหมด เพราะ 1.10 × 0.90 = 0.99 ลงทุนต่างประเทศจึงเท่ากับถือสองอย่างพร้อมกัน คือตัวหุ้นและค่าเงิน'},
+  {t:'Hedge เต็ม 100%',q:'สถานการณ์เดิม แต่ Hedge ค่าเงิน 100% ด้วย Forward ผลตอบแทนเป็นบาทจะเท่ากับ +10% ของหุ้นพอดีไหม',
+   o:['ได้ +10% พอดี','ได้น้อยกว่า 10%','ได้มากกว่า 10%'],a:1,v:{R:10,fx:-10,h:100},
+   why:'ได้ราว +6% เพราะดอกเบี้ยดอลลาร์สูงกว่าบาท Forward จึงต่ำกว่า Spot ราว 3% ซึ่งเป็นต้นทุนของการ Hedge และ Hedge แค่เงินต้น ส่วนกำไร 10% ยังโดนค่าเงินอยู่'},
+  {t:'บาทอ่อน',q:'หุ้นขึ้น 10% แล้วบาทอ่อนลง 8% ถ้าไม่ Hedge กับ Hedge 100% แบบไหนได้มากกว่า',
+   o:['ไม่ Hedge','Hedge 100%','เท่ากัน'],a:0,v:{R:10,fx:8,h:0},
+   why:'ไม่ Hedge ได้ราว +19% ส่วน Hedge 100% ได้ราว +8% Hedge ไม่ได้ทำให้กำไรมากขึ้น แต่ทำให้ผลลัพธ์แคบลงและคาดเดาได้ ลองเลื่อนสัดส่วน Hedge ดูความต่าง'}
+],L.set);
 }
 </script>
 </body>

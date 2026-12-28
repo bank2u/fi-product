@@ -119,12 +119,8 @@
 <section class="band lab" id="lab">
   <div class="wrap">
     <h2>ห้องทดลอง: จำลองเส้นทางราคา 4,000 แบบ</h2>
-    <p class="kicker">ปรับเงื่อนไขใน Term sheet ด้านขวา หรือกดเลือกสถานการณ์ตัวอย่าง เพื่อดูว่า Note จบแบบไหน</p>
-    <div class="try-guide">
-      <div><b>1. กด "Crash แล้วฟื้น (2020)"</b><span>ดูว่าแม้หุ้นเคยหลุด Knock-in กลางทาง แต่ถ้ากลับมาผ่าน Autocall ในวัน Observation ได้ ก็ยังได้เงินต้น + Coupon ครบ</span></div>
-      <div><b>2. กด "หมีลากยาว (2022)"</b><span>เห็นเคสที่เจ็บที่สุด: หุ้นลงยาวหลุด KI ทำให้ขาดทุนเท่าถือหุ้นเอง ทั้งที่ไม่ได้ปันผลและไม่เคยมีโอกาสได้ Upside</span></div>
-      <div><b>3. ลองเพิ่ม Volatility เป็น 40%</b><span>แล้วเลื่อนลงไปดูแท็บ <b>"มุมผู้ออก"</b> — จะเห็นว่า Fair coupon พุ่งขึ้นทันที เพราะ Put ที่ลูกค้าขายมีราคาแพงขึ้น</span></div>
-    </div>
+    <p class="kicker">ปรับเงื่อนไขใน Term sheet ด้านขวา หรือเลือกสถานการณ์ในกล่องลองทายก่อน เพื่อดูว่า Note จบแบบไหน</p>
+    <div id="scn"></div>
     <div class="hero">
       <div class="stage">
         <div id="verdict" aria-live="polite"></div>
@@ -132,14 +128,9 @@
       </div>
       <div class="extra">
         <div class="legend"><span><i></i>เส้นทางที่กำลังดู</span><span><i class="f"></i>เส้นทางอื่นที่สุ่มได้</span><span><i class="a"></i>Autocall</span><span><i class="k"></i>Knock-in</span></div>
-        <div class="btns">
-          <button class="pri" id="again">สุ่มเส้นทางใหม่</button>
-          <span class="lbl">สถานการณ์ตัวอย่าง</span>
-          <button id="sc1" data-sc="up" aria-pressed="false">ขึ้นช้าๆ</button>
-          <button id="sc2" data-sc="side" aria-pressed="false">Sideway</button>
-          <button id="sc3" data-sc="crash" aria-pressed="false">Crash แล้วฟื้น (2020)</button>
-          <button id="sc4" data-sc="bear" aria-pressed="false">หมีลากยาว (2022)</button>
-        </div>
+        <div id="apl"></div>
+        <p class="steplog" id="obslog" aria-live="polite"></p>
+        <div class="btns"><button type="button" id="again">สุ่มเส้นทางใหม่</button></div>
         <p class="note">ตัวเลขมาจากแบบจำลอง Monte Carlo (GBM, 4,000 เส้นทาง) เพื่อการเรียนรู้ ไม่ใช่ราคาเสนอขายจริงของ product ใด</p>
       </div>
 
@@ -173,7 +164,7 @@
             <input type="range" id="mu" min="-20" max="25" step="1" value="6" data-unit="%" data-sign="1">
             <small>มุมมองของคุณต่อผลตอบแทนหุ้นอ้างอิง รวมปันผล</small></div>
         </div>
-        <details class="math">
+        <details class="math adv">
           <summary>ตัวแปรตั้งราคาของผู้ออก (Risk-neutral pricing)</summary>
           <div class="f"><label for="r">Risk-free rate <output id="rv"></output></label>
             <input type="range" id="r" min="0" max="6" step="0.25" value="1" data-unit="%"></div>
@@ -183,6 +174,12 @@
             <input type="range" id="q" min="0" max="6" step="0.5" value="3" data-unit="%"></div>
         </details>
       </form>
+    </div>
+    <h3 class="try-h">ลองปรับต่อเอง</h3>
+    <div class="try-guide">
+      <div><b>1. เลือก "Crash แล้วฟื้น (2020)" แล้วกดเล่นทีละวันสังเกต</b><span>ดูว่าแม้หุ้นเคยหลุด Knock-in กลางทาง แต่ถ้ากลับมาผ่าน Autocall ในวัน Observation ได้ ก็ยังได้เงินต้น + Coupon ครบ</span></div>
+      <div><b>2. เลือก "หมีลากยาว (2022)" แล้วกดเล่นแบบเดียวกัน</b><span>เห็นเคสที่เจ็บที่สุด: หุ้นลงยาวหลุด KI ทำให้ขาดทุนเท่าถือหุ้นเอง ทั้งที่ไม่ได้ปันผลและไม่เคยมีโอกาสได้ Upside</span></div>
+      <div><b>3. ลองเพิ่ม Volatility เป็น 40%</b><span>แล้วเลื่อนลงไปดูแท็บ <b>"มุมผู้ออก"</b> — จะเห็นว่า Fair coupon พุ่งขึ้นทันที เพราะ Put ที่ลูกค้าขายมีราคาแพงขึ้น</span></div>
     </div>
   </div>
 </section>
@@ -278,9 +275,8 @@
 <section class="band" id="check">
   <div class="wrap">
     <h2>ทบทวนความเข้าใจ</h2>
+    <p class="kicker">คำถามเชิงความเข้าใจ ไม่ต้องคำนวณ ตอบในใจก่อนแล้วค่อยเปิดดู</p>
     <div class="quiz">
-      <details><summary>KI 65% หุ้นร่วงไป 40% ในเดือนที่ 2 แล้วกลับมาปิดที่ 102% ในวัน Observation date เดือนที่ 6 จะเกิดอะไร</summary>
-        <p>Note <b>ถูก Autocall ในเดือนที่ 6</b> ได้เงินต้นคืนพร้อม Coupon 6 เดือน การแตะ Knock-in ระหว่างทางจะมีผลเฉพาะเมื่อ Note อยู่จนครบกำหนดและราคาปิดต่ำกว่าวันเริ่มเท่านั้น ลองกดปุ่ม "Crash แล้วฟื้น (2020)" ในห้องทดลอง</p></details>
       <details><summary>ทำไมเพิ่ม Volatility แล้ว Fair coupon ในมุมผู้ออกถึงสูงขึ้น</summary>
         <p>เพราะ <b>Down-and-in put</b> ที่ผู้ซื้อขายให้ผู้ออกมีมูลค่าสูงขึ้นตาม Volatility (โอกาสหุ้นตกแรงเพิ่มขึ้น) ผู้ซื้อจึงควรได้ Coupon มากขึ้นเป็นการชดเชย — Coupon สูงคือสัญญาณของความเสี่ยงที่สูงขึ้น ไม่ใช่ว่าผู้ออกใจดี</p></details>
       <details><summary>ถ้ามองว่าหุ้นกำลังจะเข้าขาลง Autocallable เหมาะไหม</summary>
@@ -330,9 +326,9 @@ Coupon ที่ยุติธรรม คือ c ที่ทำให้ม
 <script src="assets/lib.js"></script>
 <script>
 {
-const {$,fmt,pct,rng,gauss,form,rows,stats,verdict,lab}=Lib;
+const {$,fmt,pct,rng,gauss,form,rows,stats,verdict,scenes,player,lab}=Lib;
 const D=21, N=4000; // trading days per month, simulated paths
-let P=null, real=null, rn=null, shown=0, scen=null, lastSc=null;
+let P=null, real=null, rn=null, shown=0, scen=null, lastSc=null, cut=null;
 
 function settle(p,S,step,ki){
   const steps=p.T*D, t=step/252;
@@ -401,11 +397,23 @@ function draw(){
   h+=many.map(o=>`<path d="${line(o.path)}" fill="none" stroke="var(--path)" stroke-width="1" opacity=".6"/>`).join('');
   h+=`<line x1="${L}" x2="${W-R}" y1="${y(p.ac)}" y2="${y(p.ac)}" stroke="var(--slate)" stroke-width="2"/><text x="${W-R-4}" y="${y(p.ac)-6}" text-anchor="end" fill="var(--slate)" font-weight="700">autocall ${p.ac}%</text>`;
   h+=`<line x1="${L}" x2="${W-R}" y1="${y(p.ki)}" y2="${y(p.ki)}" stroke="var(--red)" stroke-width="2" stroke-dasharray="6 4"/><text x="${W-R-4}" y="${y(p.ki)+16}" text-anchor="end" fill="var(--red)" font-weight="700">knock-in ${p.ki}%</text>`;
-  h+=`<path d="${line(hi.path)}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
-  const e=hi.path.length-1;
-  h+=`<circle cx="${x(e)}" cy="${y(hi.path[e])}" r="7" fill="${hi.kind==='loss'?'var(--red)':hi.kind==='par'?'var(--ink)':'var(--slate)'}" stroke="var(--bg)" stroke-width="2.5"/>`;
+  const every=p.obs*D, nObs=Math.ceil((hi.path.length-1)/every), shownObs=cut==null?nObs:cut, path=hi.path.slice(0,Math.min(hi.path.length,shownObs*every+1));
+  h+=`<path d="${line(path)}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
+  if(cut!=null)for(let j=1;j<=shownObs;j++){const st=Math.min(j*every,hi.path.length-1),v=hi.path[st];h+=`<circle cx="${x(st)}" cy="${y(v)}" r="4.5" fill="${v>=p.ac&&st>=p.nc*D?'var(--slate)':'var(--bg)'}" stroke="var(--ink)" stroke-width="1.5"/>`;}
+  const e=path.length-1;
+  const done=cut==null||shownObs>=nObs;
+  h+=`<circle cx="${x(e)}" cy="${y(path[e])}" r="7" fill="${!done?'var(--ink)':hi.kind==='loss'?'var(--red)':hi.kind==='par'?'var(--ink)':'var(--slate)'}" stroke="var(--bg)" stroke-width="2.5"/>`;
   svg.innerHTML=h;
-  headline(hi,p);
+  const kiNow=Math.min(...path)<=p.ki;
+  if(done)headline(hi,p);
+  else verdict(`เดือนที่ ${shownObs*p.obs} · ยังไม่จบ`,`ราคา ${fmt(path[e])}%`,`${kiNow?'เคยแตะ Knock-in แล้ว ถ้าจบต่ำกว่า 100% จะขาดทุนตามหุ้น':'ยังไม่เคยแตะ Knock-in'} กดถัดไปเพื่อดูวันสังเกตถัดไป`,'par');
+  if(cut==null)$('obslog').textContent='กดเล่นทีละวันสังเกต เพื่อดูว่าแต่ละวันสังเกต note ถูกเช็กอย่างไร และจบเพราะอะไร';
+  else{const st=Math.min(shownObs*every,hi.path.length-1),v=hi.path[st],mo=shownObs*p.obs,inNC=st<p.nc*D,last=st>=p.T*D;
+    const what=v>=p.ac&&!inNC?`<span class="good">สูงกว่า autocall ${p.ac}% note จบ ได้เงินต้นคืนพร้อม coupon ${fmt(p.c*mo/12,2)}%</span>`:
+      inNC&&v>=p.ac?'สูงกว่า autocall แต่ยังอยู่ในช่วงห้าม call จึงไปต่อ':
+      last?(kiNow&&v<100?`<span class="hot">ครบกำหนด เคยแตะ knock-in และจบต่ำกว่า 100% ได้คืน ${fmt(v)}</span>`:'ครบกำหนด ได้เงินต้นคืน 100 ไม่ได้ coupon'):
+      `ต่ำกว่า autocall ${p.ac}% ไปต่อ ไม่ได้ coupon งวดนี้`;
+    $('obslog').innerHTML=`<b>วันสังเกตเดือนที่ ${mo}:</b> ราคา ${fmt(v)}% ${what}${kiNow&&!(v>=p.ac&&!inNC)&&!last?' <span class="hot">(เคยแตะ knock-in แล้ว)</span>':''}`;}
 }
 
 function buyer(p){
@@ -454,14 +462,28 @@ function issuer(p){
 function run(p){
   P=p;real=sim(p,p.mu,N,7,40);rn=sim(p,p.r,N,11,0);
   if(lastSc)scen=scenarioPath(p,lastSc);
-  draw();buyer(p);issuer(p);
+  replay();draw();buyer(p);issuer(p);
 }
-function setSc(k){lastSc=k;document.querySelectorAll('[data-sc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sc===k));
-  scen=k?scenarioPath(P,k):null;draw()}
+/* the replay always starts from the full path of whatever is on screen */
+function replay(){const hi=scen||real[shown];cut=null;AP.reset(Math.ceil((hi.path.length-1)/(P.obs*D)));}
+const AP=player('apl',{n:12,unit:'วันสังเกต',ms:700,at:(i,all)=>{cut=all?null:i;draw();}});
 
-lab('autocall',draw,run);
-$('again').addEventListener('click',()=>{shown=(shown+1+Math.floor(Math.random()*38))%40;setSc(null)});
-document.querySelectorAll('[data-sc]').forEach(b=>b.addEventListener('click',()=>setSc(b.dataset.sc)));
+const L=lab('autocall',draw,run);
+$('again').addEventListener('click',()=>{shown=(shown+1+Math.floor(Math.random()*38))%40;lastSc=scen=null;replay();draw();});
+scenes('scn',[
+  {t:'ขึ้นช้าๆ',q:'หุ้นค่อยๆ ขึ้นราว 10% ตลอดปี Note อายุ 12 เดือน Coupon 15% ต่อปี ห้าม Call 3 เดือนแรก ผู้ถือ Note ได้อะไร',
+   o:['Coupon เต็มปี 15%','ถูก Call เร็ว ได้ Coupon แค่ไม่กี่เดือน','ได้ตามหุ้น 10%'],a:1,v:{sc:'up'},
+   why:'ถูก Call ในวันสังเกตแรกที่ Call ได้ ได้ Coupon แค่ราว 3 เดือน แล้วต้องหาที่ลงทุนใหม่ ส่วนคนถือหุ้นเองได้ขาขึ้นทั้งปี Coupon สูงจึงไม่ได้มาเต็มๆ ในกรณีที่ดีที่สุด'},
+  {t:'Sideway ลงเล็กน้อย',q:'หุ้นแกว่งลงช้าๆ จนจบปีที่ราว 90% ไม่เคยต่ำกว่า Knock-in 65% ผู้ถือ Note ได้อะไร',
+   o:['Coupon 15%','ได้เงินต้นคืน 100 ไม่ได้ Coupon','ขาดทุน 10% ตามหุ้น'],a:1,v:{sc:'side'},
+   why:'ได้เงินต้นคืน 100 แต่ไม่ได้ Coupon เลย เพราะไม่มีวันสังเกตไหนสูงกว่าระดับ Autocall ถือมาทั้งปีได้ผลตอบแทน 0% ต่ำกว่าฝากเงิน'},
+  {t:'Crash แล้วฟื้น (2020)',q:'หุ้นตกแรงจนต่ำกว่า Knock-in ในเดือนที่ 3 แล้วฟื้นกลับขึ้นมาเกิน 100% ก่อนครบปี Note จบแบบไหน',
+   o:['ขาดทุน เพราะแตะ Knock-in ไปแล้ว','ถูก Call พร้อม Coupon เมื่อราคากลับเหนือ 100%','ได้แค่เงินต้นคืน'],a:1,v:{sc:'crash'},
+   why:'ถูก Call พร้อม Coupon เพราะ Knock-in มีผลเฉพาะตอนครบกำหนดเท่านั้น ถ้าก่อนนั้นมีวันสังเกตที่ราคาสูงกว่าระดับ Autocall ตัว Note จะจบตามปกติ กดเล่นทีละวันสังเกตเพื่อดูจังหวะนี้'},
+  {t:'หมีลากยาว (2022)',q:'หุ้นลงยาวทั้งปี เคยต่ำกว่า Knock-in และจบปีที่ราว 70% ผู้ถือ Note ได้คืนเท่าไหร่',
+   o:['100 เพราะเป็นหุ้นกู้','ราว 70 และไม่ได้ Coupon','ราว 85 เพราะได้ Coupon ชดเชย'],a:1,v:{sc:'bear'},
+   why:'ได้คืนราว 70 ขาดทุนเท่าหุ้น และไม่ได้ Coupon เลย นี่คือ Put ที่ผู้ซื้อขายให้ผู้ออกโดยไม่รู้ตัว รับขาลงของหุ้นเต็มๆ แต่ไม่เคยได้ขาขึ้น'}
+],v=>{lastSc=v.sc;L.set({});});
 }
 </script>
 </body>

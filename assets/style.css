@@ -407,3 +407,61 @@ a.go small{font-weight:400;font-size:0.9375rem}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes pop{from{opacity:0}}
 @media print{.secnav,.top .menu,.readline{display:none}}
+
+/* ---------- predict, then see (Lib.scenes) ---------- */
+.scn{background:var(--bg);border-radius:var(--r);padding:20px 24px;margin:0 0 20px}
+.scn-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px;margin-bottom:12px;font-family:var(--ui)}
+.scn-hd b{font-size:1.125rem}
+.scn-hd span{font-size:0.9375rem;color:var(--mute)}
+.scn-list{display:flex;flex-wrap:wrap;gap:8px}
+.scn-list button{display:inline-flex;align-items:center;gap:10px;text-align:left;padding:6px 16px 6px 8px}
+.scn-list button small{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:var(--panel);color:var(--mute);font-size:0.8125rem;font-weight:600}
+.scn-list button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.scn-list button[aria-pressed=true] small{background:var(--bg);color:var(--ink)}
+.scn-card{margin-top:18px;padding-top:16px;border-top:1px solid var(--rule)}
+.scn-q{font:500 1.0625rem/1.65 var(--ui);margin:0 0 12px;max-width:64ch}
+.scn-o{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+.scn-o button{border-radius:var(--r);text-align:left;line-height:1.5;padding:10px 16px}
+.scn-o button:disabled{cursor:default;color:var(--mute)}
+.scn-o button:disabled:hover{border-color:var(--rule)}
+.scn-o button.ok,.scn-o button.ok:hover{border-color:var(--slate);background:var(--slatebg);color:var(--ink);font-weight:600}
+.scn-o button.no,.scn-o button.no:hover{border-color:var(--red);background:var(--redbg);color:var(--ink)}
+.scn-skip,.scn-go{border:0;padding:0;background:none;color:var(--slate);text-decoration:underline;text-underline-offset:4px}
+.scn-skip{margin-top:6px}
+.scn-why{margin-top:14px;font-size:1rem;line-height:1.7;max-width:70ch}
+.scn-why b{display:block;font-family:var(--ui);font-size:1.0625rem}
+.scn-why b.ok{color:var(--slate)}.scn-why b.no{color:var(--red)}
+.scn-why span{display:block}
+.scn-why small{display:block;margin-top:6px;color:var(--mute);font-size:0.875rem}
+.try-h{margin:32px 0 12px}
+.try-h+.try-guide{margin-bottom:0}
+
+/* ---------- step-through replay (Lib.player) ---------- */
+.player{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.player button{padding:0 16px}
+.player button:disabled{color:var(--mute);background:var(--panel);cursor:default}
+.player button:disabled:hover{border-color:var(--rule)}
+.player .pos{font:0.9375rem/1.5 var(--ui);color:var(--mute);font-variant-numeric:tabular-nums}
+.steplog,.flowcap{font-size:0.9375rem;line-height:1.65;min-height:3.3em;margin:10px 0 0}
+.steplog b{font-variant-numeric:tabular-nums}
+.steplog .hot{color:var(--red);font-weight:600}.steplog .good{color:var(--slate);font-weight:600}
+.ctl details.math{margin-top:14px}
+
+/* ---------- who pays whom (swap) and creation/redemption (ETF) ---------- */
+.flow{width:100%;max-width:480px;height:auto;display:block;margin:8px 0 0;overflow:visible;font-family:var(--ui)}
+.flow text{font-size:14px;fill:var(--ink)}
+.flow text.sub{font-weight:400;font-size:12px;fill:var(--mute)}
+.flow .node rect{fill:var(--panel);stroke:var(--rule)}
+.flow .node.on rect{fill:var(--slatebg);stroke:var(--slate);stroke-width:1.5}
+.flow .node text{font-weight:600}
+.flow .ar path{fill:none;stroke:var(--rule);stroke-width:2}
+.flow .ar polygon{fill:var(--rule)}
+.flow .ar text{fill:var(--mute);font-size:13px}
+.flow .ar.on path{stroke:var(--slate);stroke-width:3}.flow .ar.on polygon{fill:var(--slate)}
+.flow .ar.on text{fill:var(--ink);font-weight:600}
+.flow .ar.pay.on path{stroke:var(--red)}.flow .ar.pay.on polygon{fill:var(--red)}
+.apflow{background:var(--panel);border-radius:var(--r);padding:20px 24px 24px;margin:12px 0 0}
+.apflow .seg{background:var(--bg);max-width:460px;margin:0 0 8px}
+.apflow .node rect{fill:var(--bg)}
+@media(max-width:860px){.scn{padding:16px}.apflow{padding:16px}}
+@media print{.scn,.player{display:none}}

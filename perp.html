@@ -113,11 +113,7 @@
   <div class="wrap">
     <h2>ห้องทดลอง: ซื้อ 100 บาท เทียบ 3 เส้นทาง (Call / Reset / Defer)</h2>
     <p class="kicker">ปรับราคาซื้อ คูปองเริ่มต้น และเงื่อนไข Reset/Deferral แล้วเทียบกระแสเงินสดสะสมกับผลตอบแทนต่อปี</p>
-    <div class="try-guide">
-      <div><b>1. เทียบเส้นทึบ (Call ปีที่ 5) กับเส้นประ (ไม่ Call)</b><span>ดูว่าถ้าผู้ออกไม่ Call เงินสดสะสมต้องรอนานกว่า 15 ปีกว่าจะคืนทุน!</span></div>
-      <div><b>2. ลดราคาที่ซื้อ (px) ลงมาที่ 95</b><span>สังเกต <b>Yield to call</b> พุ่งแรงกว่า Yield กรณีไม่ Call มาก เพราะได้กำไรส่วนต่าง 5 บาทคืนเร็วใน 5 ปี</span></div>
-      <div><b>3. ลงไปเล่นแท็บ "ถ้าบริษัทล้ม" ด้านล่าง</b><span>ลากมูลค่าทรัพย์สินที่ขายได้ลงมาที่ 75 ดู <b>Claims waterfall</b> ที่ Perp ได้คืน 0% แม้หุ้นกู้ปกติได้เกือบครบ</span></div>
-    </div>
+    <div id="scn"></div>
     <div class="hero">
       <div class="stage">
         <div id="verdict" aria-live="polite"></div>
@@ -149,6 +145,12 @@
             <input type="range" id="d" min="1" max="4" step="1" value="2" data-unit=" ปี"></div>
         </div>
       </form>
+    </div>
+    <h3 class="try-h">ลองปรับต่อเอง</h3>
+    <div class="try-guide">
+      <div><b>1. เทียบเส้นทึบ (Call ปีที่ 5) กับเส้นประ (ไม่ Call)</b><span>ดูว่าถ้าผู้ออกไม่ Call เงินสดสะสมต้องรอนานกว่า 15 ปีกว่าจะคืนทุน!</span></div>
+      <div><b>2. ลดราคาที่ซื้อ (px) ลงมาที่ 95</b><span>สังเกต <b>Yield to call</b> พุ่งแรงกว่า Yield กรณีไม่ Call มาก เพราะได้กำไรส่วนต่าง 5 บาทคืนเร็วใน 5 ปี</span></div>
+      <div><b>3. ลงไปเล่นแท็บ "ถ้าบริษัทล้ม" ด้านล่าง</b><span>ลากมูลค่าทรัพย์สินที่ขายได้ลงมาที่ 75 ดู <b>Claims waterfall</b> ที่ Perp ได้คืน 0% แม้หุ้นกู้ปกติได้เกือบครบ</span></div>
     </div>
   </div>
 </section>
@@ -232,6 +234,7 @@
 <section class="band" id="check">
   <div class="wrap">
     <h2>ทบทวนความเข้าใจ</h2>
+    <p class="kicker">คำถามเชิงความเข้าใจ ไม่ต้องคำนวณ ตอบในใจก่อนแล้วค่อยเปิดดู</p>
     <div class="quiz">
       <details><summary>เมื่อไหร่ที่ผู้ออกมักเลือก "ไม่ Call" ณ First call date</summary>
         <p>เมื่อต้นทุนการออกหุ้นกู้รุ่นใหม่มาแทนแพงกว่า Coupon หลัง Reset (เช่น เครดิตบริษัทแย่ลงหรือดอกเบี้ยตลาดพุ่งแรง) ซึ่งเป็นจังหวะที่ผู้ถือก็ไม่อยากถือต่อพอดี</p></details>
@@ -273,7 +276,7 @@ y หาโดย bisection</pre>
 <script src="assets/lib.js"></script>
 <script>
 {
-const {$,fmt,N,form,rows,stats,verdict,chart,lab}=Lib;
+const {$,fmt,N,form,rows,stats,verdict,chart,scenes,lab}=Lib;
 let W=null;
 const H=15;
 function flows(p){const c=p.g0+p.s0,c2=p.g1+p.s0+p.up/100,d=Math.min(p.d,p.N-1),call=[],nc=[],df=[];
@@ -304,7 +307,15 @@ function draw(p){
 function drawW(){if(!W)return;const w=waterfall(W.A);
   rows($('wat'),w.map(o=>({l:o.l+(o.c?` (${o.c})`:''),v:o.c?o.got/o.c*100:(o.got>0?100:0),t:o.c?fmt(o.got/o.c*100,0)+'%':fmt(o.got,0)+' ที่เหลือ',cls:o.c&&o.got<o.c?'bad':o.l==='Perpetual'?'ink':''})),100);}
 form('wf',w=>{W=w;drawW();}).now();
-lab('perp',draw);
+const L=lab('perp',draw);
+scenes('scn',[
+  {t:'ซื้อเกินราคา',q:'คูปอง 5% ต่อปี คุณซื้อในตลาดรองที่ราคา 104 แล้วผู้ออก Call ปีที่ 5 ตามคาด ได้ผลตอบแทนต่อปีราวเท่าไหร่',
+   o:['ยังได้ 5%','ราว 4%','ติดลบ'],a:1,v:{px:104},
+   why:'ราว 4% ส่วนเกิน 4 บาทที่จ่ายไปหายตอนถูก Call คืนที่ 100 ผลตอบแทนที่ได้จริงจึงต่ำกว่าคูปอง ยิ่งซื้อแพงและถูก Call เร็ว ยิ่งเสียมาก'},
+  {t:'ดอกเบี้ยลงก่อนวัน reset',q:'ถ้าผู้ออกไม่ Call และวัน reset ดอกเบี้ยพันธบัตรรัฐบาล 5 ปีลดเหลือ 0.5% คูปองหลัง reset เทียบกับคูปองเดิม 5% เป็นอย่างไร',
+   o:['สูงกว่าเดิม เพราะมี Step-up','ต่ำกว่าเดิม','เท่าเดิม'],a:1,v:{g1:0.5},
+   why:'ต่ำกว่าเดิม เหลือราว 4.25% เพราะคูปองใหม่ = ดอกเบี้ยรัฐบาลวัน reset + ส่วนต่างเดิม + Step-up ถ้าเงินทุนนี้ถูกลง ผู้ออกยิ่งไม่อยาก Call ผู้ถือได้ทั้งคูปองที่ต่ำลงและเงินต้นที่ไม่คืน'}
+],L.set);
 }
 </script>
 </body>
