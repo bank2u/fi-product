@@ -38,6 +38,7 @@
   <div class="wrap">
     <h2>ห้องทดลอง</h2>
     <p class="kicker">ปรับดอกเบี้ย ระยะเวลา และเงินออมรายเดือน แล้วดูว่าเงินโตอย่างไร</p>
+    <div id="scn"></div>
     <div class="hero">
       <div class="stage">
         <div id="verdict" aria-live="polite"></div>
@@ -112,16 +113,7 @@
       </div>
     </div>
     <div id="pi" role="tabpanel" aria-labelledby="ti" hidden>
-      <form class="card" id="bf" style="margin-bottom:16px">
-        <div class="fgrid grid2">
-          <div class="f" style="margin-top:0"><label for="dep">ดอกเบี้ยเงินฝากที่จ่าย <output id="depv"></output></label>
-            <input type="range" id="dep" min="0" max="5" step="0.25" value="0.75" data-unit="%"></div>
-          <div class="f" style="margin-top:0"><label for="loan">ดอกเบี้ยเงินกู้ที่เก็บ <output id="loanv"></output></label>
-            <input type="range" id="loan" min="2" max="10" step="0.25" value="6.5" data-unit="%"></div>
-          <div class="f"><label for="npl">หนี้เสียต่อปี <output id="nplv"></output></label>
-            <input type="range" id="npl" min="0" max="5" step="0.25" value="1" data-unit="%"></div>
-        </div>
-      </form>
+      <p class="note" style="margin-top:0">ตัวอย่าง: ธนาคารจ่ายดอกเบี้ยเงินฝาก 0.75% เก็บดอกเบี้ยเงินกู้ 6.5% และมีหนี้เสียปีละ 1% ของสินเชื่อ</p>
       <div class="stats" id="bstats"></div>
       <p>ธนาคารรับเงินฝากดอกเบี้ยต่ำแล้วปล่อยกู้ดอกเบี้ยสูง ส่วนต่าง (net interest margin) ต้องพอจ่ายค่าดำเนินงานและหนี้เสีย ถ้าหนี้เสียเพิ่มขึ้น ธนาคารจะขึ้นดอกเบี้ยเงินกู้หรือปล่อยกู้น้อยลง</p>
     </div>
@@ -240,13 +232,19 @@ function loan(p){
   rows($('lrows'),pick.map((y,i)=>{const a=yrs[y-1],s=a.int/(a.int+a.pr);return{l:`ปีที่ ${y} · ดอกเบี้ย`,v:s,t:pct(s,0),cls:'bad',sep:i&&pick[i-1]<y-1};}),1);
 }
 function bank(){
-  const b=Lib.form.lastBank;if(!b)return;
+  const b={dep:0.75,loan:6.5,npl:1};
   const nim=b.loan-b.dep, net=nim-b.npl;
   stats($('bstats'),[['ส่วนต่างดอกเบี้ย (NIM โดยประมาณ)',fmt(nim,2)+'%'],['หลังหักหนี้เสีย',fmt(net,2)+'%',net<1?'hot':'good'],['กำไรต่อสินเชื่อ 1 ล้าน ต่อปี',baht(net/100*1e6)]]);
 }
 const F=Lib.form('ctl',p=>{P=p;draw();});
-Lib.form('bf',b=>{Lib.form.lastBank=b;bank();});
-Lib.form.lastBank={dep:1.5,loan:5.5,npl:1};
+Lib.scenes('scn',[
+  {t:'ฝากประจำกับเงินเฟ้อ',q:'ฝาก 100,000 บาท 20 ปี ได้ดอกเบี้ย 0.75% ต่อปี เงินเฟ้อ 2% ต่อปี ตอนจบเงินก้อนนี้ซื้อของได้เท่าไหร่ เมื่อเทียบกับวันนี้',
+   o:['มากกว่า 100,000 บาท','ประมาณ 100,000 บาท','น้อยกว่า 100,000 บาท'],a:2,v:{P:100000,m:0,r:0.75,y:20,inf:2},
+   why:'ตัวเลขในบัญชีโตเป็นราว 116,000 บาท แต่กำลังซื้อเหลือราว 78,000 บาทของวันนี้ ดอกเบี้ยที่ต่ำกว่าเงินเฟ้อทำให้จนลงทีละน้อย แม้เงินในบัญชีจะเพิ่มขึ้น'},
+  {t:'เริ่มออมเร็วขึ้น 10 ปี',q:'ออมเดือนละ 2,000 บาท ได้ผลตอบแทน 7% ต่อปี ถ้าออม 20 ปีได้ราว 1 ล้านบาท ถ้าเริ่มเร็วขึ้นจนออมได้ 30 ปี จะได้เท่าไหร่',
+   o:['ราว 1.5 ล้านบาท','ราว 2 ล้านบาท','มากกว่า 2 ล้านบาท'],a:2,v:{P:0,m:2000,r:7,y:30,inf:2},
+   why:'ได้ราว 2.3 ล้านบาท ทั้งที่ใส่เงินเพิ่มแค่ 240,000 บาท ช่วง 10 ปีหลังดอกเบี้ยทบต้นบนเงินก้อนที่ใหญ่แล้ว เส้นจึงชันขึ้นเรื่อยๆ ไม่ใช่เส้นตรง'}
+],F.set);
 Lib.chrome('tvm');
 const ro=new ResizeObserver(()=>draw());ro.observe($('chart'));
 F.now();bank();

@@ -38,6 +38,7 @@
   <div class="wrap">
     <h2>ห้องทดลอง: ลงทุนหุ้นอเมริกา 1 ปี</h2>
     <p class="kicker">แยกผลตอบแทนเป็น 2 ส่วน แล้วลอง hedge ค่าเงินดู</p>
+    <div id="scn"></div>
     <div class="hero">
       <div class="stage">
         <div id="verdict" aria-live="polite"></div>
@@ -59,7 +60,7 @@
           <div class="f"><label for="h">สัดส่วน hedge <output id="hv"></output></label>
             <input type="range" id="h" min="0" max="100" step="5" value="0" data-unit="%"></div>
         </div>
-        <h3>ดอกเบี้ย</h3>
+        <details class="adv"><summary>ปรับเพิ่มเติม: ดอกเบี้ยสองสกุล (ต้นทุนของการ hedge)</summary>
         <div class="grid2">
           <div class="f"><label for="rt">ดอกเบี้ยบาท <output id="rtv"></output></label>
             <input type="range" id="rt" min="0" max="6" step="0.25" value="1" data-unit="%"></div>
@@ -67,6 +68,7 @@
             <input type="range" id="ru" min="0" max="6" step="0.25" value="4" data-unit="%">
             <small>ส่วนต่างดอกเบี้ยคือต้นทุนหรือรายได้ของการ hedge</small></div>
         </div>
+        </details>
       </form>
     </div>
   </div>
@@ -109,16 +111,7 @@
       <p class="callout" style="background:var(--slatebg)">Hedge ไม่ได้ทำให้กำไรมากขึ้น แต่ทำให้ผลลัพธ์แคบลงและคาดเดาได้ แลกกับต้นทุนเท่าส่วนต่างดอกเบี้ย เมื่อดอกเบี้ยดอลลาร์สูงกว่าบาท</p>
     </div>
     <div id="pi" role="tabpanel" aria-labelledby="ti" hidden>
-      <form class="card" id="bf" style="margin-bottom:16px">
-        <div class="fgrid">
-          <div class="f" style="margin-top:0"><label for="mid">ราคากลาง USD/THB <output id="midv"></output></label>
-            <input type="range" id="mid" min="30" max="40" step="0.05" value="34" data-d="2"></div>
-          <div class="f" style="margin-top:0"><label for="sp">ส่วนต่างซื้อขายแต่ละฝั่ง <output id="spv"></output></label>
-            <input type="range" id="sp" min="0.02" max="1" step="0.01" value="0.25" data-d="2" data-unit=" บาท"></div>
-          <div class="f"><label for="amt">แลกเงิน <output id="amtv"></output></label>
-            <input type="range" id="amt" min="100" max="100000" step="100" value="10000" data-d="0" data-unit=" ดอลลาร์"></div>
-        </div>
-      </form>
+      <p class="note" style="margin-top:0">ตัวอย่าง: แลก 10,000 ดอลลาร์ ราคากลาง USD/THB 34.00 ธนาคารบวกส่วนต่างฝั่งละ 0.25 บาท</p>
       <div class="stats" id="bstats"></div>
       <p>ธนาคารไม่ต้องเดาทิศค่าเงิน รายได้มาจากส่วนต่างราคาซื้อกับราคาขาย ส่วน forward ธนาคารสร้างได้จากการกู้สกุลหนึ่งไปฝากอีกสกุล จึงตั้งราคาตามส่วนต่างดอกเบี้ยแล้วบวก spread</p>
     </div>
@@ -213,10 +206,21 @@ function draw(){
 }
 function bank(b){const bid=b.mid-b.sp,ask=b.mid+b.sp;
   stats($('bstats'),[['ธนาคารรับซื้อดอลลาร์ (bid)',fmt(bid,2)],['ธนาคารขายดอลลาร์ (ask)',fmt(ask,2)],['คุณจ่ายเพิ่มจากราคากลาง',fmt(b.sp*b.amt,0)+' บาท','hot'],['คิดเป็น',pct(b.sp/b.mid,2)]]);}
-const F=Lib.form('ctl',p=>{P=p;draw();});const B=Lib.form('bf',bank);
+const F=Lib.form('ctl',p=>{P=p;draw();});
+Lib.scenes('scn',[
+  {t:'หุ้นขึ้น แต่บาทแข็ง',q:'หุ้นอเมริกาขึ้น 10% เป็นดอลลาร์ แต่ปีเดียวกันบาทแข็งขึ้น 10% ไม่ได้ hedge ค่าเงิน ผลตอบแทนเป็นเงินบาทเท่าไหร่',
+   o:['ราว +10%','ราว 0% (ติดลบเล็กน้อย)','ราว −10%'],a:1,v:{R:10,fx:-10,h:0},
+   why:'ได้ราว −1% กำไรจากหุ้นถูกค่าเงินกินหมด เพราะ 1.10 × 0.90 = 0.99 ลงทุนต่างประเทศจึงเท่ากับถือสองอย่างพร้อมกัน คือตัวหุ้นและค่าเงิน'},
+  {t:'Hedge เต็ม 100%',q:'สถานการณ์เดิม แต่ hedge ค่าเงิน 100% ด้วย forward ผลตอบแทนเป็นบาทจะเท่ากับ +10% ของหุ้นพอดีไหม',
+   o:['ได้ +10% พอดี','ได้น้อยกว่า 10%','ได้มากกว่า 10%'],a:1,v:{R:10,fx:-10,h:100},
+   why:'ได้ราว +6% เพราะดอกเบี้ยดอลลาร์สูงกว่าบาท forward จึงต่ำกว่า spot ราว 3% ซึ่งเป็นต้นทุนของการ hedge และ hedge แค่เงินต้น ส่วนกำไร 10% ยังโดนค่าเงินอยู่'},
+  {t:'บาทอ่อน',q:'หุ้นขึ้น 10% แล้วบาทอ่อนลง 8% ถ้าไม่ hedge กับ hedge 100% แบบไหนได้มากกว่า',
+   o:['ไม่ hedge','hedge 100%','เท่ากัน'],a:0,v:{R:10,fx:8,h:0},
+   why:'ไม่ hedge ได้ราว +19% ส่วน hedge 100% ได้ราว +8% hedge ไม่ได้ทำให้กำไรมากขึ้น แต่ทำให้ผลลัพธ์แคบลงและคาดเดาได้ ลองเลื่อนสัดส่วน hedge ดูความต่าง'}
+],F.set);
 Lib.chrome('fx');
 const ro=new ResizeObserver(()=>draw());ro.observe($('chart'));
-F.now();B.now();
+F.now();bank({mid:34,sp:0.25,amt:10000});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

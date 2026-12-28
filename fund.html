@@ -38,6 +38,7 @@
   <div class="wrap">
     <h2>ห้องทดลอง: ค่าธรรมเนียมกินผลตอบแทนเท่าไหร่</h2>
     <p class="kicker">เทียบกองทุนดัชนีค่าธรรมเนียมต่ำกับกองทุน active ที่ลงทุนในตลาดเดียวกัน</p>
+    <div id="scn"></div>
     <div class="hero">
       <div class="stage">
         <div id="verdict" aria-live="polite"></div>
@@ -49,28 +50,26 @@
         <p class="note" style="margin:12px 0 0">สมมติผลตอบแทนตลาดคงที่ทุกปี และค่าธรรมเนียมทั้งหมดรวมอยู่ในอัตราต่อปี (TER)</p>
       </div>
       <form class="ctl" id="ctl">
-        <div class="hd"><h3>การลงทุน</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
+        <div class="hd"><h3>เทียบสองกองทุน</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
+        <div class="f"><label for="y">ระยะเวลา <output id="yv"></output></label>
+          <input type="range" id="y" min="1" max="40" step="1" value="20" data-unit=" ปี"></div>
         <div class="grid2">
+          <div class="f"><label for="fa">ค่าธรรมเนียมรวมต่อปี กองทุนดัชนี <output id="fav"></output></label>
+            <input type="range" id="fa" min="0" max="1.5" step="0.05" value="0.3" data-d="2" data-unit="%"></div>
+          <div class="f"><label for="fb">ค่าธรรมเนียมรวมต่อปี กองทุน active <output id="fbv"></output></label>
+            <input type="range" id="fb" min="0" max="3" step="0.05" value="1.6" data-d="2" data-unit="%"></div>
+        </div>
+        <div class="f"><label for="alpha">ผู้จัดการ active ชนะตลาดปีละ <output id="alphav"></output></label>
+          <input type="range" id="alpha" min="-2" max="3" step="0.25" value="0" data-sign="1" data-unit="%">
+          <small>ก่อนหักค่าธรรมเนียม ส่วนใหญ่ในระยะยาวทำได้ใกล้ 0</small></div>
+        <details class="adv"><summary>ปรับเพิ่มเติม: เงินลงทุน ผลตอบแทนตลาด ค่าธรรมเนียมขาย</summary>
           <div class="f"><label for="P">ลงทุนครั้งเดียว <output id="Pv"></output></label>
             <input type="range" id="P" min="10000" max="2000000" step="10000" value="500000" data-d="0" data-unit=" บาท"></div>
-          <div class="f"><label for="y">ระยะเวลา <output id="yv"></output></label>
-            <input type="range" id="y" min="1" max="40" step="1" value="20" data-unit=" ปี"></div>
           <div class="f"><label for="g">ผลตอบแทนตลาดต่อปี <output id="gv"></output></label>
             <input type="range" id="g" min="0" max="12" step="0.25" value="7" data-unit="%"></div>
-        </div>
-        <h3>กองทุนดัชนี</h3>
-        <div class="f"><label for="fa">ค่าธรรมเนียมรวมต่อปี <output id="fav"></output></label>
-          <input type="range" id="fa" min="0" max="1.5" step="0.05" value="0.3" data-d="2" data-unit="%"></div>
-        <h3>กองทุน active</h3>
-        <div class="grid2">
-          <div class="f"><label for="fb">ค่าธรรมเนียมรวมต่อปี <output id="fbv"></output></label>
-            <input type="range" id="fb" min="0" max="3" step="0.05" value="1.6" data-d="2" data-unit="%"></div>
-          <div class="f"><label for="front">ค่าธรรมเนียมขาย (front-end) <output id="frontv"></output></label>
+          <div class="f"><label for="front">ค่าธรรมเนียมขาย (front-end) กองทุน active <output id="frontv"></output></label>
             <input type="range" id="front" min="0" max="3" step="0.25" value="1" data-unit="%"></div>
-          <div class="f"><label for="alpha">ผู้จัดการชนะตลาดปีละ <output id="alphav"></output></label>
-            <input type="range" id="alpha" min="-2" max="3" step="0.25" value="0" data-sign="1" data-unit="%">
-            <small>ก่อนหักค่าธรรมเนียม ส่วนใหญ่ในระยะยาวทำได้ใกล้ 0</small></div>
-        </div>
+        </details>
       </form>
     </div>
   </div>
@@ -84,28 +83,12 @@
       <button role="tab" id="ti" aria-selected="false" aria-controls="pi" tabindex="-1">บลจ.: รายได้จากค่าธรรมเนียม</button>
     </div>
     <div id="pb" role="tabpanel" aria-labelledby="tb">
-      <form class="card" id="nf" style="margin-bottom:16px">
-        <div class="fgrid">
-          <div class="f" style="margin-top:0"><label for="nav">NAV ต่อหน่วยวันนี้ <output id="navv"></output></label>
-            <input type="range" id="nav" min="5" max="30" step="0.1" value="12.5" data-d="2" data-unit=" บาท"></div>
-          <div class="f" style="margin-top:0"><label for="buy">เงินที่ซื้อ <output id="buyv"></output></label>
-            <input type="range" id="buy" min="1000" max="1000000" step="1000" value="100000" data-d="0" data-unit=" บาท"></div>
-        </div>
-      </form>
+      <p class="note" style="margin-top:0">ตัวอย่าง: ซื้อกองทุน active 100,000 บาท NAV วันนั้น 12.50 บาทต่อหน่วย ค่าธรรมเนียมขายตามที่ตั้งไว้ในห้องทดลอง</p>
       <div class="stats" id="nstats"></div>
       <p>NAV = (มูลค่าทรัพย์สิน − หนี้สิน) ÷ จำนวนหน่วย คำนวณสิ้นวัน ราคาที่ซื้อจึงรู้หลังส่งคำสั่งแล้ว ต่างจาก ETF และหุ้นที่เห็นราคาก่อนซื้อ</p>
     </div>
     <div id="pi" role="tabpanel" aria-labelledby="ti" hidden>
-      <form class="card" id="af" style="margin-bottom:16px">
-        <div class="fgrid">
-          <div class="f" style="margin-top:0"><label for="aum">ขนาดกองทุน (AUM) <output id="aumv"></output></label>
-            <input type="range" id="aum" min="100" max="100000" step="100" value="10000" data-d="0" data-unit=" ล้านบาท"></div>
-          <div class="f" style="margin-top:0"><label for="mf">ค่าธรรมเนียมจัดการต่อปี <output id="mfv"></output></label>
-            <input type="range" id="mf" min="0.1" max="2.5" step="0.05" value="1.2" data-d="2" data-unit="%"></div>
-          <div class="f"><label for="tr">แบ่งให้ผู้ขาย (trailer fee) <output id="trv"></output></label>
-            <input type="range" id="tr" min="0" max="70" step="5" value="40" data-unit="% ของค่าธรรมเนียม"></div>
-        </div>
-      </form>
+      <p class="note" style="margin-top:0">ตัวอย่าง: กองทุนขนาด 10,000 ล้านบาท ค่าธรรมเนียมจัดการ 1.2% ต่อปี แบ่งให้ผู้ขาย 40%</p>
       <div class="stats" id="astats"></div>
       <p>รายได้ของ บลจ. ขึ้นกับขนาดกองทุนมากกว่าผลตอบแทน และผู้ขายได้ส่วนแบ่งต่อเนื่องทุกปีที่ลูกค้ายังถือ จึงต้องเข้าใจแรงจูงใจเบื้องหลังคำแนะนำ</p>
     </div>
@@ -200,12 +183,18 @@ function draw(){
 function navCalc(v){const front=P?P.front:1,units=v.buy*(1-front/100)/v.nav;
   stats($('nstats'),[['หน่วยที่ได้',fmt(units,4)+' หน่วย'],['ค่าธรรมเนียมขาย',baht(v.buy*front/100),'hot'],['มูลค่าทันทีหลังซื้อ',baht(units*v.nav)]]);}
 function amc(v){const fee=v.aum*v.mf/100;stats($('astats'),[['ค่าธรรมเนียมรวมต่อปี',fmt(fee,1)+' ล้านบาท'],['ส่วนของผู้ขาย',fmt(fee*v.tr/100,1)+' ล้านบาท'],['เหลือให้ บลจ.',fmt(fee*(1-v.tr/100),1)+' ล้านบาท','good']]);}
-let N1=null;
-const F=Lib.form('ctl',p=>{P=p;draw();N1&&N1.now();});
-N1=Lib.form('nf',navCalc);const A=Lib.form('af',amc);
+const F=Lib.form('ctl',p=>{P=p;draw();navCalc({nav:12.5,buy:100000});});
+Lib.scenes('scn',[
+  {t:'ผู้จัดการเก่งกว่าตลาด',q:'ผู้จัดการกองทุน active ชนะตลาดได้จริงปีละ 1% (ก่อนหักค่าธรรมเนียม) ผ่านไป 20 ปี กองไหนเหลือเงินมากกว่า',
+   o:['กองทุน active','กองทุนดัชนี','พอๆ กัน'],a:1,v:{y:20,alpha:1},
+   why:'กองทุนดัชนียังชนะ เพราะค่าธรรมเนียมต่างกัน 1.3% ต่อปี บวกค่าธรรมเนียมขายอีก 1% ผู้จัดการต้องชนะตลาดเกินกว่านั้นทุกปีจึงจะเสมอ ดูตัวเลข alpha ที่ต้องทำในช่องด้านล่างกราฟ'},
+  {t:'ถือ 30 ปี',q:'ไม่มีใครชนะตลาด ค่าธรรมเนียมต่างกันปีละ 1.3% ถือ 30 ปี กองทุน active เหลือเงินน้อยกว่ากองทุนดัชนีประมาณเท่าไหร่',
+   o:['ราว 5%','ราว 15%','ราว 30%'],a:2,v:{y:30,alpha:0},
+   why:'น้อยกว่าราว 33% หรือหนึ่งในสามของเงินทั้งก้อน ค่าธรรมเนียมหักจากเงินทั้งหมดทุกปีและทบต้นเหมือนดอกเบี้ย แต่ทำงานกลับทาง ตัวเลขเล็กต่อปีจึงกลายเป็นก้อนใหญ่'}
+],F.set);
 Lib.chrome('fund');
 const ro=new ResizeObserver(()=>draw());ro.observe($('chart'));
-F.now();N1.now();A.now();
+F.now();amc({aum:10000,mf:1.2,tr:40});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

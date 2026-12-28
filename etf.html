@@ -38,6 +38,7 @@
   <div class="wrap">
     <h2>ห้องทดลอง: หนึ่งวันซื้อขาย</h2>
     <p class="kicker">เปิดปิดผู้ทำ arbitrage (AP) แล้วดูว่าราคา ETF ห่างจาก iNAV แค่ไหน</p>
+    <div id="scn"></div>
     <div class="hero">
       <div class="stage">
         <div id="verdict" aria-live="polite"></div>
@@ -84,12 +85,14 @@
         <p>AP ซื้อ ETF ราคาถูกในตลาด ส่งคืน บลจ. แลกเป็นหุ้นทั้งตะกร้า (redemption) แล้วขายหุ้นออก แรงซื้อ ETF ทำให้ราคาขึ้นกลับมาใกล้ NAV</p>
       </div>
     </div>
-    <div class="eq">
-      <div><b>ตะกร้าหุ้น</b><small>ตามดัชนี เช่น SET50</small></div>
-      <i aria-label="แลกได้">⇄</i>
-      <div><b>หน่วย ETF ล็อตใหญ่</b><small>creation unit แลกได้เฉพาะ AP</small></div>
-      <i aria-label="ซื้อขาย">⇄</i>
-      <div><b>นักลงทุนทั่วไป</b><small>ซื้อขายหน่วยย่อยบนตลาดหุ้น</small></div>
+    <div class="card" style="background:var(--panel);margin-top:22px">
+      <h3 style="margin-bottom:4px">ดูทีละขั้น: AP ดึงราคากลับมาหา NAV อย่างไร</h3>
+      <div class="tabs seg" id="etfmode" role="group" aria-label="ราคา ETF เทียบ NAV" style="margin:8px 0 4px;max-width:460px">
+        <button type="button" data-m="prem" aria-pressed="true">ETF แพงกว่า NAV</button><button type="button" data-m="disc" aria-pressed="false">ETF ถูกกว่า NAV</button>
+      </div>
+      <svg class="flow" id="eflow" viewBox="0 0 380 262" role="img" aria-labelledby="eflowcap"></svg>
+      <p class="flowcap" id="eflowcap" aria-live="polite"></p>
+      <div id="etfpl"></div>
     </div>
   </div>
 </section>
@@ -204,6 +207,35 @@ function draw(){
 }
 const F=Lib.form('ctl',p=>{P=p;draw();});
 $('again').addEventListener('click',()=>{seed++;draw();});
+Lib.scenes('scn',[
+  {t:'ไม่มี AP',q:'ถ้าไม่มี AP คอยทำ arbitrage ระหว่างวัน ราคาตลาดของ ETF จะเป็นอย่างไร',
+   o:['ยังติด iNAV เพราะ บลจ. คอยดูแล','ลอยห่าง iNAV ได้ตามแรงซื้อขาย'],a:1,v:{ap:0},
+   why:'ราคาลอยห่างได้ตามแรงซื้อขาย บลจ. ไม่ได้ดูแลราคาตลาด สิ่งที่ดึงราคากลับคือ AP ที่ทำกำไรจากส่วนต่าง ถ้าไม่มี AP คนที่ซื้อตอนแพงรับส่วนต่างไปเต็มๆ'},
+  {t:'ต้นทุน AP สูง',q:'ต้นทุนของ AP ต่อรอบสูงขึ้นเป็น 0.8% (เช่น หุ้นในตะกร้าสภาพคล่องต่ำ) ราคา ETF จะห่างจาก iNAV ได้มากสุดราวเท่าไหร่',
+   o:['ราว 0.2%','ราว 0.8%','ไม่จำกัด'],a:1,v:{ap:1,cost:0.8,noise:0.3},
+   why:'ราว 0.8% เท่ากับต้นทุนของ AP ส่วนต่างที่น้อยกว่านั้นไม่คุ้มให้ AP ลงมือ ETF ที่ตะกร้าซื้อขายยาก หรือตลาดต้นทางปิด จึงมี premium และ discount กว้างกว่า'}
+],F.set);
+/* creation (ETF above NAV) and redemption (ETF below NAV), one step at a time */
+const NODES={stk:[2,4,'ตลาดหุ้น','หุ้นในตะกร้า'],ap:[124,104,'AP','ผู้ทำ arbitrage'],amc:[248,4,'บลจ.','ผู้ออก ETF'],etf:[248,204,'ตลาด ETF','นักลงทุนทั่วไป']};
+const STEPS={
+  prem:[['ap','stk','AP ซื้อหุ้นทั้งตะกร้าตามดัชนีในตลาดหุ้น ที่ราคาเท่ากับ NAV'],['ap','amc','AP ส่งหุ้นทั้งตะกร้าให้ บลจ.'],['amc','ap','บลจ. สร้างหน่วย ETF ใหม่ให้ AP (creation)'],['ap','etf','AP ขายหน่วย ETF ใหม่ในตลาดที่ราคาแพง ได้ส่วนต่างเป็นกำไร แรงขายดึงราคา ETF ลงมาใกล้ NAV']],
+  disc:[['etf','ap','AP ซื้อหน่วย ETF ราคาถูกจากตลาด'],['ap','amc','AP ส่งหน่วย ETF คืน บลจ. (redemption)'],['amc','ap','บลจ. ส่งหุ้นทั้งตะกร้าให้ AP'],['ap','stk','AP ขายหุ้นในตลาดหุ้นที่ราคาเท่ากับ NAV ได้ส่วนต่างเป็นกำไร แรงซื้อ ETF ดึงราคาขึ้นมาใกล้ NAV']]};
+let mode='prem';
+const BW=130,BH=54,ctr=k=>{const n=NODES[k];return[n[0]+BW/2,n[1]+BH/2];};
+function eflow(i,all){
+  const st=STEPS[mode],on=all?null:st[i-1],act=new Set(on?[on[0],on[1]]:[]);
+  let h=Object.entries(NODES).map(([k,n])=>`<g class="node${act.has(k)?' on':''}"><rect x="${n[0]}" y="${n[1]}" width="${BW}" height="${BH}" rx="12"/><text x="${n[0]+BW/2}" y="${n[1]+24}" text-anchor="middle">${n[2]}</text><text x="${n[0]+BW/2}" y="${n[1]+42}" text-anchor="middle" class="sub">${n[3]}</text></g>`).join('');
+  st.forEach((s2,j)=>{let [a,b]=ctr(s2[0]),[c,d]=ctr(s2[1]);const dx=c-a,dy=d-b,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,off=(s2[0]==='amc'&&s2[1]==='ap')||(s2[0]==='ap'&&s2[1]==='amc')?(s2[0]==='ap'?-9:9):0;
+    const edge=(ux,uy)=>Math.min(Math.abs((BW/2+4)/(ux||1e-9)),Math.abs((BH/2+4)/(uy||1e-9)));
+    a+=ux*edge(ux,uy)-uy*off;b+=uy*edge(ux,uy)+ux*off;c-=ux*edge(ux,uy)+uy*off;d-=uy*edge(ux,uy)-ux*off;
+    const hx=c-ux*10,hy=d-uy*10,isOn=all||j===i-1;
+    h+=`<g class="ar${isOn?' on':''}"><path d="M${a.toFixed(1)} ${b.toFixed(1)} L${hx.toFixed(1)} ${hy.toFixed(1)}"/><polygon points="${c},${d} ${(hx-uy*6).toFixed(1)},${(hy+ux*6).toFixed(1)} ${(hx+uy*6).toFixed(1)},${(hy-ux*6).toFixed(1)}"/><text x="${((a+c)/2-uy*14).toFixed(1)}" y="${((b+d)/2+ux*14+4).toFixed(1)}" text-anchor="middle">${j+1}</text></g>`;});
+  $('eflow').innerHTML=h;
+  $('eflowcap').innerHTML=all?`<b>${mode==='prem'?'ETF แพงกว่า NAV':'ETF ถูกกว่า NAV'}:</b> AP ทำครบ 4 ขั้นได้กำไรเท่าส่วนต่างหักต้นทุน และทำซ้ำจนส่วนต่างเหลือไม่เกินต้นทุนของ AP กดเล่นทีละขั้นเพื่อดูแต่ละขั้น`:`<b>ขั้นที่ ${i}:</b> ${on[2]}`;
+}
+const EP=Lib.player('etfpl',{n:4,unit:'ขั้น',ms:1600,at:eflow});
+document.querySelectorAll('#etfmode button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;document.querySelectorAll('#etfmode button').forEach(x=>x.setAttribute('aria-pressed',x===b));EP.reset(4);eflow(4,true);}));
+eflow(4,true);
 Lib.chrome('etf');
 const ro=new ResizeObserver(()=>draw());ro.observe($('chart'));
 F.now();

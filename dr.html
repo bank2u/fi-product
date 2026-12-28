@@ -38,6 +38,7 @@
   <div class="wrap">
     <h2>ห้องทดลอง: ซื้อ DR ตอนตลาดต้นทางปิด</h2>
     <p class="kicker">ช่วงกลางวันของไทย ตลาดอเมริกาปิด ราคา DR หุ้นอเมริกาช่วงนั้นจึงเป็นการคาดเดาว่าคืนนี้หุ้นจะไปทางไหน (รอบกลางคืนของ DR ซื้อขายพร้อมตลาดต้นทาง ปัญหานี้จึงน้อยกว่า)</p>
+    <div id="scn"></div>
     <div class="hero">
       <div class="stage">
         <div id="verdict" aria-live="polite"></div>
@@ -55,21 +56,21 @@
         </tbody></table>
       </div>
       <form class="ctl" id="ctl">
-        <div class="hd"><h3>หุ้นต่างประเทศ</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
-        <div class="grid2">
+        <div class="hd"><h3>ราคา DR ที่คุณซื้อระหว่างวัน</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
+        <div class="f"><label for="prem">ราคา DR ห่างจากมูลค่ายุติธรรม <output id="premv"></output></label>
+          <input type="range" id="prem" min="-5" max="5" step="0.1" value="2" data-sign="1" data-d="1" data-unit="%">
+          <small>บวก = ตลาดไทยคาดว่าคืนนี้หุ้นจะขึ้น</small></div>
+        <div class="f"><label for="move">คืนนี้หุ้นจริงเปลี่ยนไป <output id="movev"></output></label>
+          <input type="range" id="move" min="-10" max="10" step="0.5" value="-1" data-sign="1" data-d="1" data-unit="%"></div>
+        <details class="adv"><summary>ปรับเพิ่มเติม: ราคาหุ้น ค่าเงิน อัตราแปลง</summary>
           <div class="f"><label for="px">ราคาปิดเมื่อคืน <output id="pxv"></output></label>
             <input type="range" id="px" min="10" max="1000" step="1" value="200" data-unit=" ดอลลาร์"></div>
           <div class="f"><label for="fx">USD/THB <output id="fxv"></output></label>
             <input type="range" id="fx" min="30" max="40" step="0.05" value="34" data-d="2"></div>
           <div class="f"><label for="ratio">DR 1 หน่วย = หุ้นจริง 1/ <output id="ratiov"></output></label>
             <input type="range" id="ratio" min="10" max="1000" step="10" value="100"></div>
-        </div>
-        <h3>ราคา DR ที่คุณซื้อระหว่างวัน</h3>
-        <div class="f"><label for="prem">ราคา DR ห่างจากมูลค่ายุติธรรม <output id="premv"></output></label>
-          <input type="range" id="prem" min="-5" max="5" step="0.1" value="2" data-sign="1" data-d="1" data-unit="%">
-          <small>บวก = ตลาดไทยคาดว่าคืนนี้หุ้นจะขึ้น</small></div>
-        <div class="f"><label for="move">คืนนี้หุ้นจริงเปลี่ยนไป <output id="movev"></output></label>
-          <input type="range" id="move" min="-10" max="10" step="0.5" value="-1" data-sign="1" data-d="1" data-unit="%"></div>
+          <p class="note" style="margin:8px 0 0">สามค่านี้เปลี่ยนแค่ขนาดของราคาต่อหน่วย ไม่เปลี่ยนกำไรขาดทุนเป็น %</p>
+        </details>
       </form>
     </div>
   </div>
@@ -206,6 +207,14 @@ function draw(){
   stats($('istats'),[['ลูกค้าซื้อ DR 1,000 หน่วย ผู้ออกต้องซื้อหุ้นจริง',fmt(1000/p.ratio,2)+' หุ้น'],['ผู้ออกได้ premium ส่วนเกิน',fmt((paid-fv)*1000,0)+' บาท','good'],['ความเสี่ยงถ้าคืนนี้หุ้นขยับ '+sgn(p.move,1)+'%',sgn(-(tomorrow(p.move)-fv)*1000,0)+' บาท',p.move>0?'hot':'good']]);
 }
 const F=Lib.form('ctl',p=>{P=p;draw();});
+Lib.scenes('scn',[
+  {t:'ซื้อแพงแล้วหุ้นขึ้น',q:'กลางวันคุณซื้อ DR แพงกว่ามูลค่ายุติธรรม 3% คืนนั้นหุ้นจริงขึ้น 2% สมใจ พรุ่งนี้เช้าคุณกำไรหรือขาดทุน',
+   o:['กำไรราว 2%','ขาดทุนราว 1%','กำไรราว 5%'],a:1,v:{prem:3,move:2},
+   why:'ขาดทุนราว 1% เพราะส่วนที่จ่ายเกินไป 3% คือการเดาล่วงหน้าของตลาดไทย หุ้นขึ้นจริงแค่ 2% ราคาที่จ่ายจึงยังแพงกว่าที่ควรเป็น ดูช่องหุ้นต้องขึ้นเท่าไหร่ถึงคุ้ม'},
+  {t:'ซื้อถูกแล้วหุ้นลง',q:'กลางวันคุณซื้อ DR ถูกกว่ามูลค่ายุติธรรม 2% คืนนั้นหุ้นจริงลง 1% พรุ่งนี้เช้าเป็นอย่างไร',
+   o:['ขาดทุนราว 1%','กำไรราว 1%','ขาดทุนราว 3%'],a:1,v:{prem:-2,move:-1},
+   why:'กำไรราว 1% แม้หุ้นจะลง เพราะซื้อมาถูกกว่ามูลค่ายุติธรรม 2% ช่วงที่ตลาดต้นทางปิด ราคา DR สะท้อนความคาดหวังของคนไทย ไม่ใช่ราคาจริงของหุ้น'}
+],F.set);
 Lib.chrome('dr');
 const ro=new ResizeObserver(()=>draw());ro.observe($('chart'));
 F.now();

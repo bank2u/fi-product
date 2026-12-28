@@ -38,6 +38,7 @@
   <div class="wrap">
     <h2>ห้องทดลอง: ใครจ่ายใครในแต่ละปี</h2>
     <p class="kicker">บริษัทจ่ายดอกเบี้ยคงที่ และรับดอกเบี้ยลอยตัว เงินต้นอ้างอิง 100 ล้านบาท</p>
+    <div id="scn"></div>
     <div class="hero">
       <div class="stage">
         <div id="verdict" aria-live="polite"></div>
@@ -45,7 +46,11 @@
       </div>
       <div class="extra">
         <div class="legend"><span><i class="a"></i>ดอกเบี้ยคงที่ที่จ่าย</span><span><i></i>ดอกเบี้ยลอยตัวที่รับ</span><span><i style="border-top:8px solid var(--slatebg)"></i>ได้สุทธิ</span><span><i style="border-top:8px solid var(--redbg)"></i>จ่ายสุทธิ</span></div>
-        <h3 style="margin:14px 0 4px;font-size:17px">เงินสุทธิแต่ละปี (ล้านบาท)</h3>
+        <h3 style="margin:14px 0 0;font-size:17px">เงินวิ่งไปไหนบ้าง</h3>
+        <svg class="flow" id="flow" viewBox="0 0 380 196" role="img" aria-labelledby="flowcap"></svg>
+        <p class="flowcap" id="flowcap" aria-live="polite"></p>
+        <div id="swpl"></div>
+        <h3 style="margin:18px 0 4px;font-size:17px">เงินสุทธิแต่ละปี (ล้านบาท)</h3>
         <div class="rows" id="cf"></div>
       </div>
       <form class="ctl" id="ctl">
@@ -97,20 +102,15 @@
   <div class="wrap">
     <h2>มองจากสองฝั่งของโต๊ะ: comparative advantage</h2>
     <p class="kicker">ตัวอย่างคลาสสิก บริษัท A กับ B กู้ได้ดอกเบี้ยต่างกัน ถ้าแต่ละคนกู้แบบที่ตัวเองได้เปรียบแล้ว swap กัน ทั้งคู่ประหยัดได้</p>
-    <form class="card" id="cf2" style="margin-bottom:16px">
-      <div class="fgrid">
-        <div class="f" style="margin-top:0"><label for="af">A (AAA) กู้คงที่ได้ <output id="afv"></output></label>
-          <input type="range" id="af" min="1" max="8" step="0.05" value="2.3" data-d="2" data-unit="%"></div>
-        <div class="f" style="margin-top:0"><label for="as">A กู้ลอยตัวได้ ลอยตัว + <output id="asv"></output></label>
-          <input type="range" id="as" min="0" max="3" step="0.05" value="0.2" data-d="2" data-unit="%"></div>
-        <div class="f"><label for="bf">B (BBB) กู้คงที่ได้ <output id="bfv"></output></label>
-          <input type="range" id="bf" min="1" max="10" step="0.05" value="4" data-d="2" data-unit="%"></div>
-        <div class="f"><label for="bs">B กู้ลอยตัวได้ ลอยตัว + <output id="bsv"></output></label>
-          <input type="range" id="bs" min="0" max="4" step="0.05" value="0.8" data-d="2" data-unit="%"></div>
-        <div class="f"><label for="fee">ธนาคารตัวกลางเก็บ <output id="feev"></output></label>
-          <input type="range" id="fee" min="0" max="0.5" step="0.05" value="0.1" data-d="2" data-unit="%"></div>
-      </div>
-    </form>
+    <div class="card" style="margin-bottom:16px">
+      <table class="t"><caption>ตัวอย่าง: ดอกเบี้ยที่แต่ละบริษัทกู้ได้</caption>
+        <tr><th></th><th>กู้คงที่</th><th>กู้ลอยตัว</th></tr>
+        <tr><th>A (AAA)</th><td>2.30%</td><td>ลอยตัว + 0.20%</td></tr>
+        <tr><th>B (BBB)</th><td>4.00%</td><td>ลอยตัว + 0.80%</td></tr>
+        <tr><th>ส่วนต่าง B − A</th><td>1.70%</td><td>0.60%</td></tr>
+      </table>
+      <p class="note" style="margin:10px 0 0">ธนาคารตัวกลางเก็บ 0.10% ต่อปี ตัวอย่างนี้มาจากตำรา ในโลกจริงส่วนต่างแบบนี้มักแคบลงเพราะตลาดเห็นเหมือนกัน เหตุผลหลักที่บริษัททำ swap คือการจัดการความเสี่ยงดอกเบี้ยแบบในห้องทดลอง</p>
+    </div>
     <div class="tabs seg" role="tablist">
       <button role="tab" id="tb" aria-selected="true" aria-controls="pb">บริษัท A และ B</button>
       <button role="tab" id="ti" aria-selected="false" aria-controls="pi" tabindex="-1">ธนาคารตัวกลาง</button>
@@ -200,16 +200,33 @@ function flows(p){const a=[];for(let t=1;t<=p.n;t++){const f=flt(p,t);a.push({t,
 function ca(c){const fixedGap=c.bf-c.af, fltGap=c.bs-c.as, gain=fixedGap-fltGap, each=(gain-c.fee)/2;
   return{fixedGap,fltGap,gain,each,aBefore:c.as,aAfter:c.as-each,bBefore:c.bf,bAfter:c.bf-each};}
 
+let sel=null;
+const mil=x=>fmt(x,2)+' ล้าน';
+/* who pays whom: the loan, the fixed leg and the floating leg, for one year or summed over all years */
+function flow(p,fl){
+  const one=sel!=null, a=one?[fl[sel-1]]:fl, F=a.reduce((s,x)=>s+x.f,0)/a.length, fixAmt=a.length*NOT*p.k/100, fltAmt=a.reduce((s,x)=>s+NOT*x.f/100,0), net=fltAmt-fixAmt;
+  const box=(x,t,s2,on)=>`<g class="node${on?' on':''}"><rect x="${x}" y="72" width="100" height="52" rx="12"/><text x="${x+50}" y="95" text-anchor="middle">${t}</text><text x="${x+50}" y="113" text-anchor="middle" class="sub">${s2}</text></g>`;
+  const hd=(x,y,fx,fy)=>{const L=Math.hypot(x-fx,y-fy),ux=(x-fx)/L,uy=(y-fy)/L,bx=x-ux*9,by=y-uy*9;return[`${x},${y} ${(bx-uy*5.5).toFixed(1)},${(by+ux*5.5).toFixed(1)} ${(bx+uy*5.5).toFixed(1)},${(by-ux*5.5).toFixed(1)}`,bx.toFixed(1),by.toFixed(1)];};
+  const ar=(x0,y0,cx1,cy1,cx2,cy2,x1,y1,lx,ly,label,cls)=>{const [h,bx,by]=hd(x1,y1,cx2,cy2);return `<g class="ar on ${cls}"><path d="M${x0} ${y0} C${cx1} ${cy1} ${cx2} ${cy2} ${bx} ${by}"/><polygon points="${h}"/><text x="${lx}" y="${ly}" text-anchor="middle">${label}</text></g>`;};
+  $('flow').innerHTML=box(0,'ผู้ให้กู้','เงินกู้ลอยตัว',0)+box(140,'บริษัท','กู้ลอยตัวไว้',1)+box(280,'ธนาคาร','คู่สัญญา swap',0)+
+    ar(140,98,128,98,116,98,104,98,50,148,`ลอยตัว ${mil(fltAmt)}`,'pay')+
+    ar(205,72,225,24,290,24,312,68,258,16,`จ่ายคงที่ ${fmt(p.k,2)}% = ${mil(fixAmt)}`,'pay')+
+    ar(312,124,290,172,225,172,205,128,258,190,`รับลอยตัว ${fmt(F,2)}% = ${mil(fltAmt)}`,'');
+  const head=one?`ปีที่ ${sel} ดอกเบี้ยลอยตัว ${fmt(fl[sel-1].f,2)}%`:`รวม ${p.n} ปี`;
+  $('flowcap').innerHTML=`<b>${head}:</b> ลอยตัวที่รับจากธนาคารนำไปจ่ายผู้ให้กู้พอดี เหลือภาระแค่ขาคงที่ ${fmt(p.k,2)}% ในทางปฏิบัติโอนกันแค่ส่วนต่าง คือบริษัท<b>${net>=0?'ได้รับ':'จ่าย'} ${mil(Math.abs(net))}</b>`;
+}
 function draw(){
   if(!P)return;const p=P,fl=flows(p),ys=[p.k,...fl.map(a=>a.f)],hi=Math.max(...ys)+1,lo=Math.max(0,Math.min(...ys)-1);
   const pts=[];fl.forEach(a=>{pts.push([a.t-1,a.f],[a.t,a.f]);});
   chart($('chart'),{x:[0,p.n],y:[lo,hi],xstep:1,xfmt:v=>'ปี '+fmt(v,0),yfmt:v=>fmt(v,1)+'%',
     bands:[{y0:p.k,y1:hi,fill:'var(--slatebg)',op:.7},{y0:lo,y1:p.k,fill:'var(--redbg)',op:.7}],
-    hl:[{y:p.k,color:'var(--slate)',label:'คงที่ '+fmt(p.k,2)+'%'}],series:[{pts,color:'var(--ink)',w:2.5}]});
+    hl:[{y:p.k,color:'var(--slate)',label:'คงที่ '+fmt(p.k,2)+'%'}],series:[{pts,color:'var(--ink)',w:2.5}],
+    vl:sel!=null?[{x:sel-0.5,label:'ปีที่ '+sel,color:'var(--ink)'}]:[],dots:sel!=null?[{x:sel-0.5,y:fl[sel-1].f}]:[]});
+  flow(p,fl);
   const tot=fl.reduce((s,a)=>s+a.net,0);
   $('verdict').innerHTML=`<div class="vd"><span class="pill ${tot<0?'loss':''}">ตลอด ${p.n} ปี</span><span class="amt">${tot>=0?'ได้':'จ่าย'}สุทธิ ${fmt(Math.abs(tot),2)} ล้านบาท</span></div>
     <p class="vdp">ปีไหนดอกเบี้ยลอยตัวสูงกว่า ${fmt(p.k,2)}% บริษัทได้เงินจาก swap ปีไหนต่ำกว่า บริษัทจ่ายส่วนต่าง ต้นทุนดอกเบี้ยรวมกับเงินกู้ลอยตัวจึงคงที่ทุกปี</p>`;
-  rows($('cf'),fl.map(a=>({l:`ปีที่ ${a.t} · ลอยตัว ${fmt(a.f,2)}%`,v:Math.abs(a.net),t:sgn(a.net,2),cls:a.net<0?'bad':''})),Math.max(...fl.map(a=>Math.abs(a.net)),.01));
+  rows($('cf'),fl.map(a=>({l:(sel===a.t?'▸ ':'')+`ปีที่ ${a.t} · ลอยตัว ${fmt(a.f,2)}%`,v:Math.abs(a.net),t:sgn(a.net,2),cls:a.net<0?'bad':''})),Math.max(...fl.map(a=>Math.abs(a.net)),.01));
 }
 function cadraw(c){const o=ca(c),ok=o.each>0,f0=P?P.f0:1.75;
   stats($('cstats'),[['ส่วนต่างตลาดคงที่',fmt(o.fixedGap,2)+'%'],['ส่วนต่างตลาดลอยตัว',fmt(o.fltGap,2)+'%'],['ประโยชน์รวม',fmt(o.gain,2)+'%',o.gain>0?'good':'hot'],['แต่ละบริษัทประหยัด',ok?fmt(o.each,2)+'% ต่อปี':'ไม่คุ้ม',ok?'good':'hot']]);
@@ -217,10 +234,20 @@ function cadraw(c){const o=ca(c),ok=o.each>0,f0=P?P.f0:1.75;
     {l:'B ต้องการคงที่ · กู้เอง',v:o.bBefore,t:fmt(o.bBefore,2)+'%',cls:'ink',sep:1},{l:'B ผ่าน swap',v:o.bAfter,t:fmt(o.bAfter,2)+'%'}],Math.max(o.bBefore,f0+o.aBefore)*1.1);
   stats($('bkstats'),[['ธนาคารได้ต่อปี',fmt(c.fee,2)+'% ของ notional','good'],['ต่อ notional 1,000 ล้าน',fmt(c.fee*10,1)+' ล้านบาทต่อปี','good']]);
   $('bksteps').innerHTML=[`A กู้คงที่ ${fmt(c.af,2)}% แล้วทำ swap กับธนาคาร: รับคงที่ จ่ายลอยตัว`,`B กู้ลอยตัว + ${fmt(c.bs,2)}% แล้วทำ swap กับธนาคาร: จ่ายคงที่ รับลอยตัว`,`ธนาคารจ่ายคงที่ให้ A ต่ำกว่าที่รับจาก B อยู่ ${fmt(c.fee,2)}% จึงเก็บส่วนต่างนี้โดยไม่มีความเสี่ยงดอกเบี้ย`,`ความเสี่ยงที่เหลือของธนาคารคือ A หรือ B ผิดนัด`].map(s=>`<li>${s}</li>`).join('');}
-let C=null;const F=Lib.form('ctl',p=>{P=p;draw();C&&C.now();});C=Lib.form('cf2',cadraw);
+const CA={af:2.3,as:0.2,bf:4,bs:0.8,fee:0.1};
+const F=Lib.form('ctl',p=>{P=p;sel=null;PL.reset(p.n);draw();cadraw(CA);});
+const PL=Lib.player('swpl',{n:5,unit:'ปี',ms:1100,at:(i,all)=>{sel=all?null:i;draw();}});
+Lib.scenes('scn',[
+  {t:'ดอกเบี้ยขาขึ้น',q:'บริษัทจ่ายคงที่ 1.5% รับลอยตัว ถ้าดอกเบี้ยลอยตัวเริ่มที่ 1% แล้วขึ้นปีละ 0.5% ตลอด 5 ปี บริษัทได้หรือจ่ายสุทธิ',
+   o:['ได้รับสุทธิ','จ่ายสุทธิ','เสมอกัน'],a:0,v:{k:1.5,n:5,f0:1,sl:0.5},
+   why:'ได้รับสุทธิราว 2.5 ล้านบาท ปีแรกจ่ายส่วนต่างเล็กน้อย แต่ปีหลังๆ ดอกเบี้ยลอยตัวสูงกว่า 1.5% ธนาคารต้องจ่ายส่วนต่างให้ กดเล่นทีละปีเพื่อดูเงินแต่ละปี'},
+  {t:'ดอกเบี้ยขาลง',q:'ถ้าดอกเบี้ยลอยตัวเริ่มที่ 1.5% แล้วลดลงปีละ 0.25% บริษัทจ่ายสุทธิให้ธนาคาร การทำ swap นี้ถือว่าผิดพลาดไหม',
+   o:['ผิดพลาด เพราะเสียเงินสุทธิ','ไม่ผิด เพราะต้นทุนรวมยังคงที่ตามที่วางแผน'],a:1,v:{k:1.5,n:5,f0:1.5,sl:-0.25},
+   why:'บริษัทจ่ายสุทธิราว 2.5 ล้านบาท แต่ต้นทุนดอกเบี้ยรวมยังเป็น 1.5% ทุกปีตามแผน สิ่งที่ซื้อไว้คือความแน่นอน ไม่ใช่การเดาดอกเบี้ย เหมือนประกันที่ไม่ได้เคลม'}
+],F.set);
 Lib.chrome('swap');
 const ro=new ResizeObserver(()=>draw());ro.observe($('chart'));
-F.now();C.now();
+F.now();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

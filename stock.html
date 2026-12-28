@@ -38,6 +38,7 @@
   <div class="wrap">
     <h2>ห้องทดลอง</h2>
     <p class="kicker">ปรับผลตอบแทน ความผันผวน และระยะเวลาถือ แล้วดูช่วงของผลลัพธ์ที่เป็นไปได้</p>
+    <div id="scn"></div>
     <div class="hero">
       <div class="stage">
         <div id="verdict" aria-live="polite"></div>
@@ -113,14 +114,7 @@
       <p>P/E สูงแปลว่าจ่ายแพงต่อกำไร 1 บาท ซึ่งคุ้มก็ต่อเมื่อกำไรโตเร็วจริง Earnings yield (1 ÷ P/E) เทียบกับดอกเบี้ยพันธบัตรได้ ช่วยบอกว่าหุ้นแพงหรือถูกเมื่อเทียบกับทางเลือกอื่น</p>
     </div>
     <div id="pi" role="tabpanel" aria-labelledby="ti" hidden>
-      <form class="card" id="ipo" style="margin-bottom:16px">
-        <div class="fgrid">
-          <div class="f" style="margin-top:0"><label for="pre">มูลค่าบริษัทก่อน IPO <output id="prev"></output></label>
-            <input type="range" id="pre" min="500" max="20000" step="100" value="4000" data-d="0" data-unit=" ล้านบาท"></div>
-          <div class="f" style="margin-top:0"><label for="raise">เงินที่ต้องการระดมทุน <output id="raisev"></output></label>
-            <input type="range" id="raise" min="100" max="10000" step="100" value="1000" data-d="0" data-unit=" ล้านบาท"></div>
-        </div>
-      </form>
+      <p class="note" style="margin-top:0">ตัวอย่าง: บริษัทมีมูลค่าก่อน IPO 4,000 ล้านบาท และต้องการระดมทุนใหม่ 1,000 ล้านบาท</p>
       <div class="stats" id="istats"></div>
       <div class="card"><h3>สัดส่วนความเป็นเจ้าของหลัง IPO</h3><div class="rows" id="irows"></div></div>
       <p style="margin-top:14px">ยิ่งมูลค่าก่อน IPO สูง เจ้าของเดิมยิ่งเสียสัดส่วนน้อยเพื่อระดมเงินเท่าเดิม บริษัทและผู้จัดจำหน่ายจึงอยากตั้งราคาสูง ส่วนผู้ลงทุนอยากได้ราคาต่ำ</p>
@@ -223,10 +217,21 @@ function ipo(v){const post=v.pre+v.raise,newS=v.raise/post;
   stats($('istats'),[['มูลค่าหลัง IPO',fmt(post,0)+' ล้านบาท'],['ผู้ถือหุ้นใหม่ได้',pct(newS,1)],['เจ้าของเดิมเหลือ',pct(1-newS,1),'hot']]);
   rows($('irows'),[{l:'เจ้าของเดิม',v:1-newS,t:pct(1-newS,0),cls:'ink'},{l:'ผู้ถือหุ้นใหม่',v:newS,t:pct(newS,0)}],1);}
 const F=Lib.form('ctl',p=>{P=p;draw();});
-const V=Lib.form('vf',value), I=Lib.form('ipo',ipo);
+const V=Lib.form('vf',value);
+Lib.scenes('scn',[
+  {t:'ถือแค่ 1 ปี',q:'หุ้นที่คาดว่าให้ผลตอบแทน 8% ต่อปี ผันผวน 20% ต่อปี ถ้าถือแค่ 1 ปี โอกาสขาดทุนเงินต้นประมาณเท่าไหร่',
+   o:['ราว 10%','ราว 40%','ราว 70%'],a:1,v:{mu:8,s:20,y:1,dep:1},
+   why:'ราว 39% เกือบครึ่ง ผลตอบแทนคาดหวัง 8% เล็กมากเมื่อเทียบกับความผันผวน 20% ในปีเดียว ปีที่ดีและปีที่แย่จึงเกิดได้พอๆ กัน'},
+  {t:'ถือ 20 ปี',q:'หุ้นตัวเดิม ถ้าถือ 20 ปี โอกาสขาดทุนเงินต้นเหลือเท่าไหร่',
+   o:['ยังราว 40%','ราว 10%','เป็นศูนย์'],a:1,v:{mu:8,s:20,y:20,dep:1},
+   why:'เหลือราว 10% ลดลงมากแต่ไม่หายไป และดูช่วงในกราฟ: ระยะห่างระหว่างกรณีดีกับกรณีแย่ เป็นจำนวนบาทกว้างขึ้นเรื่อยๆ ถือนานจึงไม่ได้แปลว่าไม่มีความเสี่ยง'},
+  {t:'หุ้นผันผวนสูง',q:'หุ้นที่ผันผวน 40% ต่อปี คาดหวังผลตอบแทน 8% เท่าเดิม ถือ 10 ปี ค่ากลางของเงิน 100 บาทจะเป็นอย่างไร เทียบกับหุ้นผันผวน 20%',
+   o:['สูงกว่า เพราะเสี่ยงมากได้มาก','พอๆ กัน','ต่ำกว่า'],a:2,v:{mu:8,s:40,y:10,dep:1},
+   why:'ค่ากลางเหลือราว 97 บาท ต่ำกว่าเงินต้นด้วยซ้ำ ขณะที่หุ้นผันผวน 20% ได้ราว 177 บาท แม้ผลตอบแทนเฉลี่ยเท่ากัน ขาดทุน 50% ต้องได้กำไร 100% ถึงจะคืนทุน ความผันผวนจึงกินผลตอบแทนแบบทบต้น'}
+],F.set);
 Lib.chrome('stock');
 const ro=new ResizeObserver(()=>draw());ro.observe($('chart'));
-F.now();V.now();I.now();
+F.now();V.now();ipo({pre:4000,raise:1000});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

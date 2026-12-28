@@ -38,6 +38,7 @@
   <div class="wrap">
     <h2>ห้องทดลอง: เปิดสถานะแล้วดูบัญชีทุกวัน</h2>
     <p class="kicker">ดัชนีเดินแบบสุ่ม บัญชีรับหรือจ่ายกำไรขาดทุนทุกสิ้นวัน</p>
+    <div id="scn"></div>
     <div class="hero">
       <div class="stage">
         <div id="verdict" aria-live="polite"></div>
@@ -45,7 +46,9 @@
       </div>
       <div class="extra">
         <div class="legend"><span><i></i>เงินในบัญชี</span><span><i class="a" style="border-top-style:dashed"></i>IM และ MM</span><span><i style="border:0;background:var(--red);width:8px;height:8px;border-radius:50%"></i>margin call</span></div>
-        <div class="btns"><button class="pri" type="button" id="again">สุ่มเส้นทางใหม่</button></div>
+        <div id="tpl"></div>
+        <p class="steplog" id="daylog" aria-live="polite"></p>
+        <div class="btns"><button type="button" id="again">สุ่มเส้นทางใหม่</button></div>
         <div class="kv" id="kv"></div>
       </div>
       <form class="ctl" id="ctl">
@@ -56,17 +59,19 @@
         <div class="grid2">
           <div class="f"><label for="n">จำนวนสัญญา <output id="nv"></output></label>
             <input type="range" id="n" min="1" max="20" step="1" value="2" data-unit=" สัญญา"></div>
-          <div class="f"><label for="I0">ดัชนีวันเปิด <output id="I0v"></output></label>
-            <input type="range" id="I0" min="700" max="1400" step="10" value="1050"></div>
-          <div class="f"><label for="im">IM ต่อสัญญา (% ของมูลค่า) <output id="imv"></output></label>
-            <input type="range" id="im" min="3" max="20" step="0.5" value="6" data-d="1" data-unit="%"></div>
           <div class="f"><label for="dep">เงินวางตอนเปิด (เท่าของ IM) <output id="depv"></output></label>
             <input type="range" id="dep" min="1" max="3" step="0.1" value="1.2" data-d="1" data-unit=" เท่า"></div>
           <div class="f"><label for="vol">ความผันผวนดัชนีต่อปี <output id="volv"></output></label>
             <input type="range" id="vol" min="5" max="50" step="1" value="20" data-unit="%"></div>
+        </div>
+        <details class="adv"><summary>ปรับเพิ่มเติม: ดัชนีวันเปิด IM จำนวนวัน</summary>
+          <div class="f"><label for="I0">ดัชนีวันเปิด <output id="I0v"></output></label>
+            <input type="range" id="I0" min="700" max="1400" step="10" value="1050"></div>
+          <div class="f"><label for="im">IM ต่อสัญญา (% ของมูลค่า) <output id="imv"></output></label>
+            <input type="range" id="im" min="3" max="20" step="0.5" value="6" data-d="1" data-unit="%"></div>
           <div class="f"><label for="days">จำนวนวันทำการ <output id="daysv"></output></label>
             <input type="range" id="days" min="10" max="120" step="5" value="40" data-unit=" วัน"></div>
-        </div>
+        </details>
       </form>
     </div>
   </div>
@@ -203,7 +208,7 @@ IM รวม = มูลค่าสัญญาวันเปิด × IM% × 
 {
 const {$,fmt,pct,sgn,rng,gauss,chart,rows,stats}=Lib;
 const MULT=200, MMR=0.7, DT=1/245;
-let P=null, seed=7, H=null;
+let P=null, seed=7, H=null, cut=null;
 function run(p,s){
   const g=gauss(rng(s)),sig=p.vol/100,im=p.I0*MULT*p.im/100*p.n,mm=im*MMR,dep=im*p.dep;
   let I=p.I0,eq=dep,top=0;const idx=[[0,I]],eqs=[[0,eq]],calls=[];
@@ -218,14 +223,21 @@ function run(p,s){
 function hedge(h,I0){const c=h.pv*1e6*h.beta/(I0*MULT),k=Math.round(c),port=-h.pv*1e6*h.beta*h.drop/100,fut=k*h.drop/100*I0*MULT;return{c,k,port,fut,net:port+fut};}
 function draw(){
   if(!P)return;const p=P,r=run(p,seed),ys=r.eqs.map(v=>v[1]),lo=Math.min(0,...ys),hi=Math.max(r.im*1.1,...ys);
+  const upto=cut==null?p.days:cut, eqs=r.eqs.filter(v=>v[0]<=upto), calls=r.calls.filter(c=>c.t<=upto);
   chart($('chart'),{x:[0,p.days],y:[lo/1e3,hi/1e3*1.05],xfmt:v=>'วันที่ '+fmt(v,0),yfmt:v=>fmt(v,0)+'k',zero:true,
     hl:[{y:r.im/1e3,color:'var(--slate)',dash:'6 4',label:'IM'},{y:r.mm/1e3,color:'var(--red)',dash:'6 4',label:'MM',below:true}],
-    series:[{pts:r.eqs.map(v=>[v[0],v[1]/1e3]),color:'var(--ink)',w:2.2}],
-    dots:r.calls.map(c=>({x:c.t,y:(r.im-c.amt)/1e3,color:'var(--red)',r:5}))});
-  const ret=(r.eq-r.dep-r.top)/r.dep, mv=r.I/p.I0-1;
-  $('verdict').innerHTML=`<div class="vd"><span class="pill ${r.pnl<0?'loss':''}">${r.pnl>=0?'กำไร':'ขาดทุน'}</span><span class="amt">${sgn(r.pnl/1e3,1)}k บาท</span></div>
-    <p class="vdp">ดัชนีไป ${fmt(r.I,1)} (${sgn(mv*100,1)}%) ทำให้เงินวางตอนแรกเปลี่ยน <b>${sgn(ret*100,0)}%</b> ${r.calls.length?`โดนเรียกเติมเงิน ${r.calls.length} ครั้ง`:'ไม่โดน margin call'}</p>`;
-  stats($('kv'),[['มูลค่าสัญญารวม',fmt(p.I0*MULT*p.n/1e3,0)+'k'],['IM / MM',fmt(r.im/1e3,1)+'k / '+fmt(r.mm/1e3,1)+'k'],['Leverage',fmt(p.I0*MULT*p.n/r.dep,1)+' เท่า'],['เงินที่เติมทั้งหมด',fmt(r.top/1e3,1)+'k',r.top>0?'hot':''],['เงินในบัญชีสุดท้าย',fmt(r.eq/1e3,1)+'k']]);
+    vl:cut==null?[]:[{x:cut,color:'var(--ink)'}],
+    series:[{pts:eqs.map(v=>[v[0],v[1]/1e3]),color:'var(--ink)',w:2.2}],
+    dots:calls.map(c=>({x:c.t,y:(r.im-c.amt)/1e3,color:'var(--red)',r:5}))});
+  const I=r.idx[upto][1], eq=eqs[eqs.length-1][1], top=calls.reduce((s,c)=>s+c.amt,0), pnl=p.sd*(I-p.I0)*MULT*p.n;
+  const ret=(eq-r.dep-top)/r.dep, mv=I/p.I0-1;
+  $('verdict').innerHTML=`<div class="vd"><span class="pill ${pnl<0?'loss':''}">${cut==null?'':'ถึงวันที่ '+cut+' · '}${pnl>=0?'กำไร':'ขาดทุน'}</span><span class="amt">${sgn(pnl/1e3,1)}k บาท</span></div>
+    <p class="vdp">ดัชนีไป ${fmt(I,1)} (${sgn(mv*100,1)}%) ทำให้เงินวางตอนแรกเปลี่ยน <b>${sgn(ret*100,0)}%</b> ${calls.length?`โดนเรียกเติมเงิน ${calls.length} ครั้ง`:'ไม่โดน margin call'}</p>`;
+  if(cut==null||cut===0)$('daylog').innerHTML=cut===0?`<b>วันที่ 0:</b> เปิดสถานะ วางเงิน ${fmt(r.dep/1e3,1)}k บาท (IM ${fmt(r.im/1e3,1)}k MM ${fmt(r.mm/1e3,1)}k)`:'กดเล่นทีละวัน เพื่อดูว่าทุกสิ้นวันบัญชีรับหรือจ่ายเงินเท่าไหร่ และ margin call เกิดขึ้นตอนไหน';
+  else{const I1=r.idx[cut-1][1],d=p.sd*(I-I1)*MULT*p.n,day=r.eqs.filter(v=>v[0]===cut),call=r.calls.find(c=>c.t===cut);
+    $('daylog').innerHTML=`<b>วันที่ ${cut}:</b> ดัชนี ${fmt(I1,1)} → ${fmt(I,1)} บัญชี${d>=0?'ได้รับ':'ถูกหัก'} <b class="${d>=0?'good':'hot'}">${fmt(Math.abs(d)/1e3,1)}k</b> เหลือ ${fmt(day[0][1]/1e3,1)}k`+
+      (call?` <span class="hot">ต่ำกว่า MM ${fmt(r.mm/1e3,1)}k ต้องเติมเงิน ${fmt(call.amt/1e3,1)}k ให้กลับไปเท่า IM ภายในวันถัดไป</span>`:day[0][1]<r.im?` ยังสูงกว่า MM ${fmt(r.mm/1e3,1)}k`:'');}
+  stats($('kv'),[['มูลค่าสัญญารวม',fmt(p.I0*MULT*p.n/1e3,0)+'k'],['IM / MM',fmt(r.im/1e3,1)+'k / '+fmt(r.mm/1e3,1)+'k'],['Leverage',fmt(p.I0*MULT*p.n/r.dep,1)+' เท่า'],['เงินที่เติมทั้งหมด',fmt(top/1e3,1)+'k',top>0?'hot':''],['เงินในบัญชี'+(cut==null?'สุดท้าย':'วันที่ '+cut),fmt(eq/1e3,1)+'k']]);
   stats($('cstats'),[['ฝั่งคุณ',sgn(r.pnl/1e3,1)+'k'],['คู่สัญญาอีกฝั่ง',sgn(-r.pnl/1e3,1)+'k'],['ผลรวมที่ clearing house','0']]);
   drawH();
 }
@@ -235,8 +247,17 @@ function drawH(){
   rows($('hrows'),[{l:'พอร์ตหุ้น (ล้านบาท)',v:Math.abs(h.port),t:sgn(h.port/1e6,2),cls:h.port<0?'bad':''},{l:'Short futures (ล้านบาท)',v:Math.abs(h.fut),t:sgn(h.fut/1e6,2)},{l:'สุทธิ (ล้านบาท)',v:Math.abs(h.net),t:sgn(h.net/1e6,2),cls:'ink',sep:true}],m);
 }
 Lib.form('hf',h=>{H=h;drawH();}).now();
-const F=Lib.form('ctl',p=>{P=p;draw();});
-$('again').addEventListener('click',()=>{seed++;draw();});
+const TP=Lib.player('tpl',{n:40,min:0,unit:'วัน',ms:220,at:(i,all)=>{cut=all?null:i;draw();}});
+const F=Lib.form('ctl',p=>{P=p;cut=null;TP.reset(p.days);draw();});
+$('again').addEventListener('click',()=>{seed++;cut=null;TP.reset(P.days);draw();});
+Lib.scenes('scn',[
+  {t:'วางเงินแค่เท่า IM',q:'Long 2 สัญญา วางเงินแค่เท่ากับ IM พอดี (MM อยู่ที่ 70% ของ IM) ดัชนีต้องลงกี่ % ถึงโดน margin call',
+   o:['ราว 2%','ราว 6%','ราว 20%'],a:0,v:{sd:1,n:2,dep:1,vol:20},
+   why:'ราว 2% เท่านั้น IM คือ 6% ของมูลค่าสัญญา และ MM คือ 70% ของ IM เงินกันชนจึงมีแค่ 30% × 6% ≈ 1.8% ของมูลค่าสัญญา ดัชนีขยับขนาดนี้ได้ในวันเดียว กดเล่นทีละวันดูว่า margin call มาเร็วแค่ไหน'},
+  {t:'วางเงิน 3 เท่าของ IM',q:'วางเงิน 3 เท่าของ IM แทน ดัชนีต้องลงกี่ % ถึงโดน margin call',
+   o:['ราว 2%','ราว 14%','ราว 50%'],a:1,v:{sd:1,n:2,dep:3,vol:20},
+   why:'ราว 14% เพราะเงินกันชนคือ (3 − 0.7) × 6% ≈ 13.8% ของมูลค่าสัญญา แลกกับ leverage ที่ลดลงจากราว 17 เท่าเหลือราว 6 เท่า เงินที่วางเพิ่มไม่ได้ลดความเสี่ยงของสัญญา แต่ทำให้ไม่ต้องรีบเติมเงิน'}
+],v=>{seed=7;F.set(v);});
 Lib.chrome('tfex');
 new ResizeObserver(()=>draw()).observe($('chart'));
 F.now();

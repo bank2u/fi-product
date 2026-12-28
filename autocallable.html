@@ -43,7 +43,8 @@
 <section class="band panel lab" id="lab">
   <div class="wrap">
     <h2>ห้องทดลอง</h2>
-    <p class="kicker">ปรับเงื่อนไขด้านขวา หรือเลือกสถานการณ์ตัวอย่าง แล้วดูว่า note จบแบบไหน</p>
+    <p class="kicker">ปรับเงื่อนไขด้านขวา หรือเลือกสถานการณ์ด้านล่าง แล้วดูว่า note จบแบบไหน</p>
+    <div id="scn"></div>
     <div class="hero">
       <div class="stage">
         <div id="verdict" aria-live="polite"></div>
@@ -51,14 +52,9 @@
       </div>
       <div class="extra">
         <div class="legend"><span><i></i>เส้นทางที่กำลังดู</span><span><i class="f"></i>เส้นทางอื่นที่สุ่มได้</span><span><i class="a"></i>autocall</span><span><i class="k"></i>knock-in</span></div>
-        <div class="btns">
-          <button class="pri" id="again">สุ่มเส้นทางใหม่</button>
-          <span class="lbl">สถานการณ์ตัวอย่าง</span>
-          <button id="sc1" data-sc="up" aria-pressed="false">ขึ้นช้าๆ</button>
-          <button id="sc2" data-sc="side" aria-pressed="false">Sideway</button>
-          <button id="sc3" data-sc="crash" aria-pressed="false">Crash แล้วฟื้น (2020)</button>
-          <button id="sc4" data-sc="bear" aria-pressed="false">หมีลากยาว (2022)</button>
-        </div>
+        <div id="apl"></div>
+        <p class="steplog" id="obslog" aria-live="polite"></p>
+        <div class="btns"><button type="button" id="again">สุ่มเส้นทางใหม่</button></div>
         <p class="note" style="margin:14px 0 0">ตัวเลขมาจากแบบจำลอง (GBM, 4,000 เส้นทาง) เพื่อการเรียนรู้ ไม่ใช่ราคาจริงของ product ใด</p>
       </div>
 
@@ -248,7 +244,7 @@ const $=id=>document.getElementById(id);
 const ids=['T','obs','c','ac','ki','nc','vol','mu','r','cs','q'];
 const D=21, N=4000;
 const defaults={};for(const i of ids)defaults[i]=$(i).value;
-let real=null, rn=null, shown=0, scen=null, tmr=0, lastSc=null;
+let real=null, rn=null, shown=0, scen=null, tmr=0, lastSc=null, cut=null;
 
 const fmt=(x,d=1)=>x.toLocaleString('th-TH',{minimumFractionDigits:d,maximumFractionDigits:d});
 const pct=x=>fmt(x*100,1)+'%';
@@ -325,11 +321,22 @@ function draw(){
   h+=many.map(o=>`<path d="${line(o.path)}" fill="none" stroke="var(--path)" stroke-width="1" opacity=".6"/>`).join('');
   h+=`<line x1="${L}" x2="${W-R}" y1="${y(p.ac)}" y2="${y(p.ac)}" stroke="var(--slate)" stroke-width="2"/><text x="${W-R-4}" y="${y(p.ac)-6}" text-anchor="end" fill="var(--slate)" font-weight="700">autocall ${p.ac}%</text>`;
   h+=`<line x1="${L}" x2="${W-R}" y1="${y(p.ki)}" y2="${y(p.ki)}" stroke="var(--red)" stroke-width="2" stroke-dasharray="6 4"/><text x="${W-R-4}" y="${y(p.ki)+16}" text-anchor="end" fill="var(--red)" font-weight="700">knock-in ${p.ki}%</text>`;
-  h+=`<path d="${line(hi.path)}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
-  const e=hi.path.length-1;
-  h+=`<circle cx="${x(e)}" cy="${y(hi.path[e])}" r="7" fill="${hi.kind==='loss'?'var(--red)':hi.kind==='par'?'var(--ink)':'var(--slate)'}" stroke="var(--bg)" stroke-width="2.5"/>`;
+  const every=p.obs*D, nObs=Math.ceil((hi.path.length-1)/every), shownObs=cut==null?nObs:cut, path=hi.path.slice(0,Math.min(hi.path.length,shownObs*every+1));
+  h+=`<path d="${line(path)}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
+  if(cut!=null)for(let j=1;j<=shownObs;j++){const st=Math.min(j*every,hi.path.length-1),v=hi.path[st];h+=`<circle cx="${x(st)}" cy="${y(v)}" r="4.5" fill="${v>=p.ac&&st>=p.nc*D?'var(--slate)':'var(--bg)'}" stroke="var(--ink)" stroke-width="1.5"/>`;}
+  const e=path.length-1;
+  const done=cut==null||shownObs>=nObs;
+  h+=`<circle cx="${x(e)}" cy="${y(path[e])}" r="7" fill="${!done?'var(--ink)':hi.kind==='loss'?'var(--red)':hi.kind==='par'?'var(--ink)':'var(--slate)'}" stroke="var(--bg)" stroke-width="2.5"/>`;
   svg.innerHTML=h;
-  $('verdict').innerHTML=verdict(hi,p);
+  const kiNow=Math.min(...path)<=p.ki;
+  $('verdict').innerHTML=done?verdict(hi,p):`<div class="vd"><span class="pill par">เดือนที่ ${shownObs*p.obs} · ยังไม่จบ</span><span class="amt">ราคา ${fmt(path[e])}%</span></div><p class="vdp">${kiNow?'เคยแตะ knock-in แล้ว ถ้าจบต่ำกว่า 100% จะขาดทุนตามหุ้น':'ยังไม่เคยแตะ knock-in'} กดถัดไปเพื่อดูวันสังเกตถัดไป</p>`;
+  if(cut==null)$('obslog').textContent='กดเล่นทีละวันสังเกต เพื่อดูว่าแต่ละวันสังเกต note ถูกเช็กอย่างไร และจบเพราะอะไร';
+  else{const st=Math.min(shownObs*every,hi.path.length-1),v=hi.path[st],mo=shownObs*p.obs,inNC=st<p.nc*D,last=st>=p.T*D;
+    const what=v>=p.ac&&!inNC?`<span class="good">สูงกว่า autocall ${p.ac}% note จบ ได้เงินต้นคืนพร้อม coupon ${fmt(p.c*mo/12,2)}%</span>`:
+      inNC&&v>=p.ac?'สูงกว่า autocall แต่ยังอยู่ในช่วงห้าม call จึงไปต่อ':
+      last?(kiNow&&v<100?`<span class="hot">ครบกำหนด เคยแตะ knock-in และจบต่ำกว่า 100% ได้คืน ${fmt(v)}</span>`:'ครบกำหนด ได้เงินต้นคืน 100 ไม่ได้ coupon'):
+      `ต่ำกว่า autocall ${p.ac}% ไปต่อ ไม่ได้ coupon งวดนี้`;
+    $('obslog').innerHTML=`<b>วันสังเกตเดือนที่ ${mo}:</b> ราคา ${fmt(v)}% ${what}${kiNow&&!(v>=p.ac&&!inNC)&&!last?' <span class="hot">(เคยแตะ knock-in แล้ว)</span>':''}`;}
 }
 
 function rows(el,items,max){
@@ -389,17 +396,32 @@ function run(){
   const p=read(); labels(p);
   real=sim(p,p.mu,N,7,40); rn=sim(p,p.r,N,11,0);
   if(lastSc)scen=scenarioPath(p,lastSc);
-  draw();buyer(p);issuer(p);
+  replay();draw();buyer(p);issuer(p);
 }
 function setSc(k){lastSc=k;document.querySelectorAll('[data-sc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sc===k));
-  scen=k?scenarioPath(read(),k):null;draw()}
+  scen=k?scenarioPath(read(),k):null;replay();draw()}
+function replay(){const p=read(),hi=scen||real[shown];cut=null;AP.reset(Math.ceil((hi.path.length-1)/(p.obs*D)));}
+const AP=Lib.player('apl',{n:12,unit:'วันสังเกต',ms:700,at:(i,all)=>{cut=all?null:i;draw();}});
 
 $('ctl').addEventListener('input',()=>{labels(read());clearTimeout(tmr);tmr=setTimeout(run,60)});
 $('ctl').addEventListener('change',()=>{clearTimeout(tmr);tmr=setTimeout(run,60)});
 document.querySelectorAll('[data-obs]').forEach(b=>b.addEventListener('click',()=>{$('obs').value=b.dataset.obs;$('obs').dispatchEvent(new Event('input',{bubbles:true}))}));
 $('reset').addEventListener('click',()=>{for(const i of ids)$(i).value=defaults[i];run()});
 $('again').addEventListener('click',()=>{shown=(shown+1+Math.floor(Math.random()*38))%40;setSc(null)});
-document.querySelectorAll('[data-sc]').forEach(b=>b.addEventListener('click',()=>setSc(b.dataset.sc)));
+Lib.scenes('scn',[
+  {t:'ขึ้นช้าๆ',q:'หุ้นค่อยๆ ขึ้นราว 10% ตลอดปี note อายุ 12 เดือน coupon 15% ต่อปี ห้าม call 3 เดือนแรก ผู้ถือ note ได้อะไร',
+   o:['coupon เต็มปี 15%','ถูก call เร็ว ได้ coupon แค่ไม่กี่เดือน','ได้ตามหุ้น 10%'],a:1,v:{sc:'up'},
+   why:'ถูก call ในวันสังเกตแรกที่ call ได้ ได้ coupon แค่ราว 3 เดือน แล้วต้องหาที่ลงทุนใหม่ ส่วนคนถือหุ้นเองได้ขาขึ้นทั้งปี coupon สูงจึงไม่ได้มาเต็มๆ ในกรณีที่ดีที่สุด'},
+  {t:'Sideway ลงเล็กน้อย',q:'หุ้นแกว่งลงช้าๆ จนจบปีที่ราว 90% ไม่เคยต่ำกว่า knock-in 65% ผู้ถือ note ได้อะไร',
+   o:['coupon 15%','ได้เงินต้นคืน 100 ไม่ได้ coupon','ขาดทุน 10% ตามหุ้น'],a:1,v:{sc:'side'},
+   why:'ได้เงินต้นคืน 100 แต่ไม่ได้ coupon เลย เพราะไม่มีวันสังเกตไหนสูงกว่าระดับ autocall ถือมาทั้งปีได้ผลตอบแทน 0% ต่ำกว่าฝากเงิน'},
+  {t:'Crash แล้วฟื้น (2020)',q:'หุ้นตกแรงจนต่ำกว่า knock-in ในเดือนที่ 3 แล้วฟื้นกลับขึ้นมาเกิน 100% ก่อนครบปี note จบแบบไหน',
+   o:['ขาดทุน เพราะแตะ knock-in ไปแล้ว','ถูก call พร้อม coupon เมื่อราคากลับเหนือ 100%','ได้แค่เงินต้นคืน'],a:1,v:{sc:'crash'},
+   why:'ถูก call พร้อม coupon เพราะ knock-in มีผลเฉพาะตอนครบกำหนดเท่านั้น ถ้าก่อนนั้นมีวันสังเกตที่ราคาสูงกว่า autocall note จบตามปกติ กดเล่นทีละวันสังเกตเพื่อดูจังหวะนี้'},
+  {t:'หมีลากยาว (2022)',q:'หุ้นลงยาวทั้งปี เคยต่ำกว่า knock-in และจบปีที่ราว 70% ผู้ถือ note ได้คืนเท่าไหร่',
+   o:['100 เพราะเป็นหุ้นกู้','ราว 70 และไม่ได้ coupon','ราว 85 เพราะได้ coupon ชดเชย'],a:1,v:{sc:'bear'},
+   why:'ได้คืนราว 70 ขาดทุนเท่าหุ้น และไม่ได้ coupon เลย นี่คือ put ที่ผู้ซื้อขายให้ผู้ออกโดยไม่รู้ตัว รับขาลงของหุ้นเต็มๆ แต่ไม่เคยได้ขาขึ้น'}
+],v=>{for(const i of ids)$(i).value=defaults[i];run();setSc(v.sc);});
 
 Lib.chrome('autocall');
 const ro=new ResizeObserver(draw);ro.observe($('chart'));

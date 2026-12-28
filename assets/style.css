@@ -285,3 +285,68 @@ table.t caption{caption-side:top;text-align:left;font-size:14px;font-weight:600;
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px 24px;align-items:start}
 .fgrid .f{margin-top:0!important}
 @media (max-width:560px){.stats{grid-template-columns:1fr 1fr;gap:8px}.stats div{padding:12px 14px}.stats b{font-size:clamp(18px,5.6vw,24px)}}
+
+/* predict, then see (Lib.scenes) */
+.scn{background:var(--bg);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);margin:0 0 18px}
+.scn-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-bottom:10px}
+.scn-hd b{font-size:17px}
+.scn-hd span{font-size:14px;color:var(--mute)}
+.scn-list{display:flex;flex-wrap:wrap;gap:8px}
+.scn-list button{display:inline-flex;align-items:center;gap:8px;text-align:left;line-height:1.35;padding:8px 14px}
+.scn-list button small{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--panel);color:var(--mute);font-size:12px;font-weight:700;flex:none}
+.scn-list button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.scn-list button[aria-pressed=true] small{background:var(--bg);color:var(--ink)}
+.scn-card{margin-top:14px;padding-top:14px;border-top:1px solid var(--rule)}
+.scn-q{font-weight:600;font-size:16px;margin:0 0 10px;max-width:72ch}
+.scn-o{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px}
+.scn-o button{border-radius:12px;text-align:left;line-height:1.4;padding:10px 14px;height:auto}
+.scn-o button:disabled{cursor:default;opacity:.55}
+.scn-o button.ok{opacity:1;border-color:var(--slate);background:var(--slatebg);color:var(--ink);font-weight:600}
+.scn-o button.no{opacity:1;border-color:var(--red);background:var(--redbg);color:var(--ink)}
+.scn-skip{margin-top:10px;min-height:36px;font-size:14px;border:0;padding:0;background:none;color:var(--slate);text-decoration:underline;text-underline-offset:3px}
+.scn-skip:hover{border:0}
+.scn-why{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--panel);font-size:15px;line-height:1.6}
+.scn-why b{display:block}
+.scn-why b.ok{color:var(--slate)}
+.scn-why b.no{color:var(--red)}
+.scn-why span{display:block;margin-top:2px}
+.scn-why small{display:block;margin-top:6px;color:var(--mute);font-size:13px}
+
+/* step-through player (Lib.player) */
+.player{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.player button{min-height:40px;padding:0 14px;font-size:14px}
+.player button:disabled{opacity:.45;cursor:default}
+.player button:disabled:hover{border-color:var(--rule)}
+.player .pos{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;margin-left:4px}
+.steplog{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:var(--panel);font-size:15px;line-height:1.55;min-height:3.2em}
+.steplog b{font-variant-numeric:tabular-nums}
+.steplog .hot{color:var(--red);font-weight:600}
+.steplog .good{color:var(--slate);font-weight:600}
+
+/* secondary controls (details.adv inside a lab form) */
+details.adv{margin-top:18px;border-top:1px solid var(--rule);padding-top:4px}
+details.adv>summary{cursor:pointer;font-weight:600;font-size:15px;min-height:40px;display:flex;align-items:center;gap:8px;color:var(--mute)}
+details.adv>summary:hover{color:var(--ink)}
+details.adv[open]>summary{color:var(--ink)}
+
+/* cash-flow diagram (swap) and flow diagram (ETF) */
+.flow{width:100%;max-width:480px;height:auto;display:block;margin:6px 0 0;overflow:visible}
+.flow text{font-size:14px}
+.flow text.sub{font-weight:400;font-size:11.5px;fill:var(--mute)}
+.flow .node rect{fill:var(--panel);stroke:var(--rule)}
+.flow .node.on rect{fill:var(--slatebg);stroke:var(--slate);stroke-width:1.5}
+.flow .node text{fill:var(--ink);font-weight:600}
+.flow .ar path{fill:none;stroke:var(--rule);stroke-width:2}
+.flow .ar text{fill:var(--mute);font-size:12.5px}
+.flow .ar.on path{stroke:var(--slate);stroke-width:3}
+.flow .ar.on text{fill:var(--ink);font-weight:600}
+.flow .ar.pay.on path{stroke:var(--red)}
+.flowcap{font-size:15px;line-height:1.6;margin:8px 0 0;min-height:3.2em}
+@media(prefers-reduced-motion:no-preference){.flow .ar path,.flow .node rect{transition:stroke .25s,fill .25s,stroke-width .25s}}
+.flow .ar polygon{fill:var(--rule)}
+.flow .ar.on polygon{fill:var(--slate)}
+.flow .ar.pay.on polygon{fill:var(--red)}
+details.adv>summary{list-style:none}
+details.adv>summary::-webkit-details-marker{display:none}
+details.adv>summary::before{content:"+";display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;border:1px solid var(--rule);font-weight:700;line-height:1}
+details.adv[open]>summary::before{content:"−"}
