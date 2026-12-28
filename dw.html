@@ -116,11 +116,7 @@
   <div class="wrap">
     <h2>ห้องทดลอง: ถือ DW นิ่งๆ แล้วดู Time Decay กับ IV Spread</h2>
     <p class="kicker">ถ้าหุ้นแม่ไม่ขยับเลย DW จะมูลค่าหดลงแค่ไหน และคุณจ่ายแพงกว่า Fair IV ไปกี่เปอร์เซ็นต์</p>
-    <div class="try-guide">
-      <div><b>1. ดูช่องว่างระหว่างเส้นทึบกับเส้นประ</b><span>ช่องว่างนั้นคือส่วนที่คุณจ่ายเกินมูลค่ายุติธรรมเพราะ <b>IV spread</b> ของผู้ออก</span></div>
-      <div><b>2. ลด Days to expiry จาก 120 → 20 วัน</b><span>สังเกต <b>Theta (Time decay)</b> เร่งความเร็วและ Effective gearing พุ่งสูงขึ้นมาก</span></div>
-      <div><b>3. ลองเพิ่ม Issuer IV เป็น 50%</b><span>ดูช่อง "จ่ายเกินมูลค่ายุติธรรม" พุ่งขึ้นทันที — ถ้าผู้ออกกด IV ลงทีหลัง ราคา DW จะตกแม้หุ้นไม่ลง</span></div>
-    </div>
+    <div id="scn"></div>
     <div class="hero">
       <div class="stage">
         <div id="verdict" aria-live="polite"></div>
@@ -155,6 +151,12 @@
             <input type="range" id="fv" min="10" max="80" step="1" value="30" data-unit="%"></div>
         </div>
       </form>
+    </div>
+    <h3 class="try-h">ลองปรับต่อเอง</h3>
+    <div class="try-guide">
+      <div><b>1. ดูช่องว่างระหว่างเส้นทึบกับเส้นประ</b><span>ช่องว่างนั้นคือส่วนที่คุณจ่ายเกินมูลค่ายุติธรรมเพราะ <b>IV spread</b> ของผู้ออก</span></div>
+      <div><b>2. ลด Days to expiry จาก 120 → 20 วัน</b><span>สังเกต <b>Theta (Time decay)</b> เร่งความเร็วและ Effective gearing พุ่งสูงขึ้นมาก</span></div>
+      <div><b>3. ลองเพิ่ม Issuer IV เป็น 50%</b><span>ดูช่อง "จ่ายเกินมูลค่ายุติธรรม" พุ่งขึ้นทันที — ถ้าผู้ออกกด IV ลงทีหลัง ราคา DW จะตกแม้หุ้นไม่ลง</span></div>
     </div>
   </div>
 </section>
@@ -235,13 +237,12 @@
 <section class="band" id="check">
   <div class="wrap">
     <h2>ทบทวนความเข้าใจ</h2>
+    <p class="kicker">คำถามเชิงความเข้าใจ ไม่ต้องคำนวณ ตอบในใจก่อนแล้วค่อยเปิดดู</p>
     <div class="quiz">
-      <details><summary>Effective gearing 6 เท่า หุ้นแม่ขึ้น 2% ราคา DW จะขึ้นประมาณกี่ %</summary>
-        <p>ประมาณ <b>12%</b> (6 × 2%) ซึ่งเป็นค่าประมาณสำหรับการขยับช่วงสั้นๆ ถ้าราคาหุ้นวิ่งไกล Gearing จะเปลี่ยนตาม Delta และราคา DW</p></details>
-      <details><summary>หุ้นแม่ไม่ขยับเลย 1 เดือน ทำไม Call DW ถึงราคาตกลงเรื่อยๆ</summary>
-        <p>เพราะ <b>Time decay (Theta)</b> ทำให้ Time value ลดลงทุกวัน และจะเร่งตัวเร็วขึ้นเมื่อใกล้หมดอายุ ดูเส้นโค้งในห้องทดลองด้านบน</p></details>
-      <details><summary>ซื้อ DW ที่ Issuer IV 38% ทั้งที่ Fair IV คือ 30% เสียเปรียบตรงไหน</summary>
-        <p>จ่ายแพงกว่ามูลค่าทฤษฎีตั้งแต่วันแรก และหากผู้ออกปรับลด IV ลงมาหา 30% ราคา DW จะร่วงลงทันทีแม้หุ้นแม่จะไม่ตกเลย</p></details>
+      <details><summary>DW ที่ Effective gearing สูงกว่า แปลว่าดีกว่าไหม</summary>
+        <p>ไม่ใช่ Gearing สูงแปลว่าราคาเหวี่ยงแรงขึ้น<b>ทั้งสองทาง</b> และมักมากับ DW ที่ Out-of-the-money หรือใกล้หมดอายุ ซึ่ง Time decay กินเร็วกว่า จึงควรดู IV และเวลาที่เหลือควบคู่กันเสมอ</p></details>
+      <details><summary>DW ต่างจาก SET50 Options ใน TFEX อย่างไร</summary>
+        <p>DW ออกโดยบริษัทหลักทรัพย์ซึ่งดูแลสภาพคล่องเอง ผู้ลงทุนเป็นได้แค่ฝ่ายซื้อ และราคาขึ้นกับ <b>IV ที่ผู้ออกตั้ง</b> ส่วน Options ใน TFEX เป็นสัญญามาตรฐาน เป็นได้ทั้งฝ่ายซื้อและฝ่ายขาย และมี Clearing house เป็นคู่สัญญากลาง</p></details>
     </div>
     <h3>คำศัพท์ในหน้านี้</h3>
     <dl class="gl">
@@ -271,7 +272,7 @@ Effective gearing = |delta| × S ÷ (ราคา DW × อัตราใช้
 <script src="assets/lib.js"></script>
 <script>
 {
-const {$,fmt,pct,sgn,range,bs,rows,stats,verdict,chart,lab}=Lib;
+const {$,fmt,pct,sgn,range,bs,rows,stats,verdict,chart,scenes,lab}=Lib;
 const R=0.01, UNITS=1e7;
 function dw(p,S=p.S,d=p.d,iv=p.iv){const g=bs(p.ty,S,p.K,d/365,R,0,iv/100);return{price:g.price/p.cr,delta:g.delta,theta:g.theta/p.cr,gear:Math.abs(g.delta)*S/(g.price||1e-9)};}
 function draw(p){
@@ -288,7 +289,15 @@ function draw(p){
   stats($('bstats'),[['ราคาที่ IV ผู้ออก',fmt(now.price,3)],['ราคาที่ IV ยุติธรรม',fmt(fair.price,3)],['ผู้ซื้อทั้งหมดจ่ายเกินรวม',fmt(extra/1e6,2)+' ล้านบาท','hot']]);
   stats($('istats'),[['เงินที่ได้จากการขาย',fmt(now.price*UNITS/1e6,2)+' ล้านบาท'],['ส่วนต่าง IV (กำไรคาดหวัง)',fmt(extra/1e6,2)+' ล้านบาท','good'],['หุ้นที่ต้องถือ hedge',fmt(now.delta*UNITS/p.cr/1e3,0)+' พันหุ้น']]);
 }
-lab('dw',draw);
+const L=lab('dw',draw);
+scenes('scn',[
+  {t:'หุ้นไม่ขยับเลย',q:'DW Call Strike 44 บาท หุ้นอยู่ที่ 40 บาท ถ้าราคาหุ้นอยู่ที่ 40 บาทไปจนหมดอายุ DW จะเหลือมูลค่าเท่าไหร่',
+   o:['เท่าเดิม','ลดลงราวครึ่งหนึ่ง','เหลือศูนย์'],a:2,v:{ty:'call',S:40,K:44,d:120},
+   why:'เหลือศูนย์ เพราะไม่มีใครอยากใช้สิทธิซื้อที่ 44 ในเมื่อซื้อในตลาดได้ 40 ราคา DW ทั้งหมดตอนนี้คือค่าเวลา ซึ่งหายไปทุกวันแม้หุ้นไม่ขยับ'},
+  {t:'ผู้ออกตั้ง IV สูง',q:'ผู้ออกตั้งราคา DW ด้วย IV 50% ทั้งที่ IV ยุติธรรมในตลาด Option อยู่ที่ 30% คุณจ่ายแพงกว่ามูลค่ายุติธรรมเท่าไหร่',
+   o:['จ่ายเกินราว 10%','จ่ายเกินราว 50%','จ่ายเกินกว่า 100%'],a:2,v:{ty:'call',S:40,K:44,d:120,iv:50,fv:30},
+   why:'จ่ายเกินราว 130% หรือแพงกว่าราว 2.3 เท่า DW ที่ Out-of-the-money ไวต่อ IV มาก ส่วนต่าง IV 20 จุดจึงทำให้ราคาต่างกันมาก ดูช่อง จ่ายเกินมูลค่ายุติธรรม ก่อนซื้อ DW ให้เทียบ IV กับรุ่นอื่นหรือ Option ในตลาด'}
+],L.set);
 }
 </script>
 </body>

@@ -117,11 +117,7 @@
   <div class="wrap">
     <h2>ห้องทดลอง: ค่าธรรมเนียมกินผลตอบแทนเท่าไหร่</h2>
     <p class="kicker">เทียบ Index fund ค่าธรรมเนียมต่ำ กับ Active fund ที่ลงทุนในตลาดเดียวกันตลอดระยะเวลาถือครอง</p>
-    <div class="try-guide">
-      <div><b>1. ดูส่วนต่าง TER 0.30% vs 1.60%</b><span>ค่าเริ่มต้นห่างกันแค่ 1.3%/ปี แต่ใน 20 ปีค่าธรรมเนียมที่ทบต้นกินเงินหายไปหลายแสนบาท</span></div>
-      <div><b>2. ลองเลื่อน Alpha ขึ้นทีละนิด</b><span>หาจุดคุ้มทุน (Breakeven alpha) ที่ผู้จัดการ Active fund ต้องชนะตลาดให้ได้ทุกปี แค่เพื่อให้เสมอ Index fund</span></div>
-      <div><b>3. ลองลดระยะเวลาเหลือ 5 ปี</b><span>สังเกตผลของ <b>Front-end fee 1%</b> — ยิ่งถือสั้น ค่าธรรมเนียมตอนซื้อยิ่งกดผลตอบแทนหนักกว่า</span></div>
-    </div>
+    <div id="scn"></div>
     <div class="hero">
       <div class="stage">
         <div id="verdict" aria-live="polite"></div>
@@ -135,12 +131,8 @@
       <form class="ctl" id="ctl">
         <div class="hd"><h3>การลงทุน</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
         <div class="grid2">
-          <div class="f"><label for="P">เงินลงทุนตั้งต้น <output id="Pv"></output></label>
-            <input type="range" id="P" min="10000" max="2000000" step="10000" value="500000" data-d="0" data-unit=" บาท"></div>
           <div class="f"><label for="y">ระยะเวลาถือครอง <output id="yv"></output></label>
             <input type="range" id="y" min="1" max="40" step="1" value="20" data-unit=" ปี"></div>
-          <div class="f"><label for="g">ผลตอบแทนตลาดต่อปี <output id="gv"></output></label>
-            <input type="range" id="g" min="0" max="12" step="0.25" value="7" data-unit="%"></div>
         </div>
         <h3>Index fund (กองทุนดัชนี)</h3>
         <div class="f"><label for="fa">TER กองทุนดัชนี (ต่อปี) <output id="fav"></output></label>
@@ -149,14 +141,27 @@
         <div class="grid2">
           <div class="f"><label for="fb">TER กองทุน Active (ต่อปี) <output id="fbv"></output></label>
             <input type="range" id="fb" min="0" max="3" step="0.05" value="1.6" data-d="2" data-unit="%"></div>
-          <div class="f"><label for="front">Front-end fee (ตอนซื้อ) <output id="frontv"></output></label>
-            <input type="range" id="front" min="0" max="3" step="0.25" value="1" data-unit="%">
-            <small>หักจากเงินลงทุนตั้งแต่วันแรกก่อนแปลงเป็นหน่วย</small></div>
           <div class="f"><label for="alpha">Alpha เหนือตลาดต่อปี <output id="alphav"></output></label>
             <input type="range" id="alpha" min="-2" max="3" step="0.25" value="0" data-sign="1" data-unit="%">
             <small>ผลตอบแทนส่วนเกินก่อนหักค่าธรรมเนียม (ระยะยาวกองส่วนใหญ่ทำได้ใกล้ 0%)</small></div>
         </div>
+        <details class="math adv">
+          <summary>ปรับเพิ่มเติม</summary>
+          <div class="f"><label for="P">เงินลงทุนตั้งต้น <output id="Pv"></output></label>
+            <input type="range" id="P" min="10000" max="2000000" step="10000" value="500000" data-d="0" data-unit=" บาท"></div>
+          <div class="f"><label for="g">ผลตอบแทนตลาดต่อปี <output id="gv"></output></label>
+            <input type="range" id="g" min="0" max="12" step="0.25" value="7" data-unit="%"></div>
+          <div class="f"><label for="front">Front-end fee (ตอนซื้อ) <output id="frontv"></output></label>
+            <input type="range" id="front" min="0" max="3" step="0.25" value="1" data-unit="%">
+            <small>หักจากเงินลงทุนตั้งแต่วันแรกก่อนแปลงเป็นหน่วย</small></div>
+        </details>
       </form>
+    </div>
+    <h3 class="try-h">ลองปรับต่อเอง</h3>
+    <div class="try-guide">
+      <div><b>1. ดูส่วนต่าง TER 0.30% vs 1.60%</b><span>ค่าเริ่มต้นห่างกันแค่ 1.3%/ปี แต่ใน 20 ปีค่าธรรมเนียมที่ทบต้นกินเงินหายไปหลายแสนบาท</span></div>
+      <div><b>2. ลองเลื่อน Alpha ขึ้นทีละนิด</b><span>หาจุดคุ้มทุน (Breakeven alpha) ที่ผู้จัดการ Active fund ต้องชนะตลาดให้ได้ทุกปี แค่เพื่อให้เสมอ Index fund</span></div>
+      <div><b>3. ลองลดระยะเวลาเหลือ 5 ปี</b><span>สังเกตผลของ <b>Front-end fee 1%</b> — ยิ่งถือสั้น ค่าธรรมเนียมตอนซื้อยิ่งกดผลตอบแทนหนักกว่า</span></div>
     </div>
   </div>
 </section>
@@ -169,28 +174,12 @@
       <button role="tab" id="ti" aria-selected="false" aria-controls="pi" tabindex="-1">บลจ.: รายได้จากค่าธรรมเนียม</button>
     </div>
     <div id="pb" role="tabpanel" aria-labelledby="tb">
-      <form class="card" id="nf">
-        <div class="fgrid">
-          <div class="f"><label for="nav">NAV ต่อหน่วยสิ้นวัน <output id="navv"></output></label>
-            <input type="range" id="nav" min="5" max="30" step="0.1" value="12.5" data-d="2" data-unit=" บาท"></div>
-          <div class="f"><label for="buy">เงินที่สั่งซื้อ <output id="buyv"></output></label>
-            <input type="range" id="buy" min="1000" max="1000000" step="1000" value="100000" data-d="0" data-unit=" บาท"></div>
-        </div>
-      </form>
+      <p class="note">ตัวอย่าง: ซื้อกองทุน Active 100,000 บาท NAV สิ้นวัน 12.50 บาทต่อหน่วย</p>
       <div class="stats" id="nstats"></div>
       <p><b>สูตรจัดสรรหน่วย:</b> หน่วยที่ได้ = เงินซื้อหลังหัก <b>Front-end fee</b> (อ้างอิงค่าจากห้องทดลองด้านบน) ÷ <b>NAV</b> สิ้นวัน — จำไว้ว่า NAV แพงหรือถูก (เช่น 10 บาท vs 30 บาท) <b>ไม่ได้บอกว่ากองนั้นถูกหรือแพง</b> เพราะวัดกันที่ % การเติบโตของ NAV ไม่ใช่ราคาต่อหน่วย</p>
     </div>
     <div id="pi" role="tabpanel" aria-labelledby="ti" hidden>
-      <form class="card" id="af">
-        <div class="fgrid">
-          <div class="f"><label for="aum">ขนาดกองทุน (AUM) <output id="aumv"></output></label>
-            <input type="range" id="aum" min="100" max="100000" step="100" value="10000" data-d="0" data-unit=" ล้านบาท"></div>
-          <div class="f"><label for="mf">Management fee ต่อปี <output id="mfv"></output></label>
-            <input type="range" id="mf" min="0.1" max="2.5" step="0.05" value="1.2" data-d="2" data-unit="%"></div>
-          <div class="f"><label for="tr">Trailer fee (ส่วนแบ่งให้ผู้ขาย) <output id="trv"></output></label>
-            <input type="range" id="tr" min="0" max="70" step="5" value="40" data-unit="% ของค่าธรรมเนียม"></div>
-        </div>
-      </form>
+      <p class="note">ตัวอย่าง: กองทุนขนาด 10,000 ล้านบาท Management fee 1.2% ต่อปี แบ่งเป็น Trailer fee 40%</p>
       <div class="stats" id="astats"></div>
       <p>โมเดลธุรกิจของ บลจ. ผูกกับ <b>AUM</b> (Assets Under Management — มูลค่าสินทรัพย์ภายใต้การจัดการ) มากกว่ากำไรของลูกค้า และ <b>Selling Agent</b> (ธนาคาร/โบรกเกอร์) จะได้ <b>Trailer fee</b> ต่อเนื่องทุกปีตราบที่ลูกค้ายังถือหน่วยอยู่ จึงควรเข้าใจแรงจูงใจเบื้องหลังคำแนะนำกองทุนเสมอ</p>
     </div>
@@ -250,9 +239,8 @@
 <section class="band" id="check">
   <div class="wrap">
     <h2>ทบทวนความเข้าใจ</h2>
+    <p class="kicker">คำถามเชิงความเข้าใจ ไม่ต้องคำนวณ ตอบในใจก่อนแล้วค่อยเปิดดู</p>
     <div class="quiz">
-      <details><summary>TER ต่างกันปีละ 1.3% ดูนิดเดียว ทำไมผ่านไป 20 ปีเงินถึงต่างกันหลายแสน</summary>
-        <p>เพราะ TER ถูกหักจากเงินทั้งก้อนทุกปีและทบต้นเหมือนดอกเบี้ยแต่ทำงานกลับทาง (ลดฐานเงินต้นที่เอาไปสร้างผลตอบแทนปีถัดๆ ไป) ลองดูช่อง "สัดส่วนผลตอบแทนที่ถูกกิน" ในห้องทดลองด้านบน</p></details>
       <details><summary>ส่งคำสั่งซื้อกองทุนหุ้นไทยตอน 14:00 น. (ก่อน Cut-off 15:30 น.) จะได้ราคาไหน</summary>
         <p>ได้ราคา <b>NAV สิ้นวันนั้น</b> (ระบบ Forward pricing) ไม่ใช่ราคาตลาดตอน 14:00 น. แต่ถ้าส่งหลัง 15:30 น. รายการจะถูกเลื่อนไปใช้ NAV ของวันทำการถัดไป</p></details>
       <details><summary>Unit-linked กับซื้อประกันชีวิตแยกแล้วลงทุนกองทุนเอง ต่างกันอย่างไร</summary>
@@ -290,7 +278,7 @@ alpha ที่ต้องทำได้เพื่อเสมอกัน: 
 <script src="assets/lib.js"></script>
 <script>
 {
-const {$,fmt,pct,baht,short,range,form,stats,verdict,chart,lab}=Lib;
+const {$,fmt,pct,baht,short,range,stats,verdict,chart,scenes,lab}=Lib;
 let P=null;
 const valA=(p,t)=>p.P*Math.pow((1+p.g/100)*(1-p.fa/100),t);
 const valB=(p,t,a=p.alpha)=>p.P*(1-p.front/100)*Math.pow((1+(p.g+a)/100)*(1-p.fb/100),t);
@@ -312,8 +300,15 @@ function draw(p){
 function navCalc(v){const front=P.front,units=v.buy*(1-front/100)/v.nav;
   stats($('nstats'),[['หน่วยที่ได้',fmt(units,4)+' หน่วย'],['Front-end fee (ตอนซื้อ)',baht(v.buy*front/100),'hot'],['มูลค่าทันทีหลังซื้อ',baht(units*v.nav)]]);}
 function amc(v){const fee=v.aum*v.mf/100;stats($('astats'),[['ค่าธรรมเนียมรวมต่อปี',fmt(fee,1)+' ล้านบาท'],['ส่วนของผู้ขาย',fmt(fee*v.tr/100,1)+' ล้านบาท'],['เหลือให้ บลจ.',fmt(fee*(1-v.tr/100),1)+' ล้านบาท','good']]);}
-const N1=form('nf',navCalc), A=form('af',amc);
-lab('fund',draw,p=>{draw(p);N1.now();});A.now();
+const L=lab('fund',draw,p=>{draw(p);navCalc({nav:12.5,buy:100000});});amc({aum:10000,mf:1.2,tr:40});
+scenes('scn',[
+  {t:'ผู้จัดการเก่งกว่าตลาด',q:'ผู้จัดการกองทุน active ชนะตลาดได้จริงปีละ 1% (ก่อนหักค่าธรรมเนียม) ผ่านไป 20 ปี กองไหนเหลือเงินมากกว่า',
+   o:['กองทุน active','กองทุนดัชนี','พอๆ กัน'],a:1,v:{y:20,alpha:1},
+   why:'กองทุนดัชนียังชนะ เพราะค่าธรรมเนียมต่างกัน 1.3% ต่อปี บวกค่าธรรมเนียมขายอีก 1% ผู้จัดการต้องชนะตลาดเกินกว่านั้นทุกปีจึงจะเสมอ ดูตัวเลข Alpha ที่ต้องทำในช่องด้านล่างกราฟ'},
+  {t:'ถือ 30 ปี',q:'ไม่มีใครชนะตลาด ค่าธรรมเนียมต่างกันปีละ 1.3% ถือ 30 ปี กองทุน active เหลือเงินน้อยกว่ากองทุนดัชนีประมาณเท่าไหร่',
+   o:['ราว 5%','ราว 15%','ราว 30%'],a:2,v:{y:30,alpha:0},
+   why:'น้อยกว่าราว 33% หรือหนึ่งในสามของเงินทั้งก้อน ค่าธรรมเนียมหักจากเงินทั้งหมดทุกปีและทบต้นเหมือนดอกเบี้ย แต่ทำงานกลับทาง ตัวเลขเล็กต่อปีจึงกลายเป็นก้อนใหญ่'}
+],L.set);
 }
 </script>
 </body>

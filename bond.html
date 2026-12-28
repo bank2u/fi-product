@@ -119,11 +119,7 @@
   <div class="wrap">
     <h2>ห้องทดลอง: เล่นกับ Price–Yield Curve</h2>
     <p class="kicker">ขยับ Market Yield, อายุคงเหลือ และ Coupon แล้วดูว่าราคาพันธบัตรและ Duration เปลี่ยนยังไง</p>
-    <div class="try-guide">
-      <div><b>1. เลื่อน Market Yield จาก 2% → 3%</b><span>ดูราคาร่วงจาก ~104.5 เหลือ ~95.7 สอดคล้องกับ <b>Modified duration</b> ที่บอกว่า Yield +1% ราคาจะลง ~8.8%</span></div>
-      <div><b>2. ลดอายุคงเหลือจาก 10 ปี → 2 ปี</b><span>จะเห็นเส้นกราฟแบนลงทันที เพราะพันธบัตรอายุสั้นราคาแทบไม่เหวี่ยงตามดอกเบี้ย (Duration ต่ำ)</span></div>
-      <div><b>3. ดูช่องว่างระหว่างเส้นทึบกับเส้นประ</b><span>ช่องว่างที่เส้นราคาจริงลอยเหนือเส้นตรง Duration เสมอ คือผลดีของ <b>Convexity</b></span></div>
-    </div>
+    <div id="scn"></div>
     <div class="hero">
       <div class="stage">
         <div id="verdict" aria-live="polite"></div>
@@ -153,6 +149,12 @@
           <input type="range" id="y" min="0.5" max="12" step="0.05" value="2" data-d="2" data-unit="%">
           <small>ผลตอบแทนที่ตลาดต้องการวันนี้ (ตัวเลขนี้ขึ้น = ราคาลง)</small></div>
       </form>
+    </div>
+    <h3 class="try-h">ลองปรับต่อเอง</h3>
+    <div class="try-guide">
+      <div><b>1. เลื่อน Market Yield จาก 2% → 3%</b><span>ดูราคาร่วงจาก ~104.5 เหลือ ~95.7 สอดคล้องกับ <b>Modified duration</b> ที่บอกว่า Yield +1% ราคาจะลง ~8.8%</span></div>
+      <div><b>2. ลดอายุคงเหลือจาก 10 ปี → 2 ปี</b><span>จะเห็นเส้นกราฟแบนลงทันที เพราะพันธบัตรอายุสั้นราคาแทบไม่เหวี่ยงตามดอกเบี้ย (Duration ต่ำ)</span></div>
+      <div><b>3. ดูช่องว่างระหว่างเส้นทึบกับเส้นประ</b><span>ช่องว่างที่เส้นราคาจริงลอยเหนือเส้นตรง Duration เสมอ คือผลดีของ <b>Convexity</b></span></div>
     </div>
   </div>
 </section>
@@ -230,11 +232,10 @@
 <section class="band" id="check">
   <div class="wrap">
     <h2>ทบทวนความเข้าใจ</h2>
+    <p class="kicker">คำถามเชิงความเข้าใจ ไม่ต้องคำนวณ ตอบในใจก่อนแล้วค่อยเปิดดู</p>
     <div class="quiz">
-      <details><summary>พันธบัตร Coupon 4% แต่ตลาดต้องการ Yield 5% ราคาจะสูงหรือต่ำกว่า Par 100</summary>
-        <p>ต่ำกว่า Par 100 (ขายที่ราคา <b>Discount</b>) เพราะผู้ซื้อต้องได้ส่วนลดเพื่อชดเชย Coupon ที่น้อยกว่าตลาด และส่วนลดนี้จะค่อยๆ หดหายไปจนราคาวิ่งกลับไปที่ 100 พอดีในวันครบกำหนด</p></details>
-      <details><summary>Modified duration 8 หมายความว่าอะไร</summary>
-        <p>ถ้า Market Yield ขึ้น 1% ราคาพันธบัตรจะลดลงประมาณ <b>8%</b> (และถ้า Yield ลง 1% ราคาจะขึ้นประมาณ 8%) ยิ่งอายุคงเหลือยาวและ Coupon ต่ำ ค่า Modified duration จะยิ่งสูง</p></details>
+      <details><summary>พันธบัตรจ่าย Coupon ต่ำกว่า Yield ที่ตลาดต้องการ ราคาจะสูงหรือต่ำกว่า Par</summary>
+        <p>ต่ำกว่า Par (ขายที่ราคา <b>Discount</b>) เพราะผู้ซื้อต้องได้ส่วนลดเพื่อชดเชย Coupon ที่น้อยกว่าตลาด และส่วนลดนี้จะค่อยๆ หดหายไปจนราคาวิ่งกลับไปที่ Par พอดีในวันครบกำหนด</p></details>
       <details><summary>ทำไมเส้นราคาจริงถึงอยู่สูงกว่าเส้นประมาณด้วย Duration เสมอ</summary>
         <p>เพราะ <b>Convexity</b> (ความโค้งของเส้นราคา-Yield) ทำให้ราคาลดช้าลงเมื่อ Yield ขึ้น และพุ่งเร็วขึ้นเมื่อ Yield ลง ซึ่งถือเป็นคุณสมบัติที่เป็นประโยชน์ต่อผู้ถือพันธบัตร</p></details>
     </div>
@@ -273,7 +274,7 @@ Convexity = Σ PV_k · t_k·(t_k + 1/f) / (ราคา · (1 + y/f)²)
 <script src="assets/lib.js"></script>
 <script>
 {
-const {$,fmt,sgn,range,rows,stats,verdict,chart,lab}=Lib;
+const {$,fmt,sgn,range,rows,stats,verdict,chart,scenes,lab}=Lib;
 /* price, durations, convexity of a plain bond; c,y in decimals, n years, f payments per year */
 function bond(c,y,n,f){
   const m=Math.round(n*f),cp=100*c/f,yf=y/f;let price=0,dur=0,cx=0;const cfs=[];
@@ -303,7 +304,15 @@ function draw(p){
   rows($('hrows'),h,Math.max(...h.map(a=>a.v),.01));
   rows($('rrows'),RATINGS.map(([r,s])=>({l:`${r} · ${fmt(p.y+s,2)}%`,v:(p.y+s)/100*1000,t:fmt((p.y+s)/100*1000,0)+' ล.',cls:s>3?'bad':s?'':'ink'})),(p.y+4.5)/100*1000);
 }
-lab('bond',draw);
+const L=lab('bond',draw);
+scenes('scn',[
+  {t:'ดอกเบี้ยตลาดขึ้น 1%',q:'พันธบัตร Coupon 2.5% อายุ 10 ปี ซื้อมาที่ราคา 100 ถ้า Yield ตลาดขึ้นจาก 2.5% เป็น 3.5% ราคาจะลดลงประมาณเท่าไหร่',
+   o:['ราว 1%','ราว 8%','ราว 25%'],a:1,v:{c:2.5,n:10,y:3.5},
+   why:'ราคาเหลือราว 91.7 คนที่ซื้อใหม่ได้ Coupon 3.5% จากพันธบัตรรุ่นใหม่ พันธบัตรที่จ่าย 2.5% จึงต้องลดราคาจนผลตอบแทนเท่ากัน ถ้าถือจนครบกำหนดยังได้ 100 คืนเหมือนเดิม'},
+  {t:'อายุยาวขึ้นเป็น 30 ปี',q:'พันธบัตร Coupon 2.5% แบบเดิม แต่อายุ 30 ปี Yield ขึ้น 1% เท่ากัน ราคาจะลดลงมากกว่าอายุ 10 ปีแค่ไหน',
+   o:['น้อยกว่า','พอๆ กัน','มากกว่าสองเท่า'],a:2,v:{c:2.5,n:30,y:3.5},
+   why:'ราคาเหลือราว 81.6 ลดลงราว 18% เทียบกับ 8% ของอายุ 10 ปี เงินที่ได้ไกลในอนาคตถูก Discount หนักกว่า Duration ที่ยาวขึ้นจึงทำให้ราคาเปลี่ยนแรงขึ้น'}
+],L.set);
 }
 </script>
 </body>

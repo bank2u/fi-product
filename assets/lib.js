@@ -263,8 +263,74 @@ window.Lib = (() => {
       });
       const wrap = document.createElement('span'); wrap.className = 'hdb'; rs.replaceWith(wrap); wrap.append(cp, rs);
     }
+    // Secondary sliders live in <details class="adv">; open it when a shared link changed one of them.
+    f.querySelectorAll('details.adv').forEach(d => { if ([...d.querySelectorAll('input[id],select[id]')].some(e => e.value !== defaults[e.id])) d.open = true; });
     label();
-    return { read, fire, now: () => { label(); onChange(read()); } };
+    // set({id: value}): move controls to a scenario, everything not named goes back to its default.
+    const set = vals => { for (const e of els) e.value = e.id in vals ? String(vals[e.id]) : defaults[e.id]; fire(); };
+    return { read, fire, set, now: () => { label(); onChange(read()); } };
+  }
+
+  /* ---------- predict, then see: scenario cards above a lab ----------
+     list = [{t: chip label, q: question, o: [options], a: index of the right option, v: {control: value}, why: explanation}]
+     apply(v) moves the lab to the scenario. The lab only changes after the reader commits to a guess. */
+  function scenes(host, list, apply) {
+    const el = typeof host === 'string' ? $(host) : host; if (!el || !list.length) return;
+    el.classList.add('scn');
+    el.innerHTML = `<div class="scn-hd"><b>ลองทายก่อน</b><span>เลือกสถานการณ์ ตอบในใจหรือกดตอบ แล้วดูผลในห้องทดลอง</span></div>
+      <div class="scn-list" role="group" aria-label="สถานการณ์ให้ลองทาย">${list.map((s, i) => `<button type="button" data-i="${i}" aria-pressed="false"><small>${i + 1}</small>${esc(s.t)}</button>`).join('')}</div>
+      <div class="scn-card" hidden></div>`;
+    const card = el.querySelector('.scn-card'), chips = [...el.querySelectorAll('.scn-list button')];
+    const open = i => {
+      const s = list[i];
+      chips.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+      card.hidden = false;
+      card.innerHTML = `<p class="scn-q">${esc(s.q)}</p><div class="scn-o">${s.o.map((o, j) => `<button type="button" data-j="${j}">${esc(o)}</button>`).join('')}</div>
+        <button type="button" class="scn-skip">ไม่ทาย ดูผลเลย</button><div class="scn-why" role="status" hidden></div>`;
+      const opts = [...card.querySelectorAll('.scn-o button')], why = card.querySelector('.scn-why'), skip = card.querySelector('.scn-skip');
+      const reveal = j => {
+        opts.forEach((b, k) => { b.disabled = true; b.classList.toggle('ok', k === s.a); b.classList.toggle('no', k === j && j !== s.a); if (k === j) b.setAttribute('aria-pressed', 'true'); });
+        skip.hidden = true;
+        const head = j == null ? 'คำตอบ' : j === s.a ? 'ถูกต้อง' : 'ยังไม่ใช่';
+        why.innerHTML = `<b class="${j == null ? '' : j === s.a ? 'ok' : 'no'}">${head}: ${esc(s.o[s.a])}</b><span>${esc(s.why)}</span><small>ห้องทดลองตั้งค่าตามสถานการณ์นี้แล้ว ลองเลื่อนต่อเองได้</small><button type="button" class="scn-go">ดูผลในกราฟ</button>`;
+        why.querySelector('.scn-go').addEventListener('click', () => $('verdict').closest('.hero').scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' }));
+        why.hidden = false;
+        apply(s.v);
+      };
+      opts.forEach((b, j) => b.addEventListener('click', () => reveal(j)));
+      skip.addEventListener('click', () => reveal(null));
+    };
+    chips.forEach((b, i) => b.addEventListener('click', () => open(i)));
+  }
+
+  /* ---------- step-through player: replay a process one step at a time ----------
+     o = {n, min, unit, ms, at(i, all)}: draw step i, or everything when all is true.
+     Returns {reset(n)}: call it whenever the lab is rebuilt; it goes back to showing everything. */
+  function player(host, o) {
+    const el = typeof host === 'string' ? $(host) : host;
+    const unit = o.unit || 'ขั้น', min = o.min == null ? 1 : o.min;
+    let n = o.n, i = n, all = true, tm = 0;
+    el.classList.add('player');
+    el.innerHTML = `<button type="button" class="pri" data-a="play" aria-pressed="false">เล่นทีละ${unit}</button><button type="button" data-a="prev">ย้อน</button><button type="button" data-a="next">ถัดไป</button><button type="button" data-a="all">ดูทั้งหมด</button><span class="pos"></span>`;
+    const btn = a => el.querySelector(`[data-a="${a}"]`), pos = el.querySelector('.pos');
+    const ui = () => {
+      pos.textContent = all ? `ทั้งหมด ${n} ${unit}` : `${unit}ที่ ${i} จาก ${n}`;
+      btn('prev').disabled = !all && i <= min; btn('next').disabled = !all && i >= n; btn('all').disabled = all;
+      btn('play').textContent = tm ? 'หยุด' : !all && i < n ? 'เล่นต่อ' : `เล่นทีละ${unit}`; btn('play').setAttribute('aria-pressed', !!tm);
+    };
+    const stop = () => { clearInterval(tm); tm = 0; ui(); };
+    const go = (k, a = false) => { all = a; i = a ? n : Math.max(min, Math.min(n, k)); ui(); o.at(i, all); };
+    btn('play').addEventListener('click', () => {
+      if (tm) { stop(); return; }
+      if (all || i >= n) go(min);
+      tm = setInterval(() => { if (i >= n) { stop(); return; } go(i + 1); if (i >= n) stop(); }, o.ms || 500); ui();
+    });
+    btn('prev').addEventListener('click', () => { stop(); go(all ? n - 1 : i - 1); });
+    btn('next').addEventListener('click', () => { stop(); go(all ? min : i + 1); });
+    btn('all').addEventListener('click', () => { stop(); go(n, true); });
+    const reset = m => { clearInterval(tm); tm = 0; n = m; i = n; all = true; ui(); };
+    reset(n);
+    return { reset, stop, get i() { return i; }, get all() { return all; } };
   }
 
   /* ---------- small renderers ---------- */
@@ -431,7 +497,7 @@ window.Lib = (() => {
     chrome(id);
     ctl.now();
     new ResizeObserver(() => { if (sizeNow() !== size) run(draw); }).observe(el);
-    return { redraw: () => run(draw) };
+    return { redraw: () => run(draw), set: ctl.set };
   }
 
   // Chromium fetches the next page as soon as a link is hovered or pressed, so it opens at once.
@@ -443,7 +509,7 @@ window.Lib = (() => {
 
   return {
     $, esc, fmt, pct, sgn, baht, short, range, rng, gauss, N, bs, // helpers and math
-    form, rows, stats, steps, verdict, chart, lab, chrome,         // page building
+    form, scenes, player, rows, stats, steps, verdict, chart, lab, chrome,         // page building
     PAGES, GROUPS, CHECK, readSet, store, mini,                    // home: list and progress
     SHAPES, SN, sample, pathOf, refOf, sx, sy, figure, followDot, calm // home: morphing curve
   };

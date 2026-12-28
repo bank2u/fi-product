@@ -116,11 +116,7 @@
   <div class="wrap">
     <h2>ห้องทดลอง: ซื้อ DR ตอนตลาดต้นทางปิด (Timezone Gap)</h2>
     <p class="kicker">ช่วงกลางวันไทยตลาดสหรัฐปิด ราคา DR จึงเป็นการเก็งล่วงหน้า — ลองปรับ Premium และดูผลลัพธ์เช้าวันถัดไป</p>
-    <div class="try-guide">
-      <div><b>1. ตั้ง Premium +3% แล้วให้หุ้นคืนนี้ขึ้น +1%</b><span>เห็นทันทีว่าคุณยัง <b>ขาดทุน</b> แม้เดาทิศทางหุ้นถูก เพราะจ่าย Premium ล่วงหน้าแพงเกินจริง</span></div>
-      <div><b>2. ตั้ง Premium เป็น 0% (เทรดรอบกลางคืน)</b><span>เมื่อตลาดสหรัฐเปิดพร้อมกัน ราคา DR เกาะ Fair value แน่น ผลตอบแทนวิ่งตรงตามหุ้นจริง 1:1</span></div>
-      <div><b>3. ขยับ USD/THB จาก 34 → 32 (บาทแข็ง)</b><span>ดู Fair value ของ DR ร่วงลงทันทีแม้ราคาหุ้นดอลลาร์จะไม่ขยับเลยก็ตาม</span></div>
-    </div>
+    <div id="scn"></div>
     <div class="hero">
       <div class="stage">
         <div id="verdict" aria-live="polite"></div>
@@ -145,12 +141,8 @@
       <form class="ctl" id="ctl">
         <div class="hd"><h3>หุ้นต่างประเทศ</h3><button type="button" data-reset>ค่าเริ่มต้น</button></div>
         <div class="grid2">
-          <div class="f"><label for="px">ราคาปิดหุ้นต้นทางเมื่อคืน <output id="pxv"></output></label>
-            <input type="range" id="px" min="10" max="1000" step="1" value="200" data-unit=" ดอลลาร์"></div>
           <div class="f"><label for="fx">USD/THB <output id="fxv"></output></label>
             <input type="range" id="fx" min="30" max="40" step="0.05" value="34" data-d="2"></div>
-          <div class="f"><label for="ratio">Ratio (จำนวน DR ต่อ 1 หุ้นจริง) <output id="ratiov"></output></label>
-            <input type="range" id="ratio" min="10" max="1000" step="10" value="100"></div>
         </div>
         <h3>ราคา DR ที่คุณซื้อระหว่างวัน</h3>
         <div class="f"><label for="prem">Premium / Discount ที่ซื้อเทียบ Fair value <output id="premv"></output></label>
@@ -158,7 +150,20 @@
           <small>บวก = ตลาดไทยคาดว่าคืนนี้หุ้นจะขึ้น (จ่ายแพงกว่า Fair value)</small></div>
         <div class="f"><label for="move">หุ้นจริงคืนนี้เปลี่ยนไป <output id="movev"></output></label>
           <input type="range" id="move" min="-10" max="10" step="0.5" value="-1" data-sign="1" data-d="1" data-unit="%"></div>
+        <details class="math adv">
+          <summary>ปรับเพิ่มเติม</summary>
+          <div class="f"><label for="px">ราคาปิดหุ้นต้นทางเมื่อคืน <output id="pxv"></output></label>
+            <input type="range" id="px" min="10" max="1000" step="1" value="200" data-unit=" ดอลลาร์"></div>
+          <div class="f"><label for="ratio">Ratio (จำนวน DR ต่อ 1 หุ้นจริง) <output id="ratiov"></output></label>
+            <input type="range" id="ratio" min="10" max="1000" step="10" value="100"></div>
+        </details>
       </form>
+    </div>
+    <h3 class="try-h">ลองปรับต่อเอง</h3>
+    <div class="try-guide">
+      <div><b>1. ตั้ง Premium +3% แล้วให้หุ้นคืนนี้ขึ้น +1%</b><span>เห็นทันทีว่าคุณยัง <b>ขาดทุน</b> แม้เดาทิศทางหุ้นถูก เพราะจ่าย Premium ล่วงหน้าแพงเกินจริง</span></div>
+      <div><b>2. ตั้ง Premium เป็น 0% (เทรดรอบกลางคืน)</b><span>เมื่อตลาดสหรัฐเปิดพร้อมกัน ราคา DR เกาะ Fair value แน่น ผลตอบแทนวิ่งตรงตามหุ้นจริง 1:1</span></div>
+      <div><b>3. ขยับ USD/THB จาก 34 → 32 (บาทแข็ง)</b><span>ดู Fair value ของ DR ร่วงลงทันทีแม้ราคาหุ้นดอลลาร์จะไม่ขยับเลยก็ตาม</span></div>
     </div>
   </div>
 </section>
@@ -246,11 +251,10 @@
 <section class="band" id="check">
   <div class="wrap">
     <h2>ทบทวนความเข้าใจ</h2>
+    <p class="kicker">คำถามเชิงความเข้าใจ ไม่ต้องคำนวณ ตอบในใจก่อนแล้วค่อยเปิดดู</p>
     <div class="quiz">
-      <details><summary>หุ้นสหรัฐไม่ขยับเลย แต่บาทแข็งจาก 35 เป็น 33 บาท ราคา DR จะเปลี่ยนประมาณเท่าไหร่</summary>
-        <p><b>ลดลงประมาณ −5.7%</b> (33 ÷ 35 − 1) เพราะ DR ไม่ได้ Hedge ค่าเงิน มูลค่าหุ้นเมื่อแปลงเป็นบาทจึงลดลงทันที</p></details>
-      <details><summary>ซื้อ DR แพงกว่า Fair value +2% ตอนกลางวัน แล้วคืนนั้นหุ้นขึ้น +1% กำไรไหม</summary>
-        <p><b>ขาดทุนประมาณ −1%</b> หากพรุ่งนี้เช้าราคา DR กลับไปอยู่ที่ Fair value — การซื้อตอน Premium คือการจ่ายเงินล่วงหน้าสำหรับข่าวดีที่อาจเกิดขึ้นไม่มากพอ</p></details>
+      <details><summary>หุ้นสหรัฐไม่ขยับเลย แต่บาทแข็งขึ้น ราคา DR จะเปลี่ยนไหม</summary>
+        <p><b>ลดลง</b> ตามสัดส่วนที่บาทแข็งขึ้น เพราะ DR ไม่ได้ Hedge ค่าเงิน มูลค่าหุ้นเมื่อแปลงเป็นบาทจึงลดลงทันที — ถือ DR เท่ากับถือทั้งหุ้นและเงินสกุลต่างประเทศพร้อมกัน</p></details>
       <details><summary>DR ต่างจาก Feeder Fund (FIF) อย่างไร</summary>
         <p>DR อ้างอิงหุ้น/ETF รายตัว เทรด Real-time บน SET และไม่ Hedge ค่าเงิน ส่วน Feeder Fund ลงทุนทั้งพอร์ตกองแม่ ซื้อขายที่ NAV สิ้นวัน มี TER รายปี และมีทางเลือกแบบ FX Hedged</p></details>
     </div>
@@ -282,7 +286,7 @@
 <script src="assets/lib.js"></script>
 <script>
 {
-const {$,fmt,sgn,range,stats,verdict,chart,lab}=Lib;
+const {$,fmt,sgn,range,stats,verdict,chart,scenes,lab}=Lib;
 const fair=p=>p.px*p.fx/p.ratio;
 function draw(p){
   const fv=fair(p),paid=fv*(1+p.prem/100),xs=range(-10,10,.5);
@@ -295,7 +299,15 @@ function draw(p){
   stats($('kv'),[['มูลค่ายุติธรรมต่อหน่วย',fmt(fv,2)+' บาท'],['หุ้นต้องขึ้นเท่าไหร่ถึงคุ้ม',sgn(p.prem,1)+'%',p.prem>0?'hot':''],['DR ที่เท่ากับหุ้นจริง 1 หุ้น',fmt(p.ratio,0)+' หน่วย']]);
   stats($('istats'),[['ลูกค้าซื้อ DR 1,000 หน่วย ผู้ออกต้องซื้อหุ้นจริง',fmt(1000/p.ratio,2)+' หุ้น'],['ผู้ออกได้ premium ส่วนเกิน',fmt((paid-fv)*1000,0)+' บาท','good'],['ความเสี่ยงถ้าคืนนี้หุ้นขยับ '+sgn(p.move,1)+'%',sgn(-(tomorrow(p.move)-fv)*1000,0)+' บาท',p.move>0?'hot':'good']]);
 }
-lab('dr',draw);
+const L=lab('dr',draw);
+scenes('scn',[
+  {t:'ซื้อแพงแล้วหุ้นขึ้น',q:'กลางวันคุณซื้อ DR แพงกว่ามูลค่ายุติธรรม 3% คืนนั้นหุ้นจริงขึ้น 2% สมใจ พรุ่งนี้เช้าคุณกำไรหรือขาดทุน',
+   o:['กำไรราว 2%','ขาดทุนราว 1%','กำไรราว 5%'],a:1,v:{prem:3,move:2},
+   why:'ขาดทุนราว 1% เพราะส่วนที่จ่ายเกินไป 3% คือการเดาล่วงหน้าของตลาดไทย หุ้นขึ้นจริงแค่ 2% ราคาที่จ่ายจึงยังแพงกว่าที่ควรเป็น ดูช่องหุ้นต้องขึ้นเท่าไหร่ถึงคุ้ม'},
+  {t:'ซื้อถูกแล้วหุ้นลง',q:'กลางวันคุณซื้อ DR ถูกกว่ามูลค่ายุติธรรม 2% คืนนั้นหุ้นจริงลง 1% พรุ่งนี้เช้าเป็นอย่างไร',
+   o:['ขาดทุนราว 1%','กำไรราว 1%','ขาดทุนราว 3%'],a:1,v:{prem:-2,move:-1},
+   why:'กำไรราว 1% แม้หุ้นจะลง เพราะซื้อมาถูกกว่ามูลค่ายุติธรรม 2% ช่วงที่ตลาดต้นทางปิด ราคา DR สะท้อนความคาดหวังของคนไทย ไม่ใช่ราคาจริงของหุ้น'}
+],L.set);
 }
 </script>
 </body>
